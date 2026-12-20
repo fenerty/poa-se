@@ -1,0 +1,48 @@
+.editions .eCompare{display:grid;grid-template-columns:minmax(0,1fr) minmax(460px,1.1fr);align-items:stretch}
+.editions .eCompare>div{min-width:0;padding:clamp(20px,2.4vw,32px)}
+.editions .eCompare h2{font-size:clamp(26px,2.4vw,34px);line-height:1.16}
+.editions .eCompare .eDates{margin:10px 0 16px;color:var(--quiet);font-size:14px}
+.editions .eMarker{margin-top:18px;font-size:14px}
+.editions .eMarker b{display:block;color:var(--accent);font-size:13px}
+.editions .eChooser{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0 4px}
+.editions .eChooser button{font-size:13px;min-height:35px;padding:6px 10px}
+.editions .eChooser button[aria-pressed=true]{color:white;background:var(--accent);border-color:var(--accent)}
+.editions .eGrid{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+.editions .eGrid :is(th,td){padding:9px 7px;text-align:right;vertical-align:top;border-bottom:1px solid var(--line)}
+.editions .eGrid th:first-child{text-align:left;padding-left:0}
+.editions .eGrid tbody th{font-weight:500;color:var(--quiet)}
+.editions .eGrid thead th{font-size:14px;vertical-align:bottom}
+.editions .eGrid :is(th,td):last-child{padding-right:0}
+.editions .eGrid td{white-space:nowrap}
+.editions .eGrid .eDiff{background:#fff4ed;color:#972c0d;font-weight:650}
+.editions .eGrid th small{font-size:12px;display:block;color:var(--quiet);font-weight:400}
+.editions .eCoverage{margin:26px 0}
+.editions .eCoverage .recordBar{grid-template-columns:1fr minmax(220px,auto);align-items:center}
+.editions .eCoverage h2{margin:0}
+.editions #decisions{padding-top:8px}
+.editions .eSum{background:var(--faint);padding:10px 14px;margin-top:15px}
+.editions .eNumbers{font-size:14px}
+.editions .eNumbers tbody td:nth-child(5){background:var(--faint);font-weight:650;color:var(--accent)}
+.editions .eMoney + .small{margin-top:14px;color:var(--quiet)}
+.editions .eSources{font-size:14px;color:var(--quiet);padding-top:12px}
+@media(max-width:940px){
+ .editions .eCompare{display:block}
+ .editions .eCompare>div{padding:18px}
+ .editions .eGrid{font-size:14px}
+ .editions .eCoverage .recordBar{display:flex;justify-content:space-between;flex-wrap:wrap}
+ .editions .eNumbers thead{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+ .editions .eNumbers tbody tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:10px 0;border-top:1px solid var(--line);gap:6px}
+ .editions .eNumbers tbody th{grid-column:1/-1;font-weight:650;color:var(--ink)}
+ .editions .eNumbers tbody :is(td,th){border:0;padding:3px 0;text-align:left}
+ .editions .eNumbers tbody td::before{content:attr(data-label);display:block;color:var(--quiet);font-size:12px;white-space:normal}
+}
+@media(max-width:540px){
+ .editions .eCompare>div{padding:14px}
+ .editions .eGrid.eMoney{font-size:clamp(11px,3.22vw,14px);line-height:1.45}
+ .editions .eMoney :is(th,td){padding:9px 3px}
+ .editions .eMoney thead th{font-size:12px}
+ .editions .eMoney th small{font-size:11px}
+ .editions .eCoverage .recordBar label{width:100%}
+ .editions .eNumbers tbody td::before{font-size:11px}
+ .editions .dFoot{padding:14px}
+}

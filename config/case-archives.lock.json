@@ -1,0 +1,22 @@
+{
+  "editions": [
+    {
+      "year": 2015,
+      "url": "https://data.nber.org/hcris/2552-10/web_update/HOSP10FY2015.zip",
+      "bytes": 138222103,
+      "sha256": "a1bcbd9d125c2dea0cf4562b3fc74cf87c755972887436e9bb5ceba237fd1046",
+      "published": "Fri, 24 Feb 2023 23:04:27 GMT",
+      "captured_at": "2026-12-20T03:36:50+00:00",
+      "path": "data/raw/cases/archive-2015.zip"
+    },
+    {
+      "year": 2016,
+      "url": "https://data.nber.org/hcris/2552-10/web_update/HOSP10FY2016.zip",
+      "bytes": 137668617,
+      "sha256": "4881386de34c9cd2252a050425ae52cad5476559fd02e5bb84383ff0001c6cd5",
+      "published": "Fri, 24 Feb 2023 23:04:33 GMT",
+      "captured_at": "2026-12-20T03:36:45+00:00",
+      "path": "data/raw/cases/archive-2016.zip"
+    }
+  ]
+}

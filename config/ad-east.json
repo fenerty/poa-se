@@ -1,0 +1,127 @@
+{
+  "ccn": "670102",
+  "sources": [
+    {
+      "title": "Charity charges and selected financial data for Texas acute care hospitals, 2023",
+      "url": "https://www.dshs.texas.gov/sites/default/files/chs/hosp/Charity-Care-2023.xlsx",
+      "publisher": "Texas Department of State Health Services",
+      "published": null,
+      "checked": "2026-12-20",
+      "locator": "2023-Charity-Care, rows 372 and 192, columns A–C and G–J. Explanatory Notes, A23–A26.",
+      "finding": "The Houston row lists gross patient revenue of $523,450,958 and net revenue of $123,899,416. Dallas lists $100,210,071 gross and $21,776,580 net.",
+      "scope": "Survey facilities identified by name and city. No Medicare number or exact reporting dates appear in these rows.",
+      "path": "data/raw/cases/Charity-Care-2023.xlsx",
+      "bytes": 126354,
+      "sha256": "6f74e88d1a294f33606aab9f0ec3b4deac701f8e0661cb5ed30bea871f069879",
+      "captured_at": "2026-12-20T03:37:29Z",
+      "sheet": "2023-Charity-Care",
+      "cells": {
+        "670102": {
+          "name": "A372",
+          "city": "B372",
+          "ownership": "C372",
+          "net": "G372",
+          "inpatient": "H372",
+          "outpatient": "I372",
+          "gross": "J372"
+        },
+        "670321": {
+          "name": "A192",
+          "city": "B192",
+          "ownership": "C192",
+          "net": "G192",
+          "inpatient": "H192",
+          "outpatient": "I192",
+          "gross": "J192"
+        }
+      }
+    },
+    {
+      "title": "Texas Acute Care Hospital Utilization Report, 2023",
+      "url": "https://www.dshs.texas.gov/sites/default/files/chs/hosp/2023UtilizationReport.xlsx",
+      "publisher": "Texas Department of State Health Services",
+      "published": null,
+      "checked": "2026-12-20",
+      "locator": "2023UtilizationReport, rows 374 and 194, columns A–C, E and G–J. Explanatory Notes, A14–A17.",
+      "finding": "Both hospitals report 365 days open. Houston lists 34 staffed beds and 1,899 admissions. Dallas lists 28 staffed beds and 787 admissions.",
+      "scope": "Staffed beds and admissions are survey measures. The Dallas Medicare report spans only part of 2023.",
+      "path": "data/raw/cases/2023UtilizationReport.xlsx",
+      "bytes": 133194,
+      "sha256": "e6521434043e82901d8bf9fc0942c9c4a983eef083298f5057ee8be24170036d",
+      "captured_at": "2026-12-20T03:37:29Z",
+      "sheet": "2023UtilizationReport",
+      "cells": {
+        "670102": {
+          "county": "A374",
+          "name": "B374",
+          "city": "C374",
+          "ownership": "E374",
+          "days_open": "G374",
+          "staffed_beds": "H374",
+          "admissions": "I374",
+          "inpatient_days": "J374"
+        },
+        "670321": {
+          "county": "A194",
+          "name": "B194",
+          "city": "C194",
+          "ownership": "E194",
+          "days_open": "G194",
+          "staffed_beds": "H194",
+          "admissions": "I194",
+          "inpatient_days": "J194"
+        }
+      }
+    },
+    {
+      "title": "2023 Annual Survey of Hospitals",
+      "url": "https://www.dshs.texas.gov/sites/default/files/chs/hosp/Forms/AHA23.pdf#page=3",
+      "publisher": "Texas Department of State Health Services",
+      "published": null,
+      "checked": "2026-12-20",
+      "locator": "Section A, PDF pages 3 and 25. Section E, PDF pages 15, 35–36, items 3a and 4a–c.",
+      "finding": "The hospital reports a full year, preferably its last completed fiscal year. Gross revenue reflects full charges. Net revenue reflects expected realizable amounts.",
+      "scope": "The survey defines hospitals by state licensure or registration. The advertised year alone does not align survey and Medicare periods."
+    },
+    {
+      "title": "Urban hospital standard dollar amounts, Texas state fiscal year 2025",
+      "url": "https://pfd.hhs.texas.gov/sites/default/files/documents/hospital-svcs/2025/2025-fy-hosp-urban-sda.pdf#page=1",
+      "publisher": "Texas Health and Human Services Commission",
+      "published": "2025-08-15",
+      "checked": "2026-12-20",
+      "locator": "Page 1, Texas provider identifiers 365048301 and 496038702. Upload date in footer.",
+      "finding": "Medicare 670102 corresponds to AD Hospital East LLC, NPI 1669732178, Houston. Medicare 670321 corresponds to Advanced Dallas Hospital & Clinics LLC, NPI 1235711748, Dallas.",
+      "scope": "A later crosswalk for names and identifiers. It cannot establish which campuses contributed to earlier reports."
+    },
+    {
+      "title": "Inpatient ratio of cost to charges, effective November 1, 2026",
+      "url": "https://pfd.hhs.texas.gov/sites/default/files/documents/hospital-svcs/2026/2026-11-inp-rcc.pdf#page=1",
+      "publisher": "Texas Health and Human Services Commission",
+      "published": "2026-11-19",
+      "checked": "2026-12-20",
+      "locator": "Page 1, first six provider rows, especially 365048309 and 496038702. Upload date in footer.",
+      "finding": "The Houston NPI appears at five addresses, including 7502 Greenville Avenue in Dallas. The Dallas NPI also appears there with a July 18, 2023 rate effective date, matching its Medicare report start.",
+      "scope": "Rate dates do not date a transfer, an opening or an accounting change. A shared address cannot allocate revenue."
+    },
+    {
+      "title": "Hospital and clinic locations",
+      "url": "https://www.adhealthcare.com/hospitals-clinics/",
+      "publisher": "Advanced Diagnostics Healthcare System",
+      "published": null,
+      "checked": "2026-12-20",
+      "locator": "Advanced Dallas Hospital & Clinics and East Houston Hospital & Clinics listings.",
+      "finding": "The network lists both 7502 Greenville Avenue in Dallas and 12950 East Freeway in Houston.",
+      "scope": "Current network directory. Historical ownership and the 2023 reporting boundary remain unresolved."
+    },
+    {
+      "title": "Hospital Survey Unit Reports",
+      "url": "https://www.dshs.texas.gov/center-health-statistics/center-health-statistics-hospital-data-collection-reporting/texas-hospital-reports-online",
+      "publisher": "Texas Department of State Health Services",
+      "published": null,
+      "checked": "2026-12-20",
+      "locator": "Texas Hospital Utilization Reports and Texas Charity Reports, 2023 workbook links.",
+      "finding": "Texas publishes both workbooks as separate reports from the hospital survey.",
+      "scope": "Publisher index for retrieval. Counts and financial figures come from the linked workbooks."
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+# Exact source bytes are part of the release identifiers.
+* -text
+*.py diff=python
+*.ipynb -diff
+site/*-data.js -diff
+site/data/** -diff
+site/national/** -diff
+site/panel/** -diff

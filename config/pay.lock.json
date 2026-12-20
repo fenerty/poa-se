@@ -1,0 +1,47 @@
+{
+  "year": 2024,
+  "publisher": "Urban Institute, National Center for Charitable Statistics",
+  "edition": "NCCS efile_v3_1, tax year 2024",
+  "catalog_url": "https://nccs.urban.org/nccs/catalogs/catalog-efile-v3_1.html",
+  "schema_url": "https://nonprofit-open-data-collective.github.io/concordance990/articles/data-dictionary-990.html",
+  "editions": [
+    {
+      "id": "part_vii",
+      "name": "Form 990 Part VII, Section A",
+      "publisher_date": "2026-10-09",
+      "year": 2024,
+      "rows": 5137965,
+      "path": "data/raw/pay/F9-P07-T01-COMPENSATION-2024.parquet",
+      "url": "https://nccs-efile.s3.us-east-1.amazonaws.com/public/efile_v3_1/F9-P07-T01-COMPENSATION-2024.parquet",
+      "bytes": 106834767,
+      "sha256": "5704b5b9a3ad16d3e69cc2ca390e767aa9302708a2135043d9d40c8e08144db9",
+      "last_modified": "Fri, 09 Oct 2026 11:46:24 GMT",
+      "captured_at": "2026-12-20T01:24:16+00:00",
+      "instructions": "https://www.irs.gov/pub/irs-prior/i990--2024.pdf"
+    },
+    {
+      "id": "schedule_j",
+      "name": "Schedule J Part II",
+      "publisher_date": "2026-10-09",
+      "year": 2024,
+      "rows": 333382,
+      "path": "data/raw/pay/SJ-P02-T01-COMPENSATION-DTK-2024.parquet",
+      "url": "https://nccs-efile.s3.us-east-1.amazonaws.com/public/efile_v3_1/SJ-P02-T01-COMPENSATION-DTK-2024.parquet",
+      "bytes": 14265917,
+      "sha256": "b9b4691a9516d55bd59269d0f51b5963bd3af872da30ce38840ab1f348ecb969",
+      "last_modified": "Fri, 09 Oct 2026 11:54:02 GMT",
+      "captured_at": "2026-12-20T01:24:14+00:00",
+      "instructions": "https://www.irs.gov/instructions/i990sj"
+    }
+  ],
+  "schedule_h": {
+    "benefits": "427ac946d8029ff2154da18d65c58a42a7e79068d5e86b92b6023841a579a33a",
+    "facilities": "3f63fa1fe859ef4ce36b64ba918937bfbf49aa3b643287a44047ab4040f243d8"
+  },
+  "output": {
+    "path": "data/raw/pay/summary.json",
+    "sha256": "5366d45333db348a37c9f068cdf0fd85d3a8b60642659fef68675e9dfa5b3891",
+    "bytes": 290575,
+    "rows": 2278
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "id": "afe5af671bb0ef8d",
+  "inputs": {
+    "study": "3ef3f3ddf1a2c047",
+    "files": {
+      "site/study-data.js": "1b89ac57bcee346ce56805dc30ef9a419e13afd803a133f95e904807daf63625",
+      "site/mission-data.js": "bf8f03dadf3392c9c982d56eedb23dbe1fed4110d3e903922ffd36dbd874fb46",
+      "data/releases/8444ff6172dc2394/reports.parquet": "bda55b1c8afec95db5b3e5f78ebba828fe6e8cba866fa70a72343aabbcef6337",
+      "data/studies/3ef3f3ddf1a2c047/provider_history.parquet": "cf0bff44210b9ead3d17f082a2746f712158a1a8e02b35b24bda5d803af0d303",
+      "data/raw/ownership/events.csv": "6bf155f656388b1714902c1a00af4407de9f3d36b1f37aa0c22c6ed0735dcaf1"
+    },
+    "duckdb": "1.5.6",
+    "scipy": "1.16.3",
+    "locks": {
+      "benefit_history": "948c457076e50ed8e3315130e220322209dc748b0149b89f13af28c80292de35",
+      "benefit_floors": "609d2e840801fd6fe73c6f5e8a6a1dfd47f571b02182e10de92b9ff7fde72090",
+      "pay_history": "a263b47e3d47242833f770391df475947e4216e0b0c9407e56d8892cb8409094",
+      "clinical_history": "6788eba9dc04e8b361c3ea53fc3cc37b27fea9a0eb3e5f5ca4de2e49e7339ccd"
+    },
+    "models": {
+      "pipeline/panel.py": "3d6a53462e49478886bb4008f1d22ff3ac76d999996f17dd47d46a4c4474bed0",
+      "pipeline/panel_links.py": "6898d9990826faf9a689db210e6752aeb685d394be89dbbbd9b6ca55803128bf",
+      "pipeline/transitions.py": "747f93c8d5feb69b874287ec61c2712a0900e918735c797244cf916d831874ec",
+      "pipeline/history.py": "9975df3c52221bd103a64f7490c6449c7097d9ab028deb0ac8f6a53519432085",
+      "pipeline/enrich.py": "56dc13f5aad964a558fb0b8931368d33dd7f7e5295dc997a7205ac62165ca100",
+      "pipeline/linkage.py": "7e980877cacef5bee25a6ad248f948b28f7151ccfc60d316bee33c67a1e17ad0",
+      "pipeline/study.py": "721eb934c34e68f30ca53dc5b2798e43febb4f985fca8d9106992eef9070e08a",
+      "pipeline/regression.py": "b1a783f3ef0750d0739223b6e629a9c583b8dd192e5fab8d7bba45624e1b5830",
+      "pipeline/benefit_history.py": "d0ac7d0c2194f81dab8b0dd49bc7301f82c53aceb01787d113b8e33747035b08",
+      "pipeline/pay_history.py": "cb5f3ff32803f13e89c38d31b77c204aca82c23851eecfa324a0a51651f972f2",
+      "pipeline/benefit_floors.py": "ca05559a2c9438e59d84d51aca3640be92d2a623f526448cfd001734d5d68a5c",
+      "pipeline/pay.py": "3bf2fb716371a7dc2424d348ec4ff67061defc2e2ab0d2a9abbfb7e23d9fe1a8",
+      "pipeline/clinical_history.py": "ed788c885da7660a540a29659cd09bae7d7cfc769025486a34169c8077033a22",
+      "pipeline/capture.py": "2239c1d35a3eb540df33e01b57e348cc740bcdf9af98b70d28a52d9b6362c86d",
+      "docs/transition-plan.md": "4938cfbbc649b2d67c6e775800c93a12821470c0f16332f896cddd4d9fad028d"
+    }
+  },
+  "files": {
+    "annual.parquet": {
+      "bytes": 1727490,
+      "sha256": "0ff8d61eec9e8e231c3c34bf1a0d07829a1c2af78d4effb691a46de443354abe"
+    },
+    "comparisons.parquet": {
+      "bytes": 34746,
+      "sha256": "be4687a88c357521f53489c9c31b5c06ada996610b1618f1cbb360c58cad568e"
+    },
+    "switches.parquet": {
+      "bytes": 35746,
+      "sha256": "212cca34073ece3c233582512862c2248793e6351e50421f132a267388c6046b"
+    },
+    "web/panel/afe5af671bb0ef8d/0.js": {
+      "bytes": 701195,
+      "sha256": "f750d30722bd74d542414be05b87cac3cf0852b499db8f784abec74ac2e67046"
+    },
+    "web/panel/afe5af671bb0ef8d/1.js": {
+      "bytes": 790453,
+      "sha256": "0839e034736d47ae02118cb8c342d6cf605ed2786eb5754e393fba56cef55acc"
+    },
+    "web/panel/afe5af671bb0ef8d/2.js": {
+      "bytes": 673384,
+      "sha256": "12654fa6603f777a61e8413b1aeaa4e4edd1f535eb991f4f6df03f04239e881c"
+    },
+    "web/panel/afe5af671bb0ef8d/3.js": {
+      "bytes": 718462,
+      "sha256": "04f6edf2038f3eccb79427914774ee9fa1bea87d14e4f47623a4cdf67c0ee31a"
+    },
+    "web/panel/afe5af671bb0ef8d/4.js": {
+      "bytes": 841524,
+      "sha256": "7fd41b8a2f5a9791dd020dcff3d8087cac6ab8b5e5b14a97e4e88c483879941b"
+    },
+    "web/panel/afe5af671bb0ef8d/5.js": {
+      "bytes": 813237,
+      "sha256": "3c17f338d754607852fbaeb3455664934bc4391e2e5212ad37c7a21782cff083"
+    },
+    "web/panel/afe5af671bb0ef8d/6.js": {
+      "bytes": 744535,
+      "sha256": "ed2f6ac74b049c6a5163d1f6283604824297f47b62ddf66d6e1a83fbd0a78454"
+    },
+    "web/panel/afe5af671bb0ef8d/7.js": {
+      "bytes": 786334,
+      "sha256": "bd36159e819db0b65dcab5328b148fe41d33073948d57c6d2a6c4316ccd30ea4"
+    },
+    "web/panel/afe5af671bb0ef8d/8.js": {
+      "bytes": 839575,
+      "sha256": "dcb65b98376f9d27365b165073c01ef1653647f6cb150ca0e0e5b563d5f5a2a7"
+    },
+    "web/panel/afe5af671bb0ef8d/9.js": {
+      "bytes": 776804,
+      "sha256": "72f93dbfecdfae1ac16154ffd03d1d7f8ce637b9c1c1efddfef77a0d009f3c20"
+    },
+    "web/panel/afe5af671bb0ef8d/a.js": {
+      "bytes": 734478,
+      "sha256": "60e1e3312239c573459f95b938b6ff854f6e36b798962db9cdc38ceee46eb2f3"
+    },
+    "web/panel/afe5af671bb0ef8d/b.js": {
+      "bytes": 779649,
+      "sha256": "aa010e4d4806278d88332475ec894d47b66b097320a7c1ebe1284dc0df7cca11"
+    },
+    "web/panel/afe5af671bb0ef8d/c.js": {
+      "bytes": 781217,
+      "sha256": "74facf24c6b95ffe434d8ff827cc9a5eef04a88c6ac284589794ad0652369991"
+    },
+    "web/panel/afe5af671bb0ef8d/d.js": {
+      "bytes": 760704,
+      "sha256": "971b2db159a4e08ec797e5eca7d549bb75bb957e8aff1eedc6397cf64c605db9"
+    },
+    "web/panel/afe5af671bb0ef8d/e.js": {
+      "bytes": 779438,
+      "sha256": "9cc52a51f8504eee85135ab96f606714a7234d55793a560d2bf6414376be0658"
+    },
+    "web/panel/afe5af671bb0ef8d/f.js": {
+      "bytes": 694583,
+      "sha256": "79571e7ab16c7f18b192908ec7cad7a9cb5b2cc7ded02b5464bf837fc008a1d8"
+    },
+    "web/panel/afe5af671bb0ef8d/issuers.js": {
+      "bytes": 166869,
+      "sha256": "09f5284e285c56f5dc1d6fb9f2a8c2498d7d4ed91271137e141df7e6b9857b0f"
+    },
+    "web/panel-data.js": {
+      "bytes": 241588,
+      "sha256": "6e46979a9dcf2ccce8832e3004c5fd1868bb674975b7f74d5c51cc4aae41229b"
+    },
+    "web/providers.js": {
+      "bytes": 407421,
+      "sha256": "64ce02e9a572464f1bc831a1962377fbe2841e24b45924265824ef3b79e9c526"
+    }
+  }
+}

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Before and after shared CEO reporting · Present on Admission: Standard Error</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="panel.css">
+<script defer src="release.js"></script><script defer src="common.js"></script>
+<script defer src="panel-data.js"></script><script defer src="transitions.js"></script>
+</head><body data-page="transitions"><a class="skip" href="#main">Skip to content</a>
+<header id="mast"></header><main class="shell" id="main">
+<div class="intro headline">
+ <p class="eyebrow">Research &nbsp; / &nbsp; Longitudinal study &nbsp; · &nbsp; Tax years 2009–2024</p>
+ <h1>What changes when hospitals start reporting a shared CEO?</h1>
+ <p>We found 67 nonprofit organizations reporting a shared role for the first time after a year with a single observed name. Only 20 have comparable hospital margins on both sides. The evidence is too limited to attribute changes to leadership.</p>
+</div>
+<div class="sectionlinks"><a href="integrity.html#research">Test unusual reports</a><a href="signals.html">Loma Linda investigation</a><a href="events.html">Leadership dates</a><a href="#outcomes">Compare outcomes</a><a href="#cases">Inspect transitions</a><a href="#filers">Search pay history</a><a href="#coverage">Check coverage</a></div>
+<section id="outcomes" class="read-section">
+ <p class="eyebrow">01 &nbsp; / &nbsp; Paired outcomes</p>
+ <h2>Before and after the reporting change</h2>
+ <p class="context">Each hospital counts once. We skip the entire calendar year of the first shared disclosure. The sample changes with the available evidence for each outcome.</p>
+ <div class="picks" id="metricBar" role="group" aria-label="Outcome">
+ <button data-key="margin">Operating margin</button><button data-key="benefit">Community benefit</button><button data-key="readmission">Readmissions</button><button data-key="mortality">Mortality</button></div>
+ <div class="brief" id="brief" aria-live="polite"></div>
+ <div class="sensitivity" id="sensitivity"></div>
+ <details><summary>Which observations were left out?</summary><div class="receipt" id="lost"></div></details>
+</section>
+<section id="cases" class="read-section">
+ <p class="eyebrow">02 &nbsp; / &nbsp; Source evidence</p>
+ <div class="line"><h2>Inspect the individual changes</h2><label>Show<select id="casesFilter"><option value="selected">Selected outcome</option><option value="ongoing">Shared again next year</option><option value="all">All 67 reporting changes</option></select></label></div>
+ <p class="context" id="casesIntro"></p>
+ <div class="case-layout"><div class="cases" id="caseList" aria-label="Select a reporting change"></div>
+ <article id="caseRecord" aria-live="polite"></article></div>
+ <p class="note"><strong>What “shared” means here</strong> &nbsp; Different organizations reported the same normalized CEO name, positive total pay and five matching pay components. Another employer joining the electronic records can create this pattern. A <a href="../docs/transition-reviews.md">review of 40 original returns</a> found the same CEO name text in 15 of the 20 margin pairs. The data cannot establish an appointment date or identify who managed a specific campus.</p>
+</section>
+<section id="filers" class="read-section">
+ <p class="eyebrow">03 &nbsp; / &nbsp; Form 990 archive</p>
+ <h2>Follow a nonprofit’s pay history</h2>
+ <p class="context">Search by filing organization or EIN. Each row describes one return. A CEO can appear on multiple filings. A missing value stays unreported. Counting the same package on several returns can overstate pay.</p>
+ <div class="find-org"><label>Organization or EIN<input type="search" id="orgQuery" autocomplete="off" placeholder="Try Lancaster General"></label>
+ <label>Choose a filing organization<select id="orgChoice"></select></label></div>
+ <p id="orgCount" class="small" role="status"></p>
+ <div id="orgHistory"></div>
+</section>
+<section id="coverage" class="read-section">
+ <p class="eyebrow">04 &nbsp; / &nbsp; Coverage and methods</p><h2>How far back can we compare?</h2>
+ <p class="context">The electronic series reaches 2009. Through 2011, Schedule J has no title column. Those years use a unique name and dollar reconciliation with the Part VII officer. Starting in 2012, both schedules must also agree on title. That makes 2013 the first possible switch year.</p>
+ <div id="coveragePlot"></div>
+ <details><summary>See exact counts for all 16 years</summary><div id="yearTable" class="receipt"></div></details>
+ <details><summary>How we matched peers and handled uncertainty</summary><div class="receipt">
+ <p>A peer has a CEO name seen once in both years, matching hospital type, rural status, observation dates and a bed count between half and twice the hospital’s baseline capacity. We take up to three closest by size and exclude known members of the same system.</p>
+ <p>We subtract the average peer change from each hospital’s change. Shared providers, executives or systems connect observations into groups for uncertainty estimates. We require ten events and ten such groups for a statistical test. Four planned tests share a Holm correction. Unavailable tests still count toward four.</p>
+ <p>CMS heart failure measures reflect care under different conditions, including pandemic periods. We exclude overlaps, flagged scores, known transactions and incompatible patient populations. Early files rely on a public archive. Dates and skipped records remain visible.</p>
+ </div></details>
+ <div class="toolbar"><a href="../docs/transitions.md">Results and limitations</a><a href="../docs/transition-plan.md">Design record</a><a href="tracker.html#longitudinal">Source editions</a><a href="study.html">Earlier 2024 comparison</a></div>
+</section></main><footer id="foot"></footer></body></html>

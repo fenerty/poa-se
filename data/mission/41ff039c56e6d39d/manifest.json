@@ -1,0 +1,704 @@
+{
+  "id": "41ff039c56e6d39d",
+  "inputs": {
+    "finance": "8444ff6172dc2394",
+    "cost": {
+      "year": 2024,
+      "id": "bcddce31-68ff-4475-9024-77f6eb3a1e96",
+      "url": "https://data.cms.gov/sites/default/files/2026-10/46b1f5a0-a9dd-4431-beee-2ee7194b4135/CostReport_2024_Final.csv",
+      "modified": "2026-10-05",
+      "rows": 6109,
+      "encoding": "utf-8-sig",
+      "sha256": "bde32414133a7b4ae0bb092654f805ad9d20335764cb4f91feeb4ca129c4e782",
+      "bytes": 4153389,
+      "path": "data/raw/cms/bde32414133a7b4ae0bb092654f805ad9d20335764cb4f91feeb4ca129c4e782.csv",
+      "captured_at": "2026-12-20T00:35:36+00:00"
+    },
+    "nonprofit": {
+      "editions": [
+        {
+          "id": "benefits",
+          "name": "Schedule H Part I community benefits",
+          "edition": "NCCS efile_v3_1 \u00b7 tax year 2024",
+          "publisher": "Urban Institute, National Center for Charitable Statistics",
+          "catalog": "https://nccs.urban.org/nccs/catalogs/catalog-efile-v3_1.html",
+          "url": "https://nccs-efile.s3.us-east-1.amazonaws.com/public/efile_v3_1/SH-P01-T00-FAP-COMMUNITY-BENEFIT-POLICY-2024.CSV",
+          "publisher_date": "2026-10-09",
+          "date_basis": "NCCS release",
+          "last_modified": "Fri, 09 Oct 2026 11:52:55 GMT",
+          "captured_at": "2026-12-20T00:53:30+00:00",
+          "path": "data/raw/nonprofit/benefits.csv",
+          "sha256": "427ac946d8029ff2154da18d65c58a42a7e79068d5e86b92b6023841a579a33a",
+          "bytes": 1548989,
+          "rows": 2278,
+          "encoding": "utf-8-sig"
+        },
+        {
+          "id": "facilities",
+          "name": "Schedule H Part V hospital listings",
+          "edition": "NCCS efile_v3_1 \u00b7 tax year 2024",
+          "publisher": "Urban Institute, National Center for Charitable Statistics",
+          "catalog": "https://nccs.urban.org/nccs/catalogs/catalog-efile-v3_1.html",
+          "url": "https://nccs-efile.s3.us-east-1.amazonaws.com/public/efile_v3_1/SH-P05-T01-HOSPITAL-FACILITY-2024.CSV",
+          "publisher_date": "2026-10-09",
+          "date_basis": "NCCS release",
+          "last_modified": "Fri, 09 Oct 2026 11:52:57 GMT",
+          "captured_at": "2026-12-20T00:53:30+00:00",
+          "path": "data/raw/nonprofit/facilities.csv",
+          "sha256": "3f63fa1fe859ef4ce36b64ba918937bfbf49aa3b643287a44047ab4040f243d8",
+          "bytes": 1624716,
+          "rows": 3788,
+          "encoding": "utf-8-sig"
+        },
+        {
+          "id": "lancaster",
+          "name": "Lancaster General Hospital Form 990",
+          "edition": "OID-202601349349309360 \u00b7 tax year 2024",
+          "publisher": "IRS public filing via GivingTuesday 990 Data Commons",
+          "catalog": "https://projects.propublica.org/nonprofits/organizations/231365353/202601349349309360/full",
+          "url": "https://gt990datalake-rawdata.s3.amazonaws.com/EfileData/XmlFiles/202601349349309360_public.xml",
+          "publisher_date": "2026-05-14",
+          "date_basis": "Filing timestamp in the return",
+          "last_modified": "Tue, 25 Aug 2026 09:07:52 GMT",
+          "captured_at": "2026-12-20T00:53:30+00:00",
+          "path": "data/raw/nonprofit/lancaster.xml",
+          "sha256": "a81facda3d6250b29f61abe92dfdeea4ffb23d307f8ab36ec9a2b94938bb069f",
+          "bytes": 308022,
+          "rows": 1,
+          "encoding": "utf-8-sig"
+        },
+        {
+          "id": "hospitals",
+          "name": "Hospital General Information",
+          "edition": "Care Compare \u00b7 November 2026",
+          "publisher": "CMS",
+          "catalog": "https://data.cms.gov/provider-data/dataset/xubh-q36u",
+          "url": "https://data.cms.gov/provider-data/sites/default/files/resources/d3bf87c5505155f549d603688414f3c6_1793059553/Hospital_General_Information_2.csv",
+          "publisher_date": "2026-11-12",
+          "date_basis": "Care Compare release",
+          "last_modified": "Tue, 27 Oct 2026 00:10:57 GMT",
+          "captured_at": "2026-12-20T00:53:30+00:00",
+          "path": "data/raw/nonprofit/hospitals.csv",
+          "sha256": "ff2a82a7149975fb86348e7f901aa3bcd9f3701e8b0ecd0ab34702df193ff559",
+          "bytes": 1461350,
+          "rows": 5435,
+          "encoding": "utf-8-sig"
+        }
+      ],
+      "lancaster": {
+        "object_id": "OID-202601349349309360",
+        "ein": "231365353",
+        "period_begin": "2024-07-01",
+        "period_end": "2025-06-30",
+        "return_timestamp": "2026-05-14T14:36:25-05:00",
+        "facility_count": 2,
+        "total_expenses": 1654041736,
+        "gross": 224068467,
+        "offset": 107759959,
+        "net": 116308508,
+        "assistance": 10950778,
+        "medicaid": 79230486,
+        "part_ix_line_5": 8423090,
+        "part_vii_rows": 52,
+        "schedule_j_rows": 38,
+        "schedule_j_organization": 15292098,
+        "schedule_j_related": 11443473
+      }
+    },
+    "systems": {
+      "name": "AHRQ Compendium of U.S. Health Systems, hospital linkage file, 2023",
+      "year": 2023,
+      "catalog_url": "https://www.ahrq.gov/chsp/data-resources/compendium-2023.html",
+      "publisher_url": "https://www.ahrq.gov/sites/default/files/wysiwyg/chsp/compendium/chsp-hospital-linkage-2023.csv",
+      "documentation_url": "https://www.ahrq.gov/sites/default/files/wysiwyg/chsp/compendium/2023-hospital-linkage-techdoc.pdf",
+      "source": "HospitalRanker three-column extract of AHRQ 2023 hospital linkage data",
+      "provenance_url": "https://github.com/ChristopherCaldas/HospitalRanker/blob/ca6c84ce44147a6d5d99128a7bfcbaf6d503a9c5/README.md",
+      "url": "https://raw.githubusercontent.com/ChristopherCaldas/HospitalRanker/ca6c84ce44147a6d5d99128a7bfcbaf6d503a9c5/backend/data/ahrq-hospital-linkage-2023.csv",
+      "captured_at": "2026-12-20T00:53:59+00:00",
+      "bytes": 191334,
+      "sha256": "66876e31ae3da753ccd6225af95d84017be4019c37b563a057a57bc7aa4aed5c",
+      "path": "data/raw/systems/ahrq-hospital-linkage-2023.csv",
+      "encoding": "utf-8",
+      "counts": {
+        "rows": 6676,
+        "unique_ccns": 6676,
+        "linked_rows": 4184,
+        "unlinked_rows": 2492,
+        "unique_system_ids": 639
+      },
+      "limitations": [
+        "AHRQ returned HTTP 403 for its CSV and XLSX. The digest verifies the pinned public extract. The original AHRQ bytes were unavailable for comparison.",
+        "AHRQ describes 6,800 listings including 124 without CCNs. The extract contains 6,676 CCNs and omits hospital names. Row numbers refer to the extract, with the header as row 1.",
+        "System affiliation describes the 2023 edition. It cannot show 2024 ownership, consolidated reporting scope or which individual campuses share a CCN.",
+        "An empty system ID means no linked Compendium system in this extract. It does not establish independent ownership."
+      ],
+      "output": {
+        "path": "data/raw/systems/systems.csv",
+        "sha256": "6689c131c5359e236948849a48e57cb6473d36bd7da3dba29f9a2b5861a6b8ad",
+        "bytes": 417239,
+        "encoding": "utf-8",
+        "columns": [
+          "ccn",
+          "system_id",
+          "system_name",
+          "hospital_name",
+          "year",
+          "source_record"
+        ]
+      }
+    },
+    "narratives": {
+      "name": "Schedule H Part VI supplemental information, tax year 2024",
+      "year": 2024,
+      "edition": "NCCS efile_v3_1, tax year 2024",
+      "publisher": "Urban Institute, National Center for Charitable Statistics",
+      "catalog_url": "https://nccs.urban.org/nccs/catalogs/catalog-efile-v3_1.html",
+      "publisher_url": "https://nccs-efile.s3.us-east-1.amazonaws.com/public/efile_v3_1/SH-P06-T99-SUPPLEMENTAL-INFO-2024.CSV",
+      "documentation_url": "https://www.irs.gov/pub/irs-prior/i990sh--2024.pdf",
+      "source": "SH-P06-T99-SUPPLEMENTAL-INFO-2024",
+      "provenance_url": "https://nccs.urban.org/nccs/catalogs/catalog-efile-v3_1.html#sh-p06-t99-supplemental-info",
+      "url": "https://nccs-efile.s3.us-east-1.amazonaws.com/public/efile_v3_1/SH-P06-T99-SUPPLEMENTAL-INFO-2024.CSV",
+      "publisher_date": "2026-10-09",
+      "last_modified": "Fri, 09 Oct 2026 11:53:04 GMT",
+      "captured_at": "2026-12-20T00:56:15+00:00",
+      "bytes": 47518336,
+      "sha256": "a1e4e69c64e9d09427fd30f6fec23ca6fd2059456538c6f84256b7d7b37b751a",
+      "path": "data/raw/narratives/SH-P06-T99-SUPPLEMENTAL-INFO-2024.CSV",
+      "encoding": "utf-8-sig",
+      "counts": {
+        "rows": 32532,
+        "unique_oids": 2270,
+        "included_rows": 1924,
+        "included_oids": 1741,
+        "multiple_rows_oids": 51,
+        "excluded_rows": 30608,
+        "reasons": {
+          "affiliation_heading": 17,
+          "ambiguous_form": 2,
+          "other_reference": 30604,
+          "part_vi_line_6": 1907,
+          "unresolved_line_6": 2
+        }
+      },
+      "fields": {
+        "oid": "OBJECTID",
+        "reference": "SH_06_RETURN_REFERENCE",
+        "description": "SH_06_EXPLANATION_TEXT",
+        "source_record": "One-based CSV data record excluding the header, before any filtering."
+      },
+      "limitations": [
+        "Keep nonblank explanations labeled Part VI line 6, including question, item and continuation variants, or the specific affiliated health care system heading.",
+        "Exclude combined line references and Form 990 Part VI references that do not name Schedule H. Other labels can contain relevant statements outside this subset.",
+        "A return can include multiple explanations. Preserve every selected row in source order, including answers such as N/A. A selected response is not proof of an affiliation or of legal control."
+      ],
+      "output": {
+        "path": "data/raw/narratives/system-notes.csv",
+        "sha256": "d2601302c5e25943d480953b94da7795faf476b254ff251506188b55b1576dba",
+        "bytes": 4768398,
+        "encoding": "utf-8",
+        "columns": [
+          "oid",
+          "reference",
+          "description",
+          "source_record"
+        ]
+      }
+    },
+    "historical": {
+      "name": "CMS Hospital General Information historical snapshots",
+      "catalog_url": "https://data.cms.gov/provider-data/archived-data/hospitals",
+      "archive_api": "https://data.cms.gov/provider-data/api/1/archive/aggregate/theme/hospitals/relative",
+      "archive_index_sha256": "3ea8d0712e4379f0e72bb55c0499283bc6fec5235daf1950a86aa60b679ec99e",
+      "editions": [
+        {
+          "id": "cms-hgi-2024-10-30",
+          "name": "CMS Hospital General Information",
+          "publisher": "Centers for Medicare & Medicaid Services",
+          "as_of": "2024-10-30",
+          "publisher_date": "2024-10-30",
+          "date_basis": "CMS hospital archive snapshot date",
+          "archive_node": "6816",
+          "url": "https://data.cms.gov/provider-data/sites/default/files/dataset-archives/theme/hospitals/hospitals_2024-10-30.zip",
+          "path": "data/raw/historical/hospitals_2024-10-30.zip",
+          "bytes": 15146617,
+          "sha256": "c0bb9ca111aeec16b9220da52b1aa5b33582284ecfd9cf29f1c3c39f1250ae8b",
+          "captured_at": "2026-12-20T01:26:51+00:00",
+          "last_modified": "Wed, 24 Jun 2026 18:08:02 GMT",
+          "rows": 5394,
+          "member": {
+            "name": "Hospital_General_Information.csv",
+            "encoding": "utf-8-sig",
+            "path": "data/raw/historical/directory_2024-10-30.csv",
+            "bytes": 1468150,
+            "sha256": "05c1cc7f7578822bdebcbccde6e5e730b1f5b7000d559f258c3eba6438246879"
+          }
+        },
+        {
+          "id": "cms-hgi-2025-04-30",
+          "name": "CMS Hospital General Information",
+          "publisher": "Centers for Medicare & Medicaid Services",
+          "as_of": "2025-04-30",
+          "publisher_date": "2025-04-30",
+          "date_basis": "CMS hospital archive snapshot date",
+          "archive_node": "6826",
+          "url": "https://data.cms.gov/provider-data/sites/default/files/dataset-archives/theme/hospitals/hospitals_2025-04-30.zip",
+          "path": "data/raw/historical/hospitals_2025-04-30.zip",
+          "bytes": 15302069,
+          "sha256": "515977986a28c7279579ed639d2792781992e2cb1edf7100795c497c03818618",
+          "captured_at": "2026-12-20T01:26:51+00:00",
+          "last_modified": "Wed, 24 Jun 2026 18:08:02 GMT",
+          "rows": 5384,
+          "member": {
+            "name": "Hospital_General_Information.csv",
+            "encoding": "utf-8-sig",
+            "path": "data/raw/historical/directory_2025-04-30.csv",
+            "bytes": 1461207,
+            "sha256": "2c7c41dc6e36c06a34a6aadfcebbb6bbc34190179397fed3e773777768c92d9a"
+          }
+        }
+      ],
+      "counts": {
+        "rows": 10778,
+        "unique_ccns": 5429
+      },
+      "output": {
+        "path": "data/raw/historical/providers.csv",
+        "bytes": 1197241,
+        "sha256": "083d792d359cbcb754d1794d335c4eb36e26c14dc71213ba24e9becd217cb39c",
+        "rows": 10778,
+        "encoding": "utf-8",
+        "columns": [
+          "ccn",
+          "name",
+          "address",
+          "city",
+          "state",
+          "zip",
+          "source_record",
+          "as_of",
+          "source"
+        ]
+      },
+      "source_record": "One-based data record in the named CSV, excluding its header. Reset numbering for each ZIP.",
+      "limitations": [
+        "Snapshot dates indicate the CMS archive edition. Effective intervals for names and locations are unknown.",
+        "A CCN can correspond to multiple sites. Directory matches alone cannot assign dollars or establish ownership."
+      ]
+    },
+    "npi": {
+      "name": "Hospital enrollment and Type 2 NPI names",
+      "editions": [
+        {
+          "id": "enrollments",
+          "name": "PECOS Hospital Enrollments",
+          "publisher": "CMS",
+          "edition": "2024-12-05",
+          "catalog": "https://data.cms.gov/provider-characteristics/hospitals-and-other-facilities/hospital-enrollments",
+          "url": "https://data.cms.gov/sites/default/files/2024-12/0b60b159-56e3-4c48-94e6-15d11eb3f1d0/Hospital_Enrollments_2024.12.05.csv",
+          "path": "data/raw/npi/Hospital_Enrollments_2024.12.05.csv",
+          "last_modified": "Fri, 06 Dec 2024 18:41:30 GMT",
+          "captured_at": "2026-12-20T01:25:41+00:00",
+          "bytes": 2593146,
+          "sha256": "9b1d29f2990f8ed9c9102e5c11c5be49487d64fc39a1f95f67215eaa832eab09",
+          "rows": 9283,
+          "encoding": "cp1252"
+        },
+        {
+          "id": "additional",
+          "name": "PECOS Hospital Additional NPIs",
+          "publisher": "CMS",
+          "edition": "2024-12-05",
+          "catalog": "https://data.cms.gov/provider-characteristics/hospitals-and-other-facilities/hospital-enrollments",
+          "url": "https://data.cms.gov/sites/default/files/2024-12/Hospital_Additional_NPIs_2024.12.05.csv",
+          "path": "data/raw/npi/Hospital_Additional_NPIs_2024.12.05.csv",
+          "last_modified": "Fri, 06 Dec 2024 18:43:41 GMT",
+          "captured_at": "2026-12-20T01:25:40+00:00",
+          "bytes": 71535,
+          "sha256": "e0c0c665b29de5f8c8d720a5009700779f996d811c712405f325ffaa63270591",
+          "rows": 2554,
+          "encoding": "cp1252"
+        },
+        {
+          "id": "nppes",
+          "name": "NPPES monthly dissemination V2",
+          "publisher": "CMS",
+          "edition": "2026-12-14",
+          "catalog": "https://download.cms.gov/nppes/NPI_Files.html",
+          "url": "https://download.cms.gov/nppes/NPPES_Data_Dissemination_December_2026_V2.zip",
+          "path": "data/raw/npi/NPPES_Data_Dissemination_December_2026_V2.zip",
+          "last_modified": "Mon, 14 Dec 2026 09:11:21 GMT",
+          "captured_at": "2026-12-20T01:25:12+00:00",
+          "bytes": 1137535408,
+          "sha256": "91968ae618cc08fef1eea70dbdb185d6d3ead65441d1ebc4c18feec334e9abae",
+          "rows": 9953620,
+          "encoding": "ZIP"
+        }
+      ],
+      "subsets": {
+        "npidata": {
+          "member": "npidata_pfile_20050523-20261213.csv",
+          "member_bytes": 11850611908,
+          "header_sha256": "1f781040d7dae44496be1729250e79114b6dd03f17c10d7d8965486052177679",
+          "rows": 9953620,
+          "path": "data/raw/npi/npidata_pfile.subset.csv",
+          "bytes": 1441223,
+          "sha256": "3f3b265e71cb95ec71716d59afd4ec9d9d95cccecaee1bf3008940c4f4c27556",
+          "retained_rows": 11232,
+          "encoding": "utf-8",
+          "header": false,
+          "columns": [
+            "source_record",
+            "NPI",
+            "Entity Type Code",
+            "Replacement NPI",
+            "Provider Organization Name (Legal Business Name)",
+            "Provider Other Organization Name",
+            "Provider Other Organization Name Type Code",
+            "Provider First Line Business Practice Location Address",
+            "Provider Second Line Business Practice Location Address",
+            "Provider Business Practice Location Address City Name",
+            "Provider Business Practice Location Address State Name",
+            "Provider Business Practice Location Address Postal Code",
+            "Provider Enumeration Date",
+            "Last Update Date",
+            "NPI Deactivation Date",
+            "NPI Reactivation Date"
+          ]
+        },
+        "othername": {
+          "member": "othername_pfile_20050523-20261213.csv",
+          "member_bytes": 50589622,
+          "header_sha256": "131707e64518721fb70e173b0357611e809c987fc5053fdd55e3402fc9a96b58",
+          "rows": 869978,
+          "path": "data/raw/npi/othername_pfile.subset.csv",
+          "bytes": 840508,
+          "sha256": "4a067a03565759c7152feab75ca2db05ef31d5daeea6c73e3661970fad109d70",
+          "retained_rows": 13291,
+          "encoding": "utf-8",
+          "header": false,
+          "columns": [
+            "source_record",
+            "NPI",
+            "Provider Other Organization Name",
+            "Provider Other Organization Name Type Code",
+            "Created Date"
+          ]
+        }
+      },
+      "counts": {
+        "rows": 46307,
+        "by_name_kind": {
+          "pecos_legal": 11837,
+          "pecos_dba": 8802,
+          "nppes_legal": 11768,
+          "nppes_dba": 12237,
+          "nppes_other": 1190,
+          "nppes_former": 473
+        },
+        "enrollments": 9283,
+        "additional": 2554,
+        "unique_npis": 11232,
+        "shared_npis": 566,
+        "type2_npis": 11163,
+        "deactivated_npis": 69,
+        "other_name_rows": 13291
+      },
+      "output": {
+        "path": "data/raw/npi/providers.csv",
+        "rows": 46307,
+        "bytes": 8138190,
+        "sha256": "0813ae0df751108288e297b89815b8e2f20ffccae400ab1939b75649adb6cba5",
+        "encoding": "utf-8",
+        "columns": [
+          "ccn",
+          "enrollment_id",
+          "npi",
+          "npi_role",
+          "source",
+          "name_kind",
+          "name",
+          "address",
+          "address2",
+          "city",
+          "state",
+          "zip",
+          "as_of",
+          "enumerated",
+          "updated",
+          "source_record",
+          "enrollment_record",
+          "additional_record",
+          "npi_record",
+          "name_created",
+          "shared_ccns"
+        ]
+      },
+      "limitations": [
+        "PECOS reflects the December 2024 file. The later NPPES snapshot cannot establish an earlier name, location or ownership by itself.",
+        "One enrollment can list several NPIs. One NPI can serve several CCNs. Record numbers exclude headers.",
+        "Names and addresses can belong to different campuses. The output is identity evidence and makes no filing matches."
+      ]
+    },
+    "pay": {
+      "year": 2024,
+      "publisher": "Urban Institute, National Center for Charitable Statistics",
+      "edition": "NCCS efile_v3_1, tax year 2024",
+      "catalog_url": "https://nccs.urban.org/nccs/catalogs/catalog-efile-v3_1.html",
+      "schema_url": "https://nonprofit-open-data-collective.github.io/concordance990/articles/data-dictionary-990.html",
+      "editions": [
+        {
+          "id": "part_vii",
+          "name": "Form 990 Part VII, Section A",
+          "publisher_date": "2026-10-09",
+          "year": 2024,
+          "rows": 5137965,
+          "path": "data/raw/pay/F9-P07-T01-COMPENSATION-2024.parquet",
+          "url": "https://nccs-efile.s3.us-east-1.amazonaws.com/public/efile_v3_1/F9-P07-T01-COMPENSATION-2024.parquet",
+          "bytes": 106834767,
+          "sha256": "5704b5b9a3ad16d3e69cc2ca390e767aa9302708a2135043d9d40c8e08144db9",
+          "last_modified": "Fri, 09 Oct 2026 11:46:24 GMT",
+          "captured_at": "2026-12-20T01:24:16+00:00",
+          "instructions": "https://www.irs.gov/pub/irs-prior/i990--2024.pdf"
+        },
+        {
+          "id": "schedule_j",
+          "name": "Schedule J Part II",
+          "publisher_date": "2026-10-09",
+          "year": 2024,
+          "rows": 333382,
+          "path": "data/raw/pay/SJ-P02-T01-COMPENSATION-DTK-2024.parquet",
+          "url": "https://nccs-efile.s3.us-east-1.amazonaws.com/public/efile_v3_1/SJ-P02-T01-COMPENSATION-DTK-2024.parquet",
+          "bytes": 14265917,
+          "sha256": "b9b4691a9516d55bd59269d0f51b5963bd3af872da30ce38840ab1f348ecb969",
+          "last_modified": "Fri, 09 Oct 2026 11:54:02 GMT",
+          "captured_at": "2026-12-20T01:24:14+00:00",
+          "instructions": "https://www.irs.gov/instructions/i990sj"
+        }
+      ],
+      "schedule_h": {
+        "benefits": "427ac946d8029ff2154da18d65c58a42a7e79068d5e86b92b6023841a579a33a",
+        "facilities": "3f63fa1fe859ef4ce36b64ba918937bfbf49aa3b643287a44047ab4040f243d8"
+      },
+      "output": {
+        "path": "data/raw/pay/summary.json",
+        "sha256": "5366d45333db348a37c9f068cdf0fd85d3a8b60642659fef68675e9dfa5b3891",
+        "bytes": 290575,
+        "rows": 2278
+      }
+    },
+    "provisional": {
+      "name": "Provisional HCRIS FY2025 hospital identities",
+      "catalog_url": "https://www.cms.gov/data-research/statistics-trends-and-reports/cost-reports/cost-reports-fiscal-year/hospital-2010-fy-2025-1",
+      "release_url": "https://www.cms.gov/data-research/statistics-trends-and-reports/cost-reports",
+      "schema_url": "https://www.cms.gov/files/zip/hospital2010-documentation.zip",
+      "worksheet_url": "https://www.cms.gov/files/document/r25p240i.pdf#page=498",
+      "editions": [
+        {
+          "id": "cms-hcris-fy2025",
+          "name": "HCRIS FY2025 hospital report identities (CMS-2552-10)",
+          "year": 2025,
+          "publisher": "Centers for Medicare & Medicaid Services",
+          "as_of": "2026-09-30",
+          "publisher_date": "2026-10-06",
+          "date_basis": "CMS Cost Reports release and as-of date",
+          "url": "https://downloads.cms.gov/FILES/HCRIS/HOSP10FY2025.ZIP",
+          "path": "data/raw/provisional/HOSP10FY2025.ZIP",
+          "bytes": 83547522,
+          "sha256": "6c6bfd9dfcd0ea76e7fa9628df2f22a2239e7930a109f887e297cf333b832bba",
+          "captured_at": "2026-12-20T01:30:27+00:00",
+          "last_modified": "Mon, 05 Oct 2026 23:50:02 GMT",
+          "rows": 3805,
+          "rpt": {
+            "name": "HOSP10_2025_rpt.csv",
+            "sha256": "d8ff4b21e5011fea64ef416f0dd4234ccc2d8370e3fd2419aa2423cb749f67b4",
+            "bytes": 356694,
+            "rows": 3805,
+            "encoding": "ascii"
+          },
+          "alpha": {
+            "name": "HOSP10_2025_alpha.csv",
+            "sha256": "c5e4972883ba74f49c6c60bf20ae2121901c420ca4b5759de5905d286eb110ef",
+            "bytes": 90154088,
+            "rows": 2332725,
+            "encoding": "ascii"
+          }
+        }
+      ],
+      "counts": {
+        "rows": 3805,
+        "unique_ccns": 3771,
+        "full_year": 3556,
+        "rpt_dates_only": 49,
+        "status": {
+          "1": 3374,
+          "2": 252,
+          "4": 1,
+          "5": 178
+        }
+      },
+      "output": {
+        "path": "data/raw/provisional/reports.csv",
+        "columns": [
+          "ccn",
+          "begin",
+          "end",
+          "report",
+          "record",
+          "name",
+          "address",
+          "city",
+          "state",
+          "zip",
+          "status",
+          "name_record",
+          "address_record",
+          "city_record",
+          "state_record",
+          "zip_record",
+          "ccn_record",
+          "begin_record",
+          "end_record"
+        ],
+        "bytes": 648260,
+        "rows": 3805,
+        "sha256": "7202399739d4a6b59415ed1d083ff9a1771d836741b5546a352364d4efe1723d",
+        "encoding": "utf-8"
+      },
+      "source_record": "record is the one-based headerless RPT data record. Each *_record refers to the corresponding one-based ALPHA row.",
+      "status_codes": {
+        "1": "As submitted",
+        "2": "Settled without audit",
+        "3": "Settled with audit",
+        "4": "Reopened",
+        "5": "Amended"
+      },
+      "limitations": [
+        "FY2025 reports are incomplete and can be revised. Retain this release vintage.",
+        "The original ZIP includes an unused numeric member. The extract contains only report identities, dates, filing statuses and source references.",
+        "The raw fiscal-year release and annual CMS financial public use file are separate editions."
+      ]
+    },
+    "qies": {
+      "editions": [
+        {
+          "id": "qies",
+          "publisher": "CMS",
+          "name": "QIES Provider of Services, hospital category 01",
+          "edition": "2024-12-02",
+          "publisher_date": "2025-01-31",
+          "date_basis": "CMS catalog modification date for the December 2, 2024 edition",
+          "catalog": "https://data.cms.gov/provider-characteristics/hospitals-and-other-facilities/provider-of-services-file-quality-improvement-and-evaluation-system",
+          "publisher_url": "https://data.cms.gov/sites/default/files/2025-01/b5fb8b31-8e6e-41d0-8d73-8da1e2185ee2/PQWB.POSQ.OTHER.DATA.DEC24.csv",
+          "url": "https://data.cms.gov/data-api/v1/dataset/8143cbc7-484f-438b-9dfa-2e81d5d6a1ed/data?filter%5BPRVDR_CTGRY_CD%5D=01&column=PRVDR_NUM,PRVDR_CTGRY_CD,PRVDR_CTGRY_SBTYP_CD,FAC_NAME,ST_ADR,CITY_NAME,STATE_CD,ZIP_CD,ORGNL_PRTCPTN_DT,PGM_TRMNTN_CD,TRMNTN_EXPRTN_DT,CHOW_DT&sort%5BPRVDR_NUM%5D=asc&size=5000&offset=0",
+          "path": "data/raw/qies/qies-20241202.jsonl",
+          "captured_at": "2026-12-20T01:35:10+00:00",
+          "rows": 13430,
+          "bytes": 3956300,
+          "sha256": "db9c1eca96316d721cc4b381a1739f7e7309fa3fcfd03ff3a45ae0762b6dc768",
+          "encoding": "utf-8",
+          "format": "JSONL, one unmodified hospital-only CMS response per line separated by LF",
+          "pages": [
+            {
+              "offset": 0,
+              "url": "https://data.cms.gov/data-api/v1/dataset/8143cbc7-484f-438b-9dfa-2e81d5d6a1ed/data?filter%5BPRVDR_CTGRY_CD%5D=01&column=PRVDR_NUM,PRVDR_CTGRY_CD,PRVDR_CTGRY_SBTYP_CD,FAC_NAME,ST_ADR,CITY_NAME,STATE_CD,ZIP_CD,ORGNL_PRTCPTN_DT,PGM_TRMNTN_CD,TRMNTN_EXPRTN_DT,CHOW_DT&sort%5BPRVDR_NUM%5D=asc&size=5000&offset=0",
+              "path": "data/raw/qies/qies-20241202-0.json",
+              "bytes": 1476586,
+              "sha256": "bac5999eeee0fd910566bb68cd0dd794b1942da77e37f9975ea51048a6495bc1",
+              "rows": 5000,
+              "captured_at": "2026-12-20T01:35:06+00:00"
+            },
+            {
+              "offset": 5000,
+              "url": "https://data.cms.gov/data-api/v1/dataset/8143cbc7-484f-438b-9dfa-2e81d5d6a1ed/data?filter%5BPRVDR_CTGRY_CD%5D=01&column=PRVDR_NUM,PRVDR_CTGRY_CD,PRVDR_CTGRY_SBTYP_CD,FAC_NAME,ST_ADR,CITY_NAME,STATE_CD,ZIP_CD,ORGNL_PRTCPTN_DT,PGM_TRMNTN_CD,TRMNTN_EXPRTN_DT,CHOW_DT&sort%5BPRVDR_NUM%5D=asc&size=5000&offset=5000",
+              "path": "data/raw/qies/qies-20241202-5000.json",
+              "bytes": 1471160,
+              "sha256": "0856a1f3524796fe78030a16525046af4756aae88bf64d849970467b4b7b8fa3",
+              "rows": 5000,
+              "captured_at": "2026-12-20T01:35:08+00:00"
+            },
+            {
+              "offset": 10000,
+              "url": "https://data.cms.gov/data-api/v1/dataset/8143cbc7-484f-438b-9dfa-2e81d5d6a1ed/data?filter%5BPRVDR_CTGRY_CD%5D=01&column=PRVDR_NUM,PRVDR_CTGRY_CD,PRVDR_CTGRY_SBTYP_CD,FAC_NAME,ST_ADR,CITY_NAME,STATE_CD,ZIP_CD,ORGNL_PRTCPTN_DT,PGM_TRMNTN_CD,TRMNTN_EXPRTN_DT,CHOW_DT&sort%5BPRVDR_NUM%5D=asc&size=5000&offset=10000",
+              "path": "data/raw/qies/qies-20241202-10000.json",
+              "bytes": 1008551,
+              "sha256": "0396a02f1c44e416478374aacd2793d5af397d239d9854441bf841ff452cce92",
+              "rows": 3430,
+              "captured_at": "2026-12-20T01:35:10+00:00"
+            }
+          ]
+        }
+      ],
+      "counts": {
+        "rows": 13430,
+        "included_rows": 7039,
+        "by_status": {
+          "active": 7037,
+          "ended": 6389,
+          "ends_later": 2,
+          "future_start": 1,
+          "termination_date_missing": 1
+        }
+      },
+      "output": {
+        "path": "data/raw/qies/providers.csv",
+        "rows": 7039,
+        "bytes": 685241,
+        "sha256": "96191c278dbcbc707df8816069803ba3ef4cd1a272686682a6a6df6f1eff3f91",
+        "encoding": "utf-8",
+        "columns": [
+          "ccn",
+          "name",
+          "address",
+          "city",
+          "state",
+          "zip",
+          "as_of",
+          "source_record",
+          "source"
+        ]
+      }
+    },
+    "model": {
+      "pipeline/mission.py": "762c68d57f4d4a57806257b7fd3de506fa397d3bb31bf82be592a969b8de771c",
+      "pipeline/linkage.py": "7e980877cacef5bee25a6ad248f948b28f7151ccfc60d316bee33c67a1e17ad0",
+      "warehouse/mission.sql": "fac921f05b2352018ef9b9f25331b7c308c42faa49e7e7e3d030b17842da3173",
+      "pipeline/nonprofit.py": "964cc454ccb6ac561f27651f20b10b5041bf8ab465a9603df4877e508b62963a",
+      "pipeline/narratives.py": "b121c07817521e76a831970cf372f5b5b867a8cef98eb966922c988a62953ec3",
+      "pipeline/systems.py": "8afa991c24280c50aadd1e60842b45302b0fe4837e1c19a4c196dc27fa99901c",
+      "pipeline/enrich.py": "56dc13f5aad964a558fb0b8931368d33dd7f7e5295dc997a7205ac62165ca100",
+      "pipeline/historical.py": "6239fbdec30c320ab4546cd2de0b99dc65815cc60d5b5bf10190a6b2f999ac3d",
+      "pipeline/npi.py": "590f6441dcdfbe4d0bfa0585155ebf009b99338c4fccfb144ae5a3a5b44841e0",
+      "pipeline/pay.py": "3bf2fb716371a7dc2424d348ec4ff67061defc2e2ab0d2a9abbfb7e23d9fe1a8",
+      "pipeline/provisional.py": "b576eed88b823ef6cdb97979179e7fe704d4582d6526c77d0e0819c29563b72a",
+      "pipeline/qies.py": "1b86f845cbc00a284393f37b318c50c3bef382ec4846d84bf55efaf0f8a23554",
+      "config/link-reviews.json": "8e5f33347e7f352d9589f5091504667b6d6036ed1fa95824610bfa4969497c3a"
+    },
+    "engine": "1.5.6"
+  },
+  "outputs": {
+    "executive_pay.parquet": {
+      "sha256": "0872810c5d466030f984b31ef3b36f78c9def7eaa477ae81a7b28994bdb05f62",
+      "bytes": 29524
+    },
+    "facilities.parquet": {
+      "sha256": "472e2789a019dfdd9f30ab6d510faeb3d875f1464602bc9a10ab413f2da8189b",
+      "bytes": 551551
+    },
+    "filings.parquet": {
+      "sha256": "7ca239c4d23c5a1d0f173912a730a14753b4c9872958d3972e75f8dd3564be63",
+      "bytes": 174654
+    },
+    "filing_systems.parquet": {
+      "sha256": "2d9c200fd2ef5ed5cfa8ae5940c1b21cc262fae502840e844387a162fc95719f",
+      "bytes": 11582
+    },
+    "mission-data.js": {
+      "sha256": "bf8f03dadf3392c9c982d56eedb23dbe1fed4110d3e903922ffd36dbd874fb46",
+      "bytes": 8440428
+    },
+    "mission.duckdb": {
+      "sha256": "1e3aa752e366ae4df95aa21701bf409ebe201ce60933f3e882118866af998d06",
+      "bytes": 11022336
+    }
+  }
+}

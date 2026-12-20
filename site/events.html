@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Leadership timeline · Present on Admission: Standard Error</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="panel.css">
+<style>
+#eventsPage{overflow-wrap:anywhere}
+#eventsPage :is(h2,h3){text-wrap:pretty}
+#eventsPage .headline{padding-bottom:26px}
+#eventsPage .headline p:last-child{max-width:900px}
+.event-controls,.register-controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end;gap:14px 32px}
+.event-controls{padding:17px 0 20px;border-top:1px solid var(--line)}
+#eventsPage label{display:grid;gap:5px;min-width:0}
+#eventsPage :is(select,input){min-width:0;width:100%}
+#eventsPage select{text-overflow:ellipsis}
+.event-controls .toolbar{justify-content:flex-end;font-size:14px;font-weight:600}
+.event-intro{display:flex;align-items:baseline;flex-wrap:wrap;gap:5px 18px;background:var(--wash);border-left:3px solid var(--accent);padding:14px 18px;margin-bottom:20px;font-size:15px}
+#eventScope{margin:12px 0;color:var(--quiet);font-size:14px}
+.event-intro[hidden]{display:none}
+.event-layout{display:grid;grid-template-columns:minmax(0,.83fr) minmax(0,1.25fr);background:white;border:1px solid var(--line);border-radius:12px}
+.event-menu{padding:26px clamp(18px,2.25vw,32px) 22px}
+.event-menu h2{font-size:clamp(24px,2.15vw,32px);line-height:1.15}
+#eventLocation{margin-bottom:6px;font-size:12px}
+#filingSignal{border-left:3px solid var(--signal);padding-left:12px;margin:17px 0;color:var(--quiet);font-size:14px}
+#filingSignal b{color:var(--ink)}
+#eventTimeline{margin:16px 0 10px;position:relative}
+#eventTimeline:before{content:"";position:absolute;left:8px;top:24px;bottom:25px;width:1px;background:#afbfdf}
+#eventTimeline button{position:relative;display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:1px;width:calc(100% - 24px);padding:9px 12px;margin:4px 0 4px 24px;border:1px solid transparent;background:transparent}
+#eventTimeline button:before{content:"";position:absolute;border:2px solid var(--accent);width:7px;height:7px;top:13px;left:-22px;background:var(--accent);border-radius:50%}
+#eventTimeline button.notice-only:before{background:#fff}
+#eventTimeline button small{font-size:12px;font-weight:600}
+#eventTimeline button:hover{background:var(--wash)}
+#eventTimeline button[aria-pressed=true]{background:var(--accent);color:white}
+#eventTimeline button[aria-pressed=true]:before{box-shadow:0 0 0 3px white,0 0 0 4px var(--accent)}
+#eventTimeline button[aria-pressed=true] small{color:#fff}
+#eventRecord{padding:clamp(20px,2.65vw,36px);min-width:0;background:var(--wash);border-radius:0 11px 11px 0;border-left:1px solid var(--line)}
+#eventRecord h3{font:normal clamp(26px,2.5vw,34px)/1.13 var(--serif);letter-spacing:-.035em}
+#eventRecord .event-date{color:var(--accent);font-weight:650;margin:10px 0}
+#eventRecord .citation{font-size:14px;padding:14px 0 0}
+#eventRecord .citation a{font-weight:600}
+#eventRecord .citation small{display:block;margin-top:5px}
+.nearby{margin-top:20px;background:white;padding:17px 20px;border-radius:8px}
+.nearby h4{font-size:15px;margin:0 0 7px}
+.nearby p{font-size:13px;color:var(--quiet);line-height:1.5}
+.nearby a{font-size:13px}
+.report-span{height:10px;position:relative;background:#e1e7fb;margin:16px 0 12px;border-radius:2px}
+.report-span i{height:10px;position:absolute;top:0;background:var(--accent);border-radius:2px}
+.report-span b{height:20px;position:absolute;top:-5px;width:3px;background:var(--signal);transform:translateX(-50%)}
+.event-periods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:8px 0 12px}
+.event-periods strong{font:normal clamp(26px,2.3vw,33px)/1.12 var(--serif);display:block;margin:2px 0 4px;letter-spacing:-.03em}
+.event-periods small{display:block}
+.event-periods .missing{margin-top:9px;font-size:14px}
+#eventsPage .source-line{margin-bottom:32px}
+#eventsPage .source-line a{padding:6px 0}
+.register-controls{margin:17px 0 8px;grid-template-columns:minmax(0,1.5fr) minmax(175px,.7fr)}
+#registerCount{padding:4px 0 12px}
+#registerList{border-top:1px solid var(--line)}
+#registerList a{display:grid;grid-template-columns:minmax(134px,.5fr) minmax(0,1fr) minmax(0,1fr) 18px;gap:7px 18px;padding:14px 8px;align-items:center;text-decoration:none;color:var(--ink);font-size:14px;border-bottom:1px solid var(--line)}
+#registerList a:hover{background:var(--wash)}
+#registerList small{display:block}
+#registerList :is(strong,i){color:var(--accent);font-style:normal}
+#registerList i{font-size:18px}
+#registerList a:hover strong{text-decoration:underline}
+#registerList p{padding:18px 0}
+#eventsPage .receipt p{max-width:850px}
+@media(max-width:840px){
+ .event-controls{grid-template-columns:minmax(0,1fr) auto;gap:8px 14px}
+ .event-layout{grid-template-columns:minmax(0,1fr)}
+ #eventRecord{border-radius:0 0 11px 11px;border-left:0;border-top:1px solid var(--line)}
+ .event-menu{padding:20px}
+ #eventTimeline button{flex-direction:row;align-items:baseline;gap:12px;padding:10px}
+ #eventTimeline button small{min-width:132px}
+ #eventTimeline button:before{top:15px}
+}
+@media(max-width:620px){
+ .event-controls,.register-controls{grid-template-columns:minmax(0,1fr)}
+ .event-controls{gap:2px;padding-bottom:10px}
+ .event-controls .toolbar{justify-content:flex-start;gap:0 16px;font-size:13px}
+ .event-menu,#eventRecord{padding:18px 15px}
+ #eventTimeline button{display:grid;gap:0;padding:7px 10px}
+ #eventTimeline button:before{top:11px}
+ #eventTimeline{margin:12px 0}
+ .nearby{padding:15px 12px}
+ .event-periods{gap:10px}
+ .event-periods small{font-size:12px}
+ #registerList a{grid-template-columns:minmax(0,1fr) 18px;padding:12px 2px;gap:4px 12px}
+ #registerList a>span{grid-column:1}
+ #registerList i{grid-column:2;grid-row:1/4}
+ #registerList small{display:inline}
+ #registerList small:before{content:" · "}
+ #registerList a span:first-child{font-size:13px}
+}
+</style>
+<script defer src="release.js"></script><script defer src="common.js"></script>
+<script defer src="watch-data.js"></script><script defer src="geisinger-data.js"></script>
+<script defer src="events.js"></script>
+</head><body data-page="events">
+<a class="skip" href="#eventsPage">Skip to content</a>
+<header id="mast"></header>
+<main class="shell" id="eventsPage">
+<div class="intro headline">
+ <p class="eyebrow">Research &nbsp; / &nbsp; Leadership timeline</p>
+ <h1>When did leadership change?</h1>
+ <p>Compare an appointment, a role already in place and a change of ownership. The dates can differ even when they concern the same organization.</p>
+</div>
+<div class="event-intro" id="geisingerLinks" hidden>
+ <strong>Follow Geisinger</strong>
+ <a href="?event=geisinger-interim-2018#explorer">Interim CEO</a>
+ <a href="?event=geisinger-risant-2024#explorer">Risant acquisition</a>
+ <a href="?event=geisinger-central-2024#explorer">Regional oversight</a>
+ <a href="?event=geisinger-rehab-2025#explorer">Danville rehab CEO</a>
+ <a id="geisingerRegister" href="?q=Geisinger#register">All Geisinger records →</a>
+</div>
+<noscript>This interactive timeline needs JavaScript. Read the <a href="../docs/leadership-events.md">source notes</a> for the dated evidence.</noscript>
+<p id="eventMessage" class="note" role="status" hidden></p>
+<section id="explorer" aria-label="Hospital leadership timeline" hidden>
+ <div class="event-controls">
+  <label>Hospital for comparison<select id="eventHospital"></select></label>
+  <div class="toolbar"><a href="#register">Browse all notices</a><a href="signals.html">Loma Linda’s unusual margin →</a></div>
+ </div>
+ <div class="event-layout">
+  <div class="event-menu">
+   <p id="eventLocation" class="eyebrow"></p>
+   <h2 id="eventName"></h2>
+   <p id="eventScope" hidden></p>
+   <p id="filingSignal" hidden></p>
+   <div id="eventTimeline" role="group" aria-label="Select a notice"></div>
+   <p class="small" id="eventLegend"></p>
+  </div>
+  <article id="eventRecord" aria-live="polite" tabindex="-1"></article>
+ </div>
+ <div class="source-line"><a id="eventHistory">Hospital reports and ownership →</a><a href="transitions.html">Study of shared CEO reporting →</a></div>
+</section>
+<section id="register" class="read-section" hidden>
+ <p class="eyebrow">Source register</p>
+ <h2>Browse the notices</h2>
+ <p class="context" id="eventCoverage"></p>
+ <div class="register-controls">
+  <label>Hospital, city, provider number or role<input id="registerSearch" type="search" autocomplete="off" placeholder="Try Geisinger, 390006 or interim"></label>
+  <label>Responsibility<select id="registerScope"><option value="">All roles and agreements</option>
+   <option value="hospital">One hospital</option><option value="multi_hospital">Multiple hospitals</option>
+   <option value="regional">Market or region</option><option value="system">Health system</option>
+  </select></label>
+ </div>
+ <div class="line"><span class="small" id="registerCount" role="status"></span><button type="button" id="registerReset" class="textlink" hidden>Clear filters</button></div>
+ <div id="registerList"></div>
+ <div class="toolbar"><a href="news.html">Check for newer announcements →</a><a href="../docs/geisinger.md">How the Geisinger records were selected</a></div>
+</section>
+<section class="read-section">
+ <h2>What the dates can tell us</h2>
+ <p class="context">A regional executive can oversee several hospitals while a local CEO still runs each one. An interim executive can stay in the job after a permanent appointment. A title in a news release can confirm duties at that time without dating a change.</p>
+ <details><summary>How are dates and hospital reports matched?</summary>
+  <div class="receipt"><p>We use the effective day specified by the organization. Scheduled dates reflect announced plans. For an immediate appointment we use the announcement dateline. Where a date belongs to an agreement, it establishes when the terms applied. A publication date alone cannot establish the first day in a job.</p>
+  <p>The nearest eligible full report must end strictly before the date or start strictly after it. That boundary must fall within 366 days. Reports that include the event day are skipped. Patient-service margin is income from patient care divided by net patient revenue.</p>
+  <p>Reports cover the selected Medicare provider number, which may differ from the scope of the executive’s duties. These selected examples cannot establish how often leadership changes or whether an appointment affected hospital performance.</p></div>
+ </details>
+ <div class="toolbar"><a href="../docs/leadership-events.md">Original chronology</a><a href="../docs/transition-reviews.md">Review of 20 filing changes</a><a href="tracker.html#geisinger">Geisinger sources</a><a href="tracker.html#longitudinal">Original sources</a></div>
+</section>
+</main><footer id="foot"></footer></body></html>

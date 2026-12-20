@@ -1,0 +1,855 @@
+{
+  "checked": "2026-12-20",
+  "events": [
+    {
+      "id": "llu-childrens-2014",
+      "ccn": "050327",
+      "hospital": "Loma Linda University Medical Center",
+      "effective": null,
+      "event_type": "announcement",
+      "scope": "multi_hospital",
+      "role": "Interim children's hospital leadership",
+      "detail": "The medical center CEO was to assume interim leadership of the children's hospital. January 10 dates the departing administrator's exit. The notice gives no day for the additional duties.",
+      "changes_shared": null,
+      "reporting_year": 2013,
+      "date_basis": "undated",
+      "announcement_date": null,
+      "publication_date": "2014-01-17",
+      "checked": "2026-12-20",
+      "title": "Loma Linda University Health announces leadership changes, TODAY, page 2",
+      "url": "https://ihpl.llu.edu/sites/ihpl.llu.edu/files/docs/today-2014-01-17-vol1.pdf#page=2",
+      "source_type": "university_periodical",
+      "related_ccns": [],
+      "cms_records": [
+        {
+          "ccn": "050327",
+          "year": 2014,
+          "record": 5692,
+          "name": "LOMA LINDA UNIVERSITY MEDICAL CENTER",
+          "city": "LOMA LINDA",
+          "state": "CA"
+        }
+      ]
+    },
+    {
+      "id": "llu-interim-2014",
+      "ccn": "050327",
+      "hospital": "Loma Linda University Medical Center",
+      "effective": "2014-07-01",
+      "event_type": "interim",
+      "scope": "multi_hospital",
+      "role": "Interim medical center CEO and children's administrator",
+      "detail": "Loma Linda confirmed that the interim CEO and children's hospital administrator began both duties on July 1. Two boards approved a permanent appointment on August 25. The interim start follows the 2013 reporting signal and leaves the origin of shared oversight unresolved.",
+      "changes_shared": null,
+      "reporting_year": 2013,
+      "date_basis": "appointment",
+      "announcement_date": "2014-05-20",
+      "publication_date": "2014-08-29",
+      "checked": "2026-12-20",
+      "title": "Loma Linda University Health confirms its medical center CEO appointment",
+      "url": "https://www.prweb.com/releases/kerry_heinrich_appointed_ceo_of_loma_linda_university_medical_center/prweb12131185.htm",
+      "source_type": "health_system_release",
+      "related_ccns": [],
+      "cms_records": [
+        {
+          "ccn": "050327",
+          "year": 2014,
+          "record": 5692,
+          "name": "LOMA LINDA UNIVERSITY MEDICAL CENTER",
+          "city": "LOMA LINDA",
+          "state": "CA"
+        }
+      ],
+      "support_url": "https://www.prweb.com/releases/interim_ceo_appointed_at_loma_linda_university_medical_center/prweb11872244.htm"
+    },
+    {
+      "id": "llu-medical-center-2014",
+      "ccn": "050327",
+      "hospital": "Loma Linda University Medical Center",
+      "effective": null,
+      "event_type": "announcement",
+      "scope": "hospital",
+      "role": "Medical center CEO",
+      "detail": "The September issue reports the permanent CEO appointment. The earlier August release records board approval. Neither document supplies a distinct first day in the permanent role.",
+      "changes_shared": null,
+      "reporting_year": 2013,
+      "date_basis": "undated",
+      "announcement_date": null,
+      "publication_date": "2014-09-30",
+      "checked": "2026-12-20",
+      "title": "Medical center CEO appointment, TODAY, September 2014",
+      "url": "https://scholarsrepository.llu.edu/today/19/",
+      "source_type": "university_periodical",
+      "related_ccns": [],
+      "cms_records": [
+        {
+          "ccn": "050327",
+          "year": 2014,
+          "record": 5692,
+          "name": "LOMA LINDA UNIVERSITY MEDICAL CENTER",
+          "city": "LOMA LINDA",
+          "state": "CA"
+        }
+      ]
+    },
+    {
+      "id": "llu-interim-2021",
+      "ccn": "050327",
+      "hospital": "Loma Linda University Medical Center",
+      "effective": "2021-10-25",
+      "event_type": "interim",
+      "scope": "multi_hospital",
+      "role": "Interim CEO of hospitals",
+      "detail": "The hospitals' COO was named interim CEO across Loma Linda University Health hospitals as the incumbent stepped down. The notice dates a handoff within that portfolio. It leaves the start of shared oversight unresolved.",
+      "changes_shared": null,
+      "reporting_year": 2013,
+      "date_basis": "appointment",
+      "announcement_date": null,
+      "publication_date": "2021-10-25",
+      "checked": "2026-12-20",
+      "title": "Loma Linda University Health hospitals CEO steps down",
+      "url": "https://news.llu.edu/community/heinrich-stepping-down-ceo",
+      "source_type": "health_system_news",
+      "related_ccns": [],
+      "cms_records": [
+        {
+          "ccn": "050327",
+          "year": 2021,
+          "record": 1550,
+          "name": "LOMA LINDA UNIVERSITY MEDICAL CENTER",
+          "city": "LOMA LINDA",
+          "state": "CA"
+        }
+      ]
+    },
+    {
+      "id": "llu-trustees-2021",
+      "ccn": "050327",
+      "hospital": "Loma Linda University Medical Center",
+      "effective": null,
+      "event_type": "announcement",
+      "scope": "multi_hospital",
+      "role": "CEO of hospitals",
+      "detail": "Trustees appointed the same interim executive as CEO of the hospitals. The report describes earlier COO oversight of six hospitals and gives no separate CEO start date.",
+      "changes_shared": null,
+      "reporting_year": 2013,
+      "date_basis": "undated",
+      "announcement_date": null,
+      "publication_date": "2021-12-15",
+      "checked": "2026-12-20",
+      "title": "Trustees appoint CEO of Loma Linda University Health hospitals",
+      "url": "https://news.llu.edu/community/trevor-wright-named-new-ceo-of-hospitals",
+      "source_type": "health_system_news",
+      "related_ccns": [],
+      "cms_records": [
+        {
+          "ccn": "050327",
+          "year": 2021,
+          "record": 1550,
+          "name": "LOMA LINDA UNIVERSITY MEDICAL CENTER",
+          "city": "LOMA LINDA",
+          "state": "CA"
+        }
+      ]
+    },
+    {
+      "id": "riverview-aspirus-2015",
+      "ccn": "520033",
+      "hospital": "Aspirus Riverview Hospital",
+      "effective": "2015-03-03",
+      "event_type": "affiliation",
+      "scope": "hospital",
+      "role": "System membership",
+      "detail": "Aspirus dates Riverview's entry into its system four years before the compensation reporting change. No local CEO handoff is dated.",
+      "changes_shared": null,
+      "reporting_year": 2019,
+      "date_basis": "affiliation",
+      "announcement_date": null,
+      "publication_date": "2015-03-03",
+      "checked": "2026-12-20",
+      "title": "Riverview finalizes affiliation with Aspirus",
+      "url": "https://www.aspirus.org/press-room/riverview-finalizes-affiliation-with-aspirus-3030",
+      "source_type": "health_system_news",
+      "related_ccns": [],
+      "cms_records": [
+        {
+          "ccn": "520033",
+          "year": 2015,
+          "record": 2527,
+          "name": "ASPIRUS RIVERVIEW HOSPITAL & CLINICS",
+          "city": "WISCONSIN RAPIDS",
+          "state": "WI"
+        }
+      ]
+    },
+    {
+      "id": "waterloo-market-2023",
+      "ccn": "160110",
+      "hospital": "Allen Memorial Hospital",
+      "effective": "2023-08-28",
+      "event_type": "regional_transition",
+      "scope": "regional",
+      "role": "Waterloo market president",
+      "detail": "The Waterloo market gained a president who had held leadership roles at Allen and Marshalltown. The outgoing market president and CEO moved to a divisional role. The date applies to the incoming market president.",
+      "changes_shared": null,
+      "reporting_year": 2017,
+      "date_basis": "appointment",
+      "announcement_date": null,
+      "publication_date": null,
+      "checked": "2026-12-20",
+      "title": "UnityPoint Health Waterloo announces leadership changes",
+      "url": "https://www.unitypoint.org/news-and-articles/press-releases/unitypoint-health-waterloo-announces-leadership-changes",
+      "source_type": "health_system_news",
+      "related_ccns": [],
+      "cms_records": [
+        {
+          "ccn": "160110",
+          "year": 2023,
+          "record": 5571,
+          "name": "ALLEN MEMORIAL HOSPITAL",
+          "city": "WATERLOO",
+          "state": "IA"
+        }
+      ]
+    },
+    {
+      "id": "three-rivers-beacon-2021",
+      "ccn": "230015",
+      "hospital": "Three Rivers Health",
+      "effective": null,
+      "event_type": "affiliation",
+      "scope": "hospital",
+      "role": "System membership",
+      "detail": "Beacon announced a finalized affiliation in the same calendar year as the reporting change. The release identifies a local president and CEO but supplies no dated local succession or precise effective day for the agreement.",
+      "changes_shared": null,
+      "reporting_year": 2021,
+      "date_basis": "undated",
+      "announcement_date": "2021-10-04",
+      "publication_date": "2021-10-04",
+      "checked": "2026-12-20",
+      "title": "Three Rivers Health joins Beacon Health System",
+      "url": "https://www.beaconhealthsystem.org/news/2021/10/04/three-rivers-health-joins-beacon-health-system/?p=46404",
+      "source_type": "health_system_news",
+      "related_ccns": [],
+      "cms_records": [
+        {
+          "ccn": "230015",
+          "year": 2021,
+          "record": 3762,
+          "name": "THREE RIVERS HEALTH",
+          "city": "THREE RIVERS",
+          "state": "MI"
+        }
+      ]
+    },
+    {
+      "id": "anne-arundel-president-2019",
+      "ccn": "210023",
+      "hospital": "Anne Arundel Medical Center",
+      "effective": null,
+      "event_type": "announcement",
+      "scope": "hospital",
+      "role": "Hospital president",
+      "detail": "The Luminis Health CEO announced a hospital president expected to start early in 2020. The two roles are distinct and the announcement gives no exact start day.",
+      "changes_shared": null,
+      "reporting_year": 2023,
+      "date_basis": "undated",
+      "announcement_date": "2019-12-19",
+      "publication_date": "2019-12-19",
+      "checked": "2026-12-20",
+      "title": "Luminis Health CEO names new president of Anne Arundel Medical Center",
+      "url": "https://www.luminishealth.org/en/blog/luminis-health-ceo-names-new-president-of-anne-arundel-medical-center",
+      "source_type": "health_system_news",
+      "related_ccns": [],
+      "cms_records": [
+        {
+          "ccn": "210023",
+          "year": 2019,
+          "record": 1378,
+          "name": "ANNE ARUNDEL MEDICAL CENTER INC.",
+          "city": "ANNAPOLIS",
+          "state": "MD"
+        }
+      ]
+    },
+    {
+      "id": "adena-fayette-2021",
+      "ccn": "360159",
+      "hospital": "Adena Regional Medical Center",
+      "effective": "2021-02-15",
+      "event_type": "affiliation",
+      "scope": "system",
+      "role": "System management agreement",
+      "detail": "Adena assumed management of Fayette County Memorial Hospital and scheduled membership for May 2. This concerns another hospital in the system. The 2022 signal at Adena Regional has no local CEO appointment in this release.",
+      "changes_shared": null,
+      "reporting_year": 2022,
+      "date_basis": "agreement",
+      "announcement_date": "2021-02-15",
+      "publication_date": "2021-02-15",
+      "checked": "2026-12-20",
+      "title": "Adena finalizes agreement to add Fayette County Memorial Hospital",
+      "url": "https://www.adena.org/articles/adena-finalizes-agreement-to-add-fayette",
+      "source_type": "health_system_news",
+      "related_ccns": [],
+      "cms_records": [
+        {
+          "ccn": "360159",
+          "year": 2021,
+          "record": 4760,
+          "name": "ADENA REGIONAL MEDICAL CENTER",
+          "city": "CHILLICOTHE",
+          "state": "OH"
+        }
+      ]
+    },
+    {
+      "id": "vanderbilt-adult-2015",
+      "ccn": "440039",
+      "hospital": "Vanderbilt University Medical Center",
+      "effective": "2015-07-01",
+      "event_type": "ceo_transition",
+      "scope": "hospital",
+      "role": "Adult hospital and clinics CEO",
+      "detail": "Vanderbilt promoted the adult hospital and clinics COO to succeed the incumbent CEO. The role reports to the health system CEO and covers a portion of the medical center.",
+      "changes_shared": null,
+      "reporting_year": null,
+      "date_basis": "appointment",
+      "announcement_date": null,
+      "publication_date": "2015-06-30",
+      "checked": "2026-12-20",
+      "title": "Vanderbilt promotes a CEO for its adult hospital and clinics",
+      "url": "https://news.vumc.org/2015/06/30/edgeworth-promoted-to-ceo-of-vanderbilt-university-adult-hospitals-and-clinics/",
+      "source_type": "university_news",
+      "related_ccns": [],
+      "cms_records": [
+        {
+          "ccn": "440039",
+          "year": 2015,
+          "record": 6140,
+          "name": "VANDERBILT UNIVERSITY MEDICAL CENTER",
+          "city": "NASHVILLE",
+          "state": "TN"
+        }
+      ]
+    },
+    {
+      "id": "lake-cumberland-ceo-2018",
+      "ccn": "180132",
+      "hospital": "Lake Cumberland Regional Hospital",
+      "effective": "2018-08-27",
+      "event_type": "ceo_transition",
+      "scope": "hospital",
+      "role": "Hospital CEO",
+      "detail": "The incoming CEO replaced an interim executive who had also served as hospital COO. The announcement names a local role.",
+      "changes_shared": null,
+      "reporting_year": null,
+      "date_basis": "appointment",
+      "announcement_date": "2018-08-08",
+      "publication_date": "2018-08-08",
+      "checked": "2026-12-20",
+      "title": "Lake Cumberland Regional Hospital names CEO",
+      "url": "https://www.lifepointhealth.net/news/2018/08/08/robert-parker-named-ceo-of-lake-cumberland-regional-hospital",
+      "source_type": "health_system_news",
+      "related_ccns": [],
+      "cms_records": [
+        {
+          "ccn": "180132",
+          "year": 2018,
+          "record": 2524,
+          "name": "LAKE CUMBERLAND REGIONAL HOSP",
+          "city": "SOMERSET",
+          "state": "KY"
+        }
+      ]
+    },
+    {
+      "id": "wilson-ceo-2018",
+      "ccn": "340126",
+      "hospital": "Wilson Medical Center",
+      "effective": "2018-09-10",
+      "event_type": "ceo_transition",
+      "scope": "hospital",
+      "role": "Hospital CEO",
+      "detail": "Wilson appointed a hospital CEO arriving from another hospital. The release distinguishes the August 10 announcement from the September start.",
+      "changes_shared": null,
+      "reporting_year": null,
+      "date_basis": "appointment",
+      "announcement_date": "2018-08-10",
+      "publication_date": "2018-08-13",
+      "checked": "2026-12-20",
+      "title": "Wilson Medical Center names CEO",
+      "url": "https://www.lifepointhealth.net/news/2018/08/13/wilson-medical-center-names-mark-holyoak-ceo",
+      "source_type": "health_system_news",
+      "related_ccns": [],
+      "cms_records": [
+        {
+          "ccn": "340126",
+          "year": 2018,
+          "record": 6129,
+          "name": "WILSON MEDICAL CENTER",
+          "city": "WILSON",
+          "state": "NC"
+        }
+      ]
+    },
+    {
+      "id": "georgetown-market-2018",
+      "ccn": "180101",
+      "hospital": "Georgetown Community Hospital",
+      "effective": "2018-09-24",
+      "event_type": "role_expansion",
+      "scope": "regional",
+      "role": "Hospital CEO and market president",
+      "detail": "Georgetown's CEO retained that role and added operational oversight of three hospitals in a new market presidency. Bluegrass, Bourbon and Clark Regional each retained local CEO leadership.",
+      "changes_shared": true,
+      "reporting_year": null,
+      "date_basis": "appointment",
+      "announcement_date": "2018-09-21",
+      "publication_date": "2018-09-21",
+      "checked": "2026-12-20",
+      "title": "LifePoint creates a Central Kentucky market presidency",
+      "url": "https://www.lifepointhealth.net/news/2018/09/21/william-haugh-named-market-president-of-central-kentucky-for-lifepoint-health",
+      "source_type": "health_system_news",
+      "related_ccns": [
+        "181308",
+        "180046",
+        "180092"
+      ],
+      "cms_records": [
+        {
+          "ccn": "180101",
+          "year": 2018,
+          "record": 2487,
+          "name": "GEORGETOWN COMMUNITY HOSPITAL",
+          "city": "GEORGETOWN",
+          "state": "KY"
+        },
+        {
+          "ccn": "181308",
+          "year": 2018,
+          "record": 1357,
+          "name": "BLUEGRASS COMMUNITY HOSPITAL",
+          "city": "VERSAILLES",
+          "state": "KY"
+        },
+        {
+          "ccn": "180046",
+          "year": 2018,
+          "record": 4093,
+          "name": "BOURBON COMMUNITY HOSPITAL",
+          "city": "PARIS",
+          "state": "KY"
+        },
+        {
+          "ccn": "180092",
+          "year": 2018,
+          "record": 4211,
+          "name": "CLARK REGIONAL MEDICAL CENTER",
+          "city": "WINCHESTER",
+          "state": "KY"
+        }
+      ]
+    },
+    {
+      "id": "wetzel-joint-2018",
+      "ccn": "510072",
+      "hospital": "Wetzel County Hospital",
+      "effective": "2018-10-01",
+      "event_type": "role_expansion",
+      "scope": "multi_hospital",
+      "role": "CEO of two hospitals",
+      "detail": "Under the management agreement, the Reynolds Memorial president and CEO also became Wetzel CEO. Wetzel's prior CEO moved to consulting. October 1 dates the agreement. The source gives no separate first day on the job.",
+      "changes_shared": true,
+      "reporting_year": null,
+      "date_basis": "agreement",
+      "announcement_date": null,
+      "publication_date": "2018-09-13",
+      "checked": "2026-12-20",
+      "title": "WVU Hospitals and Wetzel County Hospital enter management agreement",
+      "url": "https://wvumedicine.org/news/article/wvu-hospitals-wetzel-county-hospital-enter-into-management-agreement/",
+      "source_type": "health_system_news",
+      "related_ccns": [
+        "510013"
+      ],
+      "cms_records": [
+        {
+          "ccn": "510072",
+          "year": 2018,
+          "record": 3207,
+          "name": "WETZEL COUNTY HOSPITAL",
+          "city": "NEW MARTINSVILLE",
+          "state": "WV"
+        },
+        {
+          "ccn": "510013",
+          "year": 2018,
+          "record": 4854,
+          "name": "REYNOLDS MEMORIAL HOSPITAL",
+          "city": "GLEN DALE",
+          "state": "WV"
+        }
+      ]
+    },
+    {
+      "id": "logan-confirmation-2019",
+      "ccn": "510048",
+      "hospital": "Logan Regional Medical Center",
+      "effective": "2019-02-18",
+      "event_type": "confirmation",
+      "scope": "hospital",
+      "role": "Hospital CEO",
+      "detail": "The executive serving as interim CEO and COO since September 2018 took the permanent CEO position. Leadership continued through the change in title.",
+      "changes_shared": null,
+      "reporting_year": null,
+      "date_basis": "immediate",
+      "announcement_date": "2019-02-18",
+      "publication_date": "2019-02-18",
+      "checked": "2026-12-20",
+      "title": "Logan Regional Medical Center appoints its interim CEO permanently",
+      "url": "https://www.lifepointhealth.net/news/2019/02/18/simon-ratliff-named-ceo-of-logan-regional-medical-center",
+      "source_type": "health_system_news",
+      "related_ccns": [],
+      "cms_records": [
+        {
+          "ccn": "510048",
+          "year": 2019,
+          "record": 5202,
+          "name": "LOGAN REGIONAL MEDICAL CENTER",
+          "city": "LOGAN",
+          "state": "WV"
+        }
+      ]
+    },
+    {
+      "id": "kershaw-market-2019",
+      "ccn": "420048",
+      "hospital": "KershawHealth",
+      "effective": "2019-08-13",
+      "event_type": "role_expansion",
+      "scope": "regional",
+      "role": "Market CEO",
+      "detail": "After interim leadership at Providence, an executive became market CEO over Providence and KershawHealth. KershawHealth appointed a separate local CEO on the same day.",
+      "changes_shared": true,
+      "reporting_year": null,
+      "date_basis": "immediate",
+      "announcement_date": "2019-08-13",
+      "publication_date": "2019-08-14",
+      "checked": "2026-12-20",
+      "title": "Providence Health and KershawHealth name a market CEO",
+      "url": "https://www.lifepointhealth.net/news/2019/08/14/terry-gunn-named-market-ceo-of-providence-health-and-kershaw-health",
+      "source_type": "health_system_news",
+      "related_ccns": [
+        "420026"
+      ],
+      "cms_records": [
+        {
+          "ccn": "420048",
+          "year": 2019,
+          "record": 3592,
+          "name": "KERSHAW HEALTH",
+          "city": "CAMDEN",
+          "state": "SC"
+        },
+        {
+          "ccn": "420026",
+          "year": 2019,
+          "record": 3519,
+          "name": "PROVIDENCE HOSPITAL",
+          "city": "COLUMBIA",
+          "state": "SC"
+        }
+      ]
+    },
+    {
+      "id": "kershaw-local-2019",
+      "ccn": "420048",
+      "hospital": "KershawHealth",
+      "effective": "2019-08-13",
+      "event_type": "confirmation",
+      "scope": "hospital",
+      "role": "Hospital CEO",
+      "detail": "The acting hospital CEO since April became permanent CEO and reported to the market CEO. The two notices describe different positions in one management structure.",
+      "changes_shared": null,
+      "reporting_year": null,
+      "date_basis": "immediate",
+      "announcement_date": "2019-08-13",
+      "publication_date": "2019-08-14",
+      "checked": "2026-12-20",
+      "title": "KershawHealth appoints its interim CEO permanently",
+      "url": "https://www.lifepointhealth.net/news/2019/08/14/sue-shugart-appointed-ceo-of-kershawhealth",
+      "source_type": "health_system_news",
+      "related_ccns": [],
+      "cms_records": [
+        {
+          "ccn": "420048",
+          "year": 2019,
+          "record": 3592,
+          "name": "KERSHAW HEALTH",
+          "city": "CAMDEN",
+          "state": "SC"
+        }
+      ]
+    },
+    {
+      "id": "parkview-ennis-2020",
+      "ccn": "450400",
+      "hospital": "Parkview Regional Hospital",
+      "effective": "2020-05-04",
+      "event_type": "ceo_transition",
+      "scope": "multi_hospital",
+      "role": "CEO of two hospitals",
+      "detail": "Parkview and Ennis Regional appointed one CEO for both hospitals. The release identifies an outgoing executive but leaves the beginning of shared management unresolved.",
+      "changes_shared": null,
+      "reporting_year": null,
+      "date_basis": "appointment",
+      "announcement_date": "2020-05-01",
+      "publication_date": "2020-05-01",
+      "checked": "2026-12-20",
+      "title": "Parkview Regional Hospital and Ennis Regional Medical Center name a joint CEO",
+      "url": "https://www.lifepointhealth.net/news/2020/05/01/robert-rupp-named-ceo-of-parkview-regional-hospital-and-ennis-regional-medical-center",
+      "source_type": "health_system_news",
+      "related_ccns": [
+        "450833"
+      ],
+      "cms_records": [
+        {
+          "ccn": "450400",
+          "year": 2020,
+          "record": 5049,
+          "name": "PARKVIEW REGIONAL HOSPITAL",
+          "city": "MEXIA",
+          "state": "TX"
+        },
+        {
+          "ccn": "450833",
+          "year": 2020,
+          "record": 4005,
+          "name": "ENNIS REGIONAL MEDICAL CENTER",
+          "city": "ENNIS",
+          "state": "TX"
+        }
+      ]
+    },
+    {
+      "id": "national-park-market-2020",
+      "ccn": "040078",
+      "hospital": "National Park Medical Center",
+      "effective": "2020-05-25",
+      "event_type": "role_expansion",
+      "scope": "regional",
+      "role": "Hospital and market CEO",
+      "detail": "The new local CEO succeeded an interim executive and was also given oversight of Saline Memorial. Saline retained its own CEO. The effective date explicitly covers the National Park position.",
+      "changes_shared": null,
+      "reporting_year": null,
+      "date_basis": "appointment",
+      "announcement_date": "2020-05-08",
+      "publication_date": "2020-05-08",
+      "checked": "2026-12-20",
+      "title": "National Park Medical Center and Saline Memorial Hospital name a market CEO",
+      "url": "https://www.lifepointhealth.net/news/2020/05/08/scott-smith-named-market-ceo-of-national-park-medical-center-and-saline-memorial-hospital",
+      "source_type": "health_system_news",
+      "related_ccns": [
+        "040084"
+      ],
+      "cms_records": [
+        {
+          "ccn": "040078",
+          "year": 2020,
+          "record": 5414,
+          "name": "NATIONAL PARK MEDICAL CENTER",
+          "city": "HOT SPRINGS",
+          "state": "AR"
+        },
+        {
+          "ccn": "040084",
+          "year": 2020,
+          "record": 4958,
+          "name": "SALINE MEMORIAL HOSPITAL",
+          "city": "BENTON",
+          "state": "AR"
+        }
+      ]
+    },
+    {
+      "id": "wythe-ceo-2020",
+      "ccn": "490111",
+      "hospital": "Wythe County Community Hospital",
+      "effective": "2020-12-14",
+      "event_type": "ceo_transition",
+      "scope": "hospital",
+      "role": "Hospital CEO",
+      "detail": "The hospital announced in November that a leader from Wilson Medical Center would take the local CEO role in December.",
+      "changes_shared": null,
+      "reporting_year": null,
+      "date_basis": "appointment",
+      "announcement_date": "2020-11-12",
+      "publication_date": "2020-11-12",
+      "checked": "2026-12-20",
+      "title": "Wythe County Community Hospital names CEO",
+      "url": "https://www.lifepointhealth.net/news/2020/11/12/vicki-parks-named-ceo-of-wythe-county-community-hospital",
+      "source_type": "health_system_news",
+      "related_ccns": [],
+      "cms_records": [
+        {
+          "ccn": "490111",
+          "year": 2020,
+          "record": 2891,
+          "name": "WYTHE COUNTY COMMUNITY HOSPITAL",
+          "city": "WYTHEVILLE",
+          "state": "VA"
+        }
+      ]
+    },
+    {
+      "id": "wetzel-president-2021",
+      "ccn": "510072",
+      "hospital": "Wetzel County Hospital",
+      "effective": "2021-01-01",
+      "event_type": "president_transition",
+      "scope": "multi_hospital",
+      "role": "Hospital president and another hospital’s COO",
+      "detail": "Wetzel named a president who retained the Camden Clark COO role. The predecessor, who had led Wetzel and Reynolds, would oversee Reynolds and Uniontown. The dated appointment specifies president.",
+      "changes_shared": true,
+      "reporting_year": null,
+      "date_basis": "appointment",
+      "announcement_date": null,
+      "publication_date": "2020-12-22",
+      "checked": "2026-12-20",
+      "title": "WVU Medicine names Wetzel County Hospital president",
+      "url": "https://wvumedicine.org/news/article/sean-smith-named-president-of-wetzel-county-hospital/",
+      "source_type": "health_system_news",
+      "related_ccns": [
+        "510058"
+      ],
+      "cms_records": [
+        {
+          "ccn": "510072",
+          "year": 2021,
+          "record": 5409,
+          "name": "WETZEL COUNTY HOSPITAL",
+          "city": "NEW MARTINSVILLE",
+          "state": "WV"
+        },
+        {
+          "ccn": "510058",
+          "year": 2021,
+          "record": 3009,
+          "name": "CAMDEN-CLARK MEMORIAL HOSPITAL",
+          "city": "PARKERSBURG",
+          "state": "WV"
+        }
+      ]
+    },
+    {
+      "id": "central-carolina-ceo-2021",
+      "ccn": "340020",
+      "hospital": "Central Carolina Hospital",
+      "effective": "2021-08-30",
+      "event_type": "ceo_transition",
+      "scope": "hospital",
+      "role": "Hospital CEO",
+      "detail": "Central Carolina named a CEO arriving from Frye Regional. The announcement and publication both predate the specified local start.",
+      "changes_shared": null,
+      "reporting_year": null,
+      "date_basis": "appointment",
+      "announcement_date": "2021-08-17",
+      "publication_date": "2021-08-18",
+      "checked": "2026-12-20",
+      "title": "Central Carolina Hospital names CEO",
+      "url": "https://www.lifepointhealth.net/news/2021/08/18/central-carolina-hospital-names-chris-fensterle-ceo",
+      "source_type": "health_system_news",
+      "related_ccns": [],
+      "cms_records": [
+        {
+          "ccn": "340020",
+          "year": 2021,
+          "record": 4213,
+          "name": "CENTRAL CAROLINA HOSPITAL",
+          "city": "SANFORD",
+          "state": "NC"
+        }
+      ]
+    },
+    {
+      "id": "grant-interim-2022",
+      "ccn": "511316",
+      "hospital": "Grant Memorial Hospital",
+      "effective": "2022-01-31",
+      "event_type": "interim",
+      "scope": "multi_hospital",
+      "role": "Interim CEO with a second CEO role",
+      "detail": "Grant appointed the sitting president and CEO of St. Joseph's Hospital in Buckhannon as interim CEO. The board explicitly said the same executive would be CEO of both hospitals.",
+      "changes_shared": true,
+      "reporting_year": null,
+      "date_basis": "appointment",
+      "announcement_date": "2022-01-25",
+      "publication_date": "2022-01-26",
+      "checked": "2026-12-20",
+      "title": "Grant Memorial Hospital appoints an interim CEO",
+      "url": "https://medicine.wvu.edu/News/Story?headline=skip-gjolberg-appointed-interim-ceo-of-grant-memorial-hospital",
+      "source_type": "university_news",
+      "related_ccns": [
+        "511321"
+      ],
+      "cms_records": [
+        {
+          "ccn": "511316",
+          "year": 2022,
+          "record": 402,
+          "name": "GRANT MEMORIAL HOSPITAL",
+          "city": "PETERSBURG",
+          "state": "WV"
+        },
+        {
+          "ccn": "511321",
+          "year": 2022,
+          "record": 109,
+          "name": "ST. JOSEPHS HOSPITAL OF BUCKHANNON",
+          "city": "BUCKHANNON",
+          "state": "WV"
+        }
+      ]
+    },
+    {
+      "id": "rochester-system-2022",
+      "ccn": "330073",
+      "hospital": "United Memorial Medical Center",
+      "effective": "2022-03-07",
+      "event_type": "ceo_transition",
+      "scope": "system",
+      "role": "Rochester Regional Health CEO",
+      "detail": "Rochester Regional dated its system CEO appointment to March 7. Both United Memorial and Clifton Springs had 2017 reporting signals. The later system succession leaves the dates of any local changes unresolved.",
+      "changes_shared": null,
+      "reporting_year": 2017,
+      "date_basis": "appointment",
+      "announcement_date": null,
+      "publication_date": "2022-03-09",
+      "checked": "2026-12-20",
+      "title": "Rochester Regional Health appoints a system CEO",
+      "url": "https://www.rochesterregional.org/hub/new-rochester-regional-ceo",
+      "source_type": "health_system_news",
+      "related_ccns": [
+        "330265"
+      ],
+      "cms_records": [
+        {
+          "ccn": "330073",
+          "year": 2022,
+          "record": 3699,
+          "name": "UNITED MEMORIAL MEDICAL CENTER",
+          "city": "BATAVIA",
+          "state": "NY"
+        },
+        {
+          "ccn": "330265",
+          "year": 2022,
+          "record": 3713,
+          "name": "CLIFTON SPRINGS HOSPITAL & CLINIC",
+          "city": "CLIFTON SPRINGS",
+          "state": "NY"
+        }
+      ],
+      "support_url": "https://www.rochesterregional.org/hub/rrh-and-slh-affiliation-agreement"
+    }
+  ]
+}

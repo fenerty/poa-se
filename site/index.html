@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hospital financial atlas · Present on Admission: Standard Error</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script defer src="release.js"></script><script defer src="common.js"></script>
+<script defer src="states.js"></script><script defer src="us-map.js"></script><script defer src="atlas.js"></script>
+</head>
+<body data-page="index">
+<a class="skip" href="#main">Skip to atlas</a>
+<header id="mast"></header>
+<main class="shell" id="main">
+  <div class="intro">
+    <p class="eyebrow">Financial atlas &nbsp; / &nbsp; <span id="period"></span></p>
+    <h1>Where do hospitals report losses?</h1>
+    <p>A margin can sustain care. How does that financial capacity translate into support for patients and communities? <a href="mission.html">Follow a Form 990 ↗</a> · <a href="transitions.html">Explore changes over time ↗</a></p>
+  </div>
+  <div class="line filters">
+    <div class="segment" role="group" aria-label="Loss measure">
+      <button id="service" aria-pressed="true">Patient services</button><button id="net" aria-pressed="false">Overall net income</button>
+    </div>
+    <div class="choices">
+      <label>Hospital type<select id="type"><option value="STH">Short-term</option><option value="CAH">Critical access</option></select></label>
+      <label>Location<select id="area"><option value="US">United States</option></select></label>
+    </div>
+  </div>
+  <section class="spread" aria-label="Hospital loss rates">
+    <div class="map-frame">
+      <div class="line"><h2 class="minor" id="mapTitle"></h2><button class="textlink" id="reset">Reset view</button></div>
+      <div id="map"></div>
+      <div id="legend" class="legend"></div>
+      <div class="scrub">
+        <button id="play" class="round" aria-label="Play annual changes">▶</button>
+        <div><input id="year" type="range" step="1" aria-label="CMS fiscal year">
+          <div id="ticks" class="line"></div></div>
+        <output for="year" id="current"></output>
+      </div>
+    </div>
+    <aside class="detail">
+      <div aria-live="polite">
+        <p class="eyebrow" id="scope"></p>
+        <div class="stat"><span id="rate"></span><span id="delta"></span></div>
+        <p id="numerator"></p>
+      </div>
+      <div class="chart-head line"><h3 class="minor">Share reporting a loss</h3><span id="compare"></span></div>
+      <div id="history"></div>
+      <div id="insight"></div>
+      <a class="go" href="#hospitals">See hospital reports <span>↓</span></a>
+    </aside>
+  </section>
+  <div class="source-line">
+    <span>Source · <a href="https://data.cms.gov/provider-compliance/cost-reports/hospital-provider-cost-report">CMS Hospital Provider Cost Reports</a> &nbsp; · &nbsp; 2017 U.S. Census boundaries via us-atlas</span>
+    <a href="guide.html#denominator">How are hospitals counted? ↗</a>
+  </div>
+  <p class="small">Each file groups reports by the federal fiscal year in which the hospital’s reporting period began. Eligible providers change each year. Small groups can vary sharply. A loss alone cannot establish financial distress.</p>
+  <section class="mission-call">
+    <div><blockquote>“No margin, no mission.”</blockquote><a href="https://trustees.aha.org/how-boards-can-encourage-philanthropy-benefit-hospitals-and-communities">Sister Irene Kraus · Daughters of Charity National Health System ↗</a></div>
+    <div><p>Financial strength gives hospitals room to invest. Explore how nonprofit organizations report financial assistance, training, research and care for their communities.</p><a href="mission.html">Explore community benefits →</a> &nbsp; <a href="study.html">Study leadership and outcomes →</a></div>
+  </section>
+  <section id="hospitals" class="block">
+    <div class="line"><div><p class="eyebrow" id="listingScope"></p><h2>Hospital reports</h2></div><a href="#main">Change map filters ↑</a></div>
+    <div class="choices report-controls">
+      <label>Find a hospital<input type="search" id="search" placeholder="Name, city or CCN" autocomplete="off"></label>
+      <label>Show<select id="show"><option value="all">All eligible reports</option><option value="loss">Loss on selected measure</option><option value="flip">Service loss, positive net income</option><option value="out">Excluded reports in this group</option></select></label>
+      <label>Order by<select id="sort"><option value="name">Hospital name</option><option value="most">Largest loss first</option><option value="best">Highest income first</option></select></label>
+    </div>
+    <div class="line listinfo"><span id="found" role="status"></span><a id="edition">Inspect edition ↗</a></div>
+    <div id="reports"></div>
+    <div class="line pages"><button id="prev">← Previous</button><span id="range"></span><button id="next">Next →</button></div>
+    <p class="small">Figures are nominal U.S. dollars. CCN means CMS Certification Number. Open a report for its fiscal dates, source record and eligibility decision. One CCN may represent multiple locations.</p>
+  </section>
+</main>
+<footer id="foot"></footer>
+</body></html>

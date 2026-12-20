@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Field guide · Present on Admission: Standard Error</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<style>:is(#proof,#geisinger) .tile{display:flex;flex-direction:column}:is(#proof,#geisinger) .tile>a{margin-top:auto;padding-top:10px}</style>
+<script defer src="release.js"></script><script defer src="common.js"></script>
+<script defer src="sources.js"></script><script defer src="opportunities.js"></script>
+<script defer src="monitor.js"></script><script defer src="mission-data.js"></script>
+<script defer src="watch-data.js"></script>
+<script defer src="campus-data.js"></script><script defer src="persistence-data.js"></script>
+<script defer src="geisinger-data.js"></script><script defer src="news-data.js"></script>
+<script defer src="edition-ledger.js"></script>
+<script defer src="national-data.js"></script><script defer src="proof-data.js"></script>
+<script defer src="study-data.js"></script><script defer src="panel-data.js"></script><script defer src="roadmap.js"></script><script defer src="evidence.js"></script>
+</head><body data-page="guide">
+<a class="skip" href="#main">Skip to content</a>
+<header id="mast"></header><main class="shell" id="main">
+<div class="intro"><p class="eyebrow">Field guide &nbsp; / &nbsp; Measure definitions</p><h1>How to read the evidence</h1><p>Follow a hospital from its cost report to a national study. Use the <a href="tracker.html">release tracker</a> to check the edition and the <a href="https://github.com/fenerty/poa-se">project repository</a> to inspect the code.</p></div>
+<details class="observation"><summary>Why “Present on Admission: Standard Error”?</summary>
+<p>In <a href="https://bluebutton.cms.gov/resources/variables/fiss/diag-poa-ind/">hospital coding</a>, present on admission describes whether a condition was present when the patient was admitted. We ask a similar question about the data. Was the problem already in the source, or did we introduce it in the analysis?</p>
+<p>A statistical standard error describes the uncertainty of an estimate. It cannot tell us whether the underlying records are correct. Compare <a href="trace.html#ranking">a repeated amount in Maine</a> with <a href="origins.html">the choice of geography at Geisinger</a>.</p></details>
+<div class="toolbar"><a href="#proof">Report reviews</a><a href="#national">National checks</a><a href="#integrity">Case files</a><a href="#watch">Investigations</a><a href="#longitudinal">Before and after</a><a href="#denominator">Atlas</a><a href="#links">Form 990</a><a href="#study">Research</a><a href="tracker.html">Build tracker</a></div>
+<div class="toolbar"><a href="#origins">Patient origins</a><a href="#phc4">Pennsylvania finances</a><a href="#sites340b">340B registrations</a><a href="#research-trace">Research citations</a><a href="#campus">Shared totals</a><a href="#persistence">Earlier editions</a><a href="#geisinger">Geisinger</a><a href="#news">News monitor</a></div>
+<section class="block" aria-labelledby="boundaries">
+ <p class="eyebrow">Community benefit &nbsp; / &nbsp; Reporting boundaries</p>
+ <h2 id="boundaries">Who belongs in the comparison?</h2>
+ <p class="comparison">A hospital address, a patient’s home ZIP code and the address on a tax return describe different places. Follow one hospital through all three records before deciding which figures belong together.</p>
+ <div class="pair">
+  <article id="origins" class="tile">
+   <p class="eyebrow">Medicare &nbsp; / &nbsp; Calendar 2024</p><h3>Where did patients live?</h3>
+   <p>CMS counts discharges by hospital and beneficiary ZIP. A person can have several stays. The main comparison requires at least 90% of visible discharges to map to counties with complete measures. Separate tests assign one or ten discharges to each masked cell.</p>
+   <p>To estimate how a ZIP spans counties, weight each overlapping census tract’s 2020 population by the share of its land in the ZIP Code Tabulation Area. Normalize within that area, then weight the resulting poverty estimates by visible discharges.</p>
+   <p>This approximates the places Medicare patients came from. It cannot measure an individual’s income or locate every patient who received assistance. The tax return’s community benefit share stays fixed.</p>
+   <div class="toolbar"><a href="origins.html#geisinger">Explore Geisinger →</a><a href="origins.html#model">Compare estimates</a><a href="tracker.html#origins">Sources</a></div>
+  </article>
+  <article id="phc4" class="tile">
+   <p class="eyebrow">Pennsylvania &nbsp; / &nbsp; Fiscal dates</p><h3>Which year and which revenue?</h3>
+   <p>Footnote 1 in Pennsylvania’s FY2025 hospital table points to a fiscal year ending before June 30. For Endless Mountains, the audit and Form 990 establish December 31, 2024. Eight Geisinger comparisons fail the date check across two volumes.</p>
+   <p>The state lists a −40.92% operating margin for Endless Mountains. Using only patient revenue and expenses from the hospital column reproduces that percentage. Including all operating revenue gives −36.05%. The match alone cannot explain the classification.</p>
+   <p>Geisinger Medical Center’s 2024 Form 990 covers two facility listings. Keep its $131.6 million net community benefit once. The $10.7 million in assistance is already included.</p>
+   <div class="toolbar"><a href="origins.html#scope">Check the scope →</a><a href="../docs/phc4.md">Financial comparison</a><a href="tracker.html#phc4">Sources</a></div>
+  </article>
+  <article id="sites340b" class="tile">
+   <p class="eyebrow">HRSA &nbsp; / &nbsp; December 20, 2026</p><h3>Does one registration mean one building?</h3>
+   <p>Geisinger Medical Center in Danville has 112 participating 340B child registrations across 21 normalized street and city labels and 11 ZIP codes. Several departments can share a building. Two explicit parent identifiers link each registration to the parent hospital.</p>
+   <p>This snapshot describes program participation on one date. It cannot establish 2024 participation, patient volume, prescription savings or where community benefit dollars went.</p>
+   <div class="toolbar"><a href="origins.html#scope">Inspect the registrations →</a><a href="../docs/340b.md">Counting rules</a><a href="tracker.html#sites340b">Source</a></div>
+  </article>
+  <article id="research-trace" class="tile">
+   <p class="eyebrow">Research &nbsp; / &nbsp; Source tracing</p><h3>Did a published analysis use this number?</h3>
+   <p>Eight selected Medicare reports match an academic data file on provider, fiscal dates and three dollar fields. Seven have the same report number. Follow the periods into 12 calendar-year results to see how a value can travel.</p>
+   <p>A citation can identify a data source while leaving the edition, sample exclusions and final calculations unknown. A directory that repeats a value also cannot establish who relied on it.</p>
+   <div class="toolbar"><a href="trace.html?report=800403">Trace Eastern Maine →</a><a href="trace.html#ranking">Test a ranking</a><a href="tracker.html#research-trace">Sources</a></div>
+  </article>
+ </div>
+</section>
+<section class="block" id="campus">
+ <p class="eyebrow">Financial integrity &nbsp; / &nbsp; Hospital boundaries</p>
+ <h2>Do two provider numbers report the same finances?</h2>
+ <p class="comparison">Start with two different Medicare provider numbers reporting the same fiscal dates. Require an exact match on gross patient revenue, net patient revenue, operating expenses and net income. The first three amounts must each exceed $1 million. Net income can include a loss.</p>
+ <p id="campusFinding" class="comparison"></p>
+ <p class="comparison">A shared statement can cover multiple campuses. Matching totals alone cannot establish duplicate spending. Check the provider type, addresses and evidence before leaving a hospital out. Separate tests allow a difference of up to $10 per figure or match gross and net revenue alone. Their results overlap.</p>
+ <div class="toolbar"><a href="campus.html?report=830141">Compare provider records →</a><a href="tracker.html#campus">Inputs and eligibility</a></div>
+</section>
+<section class="block" id="persistence">
+ <p class="eyebrow">Financial integrity &nbsp; / &nbsp; Earlier editions</p>
+ <h2>Does the same signal survive a revision?</h2>
+ <p class="comparison">Pair a hospital’s Medicare provider number and both reporting dates across two editions of the same fiscal file. A new report number can carry unchanged financial figures. Compare each rule only where the required fields are available in both editions.</p>
+ <p class="comparison" id="persistenceFinding"></p>
+ <p class="comparison">A repeated signal can direct a reviewer to a recurring practice. It cannot establish a reporting error. The older files lack a comparable cohort for annual margin changes, have little FY 2022 coverage and end before FY 2023.</p>
+ <div class="toolbar"><a href="editions.html?report=783847">Follow Parkland →</a><a href="editions.html?report=813015">Compare South Nassau</a><a href="editions.html?report=800403">See the missing Maine comparison</a><a href="tracker.html#persistence">Edition checks</a></div>
+</section>
+<section class="block" id="geisinger">
+ <p class="eyebrow">Leadership &nbsp; / &nbsp; Geisinger</p>
+ <h2>Which date belongs to which decision?</h2>
+ <p class="comparison" id="geisingerFinding"></p>
+ <div class="steps">
+  <div class="tile"><h3>A scheduled handoff</h3><p>Geisinger scheduled an interim start for December 1, 2018. Its later account places interim service in November. We retain the planned day and disclose the conflict.</p><a href="events.html?event=geisinger-interim-2018">Read both dates →</a></div>
+  <div class="tile"><h3>A regional role</h3><p>One administrator oversaw Danville, Bloomsburg and Shamokin. A March 2024 recognition confirms those duties, while the start date remains unknown.</p><a href="events.html?event=geisinger-central-2024">Check the scope →</a></div>
+  <div class="tile"><h3>A transaction</h3><p>The Risant acquisition closed March 31, 2024. The announcement described executive succession as pending. The closing day dates the deal alone.</p><a href="events.html?event=geisinger-risant-2024">Read the closing notice →</a></div>
+ </div>
+ <p class="comparison">The Danville medical center supplies local financial context for system decisions. The rehabilitation hospital in the same city has its own provider number. Its CEO appointment belongs to that hospital.</p>
+ <div class="toolbar"><a href="events.html?q=Geisinger#register">Browse Geisinger →</a><a href="events.html?event=geisinger-rehab-2025">Inspect the rehabilitation hospital</a><a href="tracker.html#geisinger">Reviewed sources</a></div>
+</section>
+<section class="block" id="news">
+ <p class="eyebrow">Leadership &nbsp; / &nbsp; Newsroom monitoring</p>
+ <h2>How does an announcement become evidence?</h2>
+ <p id="newsFinding" class="comparison"></p>
+ <p class="comparison">Read the article, confirm who issued it, identify the duties and decide whether they apply to one hospital or a wider organization. Check the effective date separately from the publication date. Only a human review can add a record to the timeline.</p>
+ <div class="banner"><h3>Jackson Hospital</h3><p>The URL suggests July 2026. The announcement carries a May 26 publication date. Neither establishes the first day of the presidency.</p><a href="news.html?lead=1b155009962f410a">Inspect the date conflict →</a></div>
+ <p class="comparison">The triage exercise flags five manual readings and the Jackson date conflict for review. A separate simulation adds a failed request. The example decisions leave all records unchanged.</p>
+ <div class="toolbar"><a href="news.html?publisher=Geisinger">Check Geisinger leads →</a><a href="news.html#audit">See the collection method</a><a href="../docs/agent-triage.md">How triage works</a><a href="tracker.html#news">Monitor run</a></div>
+</section>
+<section class="block" id="proof">
+ <p class="eyebrow">Financial integrity &nbsp; / &nbsp; External records</p>
+ <h2>How much does a second source establish?</h2>
+ <p class="comparison" id="proofScope"></p>
+ <div class="steps">
+  <div class="tile"><h3>Reconciled</h3><p>An outside record for the same period and reporting unit confirms the amount or explains the difference. At Reeves the audit identifies a transfer.</p><a href="proof.html?report=605672">Trace the transfer →</a></div>
+  <div class="tile"><h3>Scenario</h3><p>At Braxton, removing two amounts brings net income within $2 of the tax return. That result depends on both assumptions.</p><a href="proof.html?report=811195">Test both entries →</a></div>
+  <div class="tile"><h3>Corroborated</h3><p>Specific amounts agree, but the classification remains uncertain. A Colorado calculation comes within $1 without establishing how the hospital booked pharmacy revenue.</p><a href="proof.html?report=745084">Compare the return →</a></div>
+  <div class="tile"><h3>Scope only</h3><p>An external record identifies the facility, period or reporting boundary. It cannot verify the flagged dollars. The Michigan return lists nine hospitals.</p><a href="proof.html?report=627616">Check the scope →</a></div>
+ </div>
+ <h3>When can one hospital change a state result?</h3>
+ <p class="comparison">For each state, hospital type and CMS file year, divide combined patient service income by combined net patient revenue. A reversal means this pooled margin crosses zero after flagged reports are removed. The atlas loss rate gives each eligible hospital one vote and answers a different question.</p>
+ <p class="comparison" id="proofOverlap"></p>
+ <div class="banner">
+  <h3>Pennsylvania · Critical access hospitals · FY 2024</h3>
+  <p id="proofExample"></p>
+  <a href="reversals.html?case=PA-CAH-2024">Compare the three calculations →</a>
+ </div>
+ <p class="comparison">A change in sign measures sensitivity to the included reports. It cannot establish a filing error. The scenarios leave the original financial records unchanged.</p>
+ <div class="toolbar"><a href="proof.html">All report reviews</a><a href="reversals.html">All state comparisons</a><a href="tracker.html#proof">Source files and release checks</a></div>
+</section>
+<section class="block" id="national">
+<p class="eyebrow">Financial integrity · 86,216 reports</p><h2>Follow a number through the pipeline</h2>
+<div class="steps">
+<div class="tile"><h3>Read the worksheet</h3><p>A line such as 27.02 is a separate entry. Keep its full identifier, the side of the ledger, the amount and the original row. In Bangor it repeats line 18 exactly.</p><a href="national.html#maine">Reconcile Maine →</a></div>
+<div class="tile"><h3>Check the version</h3><p>Match the provider and exact fiscal period. Compare all eight income statement fields before interpreting a new report ID. Keep a blank distinct from a reported zero.</p><a href="profile.html?ccn=330198&amp;report=813015">Compare South Nassau →</a></div>
+<div class="tile"><h3>Measure the effect</h3><p>Check the published population first. Compare narrow and wider exclusions. A flag may reflect a real transfer, shared reporting or a closure. Removing one report can also remove a comparison group.</p><a href="national.html#studies">Replay the studies →</a></div>
+</div>
+<p>Focused flags identify exact dollar relationships or material reconciliation issues. Context flags identify patterns worth explaining. Missing history limits the checks. Profiles describe Medicare provider numbers and never assign a quality-of-care score.</p>
+<div class="toolbar"><a href="national.html#screen">Rule definitions</a><a href="tracker.html#national">National inputs</a><a href="../docs/national.md">Methods and limits</a></div>
+</section>
+<section class="block" id="integrity">
+ <p class="eyebrow">Financial integrity &nbsp; / &nbsp; A second set of books</p>
+ <h2>Would the result survive a different treatment?</h2>
+ <p>Start with the original source, check both sides of the entry and compare scope and dates with an independent record. A review flag leaves the reported figures intact. Omission removes the entire report. A scenario changes only the displayed calculation.</p>
+ <div class="steps"><div class="tile"><h3>01 · Repeated amount</h3><p>Compare the revenue and expense entries at Kauai Veterans Memorial with Hawaii’s hospital schedule. Watch how a single report affects nine hospitals.</p><a href="integrity.html?ccn=121300">Investigate Hawaii →</a></div>
+ <div class="tile"><h3>02 · Classification</h3><p>Follow Muscogee’s transfer through patient-service margin and net income. Keep regional funding totals separate from the hospital’s records.</p><a href="integrity.html?ccn=370057">Investigate Oklahoma →</a></div>
+ <div class="tile"><h3>03 · Offset</h3><p>Trace AD Hospital East’s revenue and expense together. Check the second report in Dallas and its short reporting period.</p><a href="integrity.html?ccn=670102">Investigate Texas →</a></div></div>
+ <div class="toolbar"><a href="integrity.html#research">Which findings change?</a><a href="tracker.html#integrity">Source register</a><a href="../docs/integrity.md">Calculation notes</a></div>
+</section>
+<section class="block" id="watch">
+ <p class="eyebrow">Reporting scope &nbsp; / &nbsp; Three checks</p><h2>What changed at Loma Linda?</h2>
+ <div class="steps"><div class="tile"><h3>Follow the dollars</h3><p>The 2014 inpatient entry on G‑2 line 27 repeats the sum of lines 17–26. Compare both sides, the independent charges and the earlier filing. A flag calls for investigation.</p><a href="signals.html">Test the effect →</a></div>
+ <div class="tile"><h3>Check the role dates</h3><p>A repeated compensation breakdown first appears in 2013. Notices describe interim responsibilities in 2014. The timeline separates when a role began from when a publisher reported it.</p><a href="events.html">Open the timeline →</a></div>
+ <div class="tile"><h3>Locate the community</h3><p>County and state identify the reporting location in the CMS file year. Census poverty and under-65 insurance data and BLS unemployment describe residents. The 2024 analysis has 451 hospital matches.</p><a href="community.html">Explore county trends →</a></div></div>
+ <div class="toolbar"><a href="tracker.html#watch">Source editions and hashes</a><a href="../docs/watch.md">Study methods</a><a href="../docs/leadership-events.md">Event register</a><a href="../docs/community.md">County definitions</a></div>
+</section>
+<section id="longitudinal" class="block">
+ <p class="eyebrow">Longitudinal evidence &nbsp; / &nbsp; 2009–2024</p><h2>When did shared reporting begin?</h2>
+ <div class="steps"><div class="tile"><h3>1 · Reconcile the role</h3><p>Start with one eligible organization per tax year. Part VII records pay from the filer and other organizations. Confirm amounts on Schedule J. Earlier years have no title there.</p></div>
+ <div class="tile"><h3>2 · Check for a new peer</h3><p>Find consecutive filings moving from one observed CEO name to the same name, total and five components on multiple organizations’ returns. The first observed overlap can reflect a change in filing coverage.</p></div>
+ <div class="tile"><h3>3 · Skip the switch year</h3><p>Compare complete periods on either side of the calendar year. Preserve missing outcomes. Match peers on year, dates, type, location class and size.</p></div></div>
+ <p>See how one observation can affect a small sample. <a href="transitions.html">Inspect all four outcomes</a> or <a href="transitions.html#filers">follow one nonprofit’s historical pay</a>. The <a href="tracker.html#longitudinal">annual ledger</a> distinguishes each edition from its capture.</p>
+</section>
+<div class="banner"><h2>Follow a Pennsylvania report</h2>
+<p id="demo"></p>
+<a href="index.html?year=2024&amp;state=PA&amp;q=390100#hospitals">Inspect Lancaster General ↗</a> &nbsp; · &nbsp; <a href="tracker.html#fy2024">Inspect FY 2024 ↗</a></div>
+<section id="denominator" class="block">
+<h2>What does a loss mean?</h2>
+<div class="steps">
+<div class="tile"><p class="eyebrow">01 / Scope</p><h3>A reported provider</h3><p>One CMS Certification Number (CCN) can span multiple sites. Use short-term hospitals or critical access hospitals separately.</p></div>
+<div class="tile"><p class="eyebrow">02 / Period</p><h3>A full year</h3><p>Use the CMS file year assigned by the fiscal start date. Include one 365- or 366-day report per CCN and type across the 50 states and DC.</p></div>
+<div class="tile"><p class="eyebrow">03 / Accounts</p><h3>Two outcomes</h3><p>Patient service income equals net patient revenue less total operating expense. Net income includes other income and expenses. Zero is break-even.</p></div>
+<div class="tile"><p class="eyebrow">04 / Compare</p><h3>One vote per report</h3><p>Divide the count with a negative result by all eligible reports in that group. National rates use the hospital counts directly. No data is shown in grey.</p></div>
+</div>
+<p>Both views require positive net patient revenue, a complete income record and an exact reconciliation of patient service income. A report receives its first applicable exclusion reason. The underlying warehouse preserves every report. The map leaves territories and other facility types out of the comparison.</p>
+<p class="note">Treat historical maps as annual snapshots of different cohorts. Reporting scope, ownership, accounting practices, changes to CMS forms and later revisions may all affect trends. A short report can reflect an acquisition. An absent report cannot establish a closure.</p>
+</section>
+<section class="block"><div class="line"><h2>From file to finding</h2><a href="tracker.html#release">Inspect current evidence ↗</a></div>
+<div class="pair"><div><h3>Captured editions</h3><p id="guideCoverage"></p><p><a href="https://data.cms.gov/provider-compliance/cost-reports/hospital-provider-cost-report">CMS cost reports</a> · <a href="https://resdac.org/articles/creation-fiscal-year-cost-report-files">Fiscal year definition</a> · <a href="tracker.html#geometry">Boundary provenance</a></p></div>
+<div><h3>Release checks</h3><p>Source checksums → typed reports → eligibility rules → state totals → independent CSV recount → DuckDB and Parquet comparison → local browser release.</p><p><a href="../warehouse/reports.sql">Financial model</a> · <a href="../pipeline/reconcile.py">Independent calculation</a></p></div></div>
+</section>
+<section class="block" id="links">
+<p class="eyebrow">Form 990 / Tax year 2024</p><h2>One filing can describe many hospitals</h2>
+<p class="note">“No margin, no mission.” — <a href="https://trustees.aha.org/how-boards-can-encourage-philanthropy-benefit-hospitals-and-communities">Sister Irene Kraus, Daughters of Charity National Health System</a>. A surplus can sustain patient care, staff and facilities. The question is how organizations use their resources and what evidence shows a benefit for patients.</p>
+<div class="steps">
+<div class="tile"><h3>1 · Filing</h3><p>A tax ID identifies an organization. The IRS object ID identifies the return. Retain amendments separately. Community-benefit figures stay on the filing.</p></div>
+<div class="tile"><h3>2 · Facilities</h3><p>Use the same filing ID to find each Part V listing. An EIN, website, shared license or mailing address alone cannot establish a hospital identity.</p></div>
+<div class="tile"><h3>3 · CMS report</h3><p>Require a unique report and both fiscal dates. Start with the hospital name and street. Test alternate names against Medicare enrollment and the historical directories. Check each registry alias against a dated primary NPI relationship.</p></div>
+<div class="tile"><h3>4 · Affiliation</h3><p>Use the provider ID to look up historical system membership. Separately, examine the organization’s description in Part VI and related entities in Schedule R.</p></div>
+</div>
+<p>The original rule linked 895 of 3,788 listings. Dated identities and verified aliases add 497. A separate CMS file corroborates location or name for 481 of the additions. Another 278 later listings have preliminary report evidence and stay outside the financial analysis. A provider can appear on multiple returns.</p>
+<p><a href="mission.html?filing=OID-202631349349303833#facilities">Follow an NPPES alias at Aspirus Medford</a> · <a href="mission.html#coverage">Inspect agreement and exclusions</a> · <a href="mission.html#pay">Explore 563 comparable CEO roles</a></p>
+<p>Part VII separates filer pay, related-organization pay and other compensation. Schedule J checks those amounts. Each matched filing has one observation. Compare the median with and without recurring names before interpreting pay across systems.</p>
+<p class="comparison"><a href="mission.html">Lancaster · Two listings, one matched CCN</a> · <a href="mission.html?filing=OID-202630299349301573">Illinois · Three exact matches</a> · <a href="mission.html?ccn=450431">Texas · One CCN, two filers</a></p>
+<div id="nonprofit"></div>
+</section>
+<section class="block">
+<p class="eyebrow">From ownership to outcomes</p>
+<h2>Did the organization change?</h2>
+<div class="steps">
+<div class="tile"><h3>Trace a provider</h3><p>Follow <a href="history.html?ccn=130049">Kootenai Health</a>. On January 1, 2024 the recorded enrollment changed hands while CCN 130049 stayed the same. The study holds that period out.</p></div>
+<div class="tile"><h3>Identify a shared role</h3><p>Across 563 filings, 189 share a name, a positive total and five pay components with another EIN. <a href="mission.html?filing=OID-202503109349302205#role">Inspect the disclosure</a>. Repeated pay cannot be added across returns.</p></div>
+<div class="tile"><h3>Check the starting point</h3><p>Of 208 hospitals in the leadership model, 197 have a qualifying prior report. <a href="study.html">Compare the same hospitals</a> before and after adjusting for that earlier margin.</p></div>
+</div>
+<p>Two published heart failure measures overlap the study period. They describe different patient groups and include earlier care. View the <a href="study.html#results">estimates and uncertainty</a> and the <a href="../docs/outcomes.md">clinical definitions</a>.</p>
+<div id="study"></div>
+</section>
+<section class="block"><h2>Connections for further study</h2>
+<div class="steps"><div class="tile"><h3>Hospital ↔ nonprofit</h3><p>Match a dated filing ID and facility listing to a CCN, using name, address and affiliation evidence. Count dollars once per filing. Keep associations that cannot be verified separate.</p></div>
+<div class="tile"><h3>Hospital ↔ community</h3><p>Use a verified county code and geographic vintage. A county describes the context of a reporting location. Patient origins require their own evidence.</p></div>
+<div class="tile"><h3>Hospital ↔ trial</h3><p>Count the transfer at the named recipient. A trial ID can connect it to research activity across many sites. Report unmatched dollars and unmatched records separately.</p></div></div>
+<p>The first study checks rurality and ownership changes before comparing financial performance. The county comparison now includes uninsured rates. Local wage data remain proposed. A proposed external dataset must justify its upkeep with a measurable change in the analysis or a useful reliability test.</p>
+</section>
+<section id="milestones" class="block">
+  <div class="line"><h2>Delivery plan</h2><a href="../PLAN.md">Read the project plan ↗</a></div>
+  <div id="stages"></div>
+</section>
+<section id="proposals" class="block catalog">
+  <div class="line"><h2>Research opportunities</h2><span class="tag pending">Proposals only</span></div>
+  <p>Start with a question. Each entry includes the observation, how to connect it, and where that connection can fail. No proposed source contributes to the current atlas.</p>
+  <div class="choices"><label>Search<input type="search" id="q" placeholder="Try wages, ownership or disaster"></label>
+    <label>Focus<select id="group"><option value="all">All proposals</option><option value="planned">Core roadmap</option><option value="extras">Context &amp; identity</option><option value="outside">Outside healthcare</option></select></label></div>
+  <p class="small" id="matched" role="status"></p>
+  <div id="ideas"></div>
+</section>
+</main><footer id="foot"></footer>
+</body></html>

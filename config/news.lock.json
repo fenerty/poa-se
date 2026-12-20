@@ -1,0 +1,36 @@
+{
+  "checked_at": "2026-12-20T13:29:07Z",
+  "files": {
+    "config/news-notes.json": {
+      "bytes": 2416,
+      "sha256": "6362ddfe548d0e461a09fed8bd0105009c773d34bef4d332d1d810129bd8e5d9"
+    },
+    "data/monitor/news.json": {
+      "bytes": 125476,
+      "sha256": "a57c9c450045a9709ae7ea885a2064c43e1cc175d4d2c5f1c5604a59e18c56d3"
+    },
+    "site/news-data.js": {
+      "bytes": 9803,
+      "sha256": "7ec0bbef8628a7c29d1a86d2290ce88350aa9d930bf66ace0b90c132a79de8a0"
+    }
+  },
+  "id": "fd80fc7ad398ab9d",
+  "sources": [
+    {
+      "bytes": 65982,
+      "captured_at": "2026-12-20T13:29:02Z",
+      "links": 419,
+      "publisher": "Geisinger",
+      "sha256": "e96c8174de6974edd794bcda39599a5d6eb11f85dfee032940fd1288d193c7e2",
+      "url": "https://www.geisinger.org/sitemap.xml"
+    },
+    {
+      "bytes": 4187477,
+      "captured_at": "2026-12-20T13:29:03Z",
+      "links": 185,
+      "publisher": "Henry Ford Health",
+      "sha256": "332e2c0d4327bba4bb5380281b261408ad5fefd98f046dfc361a8fcb8ae690db",
+      "url": "https://www.henryford.com/sitemap.xml"
+    }
+  ]
+}

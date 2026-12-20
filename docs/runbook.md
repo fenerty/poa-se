@@ -1,0 +1,230 @@
+# Local operations
+
+[Project plan](../PLAN.md) · [Build tracker](../site/tracker.html) · [Field guide](../site/guide.html)
+
+Run from the Present on Admission: Standard Error root with Python 3.12 and DuckDB from [requirements.txt](../requirements.txt). The bundled [atlas](../site/index.html) and [Form 990 explorer](../site/mission.html) run without a server, account or API key. The commands assume an activated environment. The monthly [monitor](monitor.md) is prepared for hosting. GitHub Pages serves a reviewed static snapshot. Both monitoring jobs are inactive templates under `workflows/`.
+
+## Verify a release
+
+```sh
+python pipeline/capture.py --verify
+python pipeline/build.py --check
+python pipeline/reconcile.py
+python pipeline/mission.py --check
+python tests/audit_mission.py
+python -m unittest discover -s tests -v
+node tests/check-site.cjs
+node tests/check-mission.cjs
+python tests/replay.py
+```
+
+The first two checks verify all pinned source bytes, schema and row counts, both source locks, model identity, active browser data and product hashes. The independent recount reads the CSVs with Python’s standard library and compares 5,824 national and state counts with the selected JS. The Node check reads each annual shard and validates its report keys, locators, inclusion counts, documentation links, shared source registry and milestone references. Browser UI changes alone do not change the warehouse identity.
+
+The replay drill works in a disposable copy. It builds from the pinned originals, compares all annual shards, runs again, modifies one test input, deliberately fails a SQL check and recovers a missing selector from a verified bundle. It temporarily needs roughly 150 MB of free space.
+
+For UI testing install Playwright for Node in a separate tooling environment. Expose it on NODE_PATH and run `node tests/browser.cjs` with Playwright Chromium installed or MOC_BROWSER pointing to an Edge or Chromium executable. The tests open local files and reject external requests. MOC_SCREENSHOTS optionally selects an existing output folder.
+
+## Build, refresh and recover
+
+Read [mission recovery](mission.md#verify-and-recover) for the additional nonprofit inputs. A new financial selection invalidates the earlier mission selection. Build and verify both in isolation before moving a fresh site into use. The mission page checks the linked financial release ID before rendering. On a clean checkout create the mission bundle and run the publisher monitor before checking every UI route. The monitor can run independently against the source lock and writes observations only.
+
+1. Run `python pipeline/capture.py` to restore missing files from their exact locked URLs. Retain a backup of [the lock](../config/cms.lock.json) and `data/raw/cms/`. CMS may revise or retire a distribution. A checksum mismatch stops the restore.
+2. Run `python pipeline/build.py`. A fresh build uses a temporary directory, validates SQL, compares Parquet rows in both directions and checks each map value against the raw data. A complete bundle is promoted through one atomic replacement of `site/release.js`. An unchanged replay verifies the existing products without regenerating the database. Re-run the checks above.
+3. For a publisher review run `python pipeline/capture.py --refresh`. This reads the public catalog and the configured annual files. It writes distinct bytes under their content hashes. A different candidate lock is staged in `data/raw/cms/locks`. Compare distribution IDs, modification dates, hashes and schema. Investigate row count changes and fiscal-year coverage. Record the old lock hash and keep its matching model version. If a new year appears, review its contract before extending the year lists in capture and reconciliation, the demo and tests.
+4. To select a reviewed candidate use `python pipeline/capture.py --pin SHA` with the full candidate lock digest printed by refresh. The previous lock is retained. Then run the build and verification commands again. A lock change and a local release are distinct steps. During this interval the browser continues to use its selected edition.
+5. On failure preserve the active JS, previous model code, locks and release directories. Recover the old model version and use `--pin` with the prior lock digest if needed. Re-run the build to reselect the matching verified bundle. Do not edit the selected JS or replace original bytes. If an interrupted run left a warehouse directory with no matching site directory, inspect the paths, move that incomplete generation to a separate recovery folder, and retry. If validation finds corruption, restore the complete matching bundle from a good copy or rebuild in a clean directory. Avoid simultaneous builds in the same folder.
+
+The selected JS names the release. Its public data sits in `site/data/<id>/`, with a copy of the selected JS, the annual browser shards and a manifest. Private working products in `data/releases/<id>/` are a DuckDB database, reports Parquet and indicators Parquet. The manifest stores source identifiers, hashes, exact warehouse model hashes and sizes of the data products. The map uses [licensed state geography](../config/geography.lock.json). The geometry output is checked separately from the CMS CSVs. File paths into the warehouse and raw data work locally. Review download routes and artifact sizes before any external deployment.
+
+## Reproduce an indicator
+
+Open the selected finance.duckdb with DuckDB. Each report retains its original CMS reporting period. CSV record numbers are one-based after the header. Embedded line breaks count as part of one record.
+
+```sql
+SELECT file_year, kind, region, n, service_loss, net_loss, recovery
+FROM indicators WHERE region = 'PA' AND kind = 'STH' ORDER BY file_year;
+
+SELECT r.ccn, r.starts, r.ends, r.revenue, r.expense, r.service_income,
+       r.net_income, r.disposition, r.csv_record, e.source_url, e.source_sha
+FROM reports r JOIN editions e USING (file_year, source_sha)
+WHERE r.ccn = '390100' AND r.file_year = 2024;
+```
+
+The recovery column counts service losses with positive net income in the same fiscal period. It does not measure a year-over-year recovery. Unknown values never count as zero. The warehouse contains out-of-scope rows and [the model](../warehouse/reports.sql) assigns one exclusion reason by precedence.
+
+## Phase 2 operations
+
+Follow the [mission replay](mission.md#verify-and-recover). Keep the original 895-link release and the current bundle. Restore the pinned hospital directories, PECOS, NPPES, QIES, preliminary HCRIS and compensation extracts before building. Normal verification hashes the compressed NPPES original and checks compact extracts. A full replay re-reads the ZIP as a stream. Keep the large archive, working files and unfiltered compensation inputs outside the site. Do not accumulate automatic monthly copies.
+
+Inspect the [independent audit](../tests/audit_links.py), [review register](../config/link-reviews.json) and [held-out source](qies.md) before changing thresholds. A changed owner or CCN calls for a dated source and the affected filing, listing and period. Keep earlier releases available. Check shared CCNs across all comparable returns before narrowing to single listings. When the annual FY 2025 public file is available, reconcile its report identifiers and revised dates against the preliminary extract before promoting any financial fields.
+
+## Ownership and study release
+
+After verifying the selected financial and mission releases, use Python 3.12 and `python -m pip install -r requirements-audit.txt` in a clean environment. The lighter [study requirements](../requirements-study.txt) suffice for production estimates. Keep the original CHOW file, both Care Compare CSVs, their catalog metadata and the source locks. The flags on each hospital listing use the original Part V ordinal in the selected release.
+
+```sh
+python pipeline/ownership.py --fetch
+python pipeline/outcomes.py --fetch
+python pipeline/study.py
+python pipeline/study.py --check
+python tests/audit_study.py
+python -m unittest discover -s tests
+node tests/check-site.cjs
+node tests/check-mission.cjs
+node tests/check-study.cjs
+```
+
+After initial capture use `--verify` on both ingestion scripts for offline checks. The analysis builder verifies source hashes, its parent releases and clinical observation keys, then checks all five exports before selecting the browser files. The selection and archives live under `site/study-data.js`, `site/history-data.js` and `data/studies/<id>/`. A changed input, analysis plan, clinical code, reviewed provider or dependency version requires a new release. Keep the prior manifest and full bundle to recover both browser files together. A fresh build against regenerated parent warehouse files may have a new ID. Never silently update rate windows or the [study plan](study-plan.md) after seeing results.
+
+Compare the [independent calculation](../tests/audit_study.py) to the release, verify affected analyses and update the field guide, tracker and findings. Inspect [Kootenai](../site/history.html?ccn=130049), a changed CCN and one of the [16 manually reviewed providers](identity-reviews.md). Run the existing optional headless Playwright smoke test to verify the timeline, form warnings, study toggles, linked evidence and mobile layouts. These local checks do not start an unattended job or publish a site.
+
+## Annual leadership panel and portable review
+
+The [historical pay](pay_history.md), [benefit](benefit_history.md) and [clinical](clinical_history.md) pipelines each pin original editions and local derivatives. Run them after the mission and ownership study. Complete the full rebuild in the order shown in the [README](../README.md). For local verification use the audit environment and run the following.
+
+```sh
+python pipeline/panel.py --check --deep
+python tests/audit_transitions.py
+node tests/check-panel.cjs
+python pipeline/portable.py
+```
+
+Standard `--check` verifies original capture and output hashes. Deep mode also regenerates annual source derivatives in memory. A new annual release requires updated year bounds, edition locks, peer classification and the original study design preserved alongside any revisions. Validate fiscal windows, unknown years, cohort counts, unique switch years and historical provider joins. Recheck extreme observations and every selected clinical window. Rebuild the overview asset and the 16 filing partitions together. Retain earlier manifests and never replace different bytes under an existing versioned path.
+
+`data/panels/<id>/` stores the analytical exports, browser copies and manifest. The selected site reads `panel-data.js` and loads filing partitions from `site/panel/<id>/`. The portable builder includes only the active browser release, methods and source metadata. Extract the ZIP and open `START.html`. Browser QA accepts an optional MOC_SITE directory pointing at the extracted site. Keep raw originals and databases outside the review edition. The portfolio copy has no hosted services.
+
+## Phase 2 investigation release
+
+The [case methods](watch.md), [worksheet evidence](hcris_trace.md), [community notes](community.md) and [event register](leadership-events.md) describe coverage and measurement. Run from the project root with the same environment as the longitudinal study.
+
+```powershell
+python -B pipeline/community.py --verify
+python -B pipeline/hcris_trace.py --verify
+python -B pipeline/worksheet.py --check
+python -B pipeline/watch.py --check
+python -B -m unittest discover -s tests
+node tests/check-site.cjs
+node tests/check-study.cjs
+node tests/check-panel.cjs
+node tests/check-mission.cjs
+node tests/browser.cjs
+python -B pipeline/portable.py
+```
+
+The national projection reads 14 locked compressed archives without retaining extracted national CSVs. Four archives already serve the Loma Linda trace. Run worksheet.py without the check switch to regenerate the compact G-2 CSVs and their lock from verified source ZIPs. Restore missing files from the exact paths and hashes in the worksheet, hcris_trace, community and loma locks. California API responses and public ZIPs can change. If publisher bytes change, preserve the earlier originals and review a new edition in a working copy. Recheck reported periods, revisions, exceptions, source locators and scope before promotion. The role register is manually reviewed. Original publisher links may drift.
+
+Run watch.py without the check switch in a working copy to build the selected investigations and the two browser datasets. It reads the pinned atlas, study and longitudinal releases and verifies hashes before joining. Its manifest records code, locks, event data, versions, counts and output hashes. Each build keeps screen, changes and area Parquet files under its own data/watch directory. Compare the [test results](../tests/test_watch.py) and reconcile the narrative to the new counts and case identities before replacing the live selection. The compact ZIP includes the manifest and browser datasets. It omits raw extracts and warehouses. Extract it and verify the embedded checksums and browser tests with MOC_SITE pointing at its site directory.
+
+## Financial integrity follow-up
+
+[Case methods](integrity.md) document the three treatments and scope of the peer sensitivity. Use the installed study environment. Verify the current screen first.
+
+```powershell
+python -B pipeline/watch.py --check
+python -B pipeline/case_trace.py --check
+python -B pipeline/integrity.py --check
+python -B -m unittest discover -s tests -p test_integrity.py
+node tests/check-site.cjs
+node tests/browser.cjs
+python -B pipeline/portable.py
+```
+
+The first trace compares current annual ZIPs with two [historical snapshots](../config/case-archives.lock.json). Restore missing originals from the locked URLs only if digests match. The [Texas](../config/ad-east.json), [Hawaii](../config/kauai.json) and [Oklahoma](../config/muscogee.json) registers distinguish locally captured files from manually reviewed sources. Keep exact dates and location grains. Re-examine linked evidence on revision. Hawaii’s figures were transcribed and checked twice. The Texas workbook reader validates source names, locations and cells on each build.
+
+For an intentional new release, run case_trace.py followed by integrity.py without the check option in a working copy. The first writes the selected public worksheet cells. The second verifies the source releases, reproduces the atlas denominators and peer results, then creates a versioned data/integrity directory and updates the selected browser dataset. Investigate any changed identities, classifications or counts before promoting the reviewed version with its source register, tests, tracker, guide, plan and portable edition. The ZIP includes the compact trace and source metadata. Full PDFs, workbooks and raw national files remain in the project.
+
+## National financial integrity
+
+Use the pinned study environment from the repository root. Current HCRIS files are already pinned in the worksheet lock. The revision lock adds the NBER editions, including the three existing archived ZIPs. The first three commands reproduce the selected projections, compare the historical releases and recompute the report flags, maps, sensitivity models and profile shards. The deeper revision command reopens the original ZIPs.
+
+```powershell
+python -B pipeline/statements.py --check
+python -B pipeline/revisions.py --verify --deep
+python -B pipeline/national.py --check
+python -B pipeline/financial_monitor.py --against data/raw/national/reports.parquet
+python -B -m unittest discover -s tests
+node tests/check-site.cjs
+node tests/browser.cjs
+python -B pipeline/portable.py
+```
+
+The comparison command above is an identity check against the active release. For a new full release, pass the path to its separately generated statements Parquet. See the [monitor](financial-monitor.md) for remote metadata, streamed hash validation and candidate comparison. Only the on-demand monitor contacts the publisher in this workflow. The existing scheduled CSV workflow is separate. Neither remote checks nor candidate comparisons select a replacement release.
+
+To rebuild the current selection in a working copy, run statements.py without the check switch, verify the archived projection and run national.py without the check switch. When new editions arrive, retain prior ZIPs, locks and the previous statement projection before updating the working copy. Reconcile the new report IDs, dates and source counts to the same atlas and study chain. Inspect changed status, amounts, missing values and sign flips separately. Review [Maine](eastern-maine.md), [national coverage](national.md), the [sensitivity design](sensitivity.md) and any changed narrative against the new baseline.
+
+The manifest under data/national records input code and source hashes, a report-level evidence CSV and 59 browser shards grouped by the first two CCN characters. Inspect the CSV as text to retain leading zeros. The portable ZIP includes the browser profiles, audit code, manifest, source metadata and methods. Raw archives, full projections and the CSV stay with the project. Run the offline browser tests with MOC_SITE set to the extracted site directory. Keep its presentation and exact source ledger aligned before moving the selected files.
+
+## Independent evidence and margin reversals
+
+Use the [case review and driver methods](proof.md) with the full working copy. Verify the national edition first. The build reads its selected data and profile shards, the linked atlas and earlier screening Parquets, the current statement projection, and seven source registers. Check [public hospitals](../config/proof-public.json), [state comparisons](../config/proof-state.json), [shared statements](../config/proof-network.json), [Maine](../config/eastern-maine.json), [tax returns](../config/proof-bridges.lock.json), [Pennsylvania audits](../config/proof-pa.lock.json) and the [California state extract](../config/loma.lock.json).
+
+For a missing original, use its recorded path, byte count and SHA-256. Restore from a retained copy or accept a download only after confirming the digest. A reviewed URL without a local path is a citation. Reopen it at the cited page or section before changing a conclusion. The Pennsylvania PDF amounts were read manually from the first entity column. Check page 33 for 2024 and page 29 for 2023 against the pinned files. The builder checks the expense values against Schedule D in the matching XML.
+
+To reproduce the selected release without replacing it, run the following from the project root.
+
+```powershell
+python -B pipeline/national.py --check
+python -B pipeline/proof.py --check
+python -B -m unittest discover -s tests -p test_proof.py
+python -B -m unittest discover -s tests -p test_drivers.py
+node tests/check-site.cjs
+node tests/browser.cjs
+```
+
+For an intentional build, run `python -B pipeline/proof.py` in a working copy after the upstream releases. It calculates a release ID from the national ID, DuckDB version, two scripts and seven registers. It writes `data/proof/<id>/manifest.json`, `proof-data.js` and `drivers.csv`, and selects the browser copy at `site/proof-data.js`. Treat CCNs and report IDs as text. Repeating a build compares existing versioned files byte for byte. Preserve the prior directory and selection if a check fails.
+
+1. Compare the 22 focused IDs with the six earlier exact matches. Each of the 16 additions must have one reviewed record. A changed report ID, fiscal period, source column or revision requires a new comparison. The builder stops if this fixed review population changes. Update the case decisions, expected IDs and independent evidence tests together after reviewing the new edition.
+2. Verify four reconciliations, one scenario, eight corroborations and three scope checks. In [Braxton](../site/proof.html?report=811195), one omission should still leave $1,955,821. In [Pennsylvania](../site/reversals.html?case=PA-CAH-2024), toggle the report and compare the pooled margins with the audit illustration.
+3. Check all 1,344 local groups, the 46 broad reversals and the 147 report rows in the driver CSV. The independent tests recalculate thresholds, individual omissions, combinations and the sum of contributions. Recheck the [national dashboard](../site/explore.html), links and report selectors after a data or presentation change. The [statistical chart](../site/explore.html#forest) uses the baseline study follow-up for 197 hospitals in 139 clusters. Verify both exposure choices against the selected national payload. Both final 95% intervals include zero.
+4. Run the full test suite and `python -B pipeline/portable.py` after verification. Open the extracted site offline, check its hashes and repeat the browser tests with MOC_SITE set to that site directory. Keep the full source records and Parquet files in the working project for audit.
+
+## Reporting boundaries, historical editions and leadership
+
+Use the existing project environment. Work from the full project root, retaining raw inputs. These checks are offline.
+
+```sh
+python -B pipeline/campus.py --check
+python -B pipeline/persistence.py --check
+python -B -m pipeline.geisinger --verify
+python -B pipeline/news.py --verify
+python -B -m unittest discover -s tests
+node tests/check-site.cjs
+node tests/browser.cjs
+python -B pipeline/portable.py
+```
+
+- [Campus comparisons](campus.md) require the atlas, national screen, proof release, historical Schedule H facility extracts and the original study inputs. Verify 52 exact sets and 19 eligible pairs. Review filing exceptions and the two Indiana groups. The analysis code pins the parent IDs and checks the original regression baseline. Rebuild with `python -B pipeline/campus.py` in a working copy. Preserve the previous site selection and data/campus release first.
+- [Edition comparisons](persistence.md) use the archive projection, the original revision inputs and national checks. Run `python -B pipeline/persistence.py --check --deep` to stream all 12 source archives again. Review drift before changing the projection or its lock. A short 2022 vintage cannot support national inference.
+- [Geisinger](geisinger.md) uses a separately reviewed configuration and verified financial rows. Rebuild with `python -B -m pipeline.geisinger`. Check all three supplemental article links, scheduled or unknown dates and same-day overlaps. Keep the original register and its parent study frozen.
+- [News discovery](news.md) writes a candidate only with `python -B pipeline/news.py --poll`. It makes network requests. Validate URLs, parse status, source dates, historical coverage and duplicate decisions before selecting an inbox. This never promotes a leadership event. The weekly template has no deployment credentials.
+- After packaging verify checksums and repeat browser checks against the extracted site via MOC_SITE. Raw CSVs, the full archive projection, notebook and analytical tables stay in the working project. The portfolio ZIP includes the selected evidence tables and monitor index.
+
+## Patient origins and downstream use
+
+Run these offline checks from the full project. Install pypdf 6.21.4 for the PDF replay as described in [the PHC4 notes](phc4.md). The compact review edition deliberately omits large inputs.
+
+```sh
+python -B -m pipeline.agent_review
+python -B pipeline/origins.py --check
+python -B pipeline/phc4.py --check --deep
+python -B -m pipeline.sites340b --verify
+python -B pipeline/research_trace.py --verify
+python -B -m pipeline.news --verify
+python -B -m pipeline.news_triage --mode replay --suggestion data/monitor/agent-suggestion.json
+python -B -m unittest discover -s tests
+node tests/check-site.cjs
+python -B pipeline/portable.py
+```
+
+- [Geography](origins.md) uses four pinned files under `data/raw/origins`. Review suppressed counts, join loss, coefficients, intervals and the 30 comparisons. Check the selected CSV and manifest against the map. Preserve imports and the previous selection before rebuilding.
+- [PHC4](phc4.md) uses two PDFs and one filing under `data/raw/phc4`. The deep check needs pypdf. Verify exact periods and withhold unmatched rows. [340B](340b.md) uses one dated workbook under `data/raw/340b`. Only the selected registration fields and group summaries belong in the browser.
+- [Research](research-trace.md) pins each document and compressed member under `data/raw/research-trace`. Keep the verified equality of values separate from evidence of study inclusion. Attach a locator and version before escalating a match.
+- [Collector exceptions](agent-triage.md) retain a trusted inbox and a separate review packet. Recompute the receipt for the current snapshot. A changed snapshot requires a fresh decision. The hosted workflow remains unactivated.
+- Keep the new raw inputs local. Do not routinely retain daily workbooks or full research mirrors. Check the size and local links of each portable build. Verify its checksums after extraction and repeat the browser checks against the extracted site.
+
+## Tracker upkeep
+
+- For a proposed source update [core sources](../site/sources.js) or [context sources](../site/opportunities.js). Add a stable ID, publisher link, proposed vintage, record definition, join keys, limitations, question and skill. The tracker and guide both use these files. Keep proposals visibly separate from measured releases.
+- When work begins, record the observed publisher URL and date, capture timestamp and original digest per edition. Preserve input identity across corrections. For additional pipelines extend the evidence renderer and release verification to show the new input and its actual stage. Remove it from the proposal-only list once integrated. Leave unsupported stages unclaimed.
+- For a new model include the SQL or code in the build identity, add checks and independent expected results, then update the selection only after validation. Reconcile counts by edition. Verify the live evidence for an individual row. Update the [delivery plan](../site/roadmap.js), this guide and [plan](../PLAN.md) for changes in demo behavior or next work.
+- Run the checks, inspect an edition from the tracker, follow the original bytes and the browser data, and verify the demo across both hospital types. Track deployment, scheduling, actual monthly cost and human maintenance separately from an offline success.

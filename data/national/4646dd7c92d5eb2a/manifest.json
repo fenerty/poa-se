@@ -1,0 +1,387 @@
+{
+  "id": "4646dd7c92d5eb2a",
+  "inputs": {
+    "atlas": "8444ff6172dc2394",
+    "watch": "9071ddb025718a51",
+    "case": "2338282329838112",
+    "files": {
+      "pipeline/national.py": "6f3b0d2af2c1d7e745d48ad36770bea8f53aa29277604e494549c818196e2942",
+      "pipeline/national_rules.py": "8d0b6fe52e1f76b1bb33489c3feb4e0813812c6558306251111208baa7d61527",
+      "pipeline/statements.py": "633dc86050db1901978eb4cadb5f875d634ce1462f6a6494ecfa6039dee74fa0",
+      "pipeline/revisions.py": "d891f450fc1242bd87db406840d2f3e6d5473eab2879d331793e56e06489d4dc",
+      "pipeline/sensitivity.py": "fd0d30c8d20f553c32c14ccbab802ef4b32d7e28463109b17909f4062dad6464",
+      "pipeline/worksheet.py": "f549840cd0ebbdbab11adfdeedbd74194a3276051e582df24455afcde623d17b",
+      "pipeline/regression.py": "b1a783f3ef0750d0739223b6e629a9c583b8dd192e5fab8d7bba45624e1b5830",
+      "pipeline/transitions.py": "747f93c8d5feb69b874287ec61c2712a0900e918735c797244cf916d831874ec",
+      "pipeline/panel_links.py": "6898d9990826faf9a689db210e6752aeb685d394be89dbbbd9b6ca55803128bf",
+      "pipeline/study.py": "721eb934c34e68f30ca53dc5b2798e43febb4f985fca8d9106992eef9070e08a",
+      "pipeline/hcris_trace.py": "0c0718c5ce62325556c151e995f509c5d2f825a1aa2dbb6be63a06a1bf677cbe",
+      "config/eastern-maine.json": "b378afcfbe8caf445b59234a36d6ec6dc23ac05d6705d8f9073be1cca83d8f5f",
+      "config/revisions.lock.json": "4d6f034c5aadab7f4af8d5574a8157235c9f899244395dfd53e56cb2a36c3585",
+      "config/worksheet.lock.json": "5954088819b715336acff15a2afee8f563b140c999aa51f87350b64a56dcf8b2",
+      "config/cms.lock.json": "1ee9236bf3e8bb4fbf80a425951ab92847dbfb74246e12631f95f7e096373d7a"
+    },
+    "duckdb": "1.5.6",
+    "scipy": "1.16.3",
+    "numpy": "2.3.5"
+  },
+  "stats": {
+    "reports": 86216,
+    "matched": 82027,
+    "eligible": 58019,
+    "flagged": 2477,
+    "focus": 22,
+    "distinct": 1055,
+    "focusCCNs": 19,
+    "previous": 1995,
+    "oldExact": 6,
+    "additional": 578,
+    "newFocus": 14,
+    "moreExact": 16,
+    "union": 2573,
+    "newCCNs": 245,
+    "unmatched": 36
+  },
+  "rules": [
+    {
+      "id": "subtotal",
+      "name": "Subtotal repeated",
+      "tier": "focus",
+      "description": "A G-2 line 27 entry, including sublines, repeats the sum of lines 17\u201326 on the same side at $1 million or more.",
+      "checked": 40691,
+      "count": 3,
+      "eligible": 2
+    },
+    {
+      "id": "operating",
+      "name": "Revenue equals operating expense",
+      "tier": "focus",
+      "description": "A patient revenue entry on G-2 lines 18\u201327 equals all G-3 operating expense at $1 million or more.",
+      "checked": 81710,
+      "count": 2,
+      "eligible": 1
+    },
+    {
+      "id": "offset",
+      "name": "Offsetting amounts",
+      "tier": "focus",
+      "description": "A G-2 revenue component on lines 18\u201327 matches a G-3 other expense on line 27 or its sublines or total line 28, at $1 million or more.",
+      "checked": 26342,
+      "count": 10,
+      "eligible": 7
+    },
+    {
+      "id": "twice",
+      "name": "Revenue amount repeated",
+      "tier": "focus",
+      "description": "The same amount of at least $1 million appears on different line 27 entries in one column, or a line 27 entry matches G-3 other income line 24 including sublines.",
+      "checked": 40153,
+      "count": 7,
+      "eligible": 5
+    },
+    {
+      "id": "bridge",
+      "name": "Statements do not reconcile",
+      "tier": "focus",
+      "description": "Reported totals differ by at least $1 million and 1% of the larger absolute amount in a tested accounting identity.",
+      "checked": 85094,
+      "count": 0,
+      "eligible": 0
+    },
+    {
+      "id": "cluster",
+      "name": "Same figures at other hospitals",
+      "tier": "context",
+      "description": "Different CCNs with identical period dates share gross, net, operating expense and overall income. Gross, net and operating expense must each exceed $1 million.",
+      "checked": 82283,
+      "count": 115,
+      "eligible": 47
+    },
+    {
+      "id": "carry",
+      "name": "Revenue repeats prior year",
+      "tier": "context",
+      "description": "Gross and net patient revenue repeat exactly across contiguous full years at the same CCN with each amount over $1 million.",
+      "checked": 70162,
+      "count": 149,
+      "eligible": 96
+    },
+    {
+      "id": "share",
+      "name": "Concentrated revenue",
+      "tier": "context",
+      "description": "Combined line 27 including sublines represents at least 40% of positive gross patient revenue and at least $1 million.",
+      "checked": 40678,
+      "count": 735,
+      "eligible": 245
+    },
+    {
+      "id": "blank",
+      "name": "Gross equals net at a high margin",
+      "tier": "context",
+      "description": "Reported allowances are blank, gross and net revenue are identical at $10 million or more, and service margin is at least 50%. Chosen after inspecting a revision.",
+      "checked": 73794,
+      "count": 48,
+      "eligible": 34
+    },
+    {
+      "id": "jump",
+      "name": "Large annual change",
+      "tier": "context",
+      "description": "An eligible, continuous pair of annual summaries moves at least 30 percentage points in margin. The ending report gets the flag.",
+      "checked": 47488,
+      "count": 1523,
+      "eligible": 1523
+    }
+  ],
+  "files": {
+    "data/national/4646dd7c92d5eb2a/evidence.csv": {
+      "sha256": "12e7aa1867e9f8f2f3510f6488aefe28f65e6ce0e7f58674a1e69b03a2b711a6",
+      "bytes": 14228164
+    },
+    "site/national/4646dd7c92d5eb2a/01.js": {
+      "sha256": "4124fa298d8894a7ee4277f49feba15663250a414a441b855f41312e5c0f7126",
+      "bytes": 1675178
+    },
+    "site/national/4646dd7c92d5eb2a/02.js": {
+      "sha256": "900cf825c5731df4e39d7be93297bc4b1b522e778a82b18efaac80403fbe9a65",
+      "bytes": 336029
+    },
+    "site/national/4646dd7c92d5eb2a/03.js": {
+      "sha256": "5c8905feedb0ea33eed036d1e9e94174d6aeab6b482aa024cabed46d0a5aed64",
+      "bytes": 1602800
+    },
+    "site/national/4646dd7c92d5eb2a/04.js": {
+      "sha256": "2bd1a00ce193b09fb5e45c9c30e300d9946931d0a74acfc2b3731250c93aa3e2",
+      "bytes": 1449253
+    },
+    "site/national/4646dd7c92d5eb2a/05.js": {
+      "sha256": "aadcfcf22a115d2b9f7ed7c40327f58769e4285401c246bf0babcbca2c457a01",
+      "bytes": 5897269
+    },
+    "site/national/4646dd7c92d5eb2a/06.js": {
+      "sha256": "6c145ea21c74de62367767a74c2de59ad1ff33d0b8c10c01aaf0674205d66f1d",
+      "bytes": 1489227
+    },
+    "site/national/4646dd7c92d5eb2a/07.js": {
+      "sha256": "a35ad15eb459b2ab34faaeca01870fa87c89e94c961d596881d8c53d0f50f4b4",
+      "bytes": 581790
+    },
+    "site/national/4646dd7c92d5eb2a/08.js": {
+      "sha256": "18467fb17bdc934cb05a51bd763cb7feb437acc294aa30296485c44d32920659",
+      "bytes": 190893
+    },
+    "site/national/4646dd7c92d5eb2a/09.js": {
+      "sha256": "24d15c2110285f5fd13d5f17c12126fb2d5136b2e23e2b218dcb8f4228baf4be",
+      "bytes": 185788
+    },
+    "site/national/4646dd7c92d5eb2a/10.js": {
+      "sha256": "c75e6e36e7df904bef1a38d558c67446dc36128860a1e4ed506504ad9d07dd8d",
+      "bytes": 3627648
+    },
+    "site/national/4646dd7c92d5eb2a/11.js": {
+      "sha256": "01b6809c4107b08d7f5469f1d9eba644e2f5007bf61f36436d844439c5815e32",
+      "bytes": 2423263
+    },
+    "site/national/4646dd7c92d5eb2a/12.js": {
+      "sha256": "f00c1dd4eef6612e60e161d3cf8d3921a0d1945e24367334a5faea4e387cd3d8",
+      "bytes": 371379
+    },
+    "site/national/4646dd7c92d5eb2a/13.js": {
+      "sha256": "211a8b5ea5895417a76eb418a49a5136b6ad6ed7b75c10665c23126e9b1cce42",
+      "bytes": 717363
+    },
+    "site/national/4646dd7c92d5eb2a/14.js": {
+      "sha256": "554af69183c71f5de351926d69f27d93b7671d9bc4ef98b1925421e8b19d45ad",
+      "bytes": 2986224
+    },
+    "site/national/4646dd7c92d5eb2a/15.js": {
+      "sha256": "090995cb75ada4d37593d5291ee0876e3fb1ce2086aa75601a0e192be188ac17",
+      "bytes": 2445643
+    },
+    "site/national/4646dd7c92d5eb2a/16.js": {
+      "sha256": "75b74b13226735fb2600b25e2fd364070dfbb55478d8e054fc5de6a8306936e9",
+      "bytes": 1729489
+    },
+    "site/national/4646dd7c92d5eb2a/17.js": {
+      "sha256": "474b9b5110d37d4b29cc00e372aaf5d6d8c2b9de922952b8307bf62493d980ac",
+      "bytes": 2165315
+    },
+    "site/national/4646dd7c92d5eb2a/18.js": {
+      "sha256": "4f6387013578e1630afb8bd88d24297c9eac4ef1d0ab3c250d028890e386d448",
+      "bytes": 1655031
+    },
+    "site/national/4646dd7c92d5eb2a/19.js": {
+      "sha256": "0473b2b9e3127b9f6bd35a213c8a8ce41727a564695a18d8dc23cf82b435a070",
+      "bytes": 2987684
+    },
+    "site/national/4646dd7c92d5eb2a/20.js": {
+      "sha256": "1aa400abd2dab07645e728af887529dbfc6f4247534511bfbf828292cdb26478",
+      "bytes": 549189
+    },
+    "site/national/4646dd7c92d5eb2a/21.js": {
+      "sha256": "8098454fa18b7055034d725b47226b5f83e18a9c9315bb899440f3b6027d1a8a",
+      "bytes": 847375
+    },
+    "site/national/4646dd7c92d5eb2a/22.js": {
+      "sha256": "319272b1bcbe0798bb4679f94310c4a5fa6d546b7396da43d0e9b997516bc147",
+      "bytes": 1449775
+    },
+    "site/national/4646dd7c92d5eb2a/23.js": {
+      "sha256": "7cb568b079a9b610edc855b731e17cf726e08b8a2740663496381379542d4c9e",
+      "bytes": 2361259
+    },
+    "site/national/4646dd7c92d5eb2a/24.js": {
+      "sha256": "dc34b72ab6e869fce97f206ca7c58f8a474d4fd8edaf490847084485bf6bdfc9",
+      "bytes": 2053748
+    },
+    "site/national/4646dd7c92d5eb2a/25.js": {
+      "sha256": "d3b5bc6b4474b61e2924f37b65b4eb71eb18159868aeb5d1aaf252de73693533",
+      "bytes": 1586206
+    },
+    "site/national/4646dd7c92d5eb2a/26.js": {
+      "sha256": "a94b01eca7074c16d0936901ca2a0d804decf023a7065b8805ab6e134d8349fe",
+      "bytes": 2064972
+    },
+    "site/national/4646dd7c92d5eb2a/27.js": {
+      "sha256": "e81b9e5476c26ff84e9a02411e911bc9e1389831ae27db409021a42a152120cc",
+      "bytes": 909474
+    },
+    "site/national/4646dd7c92d5eb2a/28.js": {
+      "sha256": "143caa9da4d75221dfa5fcb5366e331208428577fed380176b571bd63f17e244",
+      "bytes": 1394764
+    },
+    "site/national/4646dd7c92d5eb2a/29.js": {
+      "sha256": "1e64d538e594fffd53fb3f5746de6c041e654e477a9fd93d4f04d10df17ee2b9",
+      "bytes": 765728
+    },
+    "site/national/4646dd7c92d5eb2a/30.js": {
+      "sha256": "ff07f2a3a2f9c01e4d32fb89110158519b736789825dd6898372a1c607d7c753",
+      "bytes": 430734
+    },
+    "site/national/4646dd7c92d5eb2a/31.js": {
+      "sha256": "194c97e4cc71d51ec60094dbc83e0c67e01b717fbde8b0d8fb5602608dca72bd",
+      "bytes": 1407187
+    },
+    "site/national/4646dd7c92d5eb2a/32.js": {
+      "sha256": "d3eeb93776be88b74d26ab75daa1f8481c8cc6692a84b2a4f1b1401e0d2b13f5",
+      "bytes": 744804
+    },
+    "site/national/4646dd7c92d5eb2a/33.js": {
+      "sha256": "ec8d5699467c365c384cd16f8afa8763c34cce6fc2ac72eace2a5c2a6ed2299c",
+      "bytes": 2879156
+    },
+    "site/national/4646dd7c92d5eb2a/34.js": {
+      "sha256": "21b040d0cb33eca85f116f8f736c7f0c00af5d88f1b02f169ba126a32d70b397",
+      "bytes": 1909485
+    },
+    "site/national/4646dd7c92d5eb2a/35.js": {
+      "sha256": "d1280a492f3e51773fbba08ae11b9061434144a3965bb9e00e7aeb4bf1a566af",
+      "bytes": 692310
+    },
+    "site/national/4646dd7c92d5eb2a/36.js": {
+      "sha256": "dd3fed953877ad4130fee3e96fad443571a3cac1503152f319932124ad7c7601",
+      "bytes": 3294383
+    },
+    "site/national/4646dd7c92d5eb2a/37.js": {
+      "sha256": "1fb2444539bcc72048899c55821fc851bc5299779806aa1eb3115b72062d0770",
+      "bytes": 2146416
+    },
+    "site/national/4646dd7c92d5eb2a/38.js": {
+      "sha256": "2cf78442a9a69a46cdbcd4bc8455f8bf068f1bc2a945cf61ee6431abcdefb11e",
+      "bytes": 893398
+    },
+    "site/national/4646dd7c92d5eb2a/39.js": {
+      "sha256": "aba1d01491f87b703e052bf0374004c69eb878931e0f26cfa5b6283a12018631",
+      "bytes": 3219346
+    },
+    "site/national/4646dd7c92d5eb2a/40.js": {
+      "sha256": "6f2e1fb9f6af204b39e3cfcf46d4621e9dbc1e93a3f6935a50c76083cc6326ff",
+      "bytes": 853791
+    },
+    "site/national/4646dd7c92d5eb2a/41.js": {
+      "sha256": "2704863c7f940869c68d5a080ecc8d041db41d47885d474e43808e84251026ea",
+      "bytes": 210513
+    },
+    "site/national/4646dd7c92d5eb2a/42.js": {
+      "sha256": "b9d0532afcb67b9836304f8f7d12368b40f2ca7e057c2abc2f362da82a72bad6",
+      "bytes": 1203788
+    },
+    "site/national/4646dd7c92d5eb2a/43.js": {
+      "sha256": "e44cb449a4841af2ed1f67d030f0172e2bd78c66891af61a0cd8e4ddf2ba29f6",
+      "bytes": 872314
+    },
+    "site/national/4646dd7c92d5eb2a/44.js": {
+      "sha256": "9dba895a0212809e7f87f2446c8c6645cc86f54595a95befb5dd404b3addccf2",
+      "bytes": 2023836
+    },
+    "site/national/4646dd7c92d5eb2a/45.js": {
+      "sha256": "4012283e649bca6b5620524051bd45dbb54ce9aa430b0d2975d337489d9dd910",
+      "bytes": 6989392
+    },
+    "site/national/4646dd7c92d5eb2a/46.js": {
+      "sha256": "d29e831f34674e51b96de9ef9e229b35459405b51c96304927c3691a71296dba",
+      "bytes": 827508
+    },
+    "site/national/4646dd7c92d5eb2a/47.js": {
+      "sha256": "5e36f640b213f9efa20942033a2b33a26f8281e146aa278270b8e26ef9b2cabf",
+      "bytes": 225339
+    },
+    "site/national/4646dd7c92d5eb2a/48.js": {
+      "sha256": "a7acce921bd2294a1b7c95b4c62674eab28c4ab87836b07e03e157ec541f7089",
+      "bytes": 28980
+    },
+    "site/national/4646dd7c92d5eb2a/49.js": {
+      "sha256": "694a223859c42a669a98411fefa701852ec3a823547b7cbbc17e30dd7baa0c2a",
+      "bytes": 1561963
+    },
+    "site/national/4646dd7c92d5eb2a/50.js": {
+      "sha256": "4bce18c0f9ad3d1223a422f3fc23a4c6e371f82d4645d890f206211a44d20fff",
+      "bytes": 1490377
+    },
+    "site/national/4646dd7c92d5eb2a/51.js": {
+      "sha256": "4a4cefd734f98074f5633154b7c691ef8a58619c11d78c54b554c18b48cc6572",
+      "bytes": 879451
+    },
+    "site/national/4646dd7c92d5eb2a/52.js": {
+      "sha256": "dbcc51522aac5f4036c18421dc2b399b40b6c5503c8aee0a1187a7e9301a3d18",
+      "bytes": 2133781
+    },
+    "site/national/4646dd7c92d5eb2a/53.js": {
+      "sha256": "6fb8db93bb44c2a52bb9b29034d90b27319e89a185897e9774f2bc4d3a45a191",
+      "bytes": 427471
+    },
+    "site/national/4646dd7c92d5eb2a/64.js": {
+      "sha256": "3a5870fae90e03580c1baeeb3d23ca83f4c6f1157c13362366743f99c259f147",
+      "bytes": 2267
+    },
+    "site/national/4646dd7c92d5eb2a/65.js": {
+      "sha256": "cba89493cb9cde0282fc95483771933ec3ead88ad24a392672b98cd7706cdfc3",
+      "bytes": 23541
+    },
+    "site/national/4646dd7c92d5eb2a/66.js": {
+      "sha256": "7fc0cfad26fc8da37febdf3613a41c25b28d067c01efe09a92b5fa37e92788a1",
+      "bytes": 9739
+    },
+    "site/national/4646dd7c92d5eb2a/67.js": {
+      "sha256": "b749122362db570f75eadd76e015cf3652b549abf33ddf2d2512221e9d86f9ce",
+      "bytes": 1428291
+    },
+    "site/national/4646dd7c92d5eb2a/71.js": {
+      "sha256": "c723199b1cfd165a78f7045466328f68e98a134035554cac85fa62bb363725ab",
+      "bytes": 14425
+    },
+    "site/national/4646dd7c92d5eb2a/74.js": {
+      "sha256": "87d818bd64dbfa7e918eb9df0993da1d7e51b48b15f662afb5ed456bdec3ed80",
+      "bytes": 1814
+    },
+    "data/national/4646dd7c92d5eb2a/national-data.js": {
+      "sha256": "3c29be108478b4a08181df2dae57111fe39f1b39ec1da010e45ccd2ca5fa4ddd",
+      "bytes": 1371115
+    }
+  },
+  "exclusions": {
+    "narrow": 15,
+    "broad": 1884
+  }
+}

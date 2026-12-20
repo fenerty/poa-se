@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Where Geisinger patients live · Present on Admission: Standard Error</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="panel.css"><link rel="stylesheet" href="portfolio.css"><link rel="stylesheet" href="origins.css">
+<script defer src="release.js"></script><script defer src="common.js"></script>
+<script defer src="origins-data.js"></script><script defer src="phc4-data.js"></script>
+<script defer src="340b-data.js"></script><script defer src="origins.js"></script>
+</head><body data-page="origins"><a class="skip" href="#main">Skip to findings</a>
+<header id="mast"></header><main class="shell caseDesk" id="main">
+<div class="intro">
+ <p class="eyebrow"><a href="explore.html">Community benefit</a> &nbsp; / &nbsp; Geisinger · Pennsylvania</p>
+ <h1>Whose community does a hospital serve?</h1>
+ <p>Geisinger Medical Center is in Montour County. Only about 7% of its mapped Medicare discharges came from there. Using the hospital’s address alone changes our estimate of local need.</p>
+ <div class="pLinks"><a href="#geisinger">Explore origins</a><a href="#model">Test the national result</a><a href="#scope">Check the filings</a></div>
+</div>
+<section class="desk" id="geisinger">
+ <div class="oTools"><label>Compare providers<select id="oCCN"></select></label><label>Community indicator<select id="oMetric"><option>Poverty</option><option>Uninsured, under 65</option><option>Unemployment</option></select></label><a id="oLink">Case link</a></div>
+ <div id="oScore" class="dMetrics" aria-live="polite"></div>
+ <div class="oPane"><div class="oMap">
+ <div class="line"><h3>Where patients came from</h3><small>2024 · Medicare inpatient discharges</small></div>
+ <div id="paMap"></div>
+ <div class="oLegend" id="oLegend"></div><div class="oHint" id="oHint" role="status"></div>
+ </div>
+ <div class="oSide"><h3>Largest estimated county shares</h3><div id="oList"></div><p id="oCoverage" class="small"></p>
+ <a id="oReport">Inspect the provider →</a></div></div>
+ <div class="oNotes">
+ <div id="oDuo"><p class="eyebrow">Two hospitals &nbsp; / &nbsp; One comparison</p>
+ <h3>How far apart are Danville and Wyoming Valley?</h3>
+ <p id="oGap" aria-live="polite"></p>
+ <details><summary>Compare both hospitals under six assumptions</summary>
+ <p>Each row estimates the selected area indicator for the two providers. The first row uses their addresses. The others use different estimates of where Medicare inpatients lived. Differences use unrounded rates.</p>
+ <div id="oPairs"></div>
+ <p class="small">A similar average can describe very different communities. These values alone cannot establish equal need or access to services.</p>
+ <div class="oJump"><a href="origins.html?ccn=390006#geisinger" data-key="390006">Map Danville ↑</a><a href="origins.html?ccn=390270#geisinger" data-key="390270">Map Wyoming Valley ↑</a></div></details></div>
+ <p>We estimate county shares from ZIP codes. The rates describe residents of those counties. They cannot tell us whether a patient was poor, uninsured or received financial assistance.</p>
+ <details><summary>How much do hidden counts and split ZIPs matter?</summary><div id="oSensitivity"></div>
+ <p>CMS withholds some provider and ZIP counts. We keep them unknown in the main estimate and test one or ten cases per hidden row separately. These scenarios illustrate sensitivity and are not bounds. We do not infer any individual’s location.</p>
+ <p>ZIP codes can cross counties. We use 2020 Census ZIP Code Tabulation Areas as proxies, assigning each tract’s population in proportion to overlapping land. We then use those estimated populations to split discharges between counties. Only matched shares enter the average.</p></details>
+ <details><summary>Show every mapped county</summary><div id="oAll"></div></details>
+ </div>
+</section>
+<section class="pTwin oQuestion">
+ <div><p class="eyebrow">Geisinger Medical Center &nbsp; / &nbsp; Form 990</p>
+ <h2>Does the benefit amount change?</h2>
+ <p>The tax return still reports <b>$131.58 million</b> in net community benefit, or 7.50% of expenses. The geography changes the measure of need we compare it with.</p>
+ <p>The return lists Geisinger Medical Center and Geisinger Encompass Health LLC. The Danville map follows a single Medicare provider. Assigning all those dollars to Danville or distributing them across patient ZIP codes would overstate what we know.</p>
+ <a href="mission.html?filing=OID-202543219349319044#facilities">See the two facility entries →</a></div>
+ <div class="oReceipt" id="oReceipt"></div>
+</section>
+<section class="desk oStudy" id="model">
+ <p class="eyebrow">National comparison &nbsp; / &nbsp; Tax year 2024</p><h2>Different communities, similar national findings</h2>
+ <p>In 106 of 444 hospitals, the poverty estimate shifts at least one percentage point. At 35 it shifts two points or more. The national models still show no clear association with the share of expenses devoted to community benefit.</p>
+ <div class="oTools"><label>Measure of need<select id="oVariable"><option>Poverty +5 pp</option><option>Uninsured under 65 +5 pp</option><option>Unemployment +1 pp</option></select></label>
+ <label>Compare assumptions<select id="oTest"></select></label></div>
+ <div class="oPane"><div><h3>Estimated difference in benefit share</h3><p class="small">Percentage points · 95% clustered intervals</p><div id="oForest"></div></div>
+ <div id="oResult" aria-live="polite"></div></div>
+ <details><summary>Who entered the study and how did we test the change?</summary>
+ <p>The original analysis has 451 hospitals with a county. One provider has no service-area record, five have no visible counts, and one maps less than 90% of visible cases. The main comparison holds 444 observations fixed across both models. Coverage excludes suppressed counts.</p>
+ <p>Geisinger Medical Center is outside the one-to-one study. Its two-facility filing and the difference between its tax and cost-report dates prevent a comparable match. Geisinger St. Luke’s is in the study with its own return. Its poverty estimate moves from 12.50% to 12.53%.</p>
+ <p>Each model adjusts for beds, hospital type, rural location and region. We account for correlation between the two estimates on the same hospitals. The original county, system and leadership groupings remain fixed within each comparison. One sensitivity test clusters by state instead.</p>
+ <p>Calendar-year Medicare utilization only approximates exposure for non-calendar fiscal years. The calendar-only comparison uses 219 exact matches. The exploratory tests adjust for 30 comparisons together. No test assigns benefits to individuals or establishes causation.</p>
+ <a href="community.html">Original county study →</a></details>
+ <details id="oLookup"><summary>Check a hospital in the original 451</summary>
+ <label>Choose a hospital<select id="oHospital"></select></label><div id="oLocal"></div></details>
+</section>
+<section id="scope" class="pTwin">
+ <div><p class="eyebrow">Reporting boundaries &nbsp; / &nbsp; 340B</p>
+ <h2>What does a registered site represent?</h2>
+ <p>In the December 2026 HRSA snapshot, 112 participating child registrations sit under Geisinger Medical Center. Several departments can share a street address. Counting registration IDs as separate properties would inflate the apparent footprint.</p>
+ <p class="small">This current snapshot provides organizational context. It cannot establish 2024 participation, patient volume, drug savings or the destinations of community benefit spending.</p><a href="../docs/340b.md">Inspect 340B matching rules →</a>
+ </div><div><label>HRSA hospital parent<select id="oParent"></select></label><div id="o340" aria-live="polite"></div></div>
+</section>
+<section class="desk oStudy">
+ <p class="eyebrow">State and federal reporting &nbsp; / &nbsp; Pennsylvania</p><h2>Three margins for the same hospital</h2>
+ <p>PHC4 flags a different year-end for Geisinger than the corresponding June Medicare report. We tested a hospital with matching dates. At Endless Mountains, checking the definition changes the answer again.</p>
+ <label>Endless Mountains · Year ending December 31<select id="oPA"><option>2024</option><option>2023</option></select></label>
+ <div id="oState"></div>
+ <details><summary>Why we held back eight Geisinger comparisons</summary><div id="oHold"></div></details>
+ <div class="pLinks"><a href="reversals.html?case=PA-CAH-2024">Trace the Pennsylvania reversal →</a><a href="../docs/phc4.md">Read the PHC4 notes</a></div>
+</section>
+<div class="pLinks oBottom"><a href="tracker.html#origins">Source register</a><a href="../docs/origins.md">Methods</a><a id="oCSV" download>Download comparison rows ↓</a><a href="trace.html">Where do unusual figures travel? →</a></div>
+</main><footer id="foot"></footer></body></html>

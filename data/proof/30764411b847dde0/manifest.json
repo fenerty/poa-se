@@ -1,0 +1,119 @@
+{
+  "id": "30764411b847dde0",
+  "inputs": {
+    "national": "4646dd7c92d5eb2a",
+    "duckdb": "1.5.6",
+    "files": {
+      "pipeline/drivers.py": "5c99e0eaa42d613f19a4ef138cfc3a925af8d2aad98f9c959f8441fa859c79ac",
+      "pipeline/proof.py": "c975fe87c4e150b11df40810582c7003b3729a19143f51df0567bdee58bf310f",
+      "config/proof-public.json": "e950b7355e7a296d6d9e61b9050be9c778c4bc5ce1ac4cb4cf692ab4c0c29a18",
+      "config/proof-network.json": "f8d0433c7503def2a737169587b90e44fe7066a4e4bf56f6a5a841d4e495a09e",
+      "config/proof-state.json": "68bfd5b15ee7e58206d235260f63036b321bd9f4163de30738417a7d81420ddd",
+      "config/proof-bridges.lock.json": "2ac9e101d9e863b657fce7b6c22c256bcca8150c84796f2fe78f048fca3fa026",
+      "config/proof-pa.lock.json": "a06fac2cfd9fda394e3a3367ce38cede8d6959ca345bd8b964a67f7ff7427044",
+      "config/eastern-maine.json": "b378afcfbe8caf445b59234a36d6ec6dc23ac05d6705d8f9073be1cca83d8f5f",
+      "config/loma.lock.json": "445159160917f23b3803320088262f7a31704aefe49665c12749a0646a7f5785"
+    }
+  },
+  "files": {
+    "proof-data.js": {
+      "bytes": 138440,
+      "sha256": "213dfc59860a8fcd66dcd7f39b508ad948f5c940b87a50521af204eb9a28dd59"
+    },
+    "drivers.csv": {
+      "bytes": 21765,
+      "sha256": "04505c481e189b3f79fe5e62704b6c3a12f164e1528d4ff6eb987af849fca68b"
+    }
+  },
+  "stats": {
+    "groups": 1344,
+    "reversals": 46,
+    "states": 30,
+    "single": 40,
+    "soleFlag": 18,
+    "multiple": 3,
+    "toSurplus": 33,
+    "near": 22,
+    "jumpNeeded": 33,
+    "jumpSufficient": 38,
+    "reports": 147,
+    "providers": 125,
+    "counts": {
+      "all": 46,
+      "narrow": 2,
+      "no_jump": 16,
+      "jump": 40,
+      "only_jump": 35
+    },
+    "labels": {
+      "jump": 125,
+      "carry": 11,
+      "share": 15,
+      "blank": 5,
+      "operating": 1,
+      "cluster": 3,
+      "subtotal": 1
+    },
+    "versions": 4,
+    "pairCount": 1056,
+    "overlap": 0
+  },
+  "thresholds": [
+    {
+      "threshold": 20,
+      "excluded": 3397,
+      "count": 57,
+      "remain": 42,
+      "new": 15
+    },
+    {
+      "threshold": 30,
+      "excluded": 1884,
+      "count": 46,
+      "remain": 46,
+      "new": 0
+    },
+    {
+      "threshold": 40,
+      "excluded": 1299,
+      "count": 34,
+      "remain": 34,
+      "new": 0
+    },
+    {
+      "threshold": 50,
+      "excluded": 1034,
+      "count": 29,
+      "remain": 28,
+      "new": 1
+    },
+    {
+      "threshold": 75,
+      "excluded": 732,
+      "count": 21,
+      "remain": 18,
+      "new": 3
+    },
+    {
+      "threshold": 100,
+      "excluded": 580,
+      "count": 21,
+      "remain": 17,
+      "new": 4
+    },
+    {
+      "threshold": null,
+      "excluded": 411,
+      "count": 16,
+      "remain": 13,
+      "new": 3
+    }
+  ],
+  "reviews": {
+    "reconciled": 4,
+    "scenario": 1,
+    "corroborated": 8,
+    "scope": 3
+  },
+  "documents": 33
+}

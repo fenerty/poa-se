@@ -1,0 +1,283 @@
+{
+  "checked": "2026-12-20",
+  "atlas": "8444ff6172dc2394",
+  "watch": "9071ddb025718a51",
+  "hospitals": {
+    "390003": "Geisinger Bloomsburg Hospital",
+    "390006": "Geisinger Medical Center",
+    "390048": "Geisinger Lewistown Hospital",
+    "390270": "Geisinger Wyoming Valley Medical Center",
+    "393047": "Geisinger Encompass Health Rehabilitation Hospital",
+    "394059": "Geisinger Behavioral Health Center Northeast"
+  },
+  "events": [
+    {
+      "id": "geisinger-ceo-2015",
+      "publication_date": "2015-02-23",
+      "effective": "2015-05-01",
+      "scope": "system",
+      "event_type": "ceo_transition",
+      "role": "President and CEO of Geisinger",
+      "detail": "The foundation board set May 1 for the sixth system chief executive to succeed the outgoing leader. The Danville hospital supplies a local comparison for this system role.",
+      "title": "Board announcement of the sixth system CEO",
+      "publisher": "Geisinger Health System via PR Newswire",
+      "locator": "Opening paragraph and succession paragraph.",
+      "url": "https://www.prnewswire.com/news-releases/geisinger-health-system-names-david-t-feinberg-md-president-and-chief-executive-officer-300039832.html",
+      "records": [
+        {
+          "ccn": "390006",
+          "year": 2014,
+          "record": 5982
+        }
+      ]
+    },
+    {
+      "id": "geisinger-interim-2018",
+      "reporting": {
+        "url": "https://www.healthcarefinancenews.com/news/what-geisinger-ceo-david-feinberg-accomplished-leaving-google",
+        "publisher": "Healthcare Finance News",
+        "published": "2018-11-09",
+        "locator": "Article on the outgoing CEO. The account also describes December 1 as the planned interim handoff and draws on the original announcement."
+      },
+      "publication_date": "2018-11-08",
+      "effective": "2018-12-01",
+      "scope": "system",
+      "event_type": "interim",
+      "role": "Interim system president and CEO",
+      "detail": "The board set December 1 for the chief medical officer to take interim executive duties. January 3, 2019 was the predecessor’s planned departure. The later permanent appointment notice describes interim service from November, so December 1 is the announced date and actual timing remains uncertain.",
+      "title": "Interim president and CEO announcement",
+      "publisher": "Geisinger via PR Newswire",
+      "locator": "Opening paragraph, including separate effective and departure dates.",
+      "url": "https://www.prnewswire.com/news-releases/geisinger-appoints-jaewon-ryu-md-as-interim-president-and-chief-executive-officer-300747259.html",
+      "records": [
+        {
+          "ccn": "390006",
+          "year": 2018,
+          "record": 5742
+        }
+      ]
+    },
+    {
+      "id": "geisinger-ceo-2019",
+      "publication_date": "2019-06-20",
+      "effective": "2019-07-01",
+      "scope": "system",
+      "event_type": "confirmation",
+      "role": "Interim executive confirmed as system CEO",
+      "detail": "The board appointed the interim executive to the permanent role effective July 1. The same leader continued. The announcement describes interim service from November 2018, earlier than the scheduled December handoff in the original notice.",
+      "title": "Permanent president and CEO appointment",
+      "publisher": "Geisinger via PR Newswire",
+      "locator": "Subtitle for July 1 and opening paragraph for prior interim service.",
+      "url": "https://www.prnewswire.com/news-releases/geisinger-appoints-jaewon-ryu-md-as-president-and-chief-executive-officer-300872018.html",
+      "records": [
+        {
+          "ccn": "390006",
+          "year": 2019,
+          "record": 6083
+        }
+      ]
+    },
+    {
+      "id": "geisinger-moosic-2023",
+      "publication_date": "2023-03-15",
+      "effective": null,
+      "scope": "hospital",
+      "event_type": "announcement",
+      "role": "CEO for the new behavioral hospital",
+      "detail": "The partners named a CEO while their 96-bed joint venture in Moosic was under construction. This notice predates the hospital’s first CMS period in this release. It gives no exact start day.",
+      "title": "Geisinger Behavioral Health Center Northeast CEO announcement",
+      "publisher": "Acadia Healthcare",
+      "locator": "March 15 posting and opening paragraph describing Moosic and the joint venture.",
+      "url": "https://www.acadiahealthcare.com/about/news-media-events/acadia-geisinger-name-kelly-ankenbrand-ceo-of-geisinger-behavioral-health-center-northeast/",
+      "records": [
+        {
+          "ccn": "394059",
+          "year": 2024,
+          "record": 56
+        }
+      ]
+    },
+    {
+      "id": "geisinger-west-2024",
+      "publication_date": "2024-02-21",
+      "effective": null,
+      "scope": "regional",
+      "event_type": "role_observation",
+      "role": "Western region chief administrative officer",
+      "detail": "Geisinger identified a western region administrator in a release about Lewistown Hospital. This establishes an existing regional role. It cannot date an appointment or establish a change of local hospital CEO.",
+      "title": "Lewistown Hospital rural rankings announcement",
+      "publisher": "Geisinger",
+      "locator": "Quoted executive’s title in the paragraph about the hospital’s teams.",
+      "url": "https://www.geisinger.org/about-geisinger/news-and-media/news-releases/2024/02/21/20/44/geisinger-lewistown-hospital-ranked-among-the-top-100",
+      "records": [
+        {
+          "ccn": "390048",
+          "year": 2023,
+          "record": 2761
+        }
+      ]
+    },
+    {
+      "id": "geisinger-president-2024",
+      "reporting": {
+        "url": "https://www.timesleader.com/news/1657913/geisinger-wyoming-valley-medical-center-breaks-ground-on-900m-expansion-project",
+        "publisher": "Times Leader",
+        "published": "2024-06-13",
+        "locator": "Wyoming Valley groundbreaking, caption and remarks from the president. The reporter identifies the incoming executive as system president and CEO by June 13. The date he assumed both duties is still unknown."
+      },
+      "publication_date": "2024-03-04",
+      "effective": null,
+      "scope": "system",
+      "event_type": "president_transition",
+      "role": "President selected for future CEO role",
+      "detail": "The board named a system president and described succession to CEO after the incumbent moved to Risant Health. Neither this announcement nor the later closing notice establishes the day CEO responsibilities changed hands.",
+      "title": "System president and planned CEO succession",
+      "publisher": "Geisinger via PR Newswire",
+      "locator": "First paragraph distinguishing the presidency from the conditional CEO role.",
+      "url": "https://www.prnewswire.com/news-releases/geisinger-names-terry-gilliland-md-as-president-and-future-chief-executive-officer-302078907.html",
+      "records": [
+        {
+          "ccn": "390006",
+          "year": 2023,
+          "record": 3649
+        }
+      ]
+    },
+    {
+      "id": "geisinger-central-2024",
+      "publication_date": "2024-03-06",
+      "effective": null,
+      "scope": "regional",
+      "event_type": "role_observation",
+      "role": "Central region operations across hospitals",
+      "detail": "Geisinger described one administrator overseeing operations in Bloomsburg, Danville and Shamokin, plus Healthplex Woodbine. The recognition dates evidence of shared regional duties. It supplies no start day and does not identify a shared hospital CEO.",
+      "title": "Central region administrator recognized for rural hospital leadership",
+      "publisher": "Geisinger",
+      "locator": "Paragraph naming the facilities and describing operational oversight.",
+      "url": "https://www.geisinger.org/about-geisinger/news-and-media/news-releases/2024/03/06/15/32/geisingers-megan-brosious-named-to-beckers-list-of-rural-hospital-leaders-to-know",
+      "records": [
+        {
+          "ccn": "390003",
+          "year": 2023,
+          "record": 4206
+        },
+        {
+          "ccn": "390006",
+          "year": 2023,
+          "record": 3649
+        }
+      ]
+    },
+    {
+      "id": "geisinger-risant-2024",
+      "publication_date": "2024-04-02",
+      "effective": "2024-03-31",
+      "scope": "system",
+      "event_type": "affiliation",
+      "role": "Risant Health acquires Geisinger",
+      "detail": "March 31 dates the acquisition. The April 2 announcement still described the move of Geisinger’s CEO to Risant and the incoming president’s succession as pending. A deal closing cannot establish a local CEO change.",
+      "title": "Risant Health completes the acquisition of Geisinger",
+      "publisher": "Kaiser Permanente",
+      "locator": "Succession paragraph and closing date immediately above the organization profiles.",
+      "url": "https://about.kaiserpermanente.org/news/press-release-archive/risant-health-completes-acquisition-of-geisinger",
+      "records": [
+        {
+          "ccn": "390006",
+          "year": 2023,
+          "record": 3649
+        }
+      ]
+    },
+    {
+      "id": "geisinger-northeast-2024",
+      "publication_date": "2024-06-13",
+      "effective": null,
+      "scope": "regional",
+      "event_type": "role_observation",
+      "role": "Northeast administrator and interim COO",
+      "detail": "At the Wyoming Valley expansion announcement, Geisinger identified one person as both Northeast region chief administrative officer and interim system operating chief. This shows concurrent duties without dating either appointment.",
+      "title": "Wyoming Valley Medical Center expansion announcement",
+      "publisher": "Geisinger",
+      "locator": "Quotation about private rooms and the executive’s two titles.",
+      "url": "https://www.geisinger.org/about-geisinger/news-and-media/news-releases/2024/06/13/18/48/geisinger-wyoming-valley-medical-center-breaks-ground-on-transformative-expansion",
+      "records": [
+        {
+          "ccn": "390270",
+          "year": 2023,
+          "record": 5326
+        }
+      ]
+    },
+    {
+      "id": "geisinger-operations-2025",
+      "reporting": {
+        "url": "https://www.timesleader.com/news/1688328/two-geisinger-leaders-accept-new-roles",
+        "publisher": "Times Leader",
+        "published": "2025-03-13",
+        "locator": "The second appointment in the article concerns the system COO. The first concerns health plan leadership. One headline covers two distinct roles."
+      },
+      "publication_date": "2025-03-13",
+      "effective": null,
+      "scope": "system",
+      "event_type": "announcement",
+      "role": "Central region administrator named system COO",
+      "detail": "The central region administrator moved into the system operating role. Geisinger describes prior oversight of Danville, Bloomsburg, Shamokin and Woodbine. The notice leaves both the start date and any overlap in the two roles unresolved.",
+      "title": "Executive vice president and chief operating officer announcement",
+      "publisher": "Geisinger",
+      "locator": "Opening paragraph and description of prior central region responsibilities.",
+      "url": "https://www.geisinger.org/about-geisinger/news-and-media/news-releases/2025/03/13/14/20/geisinger-names-megan-brosious-executive-vice-president-and-chief-operating-offic",
+      "records": [
+        {
+          "ccn": "390006",
+          "year": 2024,
+          "record": 2672
+        },
+        {
+          "ccn": "390003",
+          "year": 2024,
+          "record": 5653
+        }
+      ]
+    },
+    {
+      "id": "geisinger-medical-2025",
+      "publication_date": "2025-01-23",
+      "effective": "2025-03-24",
+      "scope": "system",
+      "event_type": "announcement",
+      "role": "New system chief medical officer",
+      "detail": "Geisinger set March 24 for a new executive vice president and chief medical officer. The duties span the system. A change of clinical leadership does not establish a new hospital CEO.",
+      "title": "Executive vice president and chief medical officer announcement",
+      "publisher": "Geisinger",
+      "locator": "Opening sentence with scheduled effective date.",
+      "url": "https://www.geisinger.org/about-geisinger/news-and-media/news-releases/2025/01/23/17/39/geisinger-names-jason-w-mitchell-executive-vice-president-and-chief-medical-offic",
+      "records": [
+        {
+          "ccn": "390006",
+          "year": 2024,
+          "record": 2672
+        }
+      ]
+    },
+    {
+      "id": "geisinger-rehab-2025",
+      "publication_date": "2025-10-28",
+      "effective": null,
+      "scope": "hospital",
+      "event_type": "announcement",
+      "role": "CEO of the Danville rehabilitation hospital",
+      "detail": "The partners announced a CEO for the 42-bed rehabilitation hospital at 64 Rehab Lane. This joint venture has its own Medicare provider number, separate from Geisinger Medical Center in the same city. The release gives no start day.",
+      "title": "Geisinger Encompass Health Rehabilitation Hospital CEO appointment",
+      "publisher": "Encompass Health",
+      "locator": "Danville dateline and opening paragraph describing the joint venture, address and appointment.",
+      "url": "https://www.encompasshealth.com/location-news-events/geisinger-encompass-health-names-ceo",
+      "records": [
+        {
+          "ccn": "393047",
+          "year": 2024,
+          "record": 2736
+        }
+      ]
+    }
+  ]
+}

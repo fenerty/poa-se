@@ -1,0 +1,113 @@
+{
+  "ccn": "370057",
+  "sources": [
+    {
+      "title": "Provider Reimbursement Manual, Part 2, Chapter 40, Transmittal 8",
+      "url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Transmittals/downloads/R8P240.pdf",
+      "publisher": "Centers for Medicare & Medicaid Services",
+      "published": "2015-09-18",
+      "checked": "2026-12-20",
+      "locator": "PDF pp. 178–180, §§4040.3–4040.4. G-2 lines 27–28 and G-3 lines 1–5, 24–26.",
+      "finding": "G-2 line 27 enters total patient revenue and service income. G-3 line 24 enters other income below service income. CMS requires reconciliation when financial statement and cost report totals differ.",
+      "scope": "This describes the calculation. It does not determine the correct classification of a particular transfer.",
+      "path": "data/raw/cases/R8P240.pdf",
+      "captured_at": "2026-12-20T03:37:41+00:00",
+      "sha256": "dc4e662258c432500b8e20f2ad153d195bee3695797bf50d0eb1abba62dcfe93",
+      "bytes": 1291401
+    },
+    {
+      "title": "FY 2016 and FY 2017 Report to Congress on Contract Funding of Indian Self-Determination and Education Assistance Act Awards",
+      "url": "https://www.ihs.gov/sites/newsroom/themes/responsive2017/display_objects/documents/ReportToCongress_FY16FY17ISDEAA.pdf",
+      "publisher": "Indian Health Service",
+      "published": null,
+      "checked": "2026-12-20",
+      "locator": "Pages 5–6 and column definitions. Oklahoma City Area, Muscogee (Creek) Nation, p. 13 row 25 and p. 20 row 35, columns B, E and R.",
+      "finding": "Title V. Estimated direct costs funded through the Secretarial amount were $44,255,228 and $43,682,798. Contract support payments were $7,848,834 and $10,104,044 respectively.",
+      "scope": "Tribal contracting entity, without a hospital allocation. The PDF date alone does not establish publication.",
+      "path": "data/raw/cases/ReportToCongress_FY16FY17ISDEAA.pdf",
+      "captured_at": "2026-12-20T03:37:40+00:00",
+      "sha256": "6e056e9189ca26f4aeaccf91c924bba5a1ea6903b8ddffb83a8f12a5795b8356",
+      "bytes": 1903505
+    },
+    {
+      "title": "FY 2016 Second Quarterly Report",
+      "url": "https://www.muscogeenation.com/wp-content/uploads/2022/08/FY-2016-2nd-Quarterly-Report.pdf",
+      "publisher": "Muscogee (Creek) Nation",
+      "published": null,
+      "checked": "2026-12-20",
+      "locator": "Department of Health, Express Care in Okmulgee and facilities management entries.",
+      "finding": "The Nation describes separate services in Okmulgee and Okemah and a provider shifting from Express Care to the Medical Center.",
+      "scope": "Contemporaneous evidence of a multisite health system. No hospital-level transfer schedule was identified."
+    },
+    {
+      "title": "FY 2018 and FY 2019 Report to Congress on the Administration of the Indian Health Service Tribal Self-Governance Program",
+      "url": "https://www.ihs.gov/sites/selfgovernance/themes/responsive2017/display_objects/documents/resources/FY-2018-2019-Report-to-Congress.pdf",
+      "publisher": "Indian Health Service",
+      "published": null,
+      "checked": "2026-12-20",
+      "locator": "Muscogee Nation profile, pp. 8–9.",
+      "finding": "The Nation operates Okmulgee Medical Center alongside other facilities and clinics. The profile separately describes third-party billing.",
+      "scope": "Later system description. It cannot establish a particular FY2016 receipt."
+    },
+    {
+      "title": "Tribal audit submissions",
+      "url": "https://www.fac.gov/tribal/",
+      "publisher": "Federal Audit Clearinghouse",
+      "published": null,
+      "checked": "2026-12-20",
+      "locator": "Public information and is_public sections.",
+      "finding": "When is_public is false, the audit PDF and specified narrative materials are withheld from public access. Other submission data can remain available.",
+      "scope": "Applies to the two public submissions below."
+    },
+    {
+      "title": "Data from 2016–Present",
+      "url": "https://www.fac.gov/data/download/current/",
+      "publisher": "Federal Audit Clearinghouse",
+      "published": null,
+      "checked": "2026-12-20",
+      "locator": "Data by audit year, general and federal_awards downloads.",
+      "finding": "Use report_id to connect the general and award records. Inspect the row’s audit_year and fiscal year end for timing.",
+      "scope": "These extracts can change. File prefixes differ from the two reports’ audit years."
+    },
+    {
+      "title": "FY2016 submission metadata for Muscogee (Creek) Nation Governmental Services Department",
+      "url": "https://app.fac.gov/dissemination/public-data/gsa/audit-year/2017-ay-general.csv",
+      "publisher": "Federal Audit Clearinghouse",
+      "published": null,
+      "checked": "2026-12-20",
+      "locator": "Report 2016-09-CENSUS-0000165989, data record 21386 excluding header.",
+      "finding": "Fiscal year ended 2016-09-30. Accepted 2017-06-15. Public flag f.",
+      "scope": "Auditee submission. Full PDF withheld. CSV reviewed in memory."
+    },
+    {
+      "title": "FY2016 IHS compact expenditures",
+      "url": "https://app.fac.gov/dissemination/public-data/gsa/audit-year/2017-ay-federal_awards.csv",
+      "publisher": "Federal Audit Clearinghouse",
+      "published": null,
+      "checked": "2026-12-20",
+      "locator": "Report 2016-09-CENSUS-0000165989, data record 390007 excluding header, program 93.210.",
+      "finding": "The auditee reported $47,797,042 expended under the IHS Tribal Self-Governance Program.",
+      "scope": "Auditee-wide award expenditures. The row lacks a provider allocation. CSV reviewed in memory."
+    },
+    {
+      "title": "FY2017 submission metadata for Muscogee Creek Nation",
+      "url": "https://app.fac.gov/dissemination/public-data/gsa/audit-year/2018-ay-general.csv",
+      "publisher": "Federal Audit Clearinghouse",
+      "published": null,
+      "checked": "2026-12-20",
+      "locator": "Report 2017-09-CENSUS-0000165989, data record 12283 excluding header.",
+      "finding": "Fiscal year ended 2017-09-30. Accepted 2018-05-31. Public flag f.",
+      "scope": "Auditee submission. Full PDF withheld. CSV reviewed in memory."
+    },
+    {
+      "title": "FY2017 IHS compact expenditures",
+      "url": "https://app.fac.gov/dissemination/public-data/gsa/audit-year/2018-ay-federal_awards.csv",
+      "publisher": "Federal Audit Clearinghouse",
+      "published": null,
+      "checked": "2026-12-20",
+      "locator": "Report 2017-09-CENSUS-0000165989, data record 212938 excluding header, program 93.210.",
+      "finding": "The auditee reported $56,922,984 expended under the IHS Tribal Self-Governance Program.",
+      "scope": "Auditee-wide award expenditures. The row lacks a provider allocation. CSV reviewed in memory."
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "editions": [
+    {
+      "id": "qies",
+      "publisher": "CMS",
+      "name": "QIES Provider of Services, hospital category 01",
+      "edition": "2024-12-02",
+      "publisher_date": "2025-01-31",
+      "date_basis": "CMS catalog modification date for the December 2, 2024 edition",
+      "catalog": "https://data.cms.gov/provider-characteristics/hospitals-and-other-facilities/provider-of-services-file-quality-improvement-and-evaluation-system",
+      "publisher_url": "https://data.cms.gov/sites/default/files/2025-01/b5fb8b31-8e6e-41d0-8d73-8da1e2185ee2/PQWB.POSQ.OTHER.DATA.DEC24.csv",
+      "url": "https://data.cms.gov/data-api/v1/dataset/8143cbc7-484f-438b-9dfa-2e81d5d6a1ed/data?filter%5BPRVDR_CTGRY_CD%5D=01&column=PRVDR_NUM,PRVDR_CTGRY_CD,PRVDR_CTGRY_SBTYP_CD,FAC_NAME,ST_ADR,CITY_NAME,STATE_CD,ZIP_CD,ORGNL_PRTCPTN_DT,PGM_TRMNTN_CD,TRMNTN_EXPRTN_DT,CHOW_DT&sort%5BPRVDR_NUM%5D=asc&size=5000&offset=0",
+      "path": "data/raw/qies/qies-20241202.jsonl",
+      "captured_at": "2026-12-20T01:35:10+00:00",
+      "rows": 13430,
+      "bytes": 3956300,
+      "sha256": "db9c1eca96316d721cc4b381a1739f7e7309fa3fcfd03ff3a45ae0762b6dc768",
+      "encoding": "utf-8",
+      "format": "JSONL, one unmodified hospital-only CMS response per line separated by LF",
+      "pages": [
+        {
+          "offset": 0,
+          "url": "https://data.cms.gov/data-api/v1/dataset/8143cbc7-484f-438b-9dfa-2e81d5d6a1ed/data?filter%5BPRVDR_CTGRY_CD%5D=01&column=PRVDR_NUM,PRVDR_CTGRY_CD,PRVDR_CTGRY_SBTYP_CD,FAC_NAME,ST_ADR,CITY_NAME,STATE_CD,ZIP_CD,ORGNL_PRTCPTN_DT,PGM_TRMNTN_CD,TRMNTN_EXPRTN_DT,CHOW_DT&sort%5BPRVDR_NUM%5D=asc&size=5000&offset=0",
+          "path": "data/raw/qies/qies-20241202-0.json",
+          "bytes": 1476586,
+          "sha256": "bac5999eeee0fd910566bb68cd0dd794b1942da77e37f9975ea51048a6495bc1",
+          "rows": 5000,
+          "captured_at": "2026-12-20T01:35:06+00:00"
+        },
+        {
+          "offset": 5000,
+          "url": "https://data.cms.gov/data-api/v1/dataset/8143cbc7-484f-438b-9dfa-2e81d5d6a1ed/data?filter%5BPRVDR_CTGRY_CD%5D=01&column=PRVDR_NUM,PRVDR_CTGRY_CD,PRVDR_CTGRY_SBTYP_CD,FAC_NAME,ST_ADR,CITY_NAME,STATE_CD,ZIP_CD,ORGNL_PRTCPTN_DT,PGM_TRMNTN_CD,TRMNTN_EXPRTN_DT,CHOW_DT&sort%5BPRVDR_NUM%5D=asc&size=5000&offset=5000",
+          "path": "data/raw/qies/qies-20241202-5000.json",
+          "bytes": 1471160,
+          "sha256": "0856a1f3524796fe78030a16525046af4756aae88bf64d849970467b4b7b8fa3",
+          "rows": 5000,
+          "captured_at": "2026-12-20T01:35:08+00:00"
+        },
+        {
+          "offset": 10000,
+          "url": "https://data.cms.gov/data-api/v1/dataset/8143cbc7-484f-438b-9dfa-2e81d5d6a1ed/data?filter%5BPRVDR_CTGRY_CD%5D=01&column=PRVDR_NUM,PRVDR_CTGRY_CD,PRVDR_CTGRY_SBTYP_CD,FAC_NAME,ST_ADR,CITY_NAME,STATE_CD,ZIP_CD,ORGNL_PRTCPTN_DT,PGM_TRMNTN_CD,TRMNTN_EXPRTN_DT,CHOW_DT&sort%5BPRVDR_NUM%5D=asc&size=5000&offset=10000",
+          "path": "data/raw/qies/qies-20241202-10000.json",
+          "bytes": 1008551,
+          "sha256": "0396a02f1c44e416478374aacd2793d5af397d239d9854441bf841ff452cce92",
+          "rows": 3430,
+          "captured_at": "2026-12-20T01:35:10+00:00"
+        }
+      ]
+    }
+  ],
+  "counts": {
+    "rows": 13430,
+    "included_rows": 7039,
+    "by_status": {
+      "active": 7037,
+      "ended": 6389,
+      "ends_later": 2,
+      "future_start": 1,
+      "termination_date_missing": 1
+    }
+  },
+  "output": {
+    "path": "data/raw/qies/providers.csv",
+    "rows": 7039,
+    "bytes": 685241,
+    "sha256": "96191c278dbcbc707df8816069803ba3ef4cd1a272686682a6a6df6f1eff3f91",
+    "encoding": "utf-8",
+    "columns": [
+      "ccn",
+      "name",
+      "address",
+      "city",
+      "state",
+      "zip",
+      "as_of",
+      "source_record",
+      "source"
+    ]
+  }
+}

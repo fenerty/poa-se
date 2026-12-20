@@ -1,0 +1,345 @@
+[
+  {
+    "ccn": "360211",
+    "record": 673,
+    "assessed": "2026-12-20",
+    "assessment": "supported",
+    "note": "CMS lists CCN 360211 at 4000 Johnson Rd, the West campus. QIES combines East and West at 380 Summit Ave. The report covers the provider, so its finances cannot be isolated to West.",
+    "url": "https://www.cms.gov/files/document/2024-reporting-cycle-teaching-hospital-list-oct2023p.pdf#page=8",
+    "reference": "CMS teaching list, 2024",
+    "additional_sources": [
+      {
+        "reference": "Ohio hospital directory, 2024",
+        "url": "https://publicapps.odh.ohio.gov/EID/output/20241115-073434.pdf#page=27"
+      }
+    ],
+    "qies": "inconclusive",
+    "place": "Steubenville, OH",
+    "begin": "2024-07-01",
+    "end": "2025-06-30",
+    "pecos_record": 3827,
+    "qies_record": 8574
+  },
+  {
+    "ccn": "360203",
+    "record": 749,
+    "assessed": "2026-12-20",
+    "assessment": "supported",
+    "note": "OhioHealth announced the new name for Southeastern Ohio Regional Medical Center when it joined the system in January 2023. The hospital lists 1341 Clark St, while QIES adds North.",
+    "url": "https://newsroom.ohiohealth.com/southeastern-ohio-regional-medical-center-becomes-ohiohealths-13th-full-member-hospital/",
+    "reference": "OhioHealth announcement",
+    "additional_sources": [
+      {
+        "reference": "Hospital address",
+        "url": "https://www.ohiohealth.com/locations/hospitals/southeastern-medical-center?s=city%2Fbyesville"
+      }
+    ],
+    "qies": "inconclusive",
+    "place": "Cambridge, OH",
+    "begin": "2024-07-01",
+    "end": "2025-06-30",
+    "pecos_record": 3331,
+    "qies_record": 8570
+  },
+  {
+    "ccn": "143301",
+    "record": 930,
+    "assessed": "2026-12-20",
+    "assessment": "supported",
+    "note": "La Rabida pairs 6501 S Promontory Dr with East 65th St at Lake Michigan on its letterhead. The two descriptions refer to the same campus.",
+    "url": "https://larabida.org/wp-content/uploads/2018/07/Employment-Application-070118.pdf#page=1",
+    "reference": "La Rabida letterhead",
+    "additional_sources": [
+      {
+        "reference": "Illinois directory",
+        "url": "https://healthcarereportcard.illinois.gov/hospital/105661"
+      },
+      {
+        "reference": "CMS teaching list, 2019",
+        "url": "https://www.cms.gov/OpenPayments/Downloads/2019-Reporting-Cycle-Teaching-Hospital-List-pdf.pdf#page=5"
+      }
+    ],
+    "qies": "inconclusive",
+    "place": "Chicago, IL",
+    "begin": "2024-07-01",
+    "end": "2025-06-30",
+    "pecos_record": 6185,
+    "qies_record": 3442
+  },
+  {
+    "ccn": "230217",
+    "record": 1133,
+    "assessed": "2026-12-20",
+    "assessment": "supported",
+    "note": "CMS explicitly associates the charitable organization with Oaklawn Hospital under CCN 230217. QIES shortens the street to 200 N Madison.",
+    "url": "https://www.cms.gov/files/document/odacs-provider-ccn-table.pdf#page=52",
+    "reference": "CMS provider table",
+    "additional_sources": [
+      {
+        "reference": "Oaklawn history",
+        "url": "https://oaklawnhospital.org/about-us/history/"
+      }
+    ],
+    "qies": "inconclusive",
+    "place": "Marshall, MI",
+    "begin": "2024-04-01",
+    "end": "2025-03-31",
+    "pecos_record": 5705,
+    "qies_record": 5732
+  },
+  {
+    "ccn": "241360",
+    "record": 1380,
+    "assessed": "2026-12-20",
+    "assessment": "supported",
+    "note": "The hospital traces the change from Deer River Healthcare Center to Essentia Health in September 2012. Both names use 115 10th Ave NE, with Northeast written out in QIES.",
+    "url": "https://www.essentiahealth.org/find-facility/essentia-health-deer-river",
+    "reference": "Essentia facility history",
+    "additional_sources": [],
+    "qies": "inconclusive",
+    "place": "Deer River, MN",
+    "begin": "2024-07-01",
+    "end": "2025-06-30",
+    "pecos_record": 1765,
+    "qies_record": 6159
+  },
+  {
+    "ccn": "260091",
+    "record": 1486,
+    "assessed": "2026-12-20",
+    "assessment": "supported",
+    "note": "The CMS teaching list puts CCN 260091 at 6420 Clayton Rd in St. Louis. Missouri records the same hospital address in Richmond Heights, the locality used in QIES.",
+    "url": "https://www.cms.gov/OpenPayments/Downloads/2019-Reporting-Cycle-Teaching-Hospital-List-pdf.pdf#page=8",
+    "reference": "CMS teaching list, 2019",
+    "additional_sources": [
+      {
+        "reference": "Missouri site record",
+        "url": "https://equipmentinspection.dps.mo.gov/PublicListing/InspectionDetails?InspectionID=179591"
+      }
+    ],
+    "qies": "inconclusive",
+    "place": "St. Louis, MO",
+    "begin": "2024-01-01",
+    "end": "2024-12-31",
+    "pecos_record": 7267,
+    "qies_record": 6536
+  },
+  {
+    "ccn": "431319",
+    "record": 1685,
+    "assessed": "2026-12-20",
+    "assessment": "supported",
+    "note": "The December 2024 state survey associates CCN 431319 with 503 W Pine and PO Box 790. The hospital uses the street address alone. QIES also appends the critical access designation.",
+    "url": "https://doh.sd.gov/media/4khn3bnf/12-03-24_philip_hans-p-peterson-memorial-hospital_c.pdf#page=1",
+    "reference": "South Dakota survey",
+    "additional_sources": [
+      {
+        "reference": "Hospital location",
+        "url": "https://www.philiphealthservices.com/facility/hans-p-peterson-memorial-hospital/"
+      }
+    ],
+    "qies": "inconclusive",
+    "place": "Philip, SD",
+    "begin": "2024-01-01",
+    "end": "2024-12-31",
+    "pecos_record": 5512,
+    "qies_record": 10188
+  },
+  {
+    "ccn": "270057",
+    "record": 1817,
+    "assessed": "2026-12-20",
+    "assessment": "supported",
+    "note": "The hospital’s 2022 naming guide specifies Deaconess Regional Medical Center at 915 Highland Blvd. The CMS listing for CCN 270057 includes Suite 3310. The filing uses a shorter name.",
+    "url": "https://bozemanhealth.org/wp-content/uploads/2025/03/bozeman-health-naming-conventions_october-2022.pdf#page=1",
+    "reference": "Bozeman naming guide",
+    "additional_sources": [
+      {
+        "reference": "CMS facility record",
+        "url": "https://data.cms.gov/tools/medicare-inpatient-hospital-look-up-tool/provider/270057"
+      }
+    ],
+    "qies": "inconclusive",
+    "place": "Bozeman, MT",
+    "begin": "2024-01-01",
+    "end": "2024-12-31",
+    "pecos_record": 7214,
+    "qies_record": 6809
+  },
+  {
+    "ccn": "210015",
+    "record": 1929,
+    "assessed": "2026-12-20",
+    "assessment": "supported",
+    "note": "The 2024 CMS teaching list gives both the Franklin Square legal name and MedStar facility name at 9000 Franklin Square Dr, Baltimore 21237. QIES uses Rosedale at the same street and ZIP.",
+    "url": "https://www.cms.gov/files/document/2024-reporting-cycle-teaching-hospital-list-oct2023p.pdf",
+    "reference": "CMS teaching list, 2024",
+    "additional_sources": [
+      {
+        "reference": "CMS facility record",
+        "url": "https://www.cms.gov/medicare/medicare-general-information/medicareapprovedfacilitie/carotid-artery-stenting-facilities-items/franklin-square-hospital-center"
+      }
+    ],
+    "qies": "inconclusive",
+    "place": "Baltimore, MD",
+    "begin": "2024-07-01",
+    "end": "2025-06-30",
+    "pecos_record": 4642,
+    "qies_record": 5207
+  },
+  {
+    "ccn": "420104",
+    "record": 2170,
+    "assessed": "2026-12-20",
+    "assessment": "supported",
+    "note": "CMS names the hospital under CCN 420104. The operator lists the main hospital at 3500 Highway 17 N and outpatient rehabilitation at 3510 Suite 140, the address in QIES. Keep the locations distinct.",
+    "url": "https://www.cms.gov/files/document/odacs-provider-ccn-table.pdf#page=88",
+    "reference": "CMS provider table",
+    "additional_sources": [
+      {
+        "reference": "Main hospital",
+        "url": "https://www.rsfh.com/Locations/Roper-St-Francis-Mount-Pleasant-Hospital"
+      },
+      {
+        "reference": "Outpatient location",
+        "url": "https://www.rsfh.com/locations/mount-pleasant-hospital-outpatient-rehabilitation"
+      }
+    ],
+    "qies": "inconclusive",
+    "place": "Mount Pleasant, SC",
+    "begin": "2024-01-01",
+    "end": "2024-12-31",
+    "pecos_record": 5757,
+    "qies_record": 10026
+  },
+  {
+    "ccn": "450124",
+    "record": 2719,
+    "assessed": "2026-12-20",
+    "assessment": "supported",
+    "note": "CMS formerly listed CCN 450124 at 601 E 15th St for Brackenridge. The university documents its replacement by Dell Seton in 2017. CMS now lists that CCN at 1500 Red River St.",
+    "url": "https://www.cms.gov/medicare/medicare-general-information/medicareapprovedfacilitie/carotid-artery-stenting-facilities-items/dell-seton-medical-center-at-the-university-of-texas",
+    "reference": "CMS Dell Seton listing",
+    "additional_sources": [
+      {
+        "reference": "CMS Brackenridge listing",
+        "url": "https://www.cms.gov/openpayments/downloads/2017-reporting-cycle-teaching-hospital-list-pdf.pdf#page=15"
+      },
+      {
+        "reference": "University hospital history",
+        "url": "https://dellmed.utexas.edu/about-dell-med/history"
+      }
+    ],
+    "qies": "inconclusive",
+    "place": "Austin, TX",
+    "begin": "2024-07-01",
+    "end": "2025-06-30",
+    "pecos_record": 790,
+    "qies_record": 10605
+  },
+  {
+    "ccn": "450292",
+    "record": 2887,
+    "assessed": "2026-12-20",
+    "assessment": "supported",
+    "note": "Texas Health lists its Kaufman hospital at 850 Ed Hall Dr. The CMS provider table uses the longer Presbyterian hospital name for CCN 450292. QIES omits the street suffix.",
+    "url": "https://www.texashealth.org/locations/texas-health-kaufman",
+    "reference": "Texas Health location",
+    "additional_sources": [
+      {
+        "reference": "CMS provider table",
+        "url": "https://www.cms.gov/files/document/odacs-ccn-ids-names-table-pdf.pdf#page=94"
+      }
+    ],
+    "qies": "inconclusive",
+    "place": "Kaufman, TX",
+    "begin": "2024-01-01",
+    "end": "2024-12-31",
+    "pecos_record": 1329,
+    "qies_record": 10721
+  },
+  {
+    "ccn": "260163",
+    "record": 2905,
+    "assessed": "2026-12-20",
+    "assessment": "supported",
+    "note": "BJC identifies the main hospital building at 1101 West Liberty St in Farmington. QIES omits the street suffix and the city qualifier on Parkland’s name. The operator also has a separate Bonne Terre site.",
+    "url": "https://www.bjc.org/locations/parkland-health-center/guest-services",
+    "reference": "BJC hospital address",
+    "additional_sources": [
+      {
+        "reference": "BJC campus information",
+        "url": "https://www.bjc.org/locations/parkland-health-center"
+      }
+    ],
+    "qies": "inconclusive",
+    "place": "Farmington, MO",
+    "begin": "2024-01-01",
+    "end": "2024-12-31",
+    "pecos_record": 1520,
+    "qies_record": 6586
+  },
+  {
+    "ccn": "271338",
+    "record": 2974,
+    "assessed": "2026-12-20",
+    "assessment": "supported",
+    "note": "The hospital association lists Big Horn Hospital at 17 N Miles, Hardin. Montana records use the longer 17 N Miles Avenue. QIES uses the shorter form.",
+    "url": "https://www.bighornhospital.org/finding-us/",
+    "reference": "Hospital association",
+    "additional_sources": [
+      {
+        "reference": "Montana public record",
+        "url": "https://commerce.mt.gov/_archived-content/Boards/Montana-Coal-Board/2025-Biennium/CB-202503-Binder.pdf#page=12"
+      }
+    ],
+    "qies": "inconclusive",
+    "place": "Hardin, MT",
+    "begin": "2024-07-01",
+    "end": "2025-06-30",
+    "pecos_record": 1797,
+    "qies_record": 6875
+  },
+  {
+    "ccn": "510093",
+    "record": 3273,
+    "assessed": "2026-12-20",
+    "assessment": "supported",
+    "note": "The operator’s community assessment dates the hospital opening to December 2021 in White Hall. Its location page confirms 140 Middletown Loop. QIES joins the two words and shortens the facility name.",
+    "url": "https://www.monhealth.com/Uploads/Public/Documents/Marion/Marion%20Neighborhood%20Hospital%202023%20CHNA.pdf#page=2",
+    "reference": "Mon Health assessment",
+    "additional_sources": [
+      {
+        "reference": "Hospital location",
+        "url": "https://www.monhealth.com/main/locations/mon-marion-neighborhood-hospital-46"
+      }
+    ],
+    "qies": "inconclusive",
+    "place": "White Hall, WV",
+    "begin": "2024-01-01",
+    "end": "2024-12-31",
+    "pecos_record": 8618,
+    "qies_record": 12338
+  },
+  {
+    "ccn": "054156",
+    "record": 3718,
+    "assessed": "2026-12-20",
+    "assessment": "supported",
+    "note": "California’s 2024 psychiatric hospital report names the Fund as licensee at 23388 Mulholland Dr. PECOS record 6998 connects the hospital and Fund to 054156. QIES omits that CCN. The older 050552 at this address terminated in 2017.",
+    "url": "https://hcai.ca.gov/equity-measures/hospital/motion-picture-and-television-hospital/",
+    "reference": "California 2024 hospital report",
+    "additional_sources": [
+      {
+        "reference": "CMS PECOS, December 2024",
+        "url": "https://data.cms.gov/sites/default/files/2024-12/0b60b159-56e3-4c48-94e6-15d11eb3f1d0/Hospital_Enrollments_2024.12.05.csv"
+      }
+    ],
+    "qies": "absent",
+    "place": "Woodland Hills, CA",
+    "begin": "2024-01-01",
+    "end": "2024-12-31",
+    "pecos_record": 6998,
+    "qies_record": null
+  }
+]

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Leadership newsroom · Present on Admission: Standard Error</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="panel.css"><link rel="stylesheet" href="news.css">
+<script defer src="release.js"></script><script defer src="common.js"></script>
+<script defer src="news-data.js"></script><script defer src="news.js"></script>
+</head><body data-page="news"><a class="skip" href="#main">Skip to leads</a>
+<header id="mast"></header>
+<main class="shell" id="main">
+ <div class="intro">
+  <p class="eyebrow"><a href="events.html">Leadership timeline</a> &nbsp; / &nbsp; Discovery pilot</p>
+  <h1>Leadership newsroom</h1>
+  <p>Which announcements point to a change at a hospital? Check the organization and the dates before linking a notice to a Medicare provider.</p>
+ </div>
+ <section id="newsSummary" aria-label="Pilot coverage"></section>
+ <section aria-label="Candidate notices">
+  <div class="newsTools">
+   <label>Newsroom<select id="nSource"><option value="">Both newsrooms</option></select></label>
+   <label>Role scope<select id="nScope"><option value="">All scopes</option></select></label>
+   <label>Find a notice<input type="search" id="nFind" placeholder="Name, role or organization"></label>
+   <button id="nReset">Reset</button>
+  </div>
+  <div class="line newsInfo"><span id="nCount" role="status"></span><a href="#audit">How we found these leads ↓</a></div>
+  <div class="newsDesk">
+   <div id="nList" aria-label="Select a notice"></div>
+   <article id="nDetail" tabindex="-1" aria-live="polite"></article>
+  </div>
+ </section>
+ <section class="newsAudit" id="audit">
+  <p class="eyebrow">Source checks</p><h2>What went into this inbox?</h2>
+  <p id="nEvidence"></p>
+  <div id="nSources"></div>
+  <p>URL keywords can miss appointments or flag an unrelated role. The pilot scans 36 months of paths from two newsrooms. A missing notice cannot establish that a role stayed the same.</p>
+  <p>Geisinger’s directory is public. Automated article access returned a challenge, so its annotated leads use a separate reading of publisher pages. Henry Ford releases are parsed for names, roles and dates. The archive retains structured facts and source fingerprints. Original articles stay with their publishers.</p>
+  <p>Weekly checks are prepared for a future host. This offline edition shows one local snapshot. A reviewer would still need to verify each role, match the hospital and resolve its dates before adding any event to the <a href="events.html?q=Geisinger#register">leadership timeline</a>.</p>
+  <div class="source-line"><a href="../docs/news.md">Method and rerun steps</a><a href="../config/news.lock.json">Checksums</a><a href="../config/news-notes.json">Manual annotations</a><a href="../data/monitor/news.json">URL index and leads</a></div>
+ </section>
+<section class="newsAudit" id="triage"><p class="eyebrow">Agent review · Replay</p><h2>When a date in the URL disagrees with the article</h2>
+<p>Henry Ford’s Jackson announcement sits under July 2026, but its dateline says May 26. The first paragraph says the appointment took effect that day. The parser left the start blank. An agent checked the <a href="https://www.henryford.com/news/2026/07/jackson-president-news-release">publisher’s text</a> and flagged the date for review. Validation accepted the proposed action. The timeline remains unchanged.</p>
+<div class="toolbar"><a href="../data/monitor/agent-suggestion.json">Agent proposal</a><a href="../data/monitor/agent-receipt.json">Validation receipt</a><a href="../docs/agent-triage.md">Replay a failed collection</a></div></section>
+</main>
+<footer id="foot"></footer></body></html>

@@ -1,0 +1,244 @@
+{
+  "id": "2338282329838112",
+  "inputs": {
+    "atlas": "8444ff6172dc2394",
+    "mission": "41ff039c56e6d39d",
+    "panel": "afe5af671bb0ef8d",
+    "study": "3ef3f3ddf1a2c047",
+    "watch": "9071ddb025718a51",
+    "files": {
+      "config/kauai.json": "14b729f86618a99cc4fa04964c01f66a233dfa09622f79cf0b00b302b887ece2",
+      "config/muscogee.json": "90bc6b2b7eac46803191f1d55c72fc56d5035a16b28a20069746640f85f8abff",
+      "config/ad-east.json": "7e2f02c658b20c253b8f98263883eda388452915a53af37a6b672f0d360f099b",
+      "config/case-archives.lock.json": "a0c2c387644810fcbd0ec9cc97bd58c3774180cf1b24d7a70c48581f6fa42403",
+      "config/worksheet.lock.json": "5954088819b715336acff15a2afee8f563b140c999aa51f87350b64a56dcf8b2",
+      "config/cms.lock.json": "1ee9236bf3e8bb4fbf80a425951ab92847dbfb74246e12631f95f7e096373d7a",
+      "data/raw/cases/trace.json": "f00e405b3603627d56cb478c8b6726929c7cee0e5db913e0546a9fe5f54f5931",
+      "pipeline/case_trace.py": "754d5cca2b1c509bf5e9dd587a240a382af5071c82f5f2efa4d19bb0bc7430cb",
+      "pipeline/hcris_trace.py": "0c0718c5ce62325556c151e995f509c5d2f825a1aa2dbb6be63a06a1bf677cbe",
+      "pipeline/integrity.py": "412495175220f197d973abdc6af4fb90e8b850188a547f1aec0223d5a0ea3e9d",
+      "pipeline/transitions.py": "747f93c8d5feb69b874287ec61c2712a0900e918735c797244cf916d831874ec",
+      "pipeline/texas_survey.py": "966307afe59203fbb6da0cce06f4aeb06245d176617b1be59886a2e5e805d3f0",
+      "pipeline/study.py": "721eb934c34e68f30ca53dc5b2798e43febb4f985fca8d9106992eef9070e08a"
+    },
+    "duckdb": "1.5.6",
+    "scipy": "1.16.3"
+  },
+  "files": {
+    "integrity-data.js": {
+      "bytes": 77266,
+      "sha256": "fd159c40fb0a7acd0010610c73d55f720470d583e7464a743d245158d5978c2c"
+    }
+  },
+  "reports": [
+    "627251",
+    "664093",
+    "820416"
+  ],
+  "timeline": {
+    "filed": {
+      "n": 50741,
+      "jumps": 1619,
+      "divergent": 186
+    },
+    "omit": {
+      "n": 50735,
+      "jumps": 1613,
+      "divergent": 181
+    },
+    "test": {
+      "n": 50741,
+      "jumps": 1614,
+      "divergent": 182
+    },
+    "pairs": [
+      {
+        "ccn": "121300",
+        "year": 2015,
+        "report": "627251",
+        "prior": "598522",
+        "filed": 74.58172873849753,
+        "test": -6.8448267667239335,
+        "jump": true,
+        "divergence": true,
+        "testJump": false,
+        "testDivergence": false
+      },
+      {
+        "ccn": "121300",
+        "year": 2016,
+        "report": "652505",
+        "prior": "627251",
+        "filed": -78.39976212317902,
+        "test": 3.0267933820424417,
+        "jump": true,
+        "divergence": true,
+        "testJump": false,
+        "testDivergence": false
+      },
+      {
+        "ccn": "370057",
+        "year": 2016,
+        "report": "664093",
+        "prior": "630188",
+        "filed": 165.84552260735603,
+        "test": 29.967970993577595,
+        "jump": true,
+        "divergence": false,
+        "testJump": false,
+        "testDivergence": false
+      },
+      {
+        "ccn": "370057",
+        "year": 2017,
+        "report": "669191",
+        "prior": "664093",
+        "filed": -108.59900745578035,
+        "test": 27.27854415799807,
+        "jump": true,
+        "divergence": true,
+        "testJump": false,
+        "testDivergence": false
+      },
+      {
+        "ccn": "670102",
+        "year": 2023,
+        "report": "820416",
+        "prior": "788096",
+        "filed": 284.0655600657907,
+        "test": 6.376130634189366,
+        "jump": true,
+        "divergence": true,
+        "testJump": false,
+        "testDivergence": false
+      },
+      {
+        "ccn": "670102",
+        "year": 2024,
+        "report": "812119",
+        "prior": "820416",
+        "filed": -109.94642037818925,
+        "test": 167.7430090534121,
+        "jump": true,
+        "divergence": true,
+        "testJump": true,
+        "testDivergence": true
+      }
+    ]
+  },
+  "reach": {
+    "scope": [
+      {
+        "metric": "margin",
+        "n": 20,
+        "peers": 55,
+        "hits": 0
+      },
+      {
+        "metric": "benefit",
+        "n": 13,
+        "peers": 29,
+        "hits": 0
+      },
+      {
+        "metric": "readmission",
+        "n": 5,
+        "peers": 15,
+        "hits": 0
+      },
+      {
+        "metric": "mortality",
+        "n": 9,
+        "peers": 27,
+        "hits": 0
+      },
+      {
+        "metric": "issuer",
+        "n": 35,
+        "peers": 0,
+        "hits": 0
+      }
+    ],
+    "links": [
+      {
+        "ccn": "370057",
+        "report": "779201",
+        "year": 2011,
+        "file_year": 2011,
+        "hospital": "OKMULGEE MEMORIAL HOSPITAL",
+        "oid": "OID-201203199349304860"
+      },
+      {
+        "ccn": "370057",
+        "report": "780052",
+        "year": 2012,
+        "file_year": 2012,
+        "hospital": "OKMULGEE MEMORIAL HOSPITAL",
+        "oid": "OID-201303179349303800"
+      }
+    ],
+    "current": 478,
+    "county": 451,
+    "annual_hits": 0,
+    "baseline": {
+      "n": 20,
+      "median": -0.11552669352055878,
+      "before": -0.3784463565396096,
+      "after": 2.106496222806719,
+      "change": 2.4849425793463293,
+      "matched": {
+        "n": 19,
+        "groups": 11,
+        "controls": 55,
+        "treated": 2.604207232955852,
+        "comparison": -1.1956522773598757,
+        "difference": 3.799859510315728,
+        "se": 3.7848121578512153,
+        "lo": -4.633227505981821,
+        "hi": 12.232946526613276,
+        "p": 0.3390650631744069,
+        "adj": null
+      }
+    },
+    "withoutThree": {
+      "n": 20,
+      "median": -0.11552669352055878,
+      "before": -0.3784463565396096,
+      "after": 2.106496222806719,
+      "change": 2.4849425793463293,
+      "matched": {
+        "n": 19,
+        "groups": 11,
+        "controls": 55,
+        "treated": 2.604207232955852,
+        "comparison": -1.1956522773598757,
+        "difference": 3.799859510315728,
+        "se": 3.7848121578512153,
+        "lo": -4.633227505981821,
+        "hi": 12.232946526613276,
+        "p": 0.3390650631744069,
+        "adj": null
+      }
+    },
+    "withoutFour": {
+      "n": 19,
+      "median": -0.44996754780651704,
+      "before": -0.07566393581730818,
+      "after": -2.0334518946447213,
+      "change": -1.9577879588274127,
+      "matched": {
+        "n": 18,
+        "groups": 12,
+        "controls": 53,
+        "treated": -2.078715854360347,
+        "comparison": -1.4803750024368751,
+        "difference": -0.5983408519234718,
+        "se": 1.7825455499760083,
+        "lo": -4.521697154592565,
+        "hi": 3.3250154507456213,
+        "p": 0.7434372917675854,
+        "adj": null
+      }
+    }
+  }
+}

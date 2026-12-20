@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shared leadership and hospital outcomes · Present on Admission: Standard Error</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="study.css">
+<script defer src="release.js"></script><script defer src="common.js"></script>
+<script defer src="study-data.js"></script><script defer src="study.js"></script>
+</head><body data-page="study">
+<a class="skip" href="#main">Skip to the study</a><header id="mast"></header>
+<main class="shell" id="main">
+<div class="intro">
+ <p class="eyebrow">Research Lab &nbsp; / &nbsp; 01 &nbsp; · &nbsp; Tax year 2024</p>
+ <h1>Do hospitals that share a CEO fare better?</h1>
+ <p>Hospitals reporting the same CEO and compensation across organizations had higher patient-service margins. Most of that difference was already visible a year earlier. We found no clear difference in heart failure outcomes.</p>
+</div>
+<section class="study-feature">
+ <div class="line"><div><p class="eyebrow">Follow-up analysis · Same 197 hospitals</p><h2>What changes when we account for history?</h2></div>
+  <div class="segment" role="group" aria-label="Compare margin estimates"><button data-x="shared" aria-pressed="true">Shared role</button><button data-x="pay" aria-pressed="false">CEO pay</button></div>
+ </div>
+ <p id="contrast"></p>
+ <div id="forest" aria-live="polite"></div>
+ <div class="forest-key"><span><i></i> Estimate and 95% interval</span><span>Dashed line marks no difference</span></div>
+ <p id="meaning"></p>
+</section>
+<p class="note"><strong>What counts as shared?</strong> Two or more qualifying filings from different EINs report the same normalized executive name, positive total pay and five matching compensation components. This suggests a common role. It cannot establish who manages a campus. Comparison filings have a name seen once, which can include other shared roles we cannot detect.</p>
+<div class="toolbar"><a href="transitions.html">New · Compare before and after →</a><a href="#results">Study results ↓</a><a href="#sample">Explore hospitals ↓</a><a href="history.html">Ownership history →</a><a href="mission.html#pay">Form 990 pay →</a></div>
+<section class="block" id="results">
+ <p class="eyebrow">Effect estimates · Percentage points</p><h2>Which relationships stood out?</h2>
+ <p>We tested seven primary questions. Three met the 5% threshold after allowing for multiple tests. Each row compares hospitals of similar size, type, rural status and region. The follow-up above adds controls after seeing the initial results.</p>
+ <div class="segment choices-study" aria-label="Question family" role="group"><button data-family="primary" aria-pressed="true">Primary questions</button><button data-family="secondary" aria-pressed="false">Additional questions</button></div>
+ <div id="models"></div>
+ <p class="small">Select a row for sample sizes, unadjusted estimates and sensitivity checks. Intervals are pointwise. The adjusted p-values use the Holm method within each family. A wide interval can include meaningful differences in both directions.</p>
+ <div class="two-up">
+ <article><h3>Finance and community benefit</h3>
+ <p>Patient-service margin is income from patient services divided by net patient revenue. Other income is excluded. Community benefit is the reported net amount as a share of expenses. Assistance mix divides financial assistance by net community benefit.</p>
+ <p>Both margin and benefit share reflect costs. The observed relationship cannot establish that a surplus discourages community investment.</p></article>
+ <article><h3>Thirty-day heart failure outcomes</h3>
+ <p>CMS measures mortality after admission from July 2022 and unplanned readmission after discharge from July 2023. Both windows end in June 2025. They overlap the pay year and include earlier care.</p>
+ <p>We use unflagged hospital-level risk-standardized rates. CMS flagged its national comparisons and intervals. The intervals here describe our own regression estimates. <a href="../docs/outcomes.md">Measure notes ↗</a></p></article>
+ </div>
+</section>
+<section class="block" id="sample">
+ <p class="eyebrow">From evidence to analysis</p>
+ <h2>Who entered the study?</h2>
+ <div class="tiles" id="funnel"></div>
+ <p id="limits"></p>
+ <div class="search-grid">
+ <label>Find a hospital<input id="search" type="search" placeholder="Hospital name, state or CCN" autocomplete="off"></label>
+ <label>Sample<select id="subset"><option value="">All 480 pairs</option><option value="shared">Shared role</option><option value="unique">Name seen once</option><option value="history">197 in follow-up</option><option value="readmission">Shared role study · readmission</option><option value="mortality">Shared role study · mortality</option><option value="excluded">Excluded pairs</option></select></label>
+ <label>Hospital<select id="hospital"></select></label>
+ </div>
+ <p class="small" id="found" role="status"></p><article id="observation"></article>
+ <details><summary>How were eligibility and uncertainty handled?</summary><div class="receipt" id="methods"></div></details>
+ <div class="toolbar"><a href="../docs/study-plan.md">Analysis plan</a><a href="../docs/study.md">Methods and findings</a><a href="tracker.html#study">Sources and downloads</a></div>
+</section>
+</main><footer id="foot"></footer></body></html>

@@ -1,0 +1,172 @@
+{
+  "history_lock_sha256": "948c457076e50ed8e3315130e220322209dc748b0149b89f13af28c80292de35",
+  "start_year": 2015,
+  "counts": {
+    "rows": 37283,
+    "strict_mismatch": 4563,
+    "floor_tie": 2598,
+    "baseline": 25110,
+    "added": 2546,
+    "alternate_eligible": 27656
+  },
+  "annual": [
+    {
+      "year": 2009,
+      "rows": 1593,
+      "strict_mismatch": 91,
+      "floor_tie": 0,
+      "baseline": 1027,
+      "added": 0,
+      "alternate_eligible": 1027
+    },
+    {
+      "year": 2010,
+      "rows": 2469,
+      "strict_mismatch": 142,
+      "floor_tie": 0,
+      "baseline": 1693,
+      "added": 0,
+      "alternate_eligible": 1693
+    },
+    {
+      "year": 2011,
+      "rows": 2472,
+      "strict_mismatch": 111,
+      "floor_tie": 0,
+      "baseline": 1780,
+      "added": 0,
+      "alternate_eligible": 1780
+    },
+    {
+      "year": 2012,
+      "rows": 2454,
+      "strict_mismatch": 100,
+      "floor_tie": 2,
+      "baseline": 1751,
+      "added": 0,
+      "alternate_eligible": 1751
+    },
+    {
+      "year": 2013,
+      "rows": 2439,
+      "strict_mismatch": 91,
+      "floor_tie": 4,
+      "baseline": 1751,
+      "added": 0,
+      "alternate_eligible": 1751
+    },
+    {
+      "year": 2014,
+      "rows": 2420,
+      "strict_mismatch": 137,
+      "floor_tie": 9,
+      "baseline": 1698,
+      "added": 0,
+      "alternate_eligible": 1698
+    },
+    {
+      "year": 2015,
+      "rows": 2397,
+      "strict_mismatch": 263,
+      "floor_tie": 66,
+      "baseline": 1622,
+      "added": 66,
+      "alternate_eligible": 1688
+    },
+    {
+      "year": 2016,
+      "rows": 2330,
+      "strict_mismatch": 342,
+      "floor_tie": 193,
+      "baseline": 1609,
+      "added": 189,
+      "alternate_eligible": 1798
+    },
+    {
+      "year": 2017,
+      "rows": 2415,
+      "strict_mismatch": 300,
+      "floor_tie": 179,
+      "baseline": 1559,
+      "added": 179,
+      "alternate_eligible": 1738
+    },
+    {
+      "year": 2018,
+      "rows": 2331,
+      "strict_mismatch": 330,
+      "floor_tie": 202,
+      "baseline": 1621,
+      "added": 197,
+      "alternate_eligible": 1818
+    },
+    {
+      "year": 2019,
+      "rows": 2306,
+      "strict_mismatch": 351,
+      "floor_tie": 216,
+      "baseline": 1556,
+      "added": 212,
+      "alternate_eligible": 1768
+    },
+    {
+      "year": 2020,
+      "rows": 2351,
+      "strict_mismatch": 377,
+      "floor_tie": 245,
+      "baseline": 1575,
+      "added": 240,
+      "alternate_eligible": 1815
+    },
+    {
+      "year": 2021,
+      "rows": 2327,
+      "strict_mismatch": 405,
+      "floor_tie": 257,
+      "baseline": 1547,
+      "added": 252,
+      "alternate_eligible": 1799
+    },
+    {
+      "year": 2022,
+      "rows": 2360,
+      "strict_mismatch": 428,
+      "floor_tie": 301,
+      "baseline": 1540,
+      "added": 299,
+      "alternate_eligible": 1839
+    },
+    {
+      "year": 2023,
+      "rows": 2341,
+      "strict_mismatch": 515,
+      "floor_tie": 421,
+      "baseline": 1448,
+      "added": 416,
+      "alternate_eligible": 1864
+    },
+    {
+      "year": 2024,
+      "rows": 2278,
+      "strict_mismatch": 580,
+      "floor_tie": 503,
+      "baseline": 1333,
+      "added": 496,
+      "alternate_eligible": 1829
+    }
+  ],
+  "output": {
+    "path": "data/raw/benefit_history/floor.csv",
+    "bytes": 1283322,
+    "rows": 37283,
+    "sha256": "6e323e81f666847f52ed9910e2bead252ea64f3f11392bdff474199fa5686582",
+    "encoding": "utf-8",
+    "columns": [
+      "oid",
+      "year",
+      "floor_tie",
+      "amount",
+      "alternate_eligible"
+    ]
+  }
+}

@@ -1,0 +1,216 @@
+{
+  "name": "CMS-2552-10 financial trace for CCN 050327 with separate 050778 context",
+  "catalog_url": "https://www.cms.gov/data-research/statistics-trends-and-reports/cost-reports/cost-reports-fiscal-year",
+  "release_url": "https://www.cms.gov/data-research/statistics-trends-and-reports/cost-reports",
+  "schema_url": "https://www.cms.gov/files/zip/hospital2010-documentation.zip",
+  "archive_url": "https://www.nber.org/research/data/hcris-hosp",
+  "editions": [
+    {
+      "id": "cms-2012",
+      "year": 2012,
+      "name": "HCRIS FY2012 hospital cost reports",
+      "publisher": "Centers for Medicare & Medicaid Services",
+      "publisher_date": "2026-10-06",
+      "date_basis": "CMS cost report release",
+      "as_of": "2026-09-30",
+      "url": "https://downloads.cms.gov/FILES/HCRIS/HOSP10FY2012.ZIP",
+      "path": "data/raw/hcris_trace/HOSP10FY2012.ZIP",
+      "bytes": 139153577,
+      "sha256": "6bd2f78e4c4229ebccf788cb1f3da6c25ce9d4aa3f70d99b5077f280c50c2f6c",
+      "captured_at": "2026-12-20T02:39:51+00:00",
+      "last_modified": "Mon, 05 Oct 2026 23:48:08 GMT",
+      "members": {
+        "rpt": {
+          "name": "HOSP10_2012_rpt.csv",
+          "bytes": 641478,
+          "crc32": "cadcb955"
+        },
+        "alpha": {
+          "name": "HOSP10_2012_alpha.csv",
+          "bytes": 141637256,
+          "crc32": "888af86f"
+        },
+        "nmrc": {
+          "name": "HOSP10_2012_nmrc.csv",
+          "bytes": 695896383,
+          "crc32": "f7823e73"
+        }
+      },
+      "rows": 6227,
+      "selected": [
+        "748204"
+      ]
+    },
+    {
+      "id": "cms-2013",
+      "year": 2013,
+      "name": "HCRIS FY2013 hospital cost reports",
+      "publisher": "Centers for Medicare & Medicaid Services",
+      "publisher_date": "2026-10-06",
+      "date_basis": "CMS cost report release",
+      "as_of": "2026-09-30",
+      "url": "https://downloads.cms.gov/FILES/HCRIS/HOSP10FY2013.ZIP",
+      "path": "data/raw/hcris_trace/HOSP10FY2013.ZIP",
+      "bytes": 140955634,
+      "sha256": "6693b8174b9d6d10c3dab75f7bdaad829c33b9feabea6367d02827a233163951",
+      "captured_at": "2026-12-20T02:39:34+00:00",
+      "last_modified": "Mon, 05 Oct 2026 23:48:19 GMT",
+      "members": {
+        "rpt": {
+          "name": "HOSP10_2013_rpt.csv",
+          "bytes": 644141,
+          "crc32": "3b96ae69"
+        },
+        "alpha": {
+          "name": "HOSP10_2013_alpha.csv",
+          "bytes": 144099305,
+          "crc32": "d2157db9"
+        },
+        "nmrc": {
+          "name": "HOSP10_2013_nmrc.csv",
+          "bytes": 703722040,
+          "crc32": "834450fe"
+        }
+      },
+      "rows": 6248,
+      "selected": [
+        "799868"
+      ]
+    },
+    {
+      "id": "cms-2014",
+      "year": 2014,
+      "name": "HCRIS FY2014 hospital cost reports",
+      "publisher": "Centers for Medicare & Medicaid Services",
+      "publisher_date": "2026-10-06",
+      "date_basis": "CMS cost report release",
+      "as_of": "2026-09-30",
+      "url": "https://downloads.cms.gov/FILES/HCRIS/HOSP10FY2014.ZIP",
+      "path": "data/raw/hcris_trace/HOSP10FY2014.ZIP",
+      "bytes": 139663440,
+      "sha256": "9608b4a65830a25b423a7a68f44b53dc3fc35c1cc163309a1530b7fb1bb20662",
+      "captured_at": "2026-12-20T02:39:36+00:00",
+      "last_modified": "Mon, 05 Oct 2026 23:48:27 GMT",
+      "members": {
+        "rpt": {
+          "name": "HOSP10_2014_rpt.csv",
+          "bytes": 644413,
+          "crc32": "742741d7"
+        },
+        "alpha": {
+          "name": "HOSP10_2014_alpha.csv",
+          "bytes": 143685914,
+          "crc32": "d2b69a44"
+        },
+        "nmrc": {
+          "name": "HOSP10_2014_nmrc.csv",
+          "bytes": 693980449,
+          "crc32": "d738cdb9"
+        }
+      },
+      "rows": 6250,
+      "selected": [
+        "742827"
+      ]
+    },
+    {
+      "id": "cms-2015",
+      "year": 2015,
+      "name": "HCRIS FY2015 hospital cost reports",
+      "publisher": "Centers for Medicare & Medicaid Services",
+      "publisher_date": "2026-10-06",
+      "date_basis": "CMS cost report release",
+      "as_of": "2026-09-30",
+      "url": "https://downloads.cms.gov/FILES/HCRIS/HOSP10FY2015.ZIP",
+      "path": "data/raw/hcris_trace/HOSP10FY2015.ZIP",
+      "bytes": 139591078,
+      "sha256": "45e2fe181aa3dc648fc7ea169ea7c72c25127ddbda699b8b148cf99b968ba367",
+      "captured_at": "2026-12-20T02:39:46+00:00",
+      "last_modified": "Mon, 05 Oct 2026 23:48:40 GMT",
+      "members": {
+        "rpt": {
+          "name": "HOSP10_2015_rpt.csv",
+          "bytes": 645207,
+          "crc32": "12507405"
+        },
+        "alpha": {
+          "name": "HOSP10_2015_alpha.csv",
+          "bytes": 143880430,
+          "crc32": "fddcbd9e"
+        },
+        "nmrc": {
+          "name": "HOSP10_2015_nmrc.csv",
+          "bytes": 693544965,
+          "crc32": "d6a1fbc3"
+        }
+      },
+      "rows": 6258,
+      "selected": [
+        "653660",
+        "668774",
+        "755521"
+      ]
+    },
+    {
+      "id": "nber-2014",
+      "year": 2014,
+      "name": "HCRIS FY2014 hospital cost reports (archived)",
+      "publisher": "National Bureau of Economic Research, republishing CMS",
+      "publisher_date": "2023-02-24",
+      "date_basis": "Mirror HTTP Last-Modified",
+      "as_of": null,
+      "url": "https://data.nber.org/hcris/2552-10/web_update/HOSP10FY2014.zip",
+      "path": "data/raw/hcris_trace/NBER-HOSP10FY2014.zip",
+      "bytes": 138302096,
+      "sha256": "a469c26bf083086092189342b7dc42068b28ce97589c744525971da1907cd9b3",
+      "captured_at": "2026-12-20T02:43:12+00:00",
+      "last_modified": "Fri, 24 Feb 2023 23:04:22 GMT",
+      "members": {
+        "rpt": {
+          "name": "HOSP10_2014_RPT.CSV",
+          "bytes": 643663,
+          "crc32": "e6a04151"
+        },
+        "alpha": {
+          "name": "HOSP10_2014_ALPHA.CSV",
+          "bytes": 143501066,
+          "crc32": "c77cce3d"
+        },
+        "nmrc": {
+          "name": "HOSP10_2014_NMRC.CSV",
+          "bytes": 690834326,
+          "crc32": "3c3f6eb7"
+        }
+      },
+      "rows": 6250,
+      "selected": [
+        "621835"
+      ]
+    }
+  ],
+  "puf_sha256": {
+    "2012": "d15d3af87c702d11c6e627005294f6e517719a4ef38809336873178c9c6da456",
+    "2013": "33d5a9c50c41e378750066b7b7992fb8f017a525a753921c9b8a03ffc5208685",
+    "2014": "7ef533424449ea46329b5f4ba18da112254b6fa83ee0d8b60c8563c6ccf078be",
+    "2015": "769cbc20bfd7804c8b27918ad7bbeb6e6507b20612a03e437de757c3e8b0e5b9"
+  },
+  "output": {
+    "path": "data/raw/hcris_trace/trace.json",
+    "rows": 7,
+    "bytes": 45862,
+    "sha256": "5d98a110487881dd96f128b721ded5878b05bf68cd8ac5239607d3bece327849"
+  },
+  "record_basis": "One-based headerless RPT row. Each cell gives the one-based physical line of its ALPHA or NMRC member. The PUF locator counts data records after the header in that year's locked CMS summary.",
+  "status_codes": {
+    "1": "As submitted",
+    "2": "Settled without audit",
+    "3": "Settled with audit",
+    "4": "Reopened",
+    "5": "Amended"
+  },
+  "counts": {
+    "rows": 7,
+    "cms_summary_ties": 6,
+    "cells": 455
+  }
+}

@@ -1,0 +1,324 @@
+{
+  "615357": {
+    "verdict": "scope",
+    "headline": "The filing identifies an equipment supplier in Springfield",
+    "detail": "Springfield Regional shows $3,429,617 in outpatient equipment revenue on G-2 line 27 and the same amount in other equipment expense on G-3 line 27.01. Community Mercy Health Partners lists two hospitals and a Springfield home medical equipment supplier in its 2015 return.",
+    "limitation": "The filing provides no supplier-level bridge for this amount. Equal revenue and expense entries offset in overall income while patient-service income includes only the revenue side.",
+    "sources": [
+      {
+        "title": "Community Mercy Health Partners Form 990, EIN 31-0785684",
+        "url": "https://gt990datalake-rawdata.s3.amazonaws.com/EfileData/XmlFiles/201633169349301508_public.xml",
+        "publisher": "IRS Form 990 via GivingTuesday Data Commons",
+        "locator": "Object 201633169349301508, return timestamp November 11, 2016. Schedule H Part V Section A, facilities 1 and 2. Section D, seventh other facility, Community Mercy Home Medical Equipment, 1702 N Limestone St.",
+        "checked": "2026-12-20",
+        "published": null,
+        "path": "data/raw/proof/network/springfield-2015.xml",
+        "sha256": "4d9fcef019d5c7d4c470aa2e1c3fc55b31af224c9b665e52e89a24c8264f9ec6",
+        "bytes": 205702,
+        "captured_at": "2026-12-20T04:26:35+00:00"
+      },
+      {
+        "title": "Springfield Regional Medical Center, case 09-RM-146391",
+        "url": "https://www.nlrb.gov/case/09-RM-146391",
+        "publisher": "National Labor Relations Board",
+        "locator": "Petition filed February 13, 2015. Unit Description names both 2615 East High Street and 100 Medical Center Drive for Springfield Regional Medical Center.",
+        "checked": "2026-12-20",
+        "published": null,
+        "path": "data/raw/proof/network/springfield-nlrb-2015.html.txt",
+        "sha256": "d83461b730a622635cafa05781fbecb31e980546c4deea4422b80d2d4af039d4",
+        "bytes": 245087,
+        "captured_at": "2026-12-20T04:32:09+00:00"
+      },
+      {
+        "title": "Community Mercy Health Partners facility listing",
+        "url": "https://www.cms.gov/medicare/medicare-general-information/medicareapprovedfacilitie/carotid-artery-stenting-facilities/community-mercy-health-partners",
+        "publisher": "Centers for Medicare & Medicaid Services",
+        "locator": "Facility record effective April 25, 2023, provider 360086 and trade name Mercy Health – Springfield Regional Medical Center. Later identity check only.",
+        "checked": "2026-12-20",
+        "published": null,
+        "path": "data/raw/proof/network/springfield-cms-2023.html.txt",
+        "sha256": "468139ca2cd7885187d9a8c17dcb0720b06320d6c33ef192b2dd99f1453b958d",
+        "bytes": 184039,
+        "captured_at": "2026-12-20T04:32:06+00:00"
+      }
+    ],
+    "searched": [
+      "Community Mercy Health Partners 2015 Form 990, Schedule H and equipment supplier listing",
+      "Ohio hospital finance, franchise fee and equipment schedules",
+      "Federal records for the two Springfield addresses and provider number"
+    ],
+    "figures": {
+      "equipment_revenue": 3429617,
+      "equipment_expense": 3429617,
+      "hospitals_listed": 2
+    }
+  },
+  "627616": {
+    "verdict": "scope",
+    "headline": "Two physician revenue entries recur in patient revenue",
+    "detail": "Grayling’s inpatient $2,816,295 and outpatient $1,165,378 on G-2 line 27 reappear on G-3 lines 24.04 and 24.05. Michigan links the hospital to CCN 230058. Trinity Health – Michigan lists Grayling as facility 8 of 9 for the same fiscal year.",
+    "limitation": "The tax return covers nine hospitals. The Michigan Medicaid schedule ends three months later and covers a different program. Neither traces the $3,981,673 through contractual allowances or demonstrates duplicate net income.",
+    "sources": [
+      {
+        "title": "Trinity Health – Michigan Form 990, EIN 38-2113393",
+        "url": "https://gt990datalake-rawdata.s3.amazonaws.com/EfileData/XmlFiles/201431339349302078_public.xml",
+        "publisher": "IRS Form 990 via GivingTuesday Data Commons",
+        "locator": "Object 201431339349302078, return timestamp May 13, 2014. July 1, 2012 through June 30, 2013. Schedule H Part V Section A, facility 8 of 9, Mercy Hospital Grayling.",
+        "checked": "2026-12-20",
+        "published": null,
+        "path": "data/raw/proof/network/grayling-2013.xml",
+        "sha256": "ff311d5b48ccc2067bfe337de0fe1904163d12ca98b95b721238b1402867b2a4",
+        "bytes": 674453,
+        "captured_at": "2026-12-20T04:26:35+00:00"
+      },
+      {
+        "title": "Michigan Medicaid disproportionate share hospital payment verification, rate year 2013",
+        "url": "https://www.michigan.gov/mdhhs/-/media/Project/Websites/mdhhs/Folder1/Folder96/Michigan_DSH_2013_Agreed_Upon_Procedures_Report_-_Final.pdf?hash=0646C07BECB272BEEA9451484FC30E7F&rev=d4018a48637b4f0b9b11195b0732a210",
+        "publisher": "Michigan Department of Health and Human Services",
+        "locator": "PDF p. 15, Schedule of Annual Reporting Requirements, Mercy Hospital – Grayling, Medicare provider 230058. Rate year ended September 30, 2013. Accountant’s report dated November 28, 2016.",
+        "checked": "2026-12-20",
+        "published": null,
+        "path": "data/raw/proof/network/michigan-dsh-2013.pdf",
+        "sha256": "f3e39b845b003013f47de267d03f1e83724f08d61b305e110fcb00093d0f38e3",
+        "bytes": 400005,
+        "captured_at": "2026-12-20T04:29:26+00:00"
+      }
+    ],
+    "searched": [
+      "Trinity Health – Michigan Schedule H and program revenue",
+      "Michigan Medicaid payment schedules for the 2013 rate year",
+      "Grayling-specific financial schedules and inpatient and outpatient physician revenue"
+    ],
+    "figures": {
+      "inpatient_physician": 2816295,
+      "outpatient_physician": 1165378,
+      "physician_total": 3981673,
+      "hospitals_listed": 9
+    }
+  },
+  "721860": {
+    "verdict": "scope",
+    "headline": "The outpatient and inpatient gaps nearly cancel",
+    "detail": "At Cornerstone in Webster, outpatient revenue exceeds outpatient charges by $39,479,326. Inpatient revenue falls $39,479,325 short of inpatient charges. The two gross totals differ by $1. Texas lists no reportable outpatient procedures at Clear Lake across the overlapping quarters.",
+    "limitation": "Texas covers outpatient surgery and radiology by site. It cannot validate every revenue category on a Medicare report. The $43,444,041 match to operating expense does not justify subtracting it from gross revenue.",
+    "sources": [
+      {
+        "title": "Long-term care hospital quality reporting list, FY2018",
+        "url": "https://www.cms.gov/Medicare/Quality-Initiatives-Patient-Assessment-Instruments/LTCH-Quality-Reporting/Downloads/LTCH-QRP-FY-2018-APU-Compliant-List.pdf",
+        "publisher": "Centers for Medicare & Medicaid Services",
+        "locator": "PDF p. 8, CCN 452032. Cornerstone Hospital Houston, Clear Lake, 709 Medical Center Blvd, Webster, TX.",
+        "checked": "2026-12-20",
+        "published": null,
+        "path": "data/raw/proof/network/ltch-fy2018.pdf",
+        "sha256": "5ca9334c9fc455fc9251801053e9c2d9fba0a98e1c3cedf4dbafc6d68383aca2",
+        "bytes": 353860,
+        "captured_at": "2026-12-20T04:29:27+00:00"
+      },
+      {
+        "title": "Texas outpatient reporting status, 2017",
+        "url": "https://www.dshs.texas.gov/sites/default/files/thcic/OutpatientFacilities/OutpatientReportingStatus4Q2017.pdf",
+        "publisher": "Texas Department of State Health Services",
+        "locator": "PDF pp. 41 and 43, site 698004 and the three-asterisk legend. Third and fourth quarters overlap the Medicare period.",
+        "checked": "2026-12-20",
+        "published": null,
+        "path": "data/raw/proof/network/texas-outpatient-2017.pdf",
+        "sha256": "2c20b6a651c27f6df9821479cafc129578e94807d9f36dd6c8bdd7913216456c",
+        "bytes": 3136688,
+        "captured_at": "2026-12-20T04:29:27+00:00"
+      },
+      {
+        "title": "Texas outpatient reporting status, 2018",
+        "url": "https://www.dshs.texas.gov/sites/default/files/thcic/OutpatientFacilities/Outpatient-Reporting-Status%2C-4Q2018.pdf",
+        "publisher": "Texas Department of State Health Services",
+        "locator": "PDF pp. 43–44, site 698004 and legend. First through third quarters overlap. Houston Bellaire appears separately as 698005 on p. 19.",
+        "checked": "2026-12-20",
+        "published": null,
+        "path": "data/raw/proof/network/texas-outpatient-2018.pdf",
+        "sha256": "6e47b6d3007c7846f44cbbb2899daf667f8523ff6eea67d873af9e221c907e0f",
+        "bytes": 2378640,
+        "captured_at": "2026-12-20T04:29:27+00:00"
+      },
+      {
+        "title": "Texas Outpatient Public Use Data File",
+        "url": "https://www.dshs.texas.gov/chs/thcic/downloadandpurchasedata/outpatientPUDF",
+        "publisher": "Texas Department of State Health Services",
+        "locator": "Opening description of outpatient surgery and radiology. Annual reporting status links under 2017 and 2018.",
+        "checked": "2026-12-20",
+        "published": null
+      }
+    ],
+    "searched": [
+      "CMS FY2018 long-term care hospital identification",
+      "Texas hospital survey and 2017–18 outpatient reporting files",
+      "Public financial statements and exact amounts for CHG Hospital Houston and Cornerstone Clear Lake"
+    ],
+    "figures": {
+      "inpatient_revenue": 213766444,
+      "outpatient_revenue": 43444041,
+      "inpatient_charges": 253245769,
+      "outpatient_charges": 3964715,
+      "gross": 257210485,
+      "charges": 257210484,
+      "expenses": 43444041
+    }
+  },
+  "827554": {
+    "verdict": "corroborated",
+    "headline": "One hospital-wide loss appears on three reports",
+    "detail": "Lincoln’s long-term care hospital reports a $7,712,606 loss for the year ended June 30, 2025. Madonna’s audit shows that exact loss once across the organization. In G-2 column 2, line 18 and physician services on line 27.14 both show $1,272,749.",
+    "limitation": "Count the shared result once. The auditor qualified the opinion because The Madonna Foundation was omitted from consolidation. The audit gives no provider-level split or explanation of the repeated outpatient entries.",
+    "sources": [
+      {
+        "title": "Madonna Rehabilitation Hospital financial statements, June 2025",
+        "url": "https://app.fac.gov/dissemination/report/pdf/2025-06-GSAFAC-0000397134",
+        "publisher": "Federal Audit Clearinghouse, submission 2025-06-GSAFAC-0000397134",
+        "locator": "PDF pp. 3, 5, 7, 10 and 18. Qualified opinion, auditor signature dated September 17, 2025, Statements of Operations, Notes 1 and 4. Use the 2025 column.",
+        "checked": "2026-12-20",
+        "published": null,
+        "path": "data/raw/proof/network/madonna-2025.pdf",
+        "sha256": "1811a86d47572c27fc913dde9ef1448ef16b106b4e7ff3504f78f1a90686a32f",
+        "bytes": 761393,
+        "captured_at": "2026-12-20T04:26:36+00:00"
+      },
+      {
+        "title": "Madonna Rehabilitation Hospital Form 990, EIN 47-0439599",
+        "url": "https://gt990datalake-rawdata.s3.amazonaws.com/EfileData/XmlFiles/202641559349301109_public.xml",
+        "publisher": "IRS Form 990 via GivingTuesday Data Commons",
+        "locator": "Object 202641559349301109, return timestamp June 4, 2026. Schedule H Part V Section A, facilities 1–3, reporting group A. Part III line 4a describes the two campuses. Schedule D Part XII reconciles expenses.",
+        "checked": "2026-12-20",
+        "published": null,
+        "path": "data/raw/proof/network/madonna-2025.xml",
+        "sha256": "984494e644484ab8f2fc77def8605143c2d310f83b787830d07b5d4afeaa5a29",
+        "bytes": 141815,
+        "captured_at": "2026-12-20T04:26:35+00:00"
+      }
+    ],
+    "searched": [
+      "Federal Audit Clearinghouse hospital financial statements for June 2025",
+      "Form 990, Schedule H and the service description for the same year",
+      "Exact outpatient amounts in the audit and tax return"
+    ],
+    "figures": {
+      "gross": 433661089,
+      "net": 186956140,
+      "expenses": 206384471,
+      "service": -19428331,
+      "other_income": 11715725,
+      "income": -7712606,
+      "audit_patient": 181372964,
+      "audit_other_operating": 11510557,
+      "audit_expenses": 206395939,
+      "audit_operating": -13512418,
+      "audit_investment": 5799812,
+      "audit_excess": -7712606,
+      "lincoln_outpatient": 1272749,
+      "omaha_outpatient": 981599
+    }
+  },
+  "827716": {
+    "verdict": "corroborated",
+    "headline": "One hospital-wide loss appears on three reports",
+    "detail": "Lincoln’s rehabilitation hospital reports a $7,712,606 loss for the year ended June 30, 2025. Madonna’s audit shows that exact loss once across the organization. G-2 column 2 repeats $1,272,749 for Lincoln and $981,599 for Omaha across ancillary and physician service lines.",
+    "limitation": "Count the shared result once. The auditor qualified the opinion because The Madonna Foundation was omitted from consolidation. The audit gives no provider-level split or explanation of the repeated outpatient entries.",
+    "sources": [
+      {
+        "title": "Madonna Rehabilitation Hospital financial statements, June 2025",
+        "url": "https://app.fac.gov/dissemination/report/pdf/2025-06-GSAFAC-0000397134",
+        "publisher": "Federal Audit Clearinghouse, submission 2025-06-GSAFAC-0000397134",
+        "locator": "PDF pp. 3, 5, 7, 10 and 18. Qualified opinion, auditor signature dated September 17, 2025, Statements of Operations, Notes 1 and 4. Use the 2025 column.",
+        "checked": "2026-12-20",
+        "published": null,
+        "path": "data/raw/proof/network/madonna-2025.pdf",
+        "sha256": "1811a86d47572c27fc913dde9ef1448ef16b106b4e7ff3504f78f1a90686a32f",
+        "bytes": 761393,
+        "captured_at": "2026-12-20T04:26:36+00:00"
+      },
+      {
+        "title": "Madonna Rehabilitation Hospital Form 990, EIN 47-0439599",
+        "url": "https://gt990datalake-rawdata.s3.amazonaws.com/EfileData/XmlFiles/202641559349301109_public.xml",
+        "publisher": "IRS Form 990 via GivingTuesday Data Commons",
+        "locator": "Object 202641559349301109, return timestamp June 4, 2026. Schedule H Part V Section A, facilities 1–3, reporting group A. Part III line 4a describes the two campuses. Schedule D Part XII reconciles expenses.",
+        "checked": "2026-12-20",
+        "published": null,
+        "path": "data/raw/proof/network/madonna-2025.xml",
+        "sha256": "984494e644484ab8f2fc77def8605143c2d310f83b787830d07b5d4afeaa5a29",
+        "bytes": 141815,
+        "captured_at": "2026-12-20T04:26:35+00:00"
+      }
+    ],
+    "searched": [
+      "Federal Audit Clearinghouse hospital financial statements for June 2025",
+      "Form 990, Schedule H and the service description for the same year",
+      "Exact outpatient amounts in the audit and tax return"
+    ],
+    "figures": {
+      "gross": 433661089,
+      "net": 186956140,
+      "expenses": 206384471,
+      "service": -19428331,
+      "other_income": 11715725,
+      "income": -7712606,
+      "audit_patient": 181372964,
+      "audit_other_operating": 11510557,
+      "audit_expenses": 206395939,
+      "audit_operating": -13512418,
+      "audit_investment": 5799812,
+      "audit_excess": -7712606,
+      "lincoln_outpatient": 1272749,
+      "omaha_outpatient": 981599
+    }
+  },
+  "827946": {
+    "verdict": "corroborated",
+    "headline": "One hospital-wide loss appears on three reports",
+    "detail": "Omaha’s long-term care hospital reports a $7,712,606 loss for the year ended June 30, 2025. Madonna’s audit shows that exact loss once across the organization. G-2 column 2 repeats $1,272,749 on Lincoln service lines 27.05 and 27.13, and $981,599 on lines 18 and 27.14.",
+    "limitation": "Count the shared result once. The auditor qualified the opinion because The Madonna Foundation was omitted from consolidation. The audit gives no provider-level split or explanation of the repeated outpatient entries.",
+    "sources": [
+      {
+        "title": "Madonna Rehabilitation Hospital financial statements, June 2025",
+        "url": "https://app.fac.gov/dissemination/report/pdf/2025-06-GSAFAC-0000397134",
+        "publisher": "Federal Audit Clearinghouse, submission 2025-06-GSAFAC-0000397134",
+        "locator": "PDF pp. 3, 5, 7, 10 and 18. Qualified opinion, auditor signature dated September 17, 2025, Statements of Operations, Notes 1 and 4. Use the 2025 column.",
+        "checked": "2026-12-20",
+        "published": null,
+        "path": "data/raw/proof/network/madonna-2025.pdf",
+        "sha256": "1811a86d47572c27fc913dde9ef1448ef16b106b4e7ff3504f78f1a90686a32f",
+        "bytes": 761393,
+        "captured_at": "2026-12-20T04:26:36+00:00"
+      },
+      {
+        "title": "Madonna Rehabilitation Hospital Form 990, EIN 47-0439599",
+        "url": "https://gt990datalake-rawdata.s3.amazonaws.com/EfileData/XmlFiles/202641559349301109_public.xml",
+        "publisher": "IRS Form 990 via GivingTuesday Data Commons",
+        "locator": "Object 202641559349301109, return timestamp June 4, 2026. Schedule H Part V Section A, facilities 1–3, reporting group A. Part III line 4a describes the two campuses. Schedule D Part XII reconciles expenses.",
+        "checked": "2026-12-20",
+        "published": null,
+        "path": "data/raw/proof/network/madonna-2025.xml",
+        "sha256": "984494e644484ab8f2fc77def8605143c2d310f83b787830d07b5d4afeaa5a29",
+        "bytes": 141815,
+        "captured_at": "2026-12-20T04:26:35+00:00"
+      }
+    ],
+    "searched": [
+      "Federal Audit Clearinghouse hospital financial statements for June 2025",
+      "Form 990, Schedule H and the service description for the same year",
+      "Exact outpatient amounts in the audit and tax return"
+    ],
+    "figures": {
+      "gross": 433661089,
+      "net": 186956140,
+      "expenses": 206384471,
+      "service": -19428331,
+      "other_income": 11715725,
+      "income": -7712606,
+      "audit_patient": 181372964,
+      "audit_other_operating": 11510557,
+      "audit_expenses": 206395939,
+      "audit_operating": -13512418,
+      "audit_investment": 5799812,
+      "audit_excess": -7712606,
+      "lincoln_outpatient": 1272749,
+      "omaha_outpatient": 981599
+    }
+  }
+}

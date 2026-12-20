@@ -1,0 +1,22 @@
+{
+  "editions": [
+    {
+      "id": "2024-12-GSAFAC-0000419694",
+      "year": 2024,
+      "url": "https://app.fac.gov/dissemination/report/pdf/2024-12-GSAFAC-0000419694",
+      "path": "data/raw/proof/bridges/emhs-2024.pdf",
+      "sha256": "45584df462ebd98eb5038d4bd022fa5c80ae9a3f26f7d7985c3d21b760309aab",
+      "bytes": 1700753,
+      "captured_at": "2026-12-20T04:29:57+00:00"
+    },
+    {
+      "id": "2023-12-GSAFAC-0000057915",
+      "year": 2023,
+      "url": "https://app.fac.gov/dissemination/report/pdf/2023-12-GSAFAC-0000057915",
+      "path": "data/raw/proof/bridges/emhs-2023.pdf",
+      "sha256": "840c2c628358be548753e212647b75b0ab16a11bf0b51bb83862f845971a8f21",
+      "bytes": 1135679,
+      "captured_at": "2026-12-20T04:29:59+00:00"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "publisher": "HRSA Office of Pharmacy Affairs",
+  "source": "Public Covered Entity Daily Report",
+  "editions": [
+    {
+      "publisher": "HRSA Office of Pharmacy Affairs",
+      "title": "340B OPAIS Covered Entity Daily Export",
+      "url": "https://340bopais.hrsa.gov/Reports",
+      "button": "Covered Entity Daily Export",
+      "guide": "https://340bregistration.hrsa.gov/help/CoveredEntity/Reports/DailyReports.htm",
+      "edition": "2026-12-20",
+      "as_of": "2026-12-20",
+      "exported_local": "2026-12-20T00:01:14",
+      "workbook_created": "2026-12-20T05:01:20.3160537Z",
+      "captured_at": "2026-12-20T14:01:43.479Z",
+      "filename": "340B_CoveredEntity_Daily_20261220_090138.xlsx",
+      "path": "data/raw/340b/covered-entities.xlsx",
+      "bytes": 42392396,
+      "sha256": "b91d14248153a0cfab87cbc343a1db1477953e81bd30d071853e43f79895b8cc",
+      "sheet": "Covered Entities",
+      "header_row": 4,
+      "rows": 95180
+    }
+  ],
+  "scope": "Selected Pennsylvania Medicare provider numbers used for Geisinger context. Includes joint ventures and nonparticipating records. No claim of complete system coverage.",
+  "cms": {
+    "year": 2024,
+    "sha256": "bde32414133a7b4ae0bb092654f805ad9d20335764cb4f91feeb4ca129c4e782",
+    "records": {
+      "390001": 3183,
+      "390003": 5653,
+      "390006": 2672,
+      "390048": 5121,
+      "390270": 2600,
+      "390332": 3748,
+      "390337": 2360,
+      "391300": 4673,
+      "393047": 2736,
+      "394059": 3431
+    }
+  },
+  "checks": {
+    "parents": 8,
+    "active_parents": 5,
+    "children": 396,
+    "active_children": 281,
+    "zips": 26,
+    "addresses": 48,
+    "addresses_with_zip": 52,
+    "future_ends": 7
+  }
+}

@@ -1,0 +1,335 @@
+{
+  "id": "9071ddb025718a51",
+  "inputs": {
+    "atlas": "8444ff6172dc2394",
+    "study": "3ef3f3ddf1a2c047",
+    "panel": "afe5af671bb0ef8d",
+    "duckdb": "1.5.6",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "files": {
+      "config/community.lock.json": "c554247ea1eae19309a839bdaab4699b94cec1e9890b28bfb469bcb29623306f",
+      "config/worksheet.lock.json": "5954088819b715336acff15a2afee8f563b140c999aa51f87350b64a56dcf8b2",
+      "config/loma.lock.json": "445159160917f23b3803320088262f7a31704aefe49665c12749a0646a7f5785",
+      "config/hcris_trace.lock.json": "347585f814b9b21f7b407b2e249fa735a867b8bf3191655df6f635288f566759",
+      "pipeline/community.py": "a4af7b724ccd39fcfa794d972e280a7b867f98a8654f683abdc827fbbac87f9d",
+      "pipeline/hcris_trace.py": "0c0718c5ce62325556c151e995f509c5d2f825a1aa2dbb6be63a06a1bf677cbe",
+      "pipeline/worksheet.py": "f549840cd0ebbdbab11adfdeedbd74194a3276051e582df24455afcde623d17b",
+      "pipeline/watch.py": "e2108bd0913f53684c5f59cb7332ab5af657ecfe44e072eefd48922dd9c1f006",
+      "pipeline/regression.py": "b1a783f3ef0750d0739223b6e629a9c583b8dd192e5fab8d7bba45624e1b5830",
+      "pipeline/screen.sql": "115d5080fd9c446735ba3dac430bbae7f0584b79419d430cbaf5943d3e72678e",
+      "config/leadership-events.json": "fcd123ca7e41ec960295545bcb5e29da5ebcbe061a1409ee6c6486244f3947f0"
+    }
+  },
+  "counts": {
+    "worksheets": 86216,
+    "linked": 82027,
+    "tested": 23400,
+    "exact": 1,
+    "large": 384,
+    "included": 85,
+    "trios": 72,
+    "peaks": 4,
+    "clean": 4,
+    "expenses": 1,
+    "offsets": 4,
+    "pairs": 50741,
+    "jumps": 1619,
+    "divergent": 186,
+    "both": 186,
+    "puf": 86212
+  },
+  "events": 25,
+  "county": {
+    "counts": {
+      "county_years": 43999,
+      "reports": 86212,
+      "matched": 78433,
+      "annual": {
+        "2011": {
+          "counties": 3143,
+          "uninsured": 3142,
+          "poverty": 3142,
+          "unemployment": 3131,
+          "reports": 6152,
+          "matched": 5782,
+          "reasons": {
+            "ambiguous_county": 42,
+            "missing_county": 70,
+            "no_exact_county": 194,
+            "outside_county_universe": 64,
+            "unique_state_county_year": 5782
+          }
+        },
+        "2012": {
+          "counties": 3143,
+          "uninsured": 3142,
+          "poverty": 3142,
+          "unemployment": 3131,
+          "reports": 6227,
+          "matched": 5819,
+          "reasons": {
+            "ambiguous_county": 41,
+            "missing_county": 119,
+            "no_exact_county": 182,
+            "outside_county_universe": 66,
+            "unique_state_county_year": 5819
+          }
+        },
+        "2013": {
+          "counties": 3143,
+          "uninsured": 3142,
+          "poverty": 3142,
+          "unemployment": 3131,
+          "reports": 6248,
+          "matched": 5855,
+          "reasons": {
+            "ambiguous_county": 42,
+            "missing_county": 97,
+            "no_exact_county": 190,
+            "outside_county_universe": 64,
+            "unique_state_county_year": 5855
+          }
+        },
+        "2014": {
+          "counties": 3142,
+          "uninsured": 3141,
+          "poverty": 3141,
+          "unemployment": 3131,
+          "reports": 6250,
+          "matched": 5860,
+          "reasons": {
+            "ambiguous_county": 38,
+            "missing_county": 111,
+            "no_exact_county": 178,
+            "outside_county_universe": 63,
+            "unique_state_county_year": 5860
+          }
+        },
+        "2015": {
+          "counties": 3142,
+          "uninsured": 3141,
+          "poverty": 3141,
+          "unemployment": 3133,
+          "reports": 6258,
+          "matched": 5866,
+          "reasons": {
+            "ambiguous_county": 39,
+            "missing_county": 129,
+            "no_exact_county": 162,
+            "outside_county_universe": 62,
+            "unique_state_county_year": 5866
+          }
+        },
+        "2016": {
+          "counties": 3142,
+          "uninsured": 3141,
+          "poverty": 3141,
+          "unemployment": 3133,
+          "reports": 6211,
+          "matched": 5730,
+          "reasons": {
+            "ambiguous_county": 35,
+            "missing_county": 243,
+            "no_exact_county": 139,
+            "outside_county_universe": 64,
+            "unique_state_county_year": 5730
+          }
+        },
+        "2017": {
+          "counties": 3142,
+          "uninsured": 3141,
+          "poverty": 3141,
+          "unemployment": 3133,
+          "reports": 6175,
+          "matched": 5593,
+          "reasons": {
+            "ambiguous_county": 35,
+            "missing_county": 360,
+            "no_exact_county": 121,
+            "outside_county_universe": 66,
+            "unique_state_county_year": 5593
+          }
+        },
+        "2018": {
+          "counties": 3142,
+          "uninsured": 3141,
+          "poverty": 3141,
+          "unemployment": 3133,
+          "reports": 6161,
+          "matched": 5535,
+          "reasons": {
+            "ambiguous_county": 37,
+            "missing_county": 427,
+            "no_exact_county": 97,
+            "outside_county_universe": 65,
+            "unique_state_county_year": 5535
+          }
+        },
+        "2019": {
+          "counties": 3142,
+          "uninsured": 3141,
+          "poverty": 3141,
+          "unemployment": 3133,
+          "reports": 6125,
+          "matched": 5479,
+          "reasons": {
+            "ambiguous_county": 35,
+            "missing_county": 473,
+            "no_exact_county": 73,
+            "outside_county_universe": 65,
+            "unique_state_county_year": 5479
+          }
+        },
+        "2020": {
+          "counties": 3143,
+          "uninsured": 3142,
+          "poverty": 3142,
+          "unemployment": 3134,
+          "reports": 6060,
+          "matched": 5386,
+          "reasons": {
+            "ambiguous_county": 36,
+            "missing_county": 505,
+            "no_exact_county": 65,
+            "outside_county_universe": 68,
+            "unique_state_county_year": 5386
+          }
+        },
+        "2021": {
+          "counties": 3143,
+          "uninsured": 3142,
+          "poverty": 3142,
+          "unemployment": 3134,
+          "reports": 6058,
+          "matched": 5376,
+          "reasons": {
+            "ambiguous_county": 36,
+            "missing_county": 524,
+            "no_exact_county": 57,
+            "outside_county_universe": 65,
+            "unique_state_county_year": 5376
+          }
+        },
+        "2022": {
+          "counties": 3144,
+          "uninsured": 3143,
+          "poverty": 3143,
+          "unemployment": 3143,
+          "reports": 6069,
+          "matched": 5345,
+          "reasons": {
+            "ambiguous_county": 36,
+            "legacy_ct_county": 36,
+            "missing_county": 528,
+            "no_exact_county": 56,
+            "outside_county_universe": 68,
+            "unique_state_county_year": 5345
+          }
+        },
+        "2023": {
+          "counties": 3144,
+          "uninsured": 3143,
+          "poverty": 3143,
+          "unemployment": 3143,
+          "reports": 6109,
+          "matched": 5402,
+          "reasons": {
+            "ambiguous_county": 37,
+            "legacy_ct_county": 35,
+            "missing_county": 517,
+            "no_exact_county": 49,
+            "outside_county_universe": 69,
+            "unique_state_county_year": 5402
+          }
+        },
+        "2024": {
+          "counties": 3144,
+          "uninsured": 3143,
+          "poverty": 3143,
+          "unemployment": 3143,
+          "reports": 6109,
+          "matched": 5405,
+          "reasons": {
+            "ambiguous_county": 35,
+            "legacy_ct_county": 36,
+            "missing_county": 518,
+            "no_exact_county": 48,
+            "outside_county_universe": 67,
+            "unique_state_county_year": 5405
+          }
+        }
+      }
+    },
+    "matched": 451,
+    "results": [
+      {
+        "key": "poverty_pct",
+        "n": 451,
+        "g": 193,
+        "step": 5,
+        "p": 0.8450180107207564,
+        "beta": 0.08033025358111617,
+        "se": 0.4103854802218573,
+        "lo": -0.7291126276941768,
+        "hi": 0.8897731348564093,
+        "omit_min": -0.10853002416366161,
+        "omit_max": 0.20551246476632623,
+        "omissions": 193,
+        "adj": 1.0
+      },
+      {
+        "key": "uninsured_pct",
+        "n": 451,
+        "g": 193,
+        "step": 5,
+        "p": 0.6290497556601711,
+        "beta": -0.3701968261020433,
+        "se": 0.7651200682539591,
+        "lo": -1.879316964159131,
+        "hi": 1.1389233119550446,
+        "omit_min": -0.7316536973472778,
+        "omit_max": 0.1889129043582442,
+        "omissions": 193,
+        "adj": 1.0
+      },
+      {
+        "key": "unemployment_pct",
+        "n": 451,
+        "g": 193,
+        "step": 1,
+        "p": 0.9787415982544931,
+        "beta": -0.0060243988287753125,
+        "se": 0.22579061535952982,
+        "lo": -0.4513730163352607,
+        "hi": 0.4393242186777101,
+        "omit_min": -0.08867443244121823,
+        "omit_max": 0.06626656593862679,
+        "omissions": 193,
+        "adj": 1.0
+      }
+    ]
+  },
+  "files": {
+    "screen.parquet": {
+      "bytes": 6178705,
+      "sha256": "fba82662e03f4782ad4ebbd1378effbc780c76c7a330e734bd6bae8c7646e096"
+    },
+    "changes.parquet": {
+      "bytes": 2821884,
+      "sha256": "f34bce251cfee22688b235852043f9be1a44a46d6cc65850704dcf49014417c9"
+    },
+    "area.parquet": {
+      "bytes": 1833397,
+      "sha256": "c69aec46a4259327b0a09889e005db6edb427dda55251454e92cb4999a97a03e"
+    },
+    "watch-data.js": {
+      "bytes": 593021,
+      "sha256": "872cecb1e016339338b68eb3b25d8573226cd48f701a5184ded696de46529d60"
+    },
+    "context-data.js": {
+      "bytes": 3767924,
+      "sha256": "4db67f94c34f831a943ca6cb5ccb992d617cce860742a34247a7232f3d33c392"
+    }
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "editions": [
+    {
+      "id": "3721ee6a-3dbb-48d9-9011-ee116f0d7afe",
+      "name": " 2012 CY Hospital Annual Selected File (October 2014 Extract)",
+      "modified": "2018-05-03T20:46:47.247615",
+      "rows": 447,
+      "year": 2012,
+      "url": "https://data.chhs.ca.gov/api/3/action/datastore_search?resource_id=3721ee6a-3dbb-48d9-9011-ee116f0d7afe&limit=500",
+      "path": "data/raw/ll_evidence/ca2012.json",
+      "bytes": 2120847,
+      "sha256": "59f21f7d8aeb3330d02827201a24d2ab6d4202d6ee55f7c58512f98e4df2b00c",
+      "captured_at": "2026-12-20T02:44:29+00:00"
+    },
+    {
+      "id": "0e6d1890-ca81-49cf-af9e-4b9f64eecdc2",
+      "name": "2013 CY Hospital Annual Selected File (September 2014 Extract)",
+      "modified": "2018-05-03T20:48:21.275858",
+      "rows": 449,
+      "year": 2013,
+      "url": "https://data.chhs.ca.gov/api/3/action/datastore_search?resource_id=0e6d1890-ca81-49cf-af9e-4b9f64eecdc2&limit=500",
+      "path": "data/raw/ll_evidence/ca2013.json",
+      "bytes": 2133182,
+      "sha256": "ceddd0dd814d43da2c825fdd03173076d262bf5337a6a279f3a42e0fed5d49a5",
+      "captured_at": "2026-12-20T02:44:29+00:00"
+    },
+    {
+      "id": "cea4b41a-5d9d-4898-b0aa-fad2aabbc132",
+      "name": "2014 CY Hospital Annual Selected File (April 2017 Extract)",
+      "modified": "2018-05-03T20:49:14.367995",
+      "rows": 450,
+      "year": 2014,
+      "url": "https://data.chhs.ca.gov/api/3/action/datastore_search?resource_id=cea4b41a-5d9d-4898-b0aa-fad2aabbc132&limit=500",
+      "path": "data/raw/ll_evidence/ca2014.json",
+      "bytes": 2129235,
+      "sha256": "0c1a39a9c8c9d5236eab240708bbad42c7ac4d4b2568095ea99127aaa2b61a66",
+      "captured_at": "2026-12-20T02:44:28+00:00"
+    },
+    {
+      "id": "048d9f12-a0f1-4bd7-a117-d5455b05ab4d",
+      "name": "2015 CY Hospital Annual Selected File (March 2018 Extract)",
+      "modified": "2018-05-03T20:49:54.087154",
+      "rows": 448,
+      "year": 2015,
+      "url": "https://data.chhs.ca.gov/api/3/action/datastore_search?resource_id=048d9f12-a0f1-4bd7-a117-d5455b05ab4d&limit=500",
+      "path": "data/raw/ll_evidence/ca2015.json",
+      "bytes": 2123421,
+      "sha256": "ac7b1b5002503f7edf9ec351a8e6ac9b3fef816bedc5662638aa0eb386d16597",
+      "captured_at": "2026-12-20T02:44:29+00:00"
+    },
+    {
+      "id": "OID-201323199349303662",
+      "name": "Form 990",
+      "modified": "2013-11-15T10:50:23-06:00",
+      "rows": 1,
+      "year": 2012,
+      "url": "https://gt990datalake-rawdata.s3.amazonaws.com/EfileData/XmlFiles/201323199349303662_public.xml",
+      "path": "data/raw/ll_evidence/2012.xml",
+      "bytes": 185408,
+      "sha256": "dd220f7b56c500e85c6bab3c0ba4ad4ae3e404bd2922e6a0a86caa8089179c5a",
+      "captured_at": "2026-12-20T02:44:29+00:00"
+    },
+    {
+      "id": "OID-201443219349305174",
+      "name": "Form 990",
+      "modified": "2014-11-17T12:23:06-06:00",
+      "rows": 1,
+      "year": 2013,
+      "url": "https://gt990datalake-rawdata.s3.amazonaws.com/EfileData/XmlFiles/201443219349305174_public.xml",
+      "path": "data/raw/ll_evidence/2013.xml",
+      "bytes": 203337,
+      "sha256": "9406fa9de155a7e5032c395c57070e1fb0f35893b8cbe3886cedc4d7ede73662",
+      "captured_at": "2026-12-20T02:44:29+00:00"
+    },
+    {
+      "id": "OID-201523179349308207",
+      "name": "Form 990",
+      "modified": "2015-11-13T15:33:38-06:00",
+      "rows": 1,
+      "year": 2014,
+      "url": "https://gt990datalake-rawdata.s3.amazonaws.com/EfileData/XmlFiles/201523179349308207_public.xml",
+      "path": "data/raw/ll_evidence/2014.xml",
+      "bytes": 216635,
+      "sha256": "fae859eed316e79f188609a94a1a930e529a2e186a3bd218c8e8bcd1901dfbe5",
+      "captured_at": "2026-12-20T02:44:29+00:00"
+    },
+    {
+      "id": "OID-201643199349309879",
+      "name": "Form 990",
+      "modified": "2016-11-14T15:57:54-06:00",
+      "rows": 1,
+      "year": 2015,
+      "url": "https://gt990datalake-rawdata.s3.amazonaws.com/EfileData/XmlFiles/201643199349309879_public.xml",
+      "path": "data/raw/ll_evidence/2015.xml",
+      "bytes": 166940,
+      "sha256": "d5325be81c55ca949fb231627fae4d96177cb4766114fb3626cbc4f948273758",
+      "captured_at": "2026-12-20T02:44:29+00:00"
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+{
+  "id": "d422915a8126ebb6",
+  "inputs": {
+    "atlas": "8444ff6172dc2394",
+    "national": "4646dd7c92d5eb2a",
+    "proof": "30764411b847dde0",
+    "files": {
+      "pipeline/campus.py": "fccc7c92a238be0a7745e260baa16b6329043d0b15e9cfee0f5da2f167c33145",
+      "pipeline/drivers.py": "5c99e0eaa42d613f19a4ef138cfc3a925af8d2aad98f9c959f8441fa859c79ac",
+      "pipeline/sensitivity.py": "fd0d30c8d20f553c32c14ccbab802ef4b32d7e28463109b17909f4062dad6464",
+      "config/cms.lock.json": "1ee9236bf3e8bb4fbf80a425951ab92847dbfb74246e12631f95f7e096373d7a",
+      "config/benefit_history.lock.json": "948c457076e50ed8e3315130e220322209dc748b0149b89f13af28c80292de35"
+    },
+    "duckdb": "1.5.6",
+    "scipy": "1.16.3",
+    "numpy": "2.3.5"
+  },
+  "files": {
+    "campus.csv": {
+      "bytes": 43251,
+      "sha256": "8c4205add68a5943d257cb52b181df7e30cf66da77fa8c6347f1bd21db2e5d9d"
+    },
+    "campus-data.js": {
+      "bytes": 208790,
+      "sha256": "f7b6ec2eb075e41fb7e1062c996c1f8f8c8f8a71efebe6d5d919e024037e18d6"
+    }
+  },
+  "filings": {
+    "aligned": 15,
+    "address": 1,
+    "dates": 1,
+    "missing": 2
+  },
+  "exact": {
+    "all": {
+      "n": 86212,
+      "tested": 82281,
+      "groups": 52,
+      "reports": 115,
+      "providers": 24,
+      "excess": 63,
+      "net": 20858194189,
+      "income": 1634445230,
+      "service": -502912219,
+      "sameAssets": 50,
+      "observedDischarges": 49,
+      "differentDischarges": 48
+    },
+    "eligible": {
+      "n": 61603,
+      "tested": 61583,
+      "groups": 19,
+      "reports": 38,
+      "providers": 10,
+      "excess": 19,
+      "net": 5143321342,
+      "income": 174172282,
+      "service": -547411455,
+      "sameAssets": 18,
+      "observedDischarges": 18,
+      "differentDischarges": 18
+    },
+    "byType": {
+      "n": 61603,
+      "tested": 61583,
+      "groups": 2,
+      "reports": 4,
+      "providers": 2,
+      "excess": 2,
+      "net": 633633228,
+      "income": 6920655,
+      "service": -32652345,
+      "sameAssets": 2,
+      "observedDischarges": 2,
+      "differentDischarges": 2
+    },
+    "exposed": 47
+  },
+  "near": {
+    "all": {
+      "n": 86212,
+      "tested": 82281,
+      "groups": 77,
+      "reports": 165,
+      "providers": 28,
+      "excess": 88,
+      "net": 39628737951,
+      "income": 3247409757,
+      "service": -413476507,
+      "sameAssets": 72,
+      "observedDischarges": 74,
+      "differentDischarges": 73
+    },
+    "eligible": {
+      "n": 61603,
+      "tested": 61583,
+      "groups": 32,
+      "reports": 64,
+      "providers": 14,
+      "excess": 32,
+      "net": 9684345383,
+      "income": 261265488,
+      "service": -727589925,
+      "sameAssets": 28,
+      "observedDischarges": 31,
+      "differentDischarges": 31
+    },
+    "byType": {
+      "n": 61603,
+      "tested": 61583,
+      "groups": 5,
+      "reports": 10,
+      "providers": 4,
+      "excess": 5,
+      "net": 1792705201,
+      "income": 20272706,
+      "service": -75382758,
+      "sameAssets": 5,
+      "observedDischarges": 5,
+      "differentDischarges": 5
+    },
+    "exposed": 82
+  },
+  "edition": {
+    "worksheetOnly": [
+      "840024",
+      "844662"
+    ],
+    "summaryOnly": [
+      "766922",
+      "791731"
+    ]
+  }
+}

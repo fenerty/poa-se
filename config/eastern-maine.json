@@ -1,0 +1,62 @@
+{
+  "ccn": "200033",
+  "report": "800403",
+  "begin": "2021-10-01",
+  "end": "2022-09-30",
+  "figures": {
+    "patient": 870166743,
+    "expenses": 1063461929,
+    "income": -80403050,
+    "other": 114429245,
+    "gross": 2485370203,
+    "inpatient": 1179340388,
+    "outpatient": 1306029815,
+    "operating_income": -78865941
+  },
+  "sources": [
+    {
+      "title": "2018–2022 Financial Data Report B, hospital data and ratios",
+      "publisher": "Maine Health Data Organization",
+      "url": "https://mhdo.maine.gov/_pdf/Report_B_All_Financial_Hosp_v5.0.Rmd.pdf",
+      "checked": "2026-12-20",
+      "published": "2023-12-19",
+      "date_basis": "Date produced on cover",
+      "locator": "Northern Light Eastern Maine Medical Center, FY2022. Printed pp. 86–87 (PDF pages 87–88). See overview for reporting basis.",
+      "finding": "Gross patient service revenue $2,485,370,203, including $1,179,340,388 inpatient and $1,306,029,815 outpatient. Net patient service revenue $870,166,743. Other operating revenue $114,429,245, operating expense $1,063,461,929 and total deficit $80,403,050.",
+      "scope": "Unconsolidated hospital figures derived from audited financial statements. The table reports fiscal years without exact boundary dates or CMS report IDs.",
+      "path": "data/raw/national/eastern-mhdo-2022.pdf",
+      "bytes": 413235,
+      "sha256": "69898a27303d71d7619406f1db51446ab6fd964c6b8124f7f8601e9466d7e85c",
+      "captured_at": "2026-12-20T04:03:18+00:00"
+    },
+    {
+      "title": "2021–2025 Financial Data Report A, selected hospital data by peer group",
+      "publisher": "Maine Health Data Organization",
+      "url": "https://mhdo.maine.gov/_pdf/Report_A_FY25_Select_Financial_Hosp_261023.pdf#page=39",
+      "checked": "2026-12-20",
+      "published": "2026-10-19",
+      "date_basis": "Date produced on cover",
+      "locator": "Net patient service revenue, printed p. 37 (PDF page 39), Peer Group A, NLH Eastern Maine Medical Center.",
+      "finding": "Net patient service revenue is $893,632,034 in FY2021, $870,166,743 in FY2022 and $925,626,794 in FY2023.",
+      "scope": "Later publication by the same agency, using unconsolidated hospital figures. The second publication confirms the maintained series.",
+      "path": "data/raw/national/eastern-mhdo-a-2025.pdf",
+      "bytes": 197616,
+      "sha256": "28c49b93634f836a167d15d944650550099a2df9e2325d34874faa386f88b0fb",
+      "captured_at": "2026-12-20T04:04:06+00:00"
+    },
+    {
+      "title": "Eastern Maine Medical Center, Form 990, EIN 01-0211501",
+      "publisher": "Eastern Maine Medical Center, IRS public return via GT 990 Data Lake",
+      "url": "https://gt990datalake-rawdata.s3.amazonaws.com/EfileData/XmlFiles/202312199349301476_public.xml",
+      "published": null,
+      "checked": "2026-12-20",
+      "locator": "OID-202312199349301476. ReturnHeader filing period and IRS990 Part I lines 9, 12, 18 and 19. Return timestamp 2023-08-07.",
+      "finding": "Exact October 1, 2021 to September 30, 2022 period. Program service revenue $952,087,839, total revenue $1,055,640,492, expenses $1,129,319,883 and deficit $73,679,391.",
+      "scope": "Legal filing entity and tax accounting rules. Program service revenue differs in definition from hospital net patient service revenue.",
+      "path": "data/raw/national/eastern-202312199349301476.xml",
+      "bytes": 217704,
+      "sha256": "0e2f246d33170fef5ec752cd23289e1d64d0c79b7c0b4ce8b8c9bdca6c5677a4",
+      "captured_at": "2026-12-20T04:02:55+00:00"
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "editions": [
+    {
+      "oid": "OID-201403049349301405",
+      "year": "2013",
+      "filer": "SUTTER WEST BAY HOSPITALS",
+      "ein": "940562680",
+      "submitted": "2014-10-31T15:13:36-05:00",
+      "begin": "2013-01-01",
+      "end": "2013-12-31",
+      "url": "https://gt990datalake-rawdata.s3.amazonaws.com/EfileData/XmlFiles/201403049349301405_public.xml",
+      "bytes": 341043,
+      "sha256": "dee29bb46703528135c4536c3ec47e5db6207365d7ebe9f0af8d2b220d1b2800",
+      "path": "data/raw/proof/bridges/201403049349301405.xml",
+      "captured_at": "2026-12-20T04:27:27+00:00"
+    },
+    {
+      "oid": "OID-202331359349317573",
+      "year": "2021",
+      "filer": "MERCY HEALTH SYSTEM CORPORATION",
+      "ein": "390816848",
+      "submitted": "2023-05-15T17:20:54-05:00",
+      "begin": "2021-07-01",
+      "end": "2022-06-30",
+      "url": "https://gt990datalake-rawdata.s3.amazonaws.com/EfileData/XmlFiles/202331359349317573_public.xml",
+      "bytes": 169014,
+      "sha256": "6353a229f4738123679e77bdb7a4c2ab0d8f1e63b7730520deb684c8ad82c4dc",
+      "path": "data/raw/proof/bridges/202331359349317573.xml",
+      "captured_at": "2026-12-20T04:27:26+00:00"
+    },
+    {
+      "oid": "OID-202343179349311709",
+      "year": "2022",
+      "filer": "Banner Health",
+      "ein": "450233470",
+      "submitted": "2023-11-13T18:13:55+00:00",
+      "begin": "2022-01-01",
+      "end": "2022-12-31",
+      "url": "https://gt990datalake-rawdata.s3.amazonaws.com/EfileData/XmlFiles/202343179349311709_public.xml",
+      "bytes": 729756,
+      "sha256": "3a558052a637618f15a79683c3e721cfbe722eb64e98667cbaeae4c736fa0159",
+      "path": "data/raw/proof/bridges/202343179349311709.xml",
+      "captured_at": "2026-12-20T04:27:27+00:00"
+    },
+    {
+      "oid": "OID-202303199349304630",
+      "year": "2022",
+      "filer": "ENDLESS MOUNTAINS HEALTH SYSTEMS INC",
+      "ein": "232720289",
+      "submitted": "2023-11-15T09:42:03-06:00",
+      "begin": "2022-01-01",
+      "end": "2022-12-31",
+      "url": "https://gt990datalake-rawdata.s3.amazonaws.com/EfileData/XmlFiles/202303199349304630_public.xml",
+      "bytes": 78293,
+      "sha256": "3619892e465ac7067d517bc811ef1a2fb6d5eb0f766ee08db420914428333dc1",
+      "path": "data/raw/proof/bridges/202303199349304630.xml",
+      "captured_at": "2026-12-20T04:27:27+00:00"
+    },
+    {
+      "oid": "OID-202413209349316056",
+      "year": "2023",
+      "filer": "ENDLESS MOUNTAINS HEALTH SYSTEMS INC",
+      "ein": "232720289",
+      "submitted": "2024-11-15T13:39:22-06:00",
+      "begin": "2023-01-01",
+      "end": "2023-12-31",
+      "url": "https://gt990datalake-rawdata.s3.amazonaws.com/EfileData/XmlFiles/202413209349316056_public.xml",
+      "bytes": 81326,
+      "sha256": "70bd02edbd2b4f0717f2c3de0717eed64f3a1bb8673ef4d3d3cc98740cdce0a0",
+      "path": "data/raw/proof/bridges/202413209349316056.xml",
+      "captured_at": "2026-12-20T04:27:27+00:00"
+    },
+    {
+      "oid": "OID-202513219349304991",
+      "year": "2024",
+      "filer": "ENDLESS MOUNTAINS HEALTH SYSTEMS INC",
+      "ein": "232720289",
+      "submitted": "2025-11-17T09:53:35-06:00",
+      "begin": "2024-01-01",
+      "end": "2024-12-31",
+      "url": "https://gt990datalake-rawdata.s3.amazonaws.com/EfileData/XmlFiles/202513219349304991_public.xml",
+      "bytes": 83538,
+      "sha256": "1bfccce4e9488c1a194cfbd49d1313b8ee7fed5c4d5698f1917bd00be9748218",
+      "path": "data/raw/proof/bridges/202513219349304991.xml",
+      "captured_at": "2026-12-20T04:27:27+00:00"
+    }
+  ]
+}

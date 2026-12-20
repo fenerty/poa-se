@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Repeated hospital financial statements · Present on Admission: Standard Error</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="panel.css"><link rel="stylesheet" href="portfolio.css">
+<link rel="stylesheet" href="campus.css"><script defer src="release.js"></script><script defer src="common.js"></script>
+<script defer src="national-data.js"></script><script defer src="proof-data.js"></script><script defer src="campus-data.js"></script><script defer src="campus.js"></script>
+</head><body data-page="campus"><a class="skip" href="#main">Skip to findings</a>
+<header id="mast"></header><main class="shell caseDesk" id="main">
+
+<div class="intro"><p class="eyebrow"><a href="explore.html">Hospital finances</a> &nbsp; / &nbsp; Reporting boundaries · 2011–2024</p>
+<h1>Two hospitals. One set of books?</h1>
+<p>One Wisconsin hospital had 182 beds. The other had 25. They reported very different numbers of discharges and exactly the same $439,627,880 loss on patient care. What happens when we add them together?</p></div>
+<div class="pLinks cJump"><a href="#impact">Test Wisconsin</a><a href="#register">Compare reports</a><a href="#models">Replay the studies</a><a href="editions.html">Check later editions →</a></div>
+<section class="desk cScope">
+<div class="line"><h2>Where could we count dollars twice?</h2>
+<label>Matching rule<select id="cRule"><option value="exact">Four identical totals</option><option value="near">Each total within $10</option><option value="revenue">Gross and net revenue only</option></select></label></div>
+<div id="cSteps" aria-live="polite"></div>
+<p id="cRuleNote"></p>
+<p><b>We checked the 19 exact pairs against Form 990.</b> In 15, both locations appear on a single Schedule H for the same period. One has an address mismatch, one has different reporting dates and two lack a matching return in our extracts. Compare the addresses and filing rows below.</p>
+<details><summary>How we compared reporting units</summary>
+<p>Match different Medicare provider numbers with identical fiscal dates. Compare gross patient revenue, net patient revenue and operating expense above $1 million each, plus overall income of any sign. A set contains all matching providers in one period. A four-way match adds three potential extra copies.</p>
+<p>Amounts sum nominal net patient revenue across 14 file years, retaining one occurrence per set within each population. The $10 test retains the lowest provider number for reproducibility. The revenue-only test cannot establish shared expenses. These are overlapping sensitivity tests. Never add them together.</p>
+<p>One provider number can cover several locations. Two numbers can even share a physical campus. The screen cannot detect every partial overlap or identify an authoritative split. Every as-filed observation stays in the atlas.</p></details>
+</section>
+<section class="pTwin" id="impact">
+<div><p class="eyebrow">01 &nbsp; / &nbsp; Pooled margins</p>
+<h2>Change what gets added up.</h2>
+<p id="cImpactText"></p>
+<p class="small">The second calculation counts identical statements once within this selection. The third removes all reports with an exact match anywhere in the national file. That can remove an entire hospital even if its counterpart is outside this selection.</p>
+<div class="pLinks" id="cPresets"><button data-pick="WI-combined-2021">Wisconsin · both types</button><button data-pick="WI-CAH-2021">Critical access only</button><button data-pick="IN-STH-2013">Indiana · short-term</button></div>
+</div><div>
+<label>Groups with a match or related report<select id="cImpact"></select></label>
+<div id="cBars" aria-live="polite"></div>
+<div class="small">Patient-service income ÷ net patient revenue · PP means percentage points. Counts here refer to financial observations.</div>
+<div class="pLinks" id="cRelated"></div>
+</div></section>
+<section id="register" class="desk">
+ <div class="cPad"><p class="eyebrow">02 &nbsp; / &nbsp; Source comparison</p><h2>Which figures belong to the hospital?</h2>
+ <div class="pLinks"><button data-record="830141">Mercy</button><button data-record="770850">St. Elizabeth</button><button data-record="783847">Parkland</button><button data-record="827716">Madonna</button><button data-record="791813">San Francisco</button></div>
+ <div class="cTools"><label>Find a provider<input type="search" id="cQuery" placeholder="Name, number, state or year"></label>
+ <label>Evidence<select id="cFilter"><option value="">All cases</option><option value="exact">Four identical totals</option><option value="near">Within $10 only</option><option value="revenue">Revenue pair only</option><option value="split">Net revenue diverges</option></select></label>
+ <label>Reporting period and group<select id="cGroup"></select></label></div></div>
+ <div id="cCards"></div>
+</section>
+<section id="models" class="desk cScope">
+ <p class="eyebrow">03 &nbsp; / &nbsp; Statistical sensitivity</p>
+ <h2>Do the findings survive the exclusions?</h2>
+ <p>We reran the existing regressions and peer comparisons. The 2024 margin study requires a single listed hospital, a matched return and an eligible report. Many shared statements never reach that sample.</p>
+ <div class="cTools"><label>Reports to set aside<select id="cModel"><option value="exact">All 115 exact-match reports</option><option value="expanded">All 191 reports under review</option><option value="direct">4 direct reconciliations</option><option value="loma">4 reconciliations + Loma Linda</option><option value="broad">All 1,884 broad flags in atlas</option></select></label>
+ <label>Exclusion policy<select id="cPolicy"><option value="dependent">Financial inputs only</option><option value="complete">Whole linked observations</option></select></label></div>
+ <div id="cFindings" aria-live="polite"></div>
+ <div class="pLinks"><a href="national.html#studies">Other outcomes</a><a href="signals.html">Investigate Loma Linda</a><a href="proof.html">Review the four reconciliations</a></div>
+</section>
+<section class="pComment"><h2>Would a later filing resolve this?</h2>
+<p>A change in report number can leave the amounts untouched. At Parkland the expense changed, the identical revenues survived and a four-field test stopped finding a match.</p>
+<div class="pLinks"><a href="editions.html?report=783847">Follow the revision →</a><a href="../docs/campus.md">Audit method</a><a id="cCSV" download>Case rows ↓</a><a href="tracker.html#campus">Source editions</a></div></section>
+
+</main><footer id="foot"></footer></body></html>

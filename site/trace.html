@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Following the figures · Present on Admission: Standard Error</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="panel.css"><link rel="stylesheet" href="trace.css">
+<script defer src="release.js"></script><script defer src="common.js"></script>
+<script defer src="research-trace-data.js"></script><script defer src="trace.js"></script>
+</head><body data-page="trace"><a class="skip" href="#main">Skip to findings</a>
+<header id="mast"></header>
+<main class="shell" id="main">
+<div class="intro"><p class="eyebrow"><a href="national.html">National screen</a> &nbsp; / &nbsp; Research trace</p>
+<h1>Where did the numbers go?</h1>
+<p>Eight unusual hospital reports reappear in a public research dataset. Follow the amounts into calendar years and a published ranking, then see where the evidence stops.</p></div>
+<div class="traceStrip" id="traceStats"></div>
+<section class="traceBox" aria-label="Trace a hospital report">
+ <div class="traceBar"><label>Hospital and CMS file year<select id="traceReport"></select></label>
+ <div class="source-line"><button id="tPrev">← Previous</button><button id="tNext">Next →</button><a id="tLink">Case link</a></div></div>
+ <article id="traceDetail" aria-live="polite"></article>
+</section>
+<section id="ranking" class="rankGrid">
+ <div><p class="eyebrow">Published ranking &nbsp; / &nbsp; Maine</p>
+ <h2>Would Eastern Maine still come first?</h2>
+ <p>The April 2024 HospitalView list puts Eastern Maine ahead of Maine Medical Center. Its revenue matches the Medicare filing to the dollar.</p>
+ <p>Replace only that amount with the state’s hospital figure. This exercise holds the other nine entries fixed. The published list omits fiscal periods and report IDs, so the match cannot establish where the publisher got its figure.</p>
+ <div class="source-line"><a id="rankSource">Published list ↗</a><a id="stateSource">State table ↗</a><a href="national.html#maine">Investigate Maine →</a></div></div>
+ <div class="bars"><div class="line"><h3>Net patient revenue</h3><button id="tScenario" aria-pressed="false">Use state figure</button></div>
+ <div id="rankBars" aria-live="polite"></div><p class="small">The bars compare the two hospitals at the top of the original list. The rank calculation checks all ten.</p></div>
+</section>
+<section id="methods"><p class="eyebrow">Research evidence</p><h2>What can each source establish?</h2>
+ <p>One <a id="paperLink">Dallas Fed working paper</a> cites Sacarny’s data for its 2012–2019 hospital analysis. <a href="trace.html?report=742827">Loma Linda</a> fits the dates and nonprofit description. Kauai and Reeves are government facilities. We could not verify the input edition or whether any target reached a model. Any effect on the paper’s estimates remains unknown.</p>
+ <div id="traceSources"></div>
+ <details id="queryLog"><summary>Search log and limits</summary><p>Targeted searches for exact amounts, available datasets and study methods. Search results change over time. Failure to find a public record does not establish exclusion.</p><ol></ol></details>
+ <div class="source-line"><a href="../docs/research-trace.md">Reproduction notes</a><a href="../config/research-trace.json">Source fingerprints</a><a href="../pipeline/research_trace.py">Calculation code</a><span id="tVersion"></span></div>
+</section>
+</main><footer id="foot"></footer></body></html>

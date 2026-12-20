@@ -1,0 +1,9 @@
+{
+  "packet": "beafddbf65eb7fd60519f48f7fb5a4bba91e1bccc2c9ad5fc5a161f22323c3b3",
+  "task": "a035e1f49dab972a",
+  "actor": "agent",
+  "action": "review_dates",
+  "evidence": "https://www.henryford.com/news/2026/07/jackson-president-news-release",
+  "check": "offline_news_suite",
+  "decision": "await_human_review"
+}

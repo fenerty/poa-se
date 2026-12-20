@@ -1,0 +1,22 @@
+.cJump{margin:0 0 22px}.cScope,.cPad,.cCase{padding:clamp(18px,2.7vw,32px)}.cScope>p:not(.eyebrow),#cFindings p,.cCase p{margin:14px 0;color:var(--quiet)}
+.cScope .line{gap:14px}.cScope label,.cTools label,body[data-page=campus] .pTwin label{display:grid;min-width:0;gap:5px}
+.cScope select,.cTools select,.cTools input,#cImpact{min-width:0;text-overflow:ellipsis;width:100%}
+#cSteps,.cGrid,.cTools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+#cSteps{margin-block:22px}#cSteps>div{background:var(--paper);border-radius:9px;padding:19px;font-size:14px;color:var(--quiet)}
+#cSteps b,#cSteps span{font-weight:650;color:var(--ink);font-size:15px}
+#cSteps strong{display:block;font:normal 40px/1.2 var(--serif);letter-spacing:-.035em;color:var(--ink);margin:8px 0}
+#cSteps>div:last-child{background:var(--ink);color:#d6dfff}#cSteps>div:last-child :is(b,span,strong){color:white}
+.cTrack,.cBar{position:relative;margin:15px 0;height:9px;background:#dce3fa}.cTrack i,.cBar i{height:100%;display:block;background:var(--accent)}
+#cSteps>div:last-child .cTrack i{background:#ff9763}#cSteps>div:last-child .cTrack{background:#415077}
+#cBars>div{margin:22px 0}#cBars .line{font-size:14px}#cBars strong{font:26px/1.2 var(--serif)}
+.cBar{background:var(--paper);margin:9px 0}.cBar:after{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;width:1px;background:var(--ink)}.cBar i{position:absolute}
+.cTools{grid-template-columns:1fr 1fr 1.45fr;margin-top:20px;align-items:end}
+.cCase{background:var(--faint);padding-block:16px}.cCase p{margin:6px 0;font-size:15px}
+.cGrid{grid-template-columns:repeat(var(--cols),minmax(0,1fr));padding:24px;gap:26px}
+.cGrid .small{margin-block:8px}.cGrid .equal{background:#f0f4ff}.cGrid .pPair{padding-inline:8px;margin-inline:-6px}
+.cGrid a{font-size:14px}
+#models{margin-top:25px}#models .cTools{grid-template-columns:1fr 1fr}#cFindings h3{margin-top:22px}
+.cEstimate{display:grid;grid-template-columns:1.25fr 1fr 1fr;align-items:center;gap:10px 22px;border-top:1px solid var(--line);padding:14px 0;font-size:15px}
+.cEstimate b{color:var(--accent)}.cEstimate small{font-size:14px}
+@media(max-width:920px){#cSteps,.cTools,.cGrid{gap:12px}.cEstimate{grid-template-columns:1.2fr 1fr}.cEstimate small{grid-column:1/-1}#cSteps>div{padding:12px}.cGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}}
+@media(max-width:720px){.cGrid,#cSteps,.cTools,#models .cTools,.cEstimate{grid-template-columns:minmax(0,1fr)}#cSteps strong{font-size:30px}.cTrack{margin:9px 0}.cGrid{padding:18px}.cEstimate{gap:6px}#cBars strong{font-size:22px}}
