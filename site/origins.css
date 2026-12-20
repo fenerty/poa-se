@@ -1,0 +1,45 @@
+body[data-page=origins] .intro p:not(.eyebrow){max-width:810px;color:var(--quiet);font-size:18px;margin-top:14px}
+.oTools{display:flex;align-items:end;flex-wrap:wrap;gap:12px 22px;padding:18px 24px}
+.oTools label,.oStudy>label,#scope label,#oLookup label{display:grid;gap:4px;flex:1;min-width:0}
+.oTools label:first-child{flex:1.2}.oTools a{line-height:42px;font-size:14px}.oTools select,#scope select,.oStudy select{font-size:15px;padding:8px;width:100%;min-width:0;text-overflow:ellipsis}
+.oPane{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.oPane>div,.oNotes,.oStudy{min-width:0;padding:24px 28px}
+.oSide,#oResult,.oReceipt,.oStudy .oTools{background:#f1f4ff}
+#paMap{max-width:570px;margin:auto;padding-top:16px}
+#paMap svg{display:block;width:100%}
+#paMap path{stroke:white;stroke-width:1.25;cursor:pointer}
+#paMap path.home{stroke:var(--warm);stroke-width:3}
+#paMap path.picked:not(.home){stroke:var(--ink);stroke-width:2.6}
+.oLegend{display:flex;flex-wrap:wrap;gap:6px 15px;color:var(--quiet);font-size:12px}
+.oLegend i{display:inline-block;width:14px;height:11px;margin-right:5px;border-radius:2px}.oLegend .marker{border:2px solid var(--warm)}
+.oHint{margin-top:11px;font-size:14px;color:var(--accent);min-height:44px}
+#oList{margin:14px 0}#oList button{display:grid;grid-template-columns:1fr auto;gap:5px;text-align:left;background:none;border:0;padding:7px 0;width:100%;margin-bottom:3px;font-weight:500}
+#oList button.picked span,#oList button:hover span{color:var(--accent);text-decoration:underline}
+#oList i{grid-column:1/-1;background:var(--accent);height:6px;border-radius:2px}
+#oList .picked i{background:var(--warm)}
+.oSide a,.oStudy a,.oQuestion a{font-size:14px;font-weight:600}.oSide a,.oReceipt a{display:inline-block;margin-top:13px}
+.oNotes{border-top:1px solid var(--line);font-size:15px}.oNotes p,.oStudy p:not(.eyebrow),#oResult p{margin:4px 0 15px;color:var(--quiet)}
+#oDuo{margin-bottom:24px}
+#oDuo .eyebrow{margin:0 0 8px;color:var(--accent)}
+#oDuo h3{margin-bottom:7px}
+#oDuo .oJump{display:flex;gap:8px 22px;flex-wrap:wrap;padding-bottom:12px}
+#oPairs .pPair{flex-wrap:wrap;gap:4px 12px}
+#oPairs strong{text-align:left}
+.oReceipt{padding:18px 22px;border-radius:8px}
+.oReceipt h3{margin-bottom:11px}
+.oStudy h2{margin-bottom:14px}.oStudy>p{max-width:910px}
+.oStudy .oPane{gap:25px;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);margin:24px 0}
+.oStudy .oPane>div:first-child{padding:5px}
+#oForest{padding:0 10px;font-variant-numeric:tabular-nums}
+.oEstimate{font-size:14px}.oEstimate .line{gap:2px 10px}
+.oEstimate b{font-weight:700}.oRail{height:24px;position:relative;margin:0 0 4px}
+.oRail:before{content:"";position:absolute;left:50%;height:24px;width:1px;background:var(--quiet)}
+.oRail i,.oRail em{position:absolute;background:var(--accent);height:3px;top:11px}
+.oRail em{top:5px;height:15px;width:15px;border:2px solid white;margin-left:-7px;border-radius:50%}
+.oEstimate:first-child :is(i,em){background:#8692af}.oEstimate:nth-child(4) :is(i,em){background:var(--warm)}
+#oResult h3{margin:10px 0}#oResult p{font-size:15px}
+.oStudy>label{max-width:390px}#oLocal{padding:12px 0}#oState .auditBand{margin:18px 0}#oState .auditBand>div{background:var(--faint);padding:16px}
+#oState .pLinks{margin-bottom:18px}
+.oBottom{padding:12px 0 32px}
+@media(max-width:920px){.oPane,.oStudy .oPane{grid-template-columns:minmax(0,1fr)}.oSide{padding:20px}.oHint{min-height:0}#oList{max-width:670px}.oTools label{flex-basis:42%}}
+@media(max-width:670px){.oPane>div,.oNotes,.oStudy,.oTools,.oReceipt{padding:16px}.oTools{display:grid;grid-template-columns:minmax(0,1fr);gap:9px}.oTools a{line-height:24px}.oTools select,.oStudy select,#scope select{font-size:14px}#oState .auditBand>div{display:grid;gap:6px}.oEstimate .line{flex-direction:column;align-items:flex-start}.oLegend{gap:5px 10px}body[data-page=origins] .intro p:not(.eyebrow){font-size:16px}body[data-page=origins] .dMetrics b{font-size:26px}}

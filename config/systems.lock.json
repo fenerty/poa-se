@@ -1,0 +1,42 @@
+{
+  "name": "AHRQ Compendium of U.S. Health Systems, hospital linkage file, 2023",
+  "year": 2023,
+  "catalog_url": "https://www.ahrq.gov/chsp/data-resources/compendium-2023.html",
+  "publisher_url": "https://www.ahrq.gov/sites/default/files/wysiwyg/chsp/compendium/chsp-hospital-linkage-2023.csv",
+  "documentation_url": "https://www.ahrq.gov/sites/default/files/wysiwyg/chsp/compendium/2023-hospital-linkage-techdoc.pdf",
+  "source": "HospitalRanker three-column extract of AHRQ 2023 hospital linkage data",
+  "provenance_url": "https://github.com/ChristopherCaldas/HospitalRanker/blob/ca6c84ce44147a6d5d99128a7bfcbaf6d503a9c5/README.md",
+  "url": "https://raw.githubusercontent.com/ChristopherCaldas/HospitalRanker/ca6c84ce44147a6d5d99128a7bfcbaf6d503a9c5/backend/data/ahrq-hospital-linkage-2023.csv",
+  "captured_at": "2026-12-20T00:53:59+00:00",
+  "bytes": 191334,
+  "sha256": "66876e31ae3da753ccd6225af95d84017be4019c37b563a057a57bc7aa4aed5c",
+  "path": "data/raw/systems/ahrq-hospital-linkage-2023.csv",
+  "encoding": "utf-8",
+  "counts": {
+    "rows": 6676,
+    "unique_ccns": 6676,
+    "linked_rows": 4184,
+    "unlinked_rows": 2492,
+    "unique_system_ids": 639
+  },
+  "limitations": [
+    "AHRQ returned HTTP 403 for its CSV and XLSX. The digest verifies the pinned public extract. The original AHRQ bytes were unavailable for comparison.",
+    "AHRQ describes 6,800 listings including 124 without CCNs. The extract contains 6,676 CCNs and omits hospital names. Row numbers refer to the extract, with the header as row 1.",
+    "System affiliation describes the 2023 edition. It cannot show 2024 ownership, consolidated reporting scope or which individual campuses share a CCN.",
+    "An empty system ID means no linked Compendium system in this extract. It does not establish independent ownership."
+  ],
+  "output": {
+    "path": "data/raw/systems/systems.csv",
+    "sha256": "6689c131c5359e236948849a48e57cb6473d36bd7da3dba29f9a2b5861a6b8ad",
+    "bytes": 417239,
+    "encoding": "utf-8",
+    "columns": [
+      "ccn",
+      "system_id",
+      "system_name",
+      "hospital_name",
+      "year",
+      "source_record"
+    ]
+  }
+}

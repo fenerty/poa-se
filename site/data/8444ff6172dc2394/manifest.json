@@ -1,0 +1,358 @@
+{
+  "id": "8444ff6172dc2394",
+  "inputs": {
+    "cms": {
+      "catalog": {
+        "url": "https://data.cms.gov/data.json",
+        "series_id": "44060663-47d8-4ced-a115-b53b4c270acb",
+        "series_url": "https://data.cms.gov/data-api/v1/dataset/44060663-47d8-4ced-a115-b53b4c270acb/data",
+        "sha256": "cdb8e23fd4884bab8bc9e533ea8c3faaaaade105786e4711756f31feadc10a3c",
+        "captured_at": "2026-12-20T00:35:33+00:00"
+      },
+      "editions": [
+        {
+          "year": 2011,
+          "id": "0a31449d-f83f-4873-ba85-22accb8092ec",
+          "url": "https://data.cms.gov/sites/default/files/2026-09/b9d68c82-8adb-46f0-9d9a-d49f2b3e9319/CostReport_2011_Final.csv",
+          "modified": "2026-09-30",
+          "rows": 6152,
+          "encoding": "utf-8-sig",
+          "sha256": "cf893221cd007bc488dd7b99061290df7585eaebe92630c8929715f29d779086",
+          "bytes": 4151511,
+          "path": "data/raw/cms/cf893221cd007bc488dd7b99061290df7585eaebe92630c8929715f29d779086.csv",
+          "captured_at": "2026-12-20T00:35:34+00:00"
+        },
+        {
+          "year": 2012,
+          "id": "03e9562b-7424-430b-87d8-1901959b84d0",
+          "url": "https://data.cms.gov/sites/default/files/2026-09/1ed975f4-abc2-4e71-90c2-0d81cea4c3b8/CostReport_2012_Final.csv",
+          "modified": "2026-09-30",
+          "rows": 6227,
+          "encoding": "utf-8-sig",
+          "sha256": "d15d3af87c702d11c6e627005294f6e517719a4ef38809336873178c9c6da456",
+          "bytes": 4203668,
+          "path": "data/raw/cms/d15d3af87c702d11c6e627005294f6e517719a4ef38809336873178c9c6da456.csv",
+          "captured_at": "2026-12-20T00:35:34+00:00"
+        },
+        {
+          "year": 2013,
+          "id": "e4d392f3-f91d-4e04-8308-33adc098cae1",
+          "url": "https://data.cms.gov/sites/default/files/2026-09/33bcf4f2-fbaf-4d82-b945-f9ac40896525/CostReport_2013_Final.csv",
+          "modified": "2026-09-30",
+          "rows": 6248,
+          "encoding": "utf-8-sig",
+          "sha256": "33d5a9c50c41e378750066b7b7992fb8f017a525a753921c9b8a03ffc5208685",
+          "bytes": 4241430,
+          "path": "data/raw/cms/33d5a9c50c41e378750066b7b7992fb8f017a525a753921c9b8a03ffc5208685.csv",
+          "captured_at": "2026-12-20T00:35:34+00:00"
+        },
+        {
+          "year": 2014,
+          "id": "fa5caf84-7fef-453b-845f-d4e28e80d98e",
+          "url": "https://data.cms.gov/sites/default/files/2026-09/64bbb8b4-55c1-410f-a676-afff804e571c/CostReport_2014_Final.csv",
+          "modified": "2026-09-30",
+          "rows": 6250,
+          "encoding": "utf-8-sig",
+          "sha256": "7ef533424449ea46329b5f4ba18da112254b6fa83ee0d8b60c8563c6ccf078be",
+          "bytes": 4245527,
+          "path": "data/raw/cms/7ef533424449ea46329b5f4ba18da112254b6fa83ee0d8b60c8563c6ccf078be.csv",
+          "captured_at": "2026-12-20T00:35:34+00:00"
+        },
+        {
+          "year": 2015,
+          "id": "56c94ab5-aafe-41d8-adc3-1c02269970c6",
+          "url": "https://data.cms.gov/sites/default/files/2026-09/ccf521c3-429e-4ac5-889d-e2e07d9b0b82/CostReport_2015_Final.csv",
+          "modified": "2026-09-30",
+          "rows": 6258,
+          "encoding": "utf-8-sig",
+          "sha256": "769cbc20bfd7804c8b27918ad7bbeb6e6507b20612a03e437de757c3e8b0e5b9",
+          "bytes": 4241420,
+          "path": "data/raw/cms/769cbc20bfd7804c8b27918ad7bbeb6e6507b20612a03e437de757c3e8b0e5b9.csv",
+          "captured_at": "2026-12-20T00:35:34+00:00"
+        },
+        {
+          "year": 2016,
+          "id": "b2af4307-65aa-40fb-a6ff-88d05a919fd2",
+          "url": "https://data.cms.gov/sites/default/files/2026-09/e35f9c2f-8b57-44d6-9b4d-20dc1ea3d89f/CostReport_2016_Final.csv",
+          "modified": "2026-09-30",
+          "rows": 6211,
+          "encoding": "utf-8-sig",
+          "sha256": "525baaaf2d01115bc19fa0971f73110cb70f1d71bce8f32cdb063ab4de14af8a",
+          "bytes": 4207542,
+          "path": "data/raw/cms/525baaaf2d01115bc19fa0971f73110cb70f1d71bce8f32cdb063ab4de14af8a.csv",
+          "captured_at": "2026-12-20T00:35:34+00:00"
+        },
+        {
+          "year": 2017,
+          "id": "62b6b160-3f7f-4a31-898e-996a410fc9a1",
+          "url": "https://data.cms.gov/sites/default/files/2026-09/e708feb7-2645-4e94-8e97-7780f93d41a0/CostReport_2017_Final.csv",
+          "modified": "2026-09-30",
+          "rows": 6175,
+          "encoding": "utf-8-sig",
+          "sha256": "405888ab4b9e19c0e2597b59f024f0cbaddaa0d0432682ddafbfb8493760df97",
+          "bytes": 4175965,
+          "path": "data/raw/cms/405888ab4b9e19c0e2597b59f024f0cbaddaa0d0432682ddafbfb8493760df97.csv",
+          "captured_at": "2026-12-20T00:35:35+00:00"
+        },
+        {
+          "year": 2018,
+          "id": "2caad1a6-e674-47ce-84e7-d14a945e38c9",
+          "url": "https://data.cms.gov/sites/default/files/2026-09/e26efb20-0229-4b2a-861f-0552d9260bab/CostReport_2018_Final.csv",
+          "modified": "2026-09-30",
+          "rows": 6161,
+          "encoding": "utf-8-sig",
+          "sha256": "784e2f27f5ff126235c36576d2a838f8752437c5edcff7c90dda62dc59f69195",
+          "bytes": 4175984,
+          "path": "data/raw/cms/784e2f27f5ff126235c36576d2a838f8752437c5edcff7c90dda62dc59f69195.csv",
+          "captured_at": "2026-12-20T00:35:35+00:00"
+        },
+        {
+          "year": 2019,
+          "id": "90a10951-7457-4dc8-849d-4b344840f9c8",
+          "url": "https://data.cms.gov/sites/default/files/2026-09/93e2ef4e-7e38-41b8-b858-6434061194fb/CostReport_2019_Final.csv",
+          "modified": "2026-09-30",
+          "rows": 6125,
+          "encoding": "utf-8-sig",
+          "sha256": "26be9187e5acbfbd867ebfd863f842a22bacd6fe423a1088f252dcdbfe797ffb",
+          "bytes": 4159341,
+          "path": "data/raw/cms/26be9187e5acbfbd867ebfd863f842a22bacd6fe423a1088f252dcdbfe797ffb.csv",
+          "captured_at": "2026-12-20T00:35:35+00:00"
+        },
+        {
+          "year": 2020,
+          "id": "4ebc26db-f8f2-4f7e-89cd-a5bc84dcbfbd",
+          "url": "https://data.cms.gov/sites/default/files/2026-09/3751e76b-c99e-48d0-b1e5-0706d9eeaf4d/CostReport_2020_Final.csv",
+          "modified": "2026-09-30",
+          "rows": 6060,
+          "encoding": "utf-8-sig",
+          "sha256": "1c9eb532587ed02e4703a1bf954900dc2e886132419ec722fb101919a3680883",
+          "bytes": 4127703,
+          "path": "data/raw/cms/1c9eb532587ed02e4703a1bf954900dc2e886132419ec722fb101919a3680883.csv",
+          "captured_at": "2026-12-20T00:35:35+00:00"
+        },
+        {
+          "year": 2021,
+          "id": "98b7383e-ad67-44d5-a7d8-0a80a92a72c1",
+          "url": "https://data.cms.gov/sites/default/files/2026-10/8b21076c-309e-4eff-a3fe-bd11dff527ca/CostReport_2021_Final.csv",
+          "modified": "2026-10-05",
+          "rows": 6058,
+          "encoding": "utf-8-sig",
+          "sha256": "9ad1c3655dab084e7c9666c2103aba6422f555b5acb1e860d5c80a572acfb6af",
+          "bytes": 4133308,
+          "path": "data/raw/cms/9ad1c3655dab084e7c9666c2103aba6422f555b5acb1e860d5c80a572acfb6af.csv",
+          "captured_at": "2026-12-20T00:35:35+00:00"
+        },
+        {
+          "year": 2022,
+          "id": "8457c184-a531-40db-8597-2497fec80c7a",
+          "url": "https://data.cms.gov/sites/default/files/2026-10/1be4ec08-6d9d-4e05-b871-c4d74fe81089/CostReport_2022_Final.csv",
+          "modified": "2026-10-05",
+          "rows": 6069,
+          "encoding": "utf-8-sig",
+          "sha256": "4633eaa53eed156bb6480ba76c4fad426236a3b4f7a345a77f12bd511c427a4f",
+          "bytes": 4132213,
+          "path": "data/raw/cms/4633eaa53eed156bb6480ba76c4fad426236a3b4f7a345a77f12bd511c427a4f.csv",
+          "captured_at": "2026-12-20T00:35:36+00:00"
+        },
+        {
+          "year": 2023,
+          "id": "f08d4c46-c0e4-4bcb-a54a-c62c87d59251",
+          "url": "https://data.cms.gov/sites/default/files/2026-10/e48e1326-aeeb-4ad4-acf6-a506871b6d20/CostReport_2023_Final.csv",
+          "modified": "2026-10-05",
+          "rows": 6109,
+          "encoding": "utf-8-sig",
+          "sha256": "0412fb0050b58260b1c94d4d7cbe43e249d30f37deed9e6727df705fd648b878",
+          "bytes": 4155060,
+          "path": "data/raw/cms/0412fb0050b58260b1c94d4d7cbe43e249d30f37deed9e6727df705fd648b878.csv",
+          "captured_at": "2026-12-20T00:35:36+00:00"
+        },
+        {
+          "year": 2024,
+          "id": "bcddce31-68ff-4475-9024-77f6eb3a1e96",
+          "url": "https://data.cms.gov/sites/default/files/2026-10/46b1f5a0-a9dd-4431-beee-2ee7194b4135/CostReport_2024_Final.csv",
+          "modified": "2026-10-05",
+          "rows": 6109,
+          "encoding": "utf-8-sig",
+          "sha256": "bde32414133a7b4ae0bb092654f805ad9d20335764cb4f91feeb4ca129c4e782",
+          "bytes": 4153389,
+          "path": "data/raw/cms/bde32414133a7b4ae0bb092654f805ad9d20335764cb4f91feeb4ca129c4e782.csv",
+          "captured_at": "2026-12-20T00:35:36+00:00"
+        }
+      ]
+    },
+    "geography": {
+      "id": "us_state_boundaries_2017",
+      "edition": "2017 U.S. Census Bureau cartographic boundaries",
+      "role": "Display geography only. Hospital state comes from the report, with no spatial join.",
+      "upstream": {
+        "publisher": "Mike Bostock",
+        "package": "us-atlas",
+        "version": "3.0.1",
+        "url": "https://cdn.jsdelivr.net/npm/us-atlas@3.0.1/states-albers-10m.json",
+        "documentation": "https://github.com/topojson/us-atlas/tree/v3.0.1",
+        "format": "TopoJSON",
+        "projection": "d3.geoAlbersUsa().scale(1300).translate([487.5, 305])",
+        "verified_on": "2026-12-19",
+        "bytes": 82031,
+        "sha256": "6e7bb086a3c791490361968a3094f377f7726c5d0c4900fec03cc42db2305a3d",
+        "license": "ISC",
+        "license_url": "https://cdn.jsdelivr.net/npm/us-atlas@3.0.1/LICENSE",
+        "license_bytes": 734,
+        "license_sha256": "8048290dfdb6e83fbed17e8985c8cfc4ce9da9b842642f3d3e497280790cfa31"
+      },
+      "input": {
+        "filename": "boundaries-2017.json",
+        "bytes": 120550,
+        "sha256": "a5bfa68da8dfaf5e39dbbf2b2c77a029f8a144c7ab933d618d08a346ceb38427",
+        "format": "Simplified MultiPolygon features in projected screen coordinates rounded to 0.1 units",
+        "verification": "All local FIPS codes, names and coordinate pairs match the corresponding upstream state at one decimal place. The local geometry retains a subset of the upstream vertices."
+      },
+      "transform": "Sort by numeric FIPS, add two-letter postal codes, serialize one feature per line and embed the atlas license. Coordinates are already projected, not longitude and latitude.",
+      "output": {
+        "path": "site/states.js",
+        "bytes": 119116,
+        "sha256": "f636f14360642c7c951f0f93601056672f103d00d4c4217925430c843e9d4f67",
+        "jurisdictions": 51,
+        "vertices_including_ring_closures": 8269,
+        "scope": "50 states and the District of Columbia",
+        "postal_codes": [
+          "AL",
+          "AK",
+          "AZ",
+          "AR",
+          "CA",
+          "CO",
+          "CT",
+          "DE",
+          "DC",
+          "FL",
+          "GA",
+          "HI",
+          "ID",
+          "IL",
+          "IN",
+          "IA",
+          "KS",
+          "KY",
+          "LA",
+          "ME",
+          "MD",
+          "MA",
+          "MI",
+          "MN",
+          "MS",
+          "MO",
+          "MT",
+          "NE",
+          "NV",
+          "NH",
+          "NJ",
+          "NM",
+          "NY",
+          "NC",
+          "ND",
+          "OH",
+          "OK",
+          "OR",
+          "PA",
+          "RI",
+          "SC",
+          "SD",
+          "TN",
+          "TX",
+          "UT",
+          "VT",
+          "VA",
+          "WA",
+          "WV",
+          "WI",
+          "WY"
+        ]
+      }
+    },
+    "model": {
+      "warehouse/reports.sql": "c9111b783752f8155ffd66d2b6d57651060f20a2690a15a94192f3ea88763b50",
+      "warehouse/checks.sql": "ebb0a66bd5824ac648d61212c27a294cad0ffff108c88f0be4aca244c5133891",
+      "pipeline/build.py": "276563c034a49a20de590c2f46ebc4ea128e25206c2e6e40b755e62f95afc3d4",
+      "pipeline/reconcile.py": "52683e58b6322a6376bc568a1b1bbec3e40a844f4c5547dcd8fc92313f3da483",
+      "pipeline/capture.py": "2239c1d35a3eb540df33e01b57e348cc740bcdf9af98b70d28a52d9b6362c86d"
+    },
+    "duckdb": "1.5.6"
+  },
+  "warehouse": {
+    "finance.duckdb": {
+      "bytes": 12333056,
+      "sha256": "1239e8920ef0b34fd2b8d9c10b0265533f771f60742fa5c2efefa11fd4ed6d8d"
+    },
+    "indicators.parquet": {
+      "bytes": 8496,
+      "sha256": "5bdf343ca6a027616fff8ba2fd0700429fbb318932e21b8cf95f42754cb36611"
+    },
+    "reports.parquet": {
+      "bytes": 4083321,
+      "sha256": "bda55b1c8afec95db5b3e5f78ebba828fe6e8cba866fa70a72343aabbcef6337"
+    }
+  },
+  "site": {
+    "2011.js": {
+      "bytes": 933673,
+      "sha256": "9561d71e1045dd2ab64e7134436b86a109f7ca3ce04baaca15798d249e9c5c01"
+    },
+    "2012.js": {
+      "bytes": 946243,
+      "sha256": "22003ec4c937e4025d0ba1d31379d9a48ff10d30a6318b23b19487d66aeef317"
+    },
+    "2013.js": {
+      "bytes": 951305,
+      "sha256": "79af494e0079a66ea5db330ddd3c55c762caebac0f649b2748fd6aeaadd5fed7"
+    },
+    "2014.js": {
+      "bytes": 952518,
+      "sha256": "bff2f29727448483132e40987f2b94f378d359fb4f1af239a8a62a2785fa4a42"
+    },
+    "2015.js": {
+      "bytes": 954853,
+      "sha256": "6f2536774a8403671e24df259c1d1fbbc696178ce8818efcb6a5a5613769e255"
+    },
+    "2016.js": {
+      "bytes": 948255,
+      "sha256": "730badf6bd4b4dc29bb1794e24350da73a8c3f7c68d6df1638214001f6fbf718"
+    },
+    "2017.js": {
+      "bytes": 943928,
+      "sha256": "c3a910a39721e0ebd200b7fa8ced7b33694209e89d1519c002a9e5fdc5a4431d"
+    },
+    "2018.js": {
+      "bytes": 942402,
+      "sha256": "0c344f33fd3a9b75e4a58224915d88cb2d8343b63a651906d33044f9bf9d6b63"
+    },
+    "2019.js": {
+      "bytes": 937709,
+      "sha256": "b39cc9cbcad20d108e678b2b775f22e1f48b2412a0a0fe49fa941a19a10ccb8b"
+    },
+    "2020.js": {
+      "bytes": 927820,
+      "sha256": "82d43eeae0203c6d871d22ee00df99433e2f45fb8206c212febdee72ac5381c2"
+    },
+    "2021.js": {
+      "bytes": 928645,
+      "sha256": "e8d97365be18883245639843952c4e876161c0ff4ce3d8eac984b5c6683e08fd"
+    },
+    "2022.js": {
+      "bytes": 932066,
+      "sha256": "02cc29b158e01fbf29f601379cf0c1edcd798840e1c38e6cbeaf7ac189ae3e00"
+    },
+    "2023.js": {
+      "bytes": 939124,
+      "sha256": "e8efb9c8eb5522e0b86761b230e2cc601b977a74d84e0675b5ac257f9fa9f7ef"
+    },
+    "2024.js": {
+      "bytes": 940003,
+      "sha256": "b245522ea43881ae9a17fe788fc8723906a1de22e8ef32d1873957e05813e793"
+    },
+    "release.js": {
+      "bytes": 37631,
+      "sha256": "caf4a64d9d39ac4c4fec4ea010542dcdbccb2f9465673fb79e7d84a2042220fc"
+    }
+  }
+}

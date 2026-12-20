@@ -1,0 +1,57 @@
+{
+  "name": "Schedule H Part VI supplemental information, tax year 2024",
+  "year": 2024,
+  "edition": "NCCS efile_v3_1, tax year 2024",
+  "publisher": "Urban Institute, National Center for Charitable Statistics",
+  "catalog_url": "https://nccs.urban.org/nccs/catalogs/catalog-efile-v3_1.html",
+  "publisher_url": "https://nccs-efile.s3.us-east-1.amazonaws.com/public/efile_v3_1/SH-P06-T99-SUPPLEMENTAL-INFO-2024.CSV",
+  "documentation_url": "https://www.irs.gov/pub/irs-prior/i990sh--2024.pdf",
+  "source": "SH-P06-T99-SUPPLEMENTAL-INFO-2024",
+  "provenance_url": "https://nccs.urban.org/nccs/catalogs/catalog-efile-v3_1.html#sh-p06-t99-supplemental-info",
+  "url": "https://nccs-efile.s3.us-east-1.amazonaws.com/public/efile_v3_1/SH-P06-T99-SUPPLEMENTAL-INFO-2024.CSV",
+  "publisher_date": "2026-10-09",
+  "last_modified": "Fri, 09 Oct 2026 11:53:04 GMT",
+  "captured_at": "2026-12-20T00:56:15+00:00",
+  "bytes": 47518336,
+  "sha256": "a1e4e69c64e9d09427fd30f6fec23ca6fd2059456538c6f84256b7d7b37b751a",
+  "path": "data/raw/narratives/SH-P06-T99-SUPPLEMENTAL-INFO-2024.CSV",
+  "encoding": "utf-8-sig",
+  "counts": {
+    "rows": 32532,
+    "unique_oids": 2270,
+    "included_rows": 1924,
+    "included_oids": 1741,
+    "multiple_rows_oids": 51,
+    "excluded_rows": 30608,
+    "reasons": {
+      "affiliation_heading": 17,
+      "ambiguous_form": 2,
+      "other_reference": 30604,
+      "part_vi_line_6": 1907,
+      "unresolved_line_6": 2
+    }
+  },
+  "fields": {
+    "oid": "OBJECTID",
+    "reference": "SH_06_RETURN_REFERENCE",
+    "description": "SH_06_EXPLANATION_TEXT",
+    "source_record": "One-based CSV data record excluding the header, before any filtering."
+  },
+  "limitations": [
+    "Keep nonblank explanations labeled Part VI line 6, including question, item and continuation variants, or the specific affiliated health care system heading.",
+    "Exclude combined line references and Form 990 Part VI references that do not name Schedule H. Other labels can contain relevant statements outside this subset.",
+    "A return can include multiple explanations. Preserve every selected row in source order, including answers such as N/A. A selected response is not proof of an affiliation or of legal control."
+  ],
+  "output": {
+    "path": "data/raw/narratives/system-notes.csv",
+    "sha256": "d2601302c5e25943d480953b94da7795faf476b254ff251506188b55b1576dba",
+    "bytes": 4768398,
+    "encoding": "utf-8",
+    "columns": [
+      "oid",
+      "reference",
+      "description",
+      "source_record"
+    ]
+  }
+}

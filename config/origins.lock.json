@@ -1,0 +1,66 @@
+{
+  "editions": [
+    {
+      "url": "https://data.cms.gov/sites/default/files/2025-07/8fca1932-adaa-411d-a912-78fb0854a286/Hospital_Service_Area_2024.csv",
+      "path": "data/raw/origins/hsa-2024.csv",
+      "bytes": 26951355,
+      "sha256": "1698b7fb8372ebafe126099e2b2406a841411f6eb2d22f50ca9add545bff5aa8",
+      "captured_at": "2026-12-20T14:01:45+00:00",
+      "modified": "Tue, 01 Jul 2025 12:39:01 GMT",
+      "id": "hsa",
+      "title": "Hospital Service Area, CY 2024",
+      "publisher": "CMS",
+      "rows": 1156701,
+      "catalog_modified": "2025-09-10",
+      "catalog_url": "https://data.cms.gov/data.json",
+      "catalog_sha256": "cdb8e23fd4884bab8bc9e533ea8c3faaaaade105786e4711756f31feadc10a3c",
+      "dataset": "22e11819-48e8-44a8-a036-fd6351f4173a",
+      "method": "https://data.cms.gov/resources/hospital-service-area-methodology"
+    },
+    {
+      "url": "https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_tract20_natl.txt",
+      "path": "data/raw/origins/zcta-tract-2020.txt",
+      "bytes": 24334353,
+      "sha256": "6a25d8c3fff4cf612c4d2dccc2c0cd6cb5bc99b807ff3d5d107a2e9b9d68dde0",
+      "captured_at": "2026-12-20T14:05:11+00:00",
+      "modified": "Thu, 09 Dec 2021 16:30:22 GMT",
+      "id": "rel",
+      "title": "2020 ZCTA to Census tract relationship file",
+      "publisher": "US Census Bureau",
+      "rows": 171480
+    },
+    {
+      "url": "https://www2.census.gov/geo/docs/reference/cenpop2020/tract/CenPop2020_Mean_TR.txt",
+      "path": "data/raw/origins/tract-pop-2020.txt",
+      "bytes": 3583604,
+      "sha256": "137d5b7bc8139a385c2022f54a9aca00ea56bc5ad81c936cf8134e977d50d2c5",
+      "captured_at": "2026-12-20T14:05:11+00:00",
+      "modified": "Tue, 16 Nov 2021 14:38:39 GMT",
+      "id": "pop",
+      "title": "2020 Census centers of population by tract",
+      "publisher": "US Census Bureau",
+      "rows": 85395
+    },
+    {
+      "url": "https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_us_county_5m.zip",
+      "path": "data/raw/origins/counties-2024.zip",
+      "bytes": 2982952,
+      "sha256": "a867f8734059b45d1d54a0ba56189dd7e73c42eb451418fa56de44c35232614b",
+      "captured_at": "2026-12-20T14:10:30+00:00",
+      "modified": "Thu, 10 Apr 2025 16:25:55 GMT",
+      "id": "map",
+      "publisher": "US Census Bureau",
+      "title": "2024 cartographic boundaries, counties at 1 to 5 million",
+      "rows": 3235
+    }
+  ],
+  "providers": {
+    "390006": "Geisinger Medical Center",
+    "390270": "Wyoming Valley",
+    "390003": "Bloomsburg",
+    "390048": "Lewistown",
+    "391300": "Jersey Shore",
+    "390337": "Muncy",
+    "390332": "Geisinger St. Luke's"
+  }
+}

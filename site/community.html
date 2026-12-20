@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>County needs and community benefit · Present on Admission: Standard Error</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="panel.css">
+<style>
+.county .intro p:last-child{max-width:880px}
+.county .intro a{white-space:nowrap;font-size:15px;font-weight:600}
+.county .intro{padding-bottom:27px}
+.county-view{border:1px solid var(--line);border-radius:13px;background:white}
+.county-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,38%);align-items:center;gap:18px;padding:21px 28px;border-bottom:1px solid var(--line)}
+.county-head .eyebrow{margin-bottom:4px}
+.county-head h2{font-size:clamp(26px,2.9vw,36px);overflow-wrap:anywhere}
+.county-find{position:relative;min-width:0}
+.county-find label{margin-bottom:5px}
+#countySearch{width:100%;padding-left:39px;font-size:16px;height:47px}
+.county-find>svg{position:absolute;bottom:14px;left:12px;pointer-events:none;color:var(--accent)}
+#countyResults{position:absolute;left:0;right:0;top:calc(100% + 5px);background:white;z-index:3;border:1px solid #afbfdf;border-radius:7px;overflow:auto;max-height:min(48vh,360px);box-shadow:0 10px 22px #101b3a20}
+#countyResults>div{padding:9px 14px;border-top:1px solid var(--line);font-size:15px;overflow-wrap:anywhere}
+#countyResults [role=option]{cursor:pointer}
+#countyResults [role=option]:hover,#countyResults [aria-selected=true]{background:var(--wash);box-shadow:inset 3px 0 var(--accent)}
+#countyResults small{display:block}
+.county-trend{display:grid;grid-template-columns:minmax(0,1.86fr) minmax(316px,1fr)}
+.county-figure{margin:0;padding:18px 26px 14px;min-width:0}
+.county-figure figcaption{display:flex;gap:8px 22px;flex-wrap:wrap;align-items:center;padding-bottom:10px}
+.county-figure figcaption span,.rate-key{display:inline-flex;align-items:center;gap:7px;font-weight:600;font-size:14px}
+.county-plot{position:relative}
+#countyChart{width:100%;height:251px;display:block;cursor:crosshair;touch-action:pan-y}
+#countyChart text{font:12px 'Segoe UI',Arial,sans-serif;fill:var(--quiet)}
+#countyTip{position:absolute;pointer-events:none;top:8px;background:var(--ink);color:white;padding:9px 12px;font-size:13px;border-radius:5px;max-width:95%}
+#countyTip p{display:flex;justify-content:space-between;gap:12px}
+.county-info{background:var(--wash);padding:18px 25px;border-radius:0 0 12px}
+.county-controls{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.county-controls label{font-size:14px}
+.county-controls div{display:flex;align-items:center;gap:5px}
+.county-controls select{width:auto;padding:7px 8px;font-size:17px;font-weight:650}
+.county-controls button{width:44px;font:21px/1 Arial;padding:0;color:var(--accent)}
+.county-rate{border-top:1px solid #c4d0ef;display:grid;grid-template-columns:1fr auto;gap:0 10px;align-items:baseline;padding:13px 0}
+.county-rate>strong{font:normal 33px/1.18 var(--serif);letter-spacing:-.04em}
+.county-rate small{grid-column:1/-1}
+.county-extras{margin:15px 0 22px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 18px}
+.county-extras a,.county-extras button{font-size:14px;min-height:40px}
+.county-extras a{display:inline-flex;align-items:center}
+.county-extras+details{margin:0 0 28px}
+.county .scroll-table{font-size:14px;margin:0 0 15px;background:white}
+.county .scroll-table caption{padding:12px 10px;color:var(--quiet);white-space:normal}
+.county .scroll-table tr.current td{background:#edf1ff}
+.county-hospital{display:grid;grid-template-columns:1fr auto;gap:5px 20px;align-items:start;background:white;padding:18px 23px;border:1px solid var(--line);border-radius:8px;margin-top:8px;overflow-wrap:anywhere}
+.county-hospital h3{font-size:16px;letter-spacing:.01em}
+.county-hospital strong{font:normal 31px/1.14 var(--serif);letter-spacing:-.04em;display:block}
+.county-hospital>div:last-child{text-align:right}
+.county-hospital .toolbar{font-size:14px}
+.county .read-section{padding:26px 0 31px}
+.county-forest{border-radius:10px;background:white;padding:12px 24px 18px;border:1px solid var(--line);margin:21px 0 12px}
+.model-line{display:grid;grid-template-columns:minmax(140px,1fr) minmax(190px,2fr) minmax(142px,1fr);gap:5px 26px;font-size:15px;align-items:center;padding:15px 0;border-bottom:1px solid var(--line)}
+.model-line>div:last-child{text-align:right}
+.model-line small{display:block}
+.model-line>div:last-child strong{font-size:20px;line-height:1.2}
+.model-axis{color:var(--quiet);border:none;font-weight:600;padding:8px 0;font-size:13px}
+.model-track{position:relative;height:36px;background:linear-gradient(to right,transparent calc(50% - 1px),#7684a4 calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px))}
+.model-track i,.model-track b{position:absolute;top:50%;background:var(--accent)}
+.model-track i{height:4px;transform:translateY(-50%)}
+.model-track b{width:15px;height:15px;transform:translate(-50%,-50%);border:2px solid white;border-radius:50%;box-shadow:0 0 0 1.5px var(--accent)}
+.model-scale{display:flex;justify-content:space-between;color:var(--quiet);font-size:13px;padding-top:6px}
+.model-scale span:nth-child(2){position:absolute;left:50%;transform:translateX(-50%)}
+.county-forest .small{margin-top:10px}
+.county .receipt{font-size:15px}
+.county .receipt p+p{margin-top:10px}
+.county-source{display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;margin:22px 0}
+.county-source>div{border-left:2px solid #afbfdf;padding-left:17px}
+.county-source p{font-size:15px;margin-top:6px;color:var(--quiet)}
+.county .visually-hidden{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+@media(max-width:850px){
+ .county-head{padding:18px 20px}
+ .county-info{padding:14px 18px}
+ .county-figure{padding:17px}
+ .county-figure figcaption{gap:6px 14px}
+ .county-trend{grid-template-columns:minmax(0,1fr) 300px}
+ .county-controls{gap:5px}
+ .county-controls label{font-size:13px}
+ .county-source{gap:12px}
+}
+@media(max-width:740px){
+ .county-head,.county-hospital,.county-source,.county-trend{grid-template-columns:minmax(0,1fr)}
+ .county-hospital>div:last-child{text-align:left;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+ .county-info{border-radius:0 0 12px 12px}
+ .county-rate{padding:8px 0}
+ .county-rate>strong{font-size:28px}
+ .county-figure{padding:14px}
+ .county-head{padding:16px 14px;gap:13px}
+ .county-figure figcaption span{font-size:13px}
+ .county-controls div{gap:3px}
+ .county-controls select{padding:5px}
+ #countyChart{height:206px}
+ .county-extras{justify-content:start;gap:0 14px}
+ .county-forest{padding:8px 14px 13px}
+ .model-line{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px 10px}
+ .model-line>div:nth-child(2){grid-column:1/-1;grid-row:2}
+ .model-line>div:last-child{grid-column:2;grid-row:1}
+ .model-axis{display:none}
+ .model-line small{font-size:12px}
+ .county-hospital{padding:15px}
+ .county-source{gap:19px}
+}
+@media(max-width:390px){
+ .county-info{padding:12px}
+ .county-controls label{font-size:12px}
+ .county-controls button{width:39px}
+ .county-figure figcaption{gap:4px 11px}
+ .county-figure figcaption span{font-size:12px}
+ .county-hospital .toolbar{gap:0 12px}
+ .county .intro a{white-space:normal}
+}
+</style>
+<script defer src="release.js"></script><script defer src="common.js"></script>
+<script defer src="context-data.js"></script><script defer src="community.js"></script>
+</head><body data-page="community"><a class="skip" href="#main">Skip to content</a>
+<header id="mast"></header><main class="shell county" id="main">
+<div class="intro headline">
+ <p class="eyebrow">Research &nbsp; / &nbsp; County explorer &nbsp; · &nbsp; 2011–2024</p>
+ <h1>County needs and community benefit</h1>
+ <p>Track poverty, unemployment and the share of residents under 65 without insurance. Did nonprofit hospitals in counties with higher rates report more community benefit? <a href="#study">See the 2024 study ↓</a> &nbsp; <a href="origins.html#model">Use patient origins →</a></p>
+</div>
+<section id="explorer" class="county-view" aria-labelledby="countyName">
+ <div class="county-head">
+  <div><p class="eyebrow" id="countyCode">County profile</p><h2 id="countyName" aria-live="polite">Loading county data…</h2></div>
+  <div class="county-find">
+   <label for="countySearch">Find a county, FIPS code or study hospital</label>
+   <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+   <input id="countySearch" role="combobox" aria-expanded="false" aria-controls="countyResults" aria-autocomplete="list" autocomplete="off" type="search" placeholder="Try Cook IL or 06037">
+   <div id="countyResults" role="listbox" aria-label="County matches" hidden></div>
+   <div class="visually-hidden" id="countyStatus" role="status"></div>
+  </div>
+ </div>
+ <div class="county-trend">
+  <figure class="county-figure">
+   <figcaption id="countyLegend"></figcaption>
+   <div class="county-plot">
+    <svg id="countyChart" role="img" aria-labelledby="trendTitle trendDesc"></svg>
+    <div id="countyTip" aria-hidden="true" hidden></div>
+   </div>
+   <p class="small" id="countyHint">Select a year on the chart or use the year controls.</p>
+  </figure>
+  <div class="county-info">
+   <div class="county-controls">
+    <label for="countyYear">Calendar year</label>
+    <div><button id="countyPrev" aria-label="Previous year">←</button>
+     <select id="countyYear"></select>
+     <button id="countyNext" aria-label="Next year">→</button></div>
+   </div>
+   <div id="countyRates" aria-live="polite" aria-atomic="true"></div>
+  </div>
+ </div>
+</section>
+<div class="county-extras">
+ <div class="toolbar"><a href="#hospitals" id="countyJump">Study hospitals</a><a href="#sources">Data sources</a><a href="signals.html" id="countyCase">Loma Linda case study</a></div>
+ <button class="textlink" id="countyReset">Reset to San Bernardino</button>
+</div>
+<details id="annual">
+ <summary>Annual rates, 90% uncertainty intervals and source records</summary>
+ <div class="scroll-table" tabindex="0" role="region" aria-label="County rates by year"><table id="countyTable"></table></div>
+ <p class="small">Census reports a margin of error for the uninsured rate and lower and upper limits for poverty. Both use 90% confidence. A dash means unavailable. The source columns locate the original rows.</p>
+</details>
+<section id="hospitals" class="read-section">
+ <p class="eyebrow">2024 &nbsp; / &nbsp; Matched hospital records</p>
+ <h2 id="countyHospitalTitle">Study hospitals in this county</h2>
+ <p class="context" id="countyHospitalText"></p>
+ <div id="countyHospitals"></div>
+</section>
+<section id="study" class="read-section">
+ <p class="eyebrow">2024 &nbsp; / &nbsp; Across all study counties</p>
+ <h2>Do hospitals report more community benefit where need is higher?</h2>
+ <p class="context" id="countyConclusion"></p>
+ <div id="countyModels"></div>
+ <p class="note"><strong>What the comparison can tell us</strong> &nbsp; County residents can use hospitals elsewhere. The filing covers an organization that may serve several areas. Community benefit includes services such as financial assistance and Medicaid shortfalls. These data cannot tell us how much went to county residents or what caused spending to differ.</p>
+ <details><summary>How hospitals entered the study</summary><div class="receipt" id="countyCoverage"></div></details>
+ <details><summary>Adjustment, uncertainty and exact estimates</summary><div class="receipt" id="countyMethods"></div></details>
+</section>
+<section id="sources" class="read-section">
+ <p class="eyebrow">Evidence &nbsp; / &nbsp; Calendar years 2011–2024</p>
+ <h2>What each rate measures</h2>
+ <div class="county-source">
+  <div><h3>People under 65 without coverage</h3><p><a href="https://www.census.gov/data/datasets/time-series/demo/sahie/estimates-acs.html">Census SAHIE</a> estimates the uninsured share of people under 65 for whom poverty status can be determined, across all income groups.</p></div>
+  <div><h3>People below the poverty line</h3><p><a href="https://www.census.gov/programs-surveys/saipe/data/datasets.html">Census SAIPE</a> estimates the share below the poverty threshold across all ages, among people for whom poverty status can be determined.</p></div>
+  <div><h3>Unemployment</h3><p><a href="https://www.bls.gov/lau/">BLS Local Area Unemployment Statistics</a> measure unemployment as a share of the resident civilian labor force. Annual averages come from <a href="https://ers.usda.gov/data-products/county-level-data-sets">USDA ERS</a>.</p></div>
+ </div>
+ <p class="context">Each trend follows one county code. Boundaries can change. Connecticut’s eight counties gave way to nine planning regions in the 2022 Census estimates. BLS applied those regions to earlier years, so we leave unemployment blank for the former counties.</p>
+ <p class="context">For SAHIE and ERS, the first row after the CSV header is record 1. Count every row, including state and subgroup totals. For SAIPE, count from the first line of the text file.</p>
+ <div class="toolbar"><a href="../docs/community.md">County matching rules</a><a href="study.html">Hospital study</a><a href="tracker.html">Source editions</a></div>
+ <p class="small" id="countyVersion"></p>
+</section>
+</main><footer id="foot"></footer></body></html>

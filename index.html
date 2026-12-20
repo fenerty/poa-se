@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en"><head><base href="./site/explore.html">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Present on Admission: Standard Error · U.S. hospital finances</title>
+<link rel="canonical" href="https://apf.fyi/poa-se/">
+<meta property="og:title" content="Present on Admission: Standard Error">
+<meta property="og:description" content="A second opinion on U.S. healthcare data.">
+<meta property="og:url" content="https://apf.fyi/poa-se/">
+<meta property="og:type" content="website">
+<meta name="description" content="A second opinion on U.S. healthcare data. Austin Fenerty traces U.S. hospital finances from federal filings to published rankings and tests how the choice of data changes the result.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="panel.css">
+<link rel="stylesheet" href="portfolio.css">
+<script defer src="release.js"></script><script defer src="common.js"></script>
+<script defer src="panel-data.js"></script><script defer src="explore.js"></script>
+<script defer src="states.js"></script><script defer src="us-map.js"></script>
+<script defer src="national-data.js"></script><script defer src="dashboard.js"></script>
+</head><body data-page="explore"><a class="skip" href="../#main">Skip to content</a>
+<header id="mast"></header><main class="shell" id="main">
+<div class="deskHead">
+ <div><p class="eyebrow"><a href="https://apf.fyi/">Austin Fenerty</a> &nbsp; / &nbsp; U.S. hospital finances</p>
+ <h1>A second opinion on <em>U.S. healthcare data.</em></h1>
+ <p><a href="trace.html#ranking">Test Maine’s $2 billion figure →</a> <a href="origins.html">Map Geisinger’s service area →</a></p></div>
+ <form id="homeSearch"><label for="homeQuery">Look up a hospital</label>
+ <div><input id="homeQuery" type="search" placeholder="Name, city or provider number"><button type="submit">Search</button></div>
+ <p>Try <a href="history.html?ccn=390100">Lancaster General</a> or <a href="profile.html?ccn=200033&amp;report=800403">Eastern Maine</a>.</p></form>
+</div>
+<section aria-label="Hospital finance dashboard" class="desk">
+ <div class="dControls">
+  <label>Location<select id="dState"></select></label>
+  <label>Hospital type<select id="dType"><option value="STH">Short-term</option><option value="CAH">Critical access</option></select></label>
+  <label>CMS file year<select id="dYear"></select></label>
+  <label>Reports to include<select id="dScreen"><option value="4">All eligible as filed</option><option value="5">Omit focused flags</option><option value="6">Omit all flags</option></select></label>
+  <button id="dReset" class="textlink">Reset</button>
+ </div>
+ <div class="dMetrics" id="dMetrics" aria-live="polite"></div>
+ <div class="dCanvas">
+  <div><div class="line"><h3>Hospitals losing money on patient care</h3><span class="small" id="dMapLabel"></span></div>
+  <div id="dMap"></div>
+  <div class="legend"><span>0%</span><span class="dScale" aria-label="Five equal bins of 20 percentage points"></span><span>100%</span><span><i style="background:#dcdee7"></i>No data</span></div>
+  <label class="dRange">2011<input aria-label="Map fiscal year" id="dRange" type="range" min="2011" max="2024" value="2024">2024</label>
+  <p class="small dRoute"><a href="reversals.html">46 groups change sign →</a> &nbsp; <a href="proof.html">Review 16 exact matches →</a></p></div>
+  <div class="dTrend">
+   <h3 id="dTrendTitle"></h3>
+   <div class="small">Pooled patient-service margin by fiscal year</div>
+   <div id="dPlot"></div>
+   <div id="dCompare"></div>
+   <details><summary>Which reports do the filters omit?</summary><p class="small">Focused checks look for equal dollar amounts and accounting conflicts. The wider screen adds signals such as a 30-point annual swing or revenue that repeats across years. Both filters remove whole reports, even when the unusual pattern has an explanation. <a href="national.html#screen">See the ten checks →</a></p></details>
+   <details id="dSeries"><summary>Annual figures and coverage</summary><div id="dNumbers"></div></details>
+  </div>
+ </div>
+ <div class="dFoot"><span>CMS cost reports · Pool net patient revenue and operating expenses, then divide their difference by pooled revenue.</span><a href="guide.html#proof">How to read the flags →</a></div>
+</section>
+<section class="pTwin campusLead" aria-labelledby="campusTitle">
+<div><p class="eyebrow">Hospital accounting &nbsp; / &nbsp; Wisconsin, 2021</p><h2 id="campusTitle">182 beds at one hospital. 25 at another. The same $440 million loss.</h2>
+<p>Counting each identical financial statement once moves the combined state margin from 2.39% to 4.13%. Compare the two providers and see which studies change.</p>
+<a href="campus.html">Inspect the shared statements →</a></div>
+<div class="cRoutes"><a href="origins.html"><b>Where patients live</b>Compare Geisinger’s county with its patients’ home counties.</a>
+<a href="events.html?event=geisinger-interim-2018"><b>Geisinger timeline</b>Separate a CEO transition from a change in ownership.</a>
+<a href="trace.html"><b>When data travel</b>Follow a hospital’s revenue into a published ranking.</a></div></section>
+<section class="invest" aria-label="Financial investigations">
+ <div><p class="eyebrow">Financial integrity &nbsp; / &nbsp; Maine, 2022</p>
+ <h2>One entry turns a statewide loss into a surplus.</h2>
+ <p>Sixteen of 17 short-term hospitals lost money on patient care. The state still showed a gain. In Bangor, $1.18 billion appeared twice.</p>
+ <a class="action" href="national.html#maine">Trace the $1.18 billion →</a>
+ <button id="dMaine">Load Maine above ↑</button></div>
+ <div><a href="reversals.html"><b>46</b><span><strong>Groups change sign</strong>Try removing one hospital at a time.</span>→</a>
+ <a href="proof.html"><b>16</b><span><strong>New exact matches</strong>Compare the worksheets with outside records.</span>→</a>
+ <a href="trace.html#ranking"><b>1st</b><span><strong>Would Eastern Maine stay on top?</strong>Test the published revenue ranking.</span>→</a></div>
+</section>
+<section class="pTwin model" aria-label="Statistical sensitivity">
+ <div><p class="eyebrow">Medical economics &nbsp; / &nbsp; 2024</p><h2 id="modelHead">Do hospitals reporting shared CEO pay have higher margins?</h2>
+ <p id="modelTake"></p><p class="small">The same 197 hospitals in 139 clusters enter each regression. Shared pay reporting is a filing pattern. These exploratory associations cannot tell us what a leadership change caused.</p>
+ <a href="study.html">Explore the study design →</a> &nbsp; <a href="national.html#studies">Test exclusions →</a></div>
+ <div><label>Compare<select id="exposure"><option value="shared">Shared pay reporting</option><option value="pay">Doubling CEO pay</option></select></label>
+ <h3>Estimated difference in patient-service margin</h3><p class="small">Percentage points · 95% cluster-robust intervals</p><div id="forest"></div></div>
+</section>
+<section class="engineering"><div><p class="eyebrow">Data engineering</p><h2>From a federal file to a finding</h2></div>
+ <a href="tracker.html#release"><b>01 · Ingest</b>Pin each edition and preserve its checksum.</a>
+ <a href="history.html"><b>02 · Resolve</b>Follow provider numbers through ownership changes.</a>
+ <a href="tracker.html#campus"><b>03 · Validate</b>Check reporting units and replay financial exclusions.</a></section>
+<section class="leadstory" aria-labelledby="feature">
+ <div><p class="eyebrow">Financial integrity &nbsp; / &nbsp; Case 01 of 04</p>
+ <h2 id="feature">Why did Loma Linda report an 81% margin?</h2>
+ <p>One worksheet entry changes the story for 20 hospitals. Follow $5.33 billion from a single line to the national comparison.</p>
+ <a class="action" href="signals.html">Start the investigation <span aria-hidden="true">→</span></a></div>
+ <div class="featurechart"><h3>Change in patient-service margin</h3>
+ <p class="small">Before and after the first shared CEO pay disclosure, in percentage points</p>
+ <div id="mini"></div>
+ <div class="mini-foot"><span id="miniMean" aria-live="polite"></span><label><input type="checkbox" id="hideExtreme"> Omit Loma Linda</label></div></div>
+</section>
+<section class="caseRow" aria-label="More financial integrity investigations">
+<a href="integrity.html?ccn=121300"><span>02 &nbsp; / &nbsp; Hawaii</span><strong>Can one entry flip a state’s pooled margin?</strong><small>Kauai Veterans Memorial →</small></a>
+<a href="integrity.html?ccn=370057"><span>03 &nbsp; / &nbsp; Oklahoma</span><strong>Where does a $33 million transfer belong?</strong><small>Muscogee Creek Nation →</small></a>
+<a href="integrity.html?ccn=670102"><span>04 &nbsp; / &nbsp; Texas</span><strong>A 91.52% margin and a $39 million loss.</strong><small>AD Hospital East →</small></a>
+</section>
+<section class="routes" aria-labelledby="routeTitle"><h2 id="routeTitle">All investigations</h2>
+ <a href="origins.html"><strong>Patient geography</strong><span>Compare the host county with Medicare discharge origins.</span><i>→</i></a>
+ <a href="trace.html"><strong>Research trace</strong><span>Find which unusual numbers reappear in research data.</span><i>→</i></a>
+ <a href="editions.html"><strong>Earlier editions</strong><span>See which findings persist after CMS revisions.</span><i>→</i></a>
+ <a href="news.html"><strong>Leadership newsroom</strong><span>Inspect candidate notices and a real agent review.</span><i>→</i></a>
+ <a href="profile.html"><strong>Provider profiles</strong><span>Read worksheet figures and check reporting history.</span><i>→</i></a>
+ <a href="campus.html"><strong>Campus statements</strong><span>Count shared revenue once and test the result.</span><i>→</i></a>
+ <a href="national.html#studies"><strong>Financial integrity</strong><span>See which hospital studies are sensitive to unusual financial entries.</span><i>→</i></a>
+ <a href="signals.html#national"><strong>Unusual margins</strong><span>Compare Loma Linda with other hospitals and inspect the worksheet entries.</span><i>→</i></a>
+ <a href="events.html"><strong>Leadership timeline</strong><span>Separate CEO appointments, interim duties and affiliations from tax disclosures.</span><i>→</i></a>
+ <a href="community.html"><strong>County needs</strong><span>Compare poverty, insurance and jobs with reported community benefit.</span><i>→</i></a>
+ <a href="transitions.html"><strong>Before and after</strong><span>See how finances and heart failure outcomes changed around shared reporting.</span><i>→</i></a>
+ <a href="index.html"><strong>Financial atlas</strong><span>Compare state loss rates over 14 years and open a hospital’s cost report.</span><i>→</i></a>
+ <a href="transitions.html#filers"><strong>Pay history</strong><span>Trace CEO compensation across tax years 2009–2024, including gaps.</span><i>→</i></a>
+ <a href="mission.html"><strong>Community benefit</strong><span>See what a 2024 nonprofit filing covers and which hospitals share it.</span><i>→</i></a>
+ <a href="history.html"><strong>Ownership history</strong><span>Trace reported transactions, name changes and breaks in continuity.</span><i>→</i></a>
+ <a href="study.html"><strong>Leadership in 2024</strong><span>Compare margins and heart failure outcomes across hospitals in one year.</span><i>→</i></a>
+</section>
+<div class="mission-call"><div><blockquote>“No margin, no mission.”</blockquote><a href="https://trustees.aha.org/how-boards-can-encourage-philanthropy-benefit-hospitals-and-communities">Sister Irene Kraus ↗</a></div>
+<div><p>Each comparison has a defined population, a source record and limitations. The field guide explains the measures. The tracker shows how each file reached the browser.</p><div class="toolbar"><a href="guide.html">Field guide</a><a href="tracker.html">Build tracker</a></div></div></div>
+</main><footer id="foot"></footer></body></html>

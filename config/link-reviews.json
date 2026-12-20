@@ -1,0 +1,14 @@
+[
+  {
+    "oid": "OID-202523179349302617",
+    "listing": "TID-000-000-026",
+    "ccn": "430091",
+    "begin": "2024-01-01",
+    "end": "2024-12-31",
+    "reviewed": "2026-12-20",
+    "reason": "Ownership changed during the period",
+    "note": "Sanford Health reports acquiring Black Hills Surgical Hospital on November 15, 2024. The full year cannot be attributed to that owner.",
+    "reference": "Sanford consolidated financial statements, Note 17, p. 41",
+    "url": "https://research.sanfordhealth.org/-/media/research/files/grants-administration/sdcl-required-disclosure-b.pdf#page=44"
+  }
+]

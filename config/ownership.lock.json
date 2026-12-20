@@ -1,0 +1,70 @@
+{
+  "editions": [
+    {
+      "id": "ownership",
+      "name": "Hospital Change of Ownership",
+      "publisher": "CMS",
+      "edition": "2026-09-29",
+      "catalog": "https://data.cms.gov/provider-characteristics/hospitals-and-other-facilities/hospital-change-of-ownership",
+      "catalog_title": "Hospital Change of Ownership : 2026-09-01",
+      "catalog_period_start": "2026-07-01",
+      "catalog_period_end": "2026-09-30",
+      "dictionary": "https://data.cms.gov/sites/default/files/2026-07/Hospital_CHOW_Data_Dictionary.pdf",
+      "documentation": "https://data.cms.gov/sites/default/files/2026-07/Hospital_CHOW_Data_Guidance.pdf",
+      "publisher_date": "2026-10-19",
+      "date_basis": "CMS catalog modification date. Edition uses the CSV filename date.",
+      "catalog_resource_id": "a78e5b6a-d1ee-4078-98d1-1415c704a028",
+      "url": "https://data.cms.gov/sites/default/files/2026-10/f94c78c7-c3b0-4935-bc54-a1f4126703c0/Hospital_CHOW_2026.09.29.csv",
+      "last_modified": "Fri, 02 Oct 2026 16:00:43 GMT",
+      "captured_at": "2026-12-20T01:48:16+00:00",
+      "path": "data/raw/ownership/Hospital_CHOW_2026.09.29.csv",
+      "bytes": 253613,
+      "sha256": "a8cb5111dee64780f2c5bd9b10fdd304140848eeeee2e4b2c5012c7421533648",
+      "rows": 779,
+      "encoding": "cp1252"
+    }
+  ],
+  "counts": {
+    "rows": 779,
+    "by_type": {
+      "AM": 116,
+      "CH": 663,
+      "CO": 0
+    },
+    "same_ccn_by_type": {
+      "AM": 2,
+      "CH": 648,
+      "CO": 0
+    },
+    "unique_ccns": 891,
+    "first_effective_date": "2016-01-01",
+    "last_effective_date": "2026-06-01"
+  },
+  "output": {
+    "path": "data/raw/ownership/events.csv",
+    "bytes": 195473,
+    "sha256": "6bf155f656388b1714902c1a00af4407de9f3d36b1f37aa0c22c6ed0735dcaf1",
+    "encoding": "utf-8",
+    "rows": 779,
+    "columns": [
+      "effective_date",
+      "transaction_code",
+      "transaction_type",
+      "buyer_ccn",
+      "buyer_name",
+      "buyer_dba",
+      "buyer_enrollment_id",
+      "buyer_associate_id",
+      "buyer_npi",
+      "buyer_state",
+      "seller_ccn",
+      "seller_name",
+      "seller_dba",
+      "seller_enrollment_id",
+      "seller_associate_id",
+      "seller_npi",
+      "seller_state",
+      "source_record"
+    ]
+  }
+}

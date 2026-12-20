@@ -1,0 +1,81 @@
+{
+  "name": "CMS Hospital General Information historical snapshots",
+  "catalog_url": "https://data.cms.gov/provider-data/archived-data/hospitals",
+  "archive_api": "https://data.cms.gov/provider-data/api/1/archive/aggregate/theme/hospitals/relative",
+  "archive_index_sha256": "3ea8d0712e4379f0e72bb55c0499283bc6fec5235daf1950a86aa60b679ec99e",
+  "editions": [
+    {
+      "id": "cms-hgi-2024-10-30",
+      "name": "CMS Hospital General Information",
+      "publisher": "Centers for Medicare & Medicaid Services",
+      "as_of": "2024-10-30",
+      "publisher_date": "2024-10-30",
+      "date_basis": "CMS hospital archive snapshot date",
+      "archive_node": "6816",
+      "url": "https://data.cms.gov/provider-data/sites/default/files/dataset-archives/theme/hospitals/hospitals_2024-10-30.zip",
+      "path": "data/raw/historical/hospitals_2024-10-30.zip",
+      "bytes": 15146617,
+      "sha256": "c0bb9ca111aeec16b9220da52b1aa5b33582284ecfd9cf29f1c3c39f1250ae8b",
+      "captured_at": "2026-12-20T01:26:51+00:00",
+      "last_modified": "Wed, 24 Jun 2026 18:08:02 GMT",
+      "rows": 5394,
+      "member": {
+        "name": "Hospital_General_Information.csv",
+        "encoding": "utf-8-sig",
+        "path": "data/raw/historical/directory_2024-10-30.csv",
+        "bytes": 1468150,
+        "sha256": "05c1cc7f7578822bdebcbccde6e5e730b1f5b7000d559f258c3eba6438246879"
+      }
+    },
+    {
+      "id": "cms-hgi-2025-04-30",
+      "name": "CMS Hospital General Information",
+      "publisher": "Centers for Medicare & Medicaid Services",
+      "as_of": "2025-04-30",
+      "publisher_date": "2025-04-30",
+      "date_basis": "CMS hospital archive snapshot date",
+      "archive_node": "6826",
+      "url": "https://data.cms.gov/provider-data/sites/default/files/dataset-archives/theme/hospitals/hospitals_2025-04-30.zip",
+      "path": "data/raw/historical/hospitals_2025-04-30.zip",
+      "bytes": 15302069,
+      "sha256": "515977986a28c7279579ed639d2792781992e2cb1edf7100795c497c03818618",
+      "captured_at": "2026-12-20T01:26:51+00:00",
+      "last_modified": "Wed, 24 Jun 2026 18:08:02 GMT",
+      "rows": 5384,
+      "member": {
+        "name": "Hospital_General_Information.csv",
+        "encoding": "utf-8-sig",
+        "path": "data/raw/historical/directory_2025-04-30.csv",
+        "bytes": 1461207,
+        "sha256": "2c7c41dc6e36c06a34a6aadfcebbb6bbc34190179397fed3e773777768c92d9a"
+      }
+    }
+  ],
+  "counts": {
+    "rows": 10778,
+    "unique_ccns": 5429
+  },
+  "output": {
+    "path": "data/raw/historical/providers.csv",
+    "bytes": 1197241,
+    "sha256": "083d792d359cbcb754d1794d335c4eb36e26c14dc71213ba24e9becd217cb39c",
+    "rows": 10778,
+    "encoding": "utf-8",
+    "columns": [
+      "ccn",
+      "name",
+      "address",
+      "city",
+      "state",
+      "zip",
+      "source_record",
+      "as_of",
+      "source"
+    ]
+  },
+  "source_record": "One-based data record in the named CSV, excluding its header. Reset numbering for each ZIP.",
+  "limitations": [
+    "Snapshot dates indicate the CMS archive edition. Effective intervals for names and locations are unknown.",
+    "A CCN can correspond to multiple sites. Directory matches alone cannot assign dollars or establish ownership."
+  ]
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "url": "https://www.geisinger.org/about-geisinger/news-and-media/news-releases/2025/10/03/20/00/geisinger-names-chris-beck-vp-of-government-relations",
+    "checked": "2026-12-20",
+    "locator": "Publication label and opening paragraph",
+    "published": "2025-10-03",
+    "person": "Chris Beck",
+    "role": "Vice president of government relations",
+    "organization": "Geisinger",
+    "scope": "System",
+    "effective": null,
+    "signal": "Appointment"
+  },
+  {
+    "url": "https://www.geisinger.org/about-geisinger/news-and-media/news-releases/2026/02/24/14/13/geisinger-names-longtime-insurance-executive-as-new-president-of-geisinger-health",
+    "checked": "2026-12-20",
+    "locator": "Publication label and opening paragraph",
+    "published": "2026-02-24",
+    "person": "Jeremy Gaskill",
+    "role": "President",
+    "organization": "Geisinger Health Plan",
+    "scope": "Health plan",
+    "effective": null,
+    "signal": "Appointment"
+  },
+  {
+    "url": "https://www.geisinger.org/about-geisinger/news-and-media/news-releases/2025/05/14/12/42/geisinger-names-ilene-wolf-moore-new-chief-legal-officer",
+    "checked": "2026-12-20",
+    "locator": "Publication label and opening paragraph",
+    "published": "2025-05-14",
+    "person": "Ilene Wolf Moore",
+    "role": "Chief legal officer",
+    "organization": "Geisinger",
+    "scope": "System",
+    "effective": null,
+    "signal": "Appointment"
+  },
+  {
+    "url": "https://www.geisinger.org/about-geisinger/news-and-media/news-releases/2025/03/13/14/20/geisinger-names-megan-brosious-executive-vice-president-and-chief-operating-offic",
+    "checked": "2026-12-20",
+    "locator": "Publication label and opening paragraph",
+    "published": "2025-03-13",
+    "person": "Megan Brosious",
+    "role": "Chief operating officer",
+    "organization": "Geisinger",
+    "scope": "System",
+    "effective": null,
+    "signal": "Appointment"
+  },
+  {
+    "url": "https://www.geisinger.org/about-geisinger/news-and-media/news-releases/2025/01/23/17/39/geisinger-names-jason-w-mitchell-executive-vice-president-and-chief-medical-offic",
+    "checked": "2026-12-20",
+    "locator": "Publication label and opening paragraph",
+    "published": "2025-01-23",
+    "person": "Jason W. Mitchell",
+    "role": "Chief medical officer",
+    "organization": "Geisinger",
+    "scope": "System",
+    "effective": "2025-03-24",
+    "signal": "Appointment"
+  }
+]

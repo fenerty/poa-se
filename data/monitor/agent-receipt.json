@@ -1,0 +1,14 @@
+{
+  "packet": "beafddbf65eb7fd60519f48f7fb5a4bba91e1bccc2c9ad5fc5a161f22323c3b3",
+  "snapshot": "fd80fc7ad398ab9d",
+  "task": "a035e1f49dab972a",
+  "actor": "agent",
+  "action": "review_dates",
+  "evidence": "https://www.henryford.com/news/2026/07/jackson-president-news-release",
+  "suggestion_sha256": "1de2b312eef36503d2e96224bb9881f53b30d4789af9028ff05bc66b7ab88d85",
+  "simulated": false,
+  "result": "format_valid",
+  "decision": "await_human_review",
+  "tests_executed_by_validator": false,
+  "applied": false
+}

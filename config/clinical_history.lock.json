@@ -1,0 +1,831 @@
+{
+  "name": "Heart failure mortality and readmission windows",
+  "archive_api": "https://data.cms.gov/provider-data/api/1/archive/aggregate/theme/hospitals/relative",
+  "editions": [
+    {
+      "kind": "mirror",
+      "id": "sacarny-hospital-compare",
+      "name": "Hospital Compare source archive preserved by Adam Sacarny",
+      "publisher": "CMS Hospital Compare via Adam Sacarny",
+      "catalog": "https://sacarny.com/data/",
+      "url": "https://sacarny.com/public-files/hospital-compare/latest/hospital-compare-source.zip",
+      "edition": "Measurement periods ending 2011 to 2016",
+      "as_of": null,
+      "publisher_date": null,
+      "date_basis": "Original CMS publication dates unavailable in this research archive",
+      "last_modified": "Tue, 16 Oct 2018 13:38:57 GMT",
+      "captured_at": "2026-12-20T02:12:17+00:00",
+      "members": [
+        {
+          "period_key": 2011,
+          "measures": [
+            "MORT_30_HF",
+            "READM_30_HF"
+          ],
+          "name": "source/hospital2011/HOSP_MORTALITY_READM_XWLK.csv",
+          "bytes": 4840428,
+          "sha256": "15904cbeb6a232af4af577972dbdc3bfb5080466297b38726780438b68199a85",
+          "date_table": {
+            "records": {
+              "MORT_30_HF": 34,
+              "READM_30_HF": 37
+            },
+            "name": "source/hospital2011/HOSP_MSR_DT.csv",
+            "bytes": 3679,
+            "sha256": "918b8c31a8687e7ea34d1cae9a3c1c94d3b735c5105d48e5052ee6c63a99ffda"
+          }
+        },
+        {
+          "period_key": 2012,
+          "measures": [
+            "MORT_30_HF",
+            "READM_30_HF"
+          ],
+          "name": "source/hospital2012/HOSP_MORTALITY_READM_XWLK.csv",
+          "bytes": 8652207,
+          "sha256": "57ee781b3d893191c8bb257e5854eee686d615749933d5db8d4b6b31cc57a235",
+          "date_table": {
+            "records": {
+              "READM_30_HF": 50,
+              "MORT_30_HF": 51
+            },
+            "name": "source/hospital2012/Measure_Dates.csv",
+            "bytes": 4483,
+            "sha256": "4149d98d5f01fd930931b46c8e613a9b3064a5e2ef4e177498257e398c1da815"
+          }
+        },
+        {
+          "period_key": 2013,
+          "measures": [
+            "MORT_30_HF",
+            "READM_30_HF"
+          ],
+          "name": "source/hospital2013/HOSP_ReadmCompDeath.csv",
+          "bytes": 18659920,
+          "sha256": "57ea138f36286f5dcb71dd3c6c72452d5205b19010c544dcdea29285db8a1520"
+        },
+        {
+          "period_key": 2014,
+          "measures": [
+            "MORT_30_HF",
+            "READM_30_HF"
+          ],
+          "name": "source/hospital2014/HQI_HOSP_READMDEATH.csv",
+          "bytes": 13715810,
+          "sha256": "cefe7d2d8c1072aa77a9362838f19e19280995fc6f1ba5e572619b6cdfaaad02"
+        },
+        {
+          "period_key": 2015,
+          "measures": [
+            "MORT_30_HF",
+            "READM_30_HF"
+          ],
+          "name": "source/hospital2015/HQI_HOSP_ReadmDeath.csv",
+          "bytes": 13802975,
+          "sha256": "e7355a21b13d779ab936fa323585eb8c6f4b0820388ee0c480f338e013fd26b2"
+        },
+        {
+          "period_key": 2016,
+          "measures": [
+            "MORT_30_HF"
+          ],
+          "name": "source/hospital2016/Complications and Deaths - Hospital.csv",
+          "bytes": 27671353,
+          "sha256": "09db1dacafd176de5cbdecaef17c030f08e34a2d3d462b6bbc449af7e98a3665"
+        },
+        {
+          "period_key": 2016,
+          "measures": [
+            "READM_30_HF"
+          ],
+          "name": "source/hospital2016/Hospital Returns - Hospital.csv",
+          "bytes": 14360260,
+          "sha256": "f1fb890b7df1046cf09bd68c3f6794ac1d2bc2b458d08eb7f784b52bfbaf6cf6"
+        }
+      ],
+      "path": "data/raw/clinical_history/hospital-compare-source.zip",
+      "bytes": 46046792,
+      "sha256": "36ef1f6c7b53d6b419366c478741220b7172c58ea54a680781664e8755cec976",
+      "rows": 57340
+    },
+    {
+      "kind": "cms",
+      "id": "cms-2019-03-04",
+      "name": "Hospital Compare / Care Compare hospital snapshot",
+      "publisher": "Centers for Medicare & Medicaid Services",
+      "catalog": "https://data.cms.gov/provider-data/archived-data/hospitals",
+      "url": "https://data.cms.gov/provider-data/sites/default/files/dataset-archives/theme/hospitals/hospitals_2019-03-04.zip",
+      "edition": "2019-03-04",
+      "as_of": "2019-03-04",
+      "publisher_date": "2019-03-04",
+      "date_basis": "CMS hospital archive snapshot date",
+      "last_modified": "Wed, 24 Jun 2026 18:07:42 GMT",
+      "captured_at": "2026-12-20T02:12:19+00:00",
+      "members": [
+        {
+          "period_key": 2017,
+          "measures": [
+            "MORT_30_HF"
+          ],
+          "name": "Complications and Deaths - Hospital.csv",
+          "bytes": 24264744,
+          "sha256": "4d6f0ddd3e5c79962eef1be32a83646bf15e53e8268973c99d4a35200c6c45c6"
+        },
+        {
+          "period_key": 2017,
+          "measures": [
+            "READM_30_HF"
+          ],
+          "name": "Unplanned Hospital Visits - Hospital.csv",
+          "bytes": 15938537,
+          "sha256": "3531d8704ecde61ea5dbbbb555d1a592036d415e84912a50e6031db2da084819"
+        }
+      ],
+      "path": "data/raw/clinical_history/hospitals_2019-03-04.zip",
+      "bytes": 18544644,
+      "sha256": "1a0e71473719b4108796d7f2e42e68011d5fd0560e33b9a35ceb2a7674ce19ef",
+      "rows": 9912
+    },
+    {
+      "kind": "cms",
+      "id": "cms-2019-10-31",
+      "name": "Hospital Compare / Care Compare hospital snapshot",
+      "publisher": "Centers for Medicare & Medicaid Services",
+      "catalog": "https://data.cms.gov/provider-data/archived-data/hospitals",
+      "url": "https://data.cms.gov/provider-data/sites/default/files/dataset-archives/theme/hospitals/hospitals_2019-10-31.zip",
+      "edition": "2019-10-31",
+      "as_of": "2019-10-31",
+      "publisher_date": "2019-10-31",
+      "date_basis": "CMS hospital archive snapshot date",
+      "last_modified": "Wed, 24 Jun 2026 18:07:44 GMT",
+      "captured_at": "2026-12-20T02:12:21+00:00",
+      "members": [
+        {
+          "period_key": 2018,
+          "measures": [
+            "MORT_30_HF"
+          ],
+          "name": "Complications and Deaths - Hospital.csv",
+          "bytes": 22161387,
+          "sha256": "3b9c181ec552aeb3fb4a1c9bc781a0fc2629fd8f596c3ef802552dd8e4c82654"
+        },
+        {
+          "period_key": 2018,
+          "measures": [
+            "READM_30_HF"
+          ],
+          "name": "Unplanned Hospital Visits - Hospital.csv",
+          "bytes": 13554105,
+          "sha256": "494667c024cf09e6c7a506cbf52f3780d1c12b915e51ae4841a01a897f83e7ec"
+        }
+      ],
+      "path": "data/raw/clinical_history/hospitals_2019-10-31.zip",
+      "bytes": 17056453,
+      "sha256": "9118772dc7e95068cb6508c7a685cc282e15393bcc3e2214d6761828c65b628d",
+      "rows": 9858
+    },
+    {
+      "kind": "cms",
+      "id": "cms-2020-10-16",
+      "name": "Hospital Compare / Care Compare hospital snapshot",
+      "publisher": "Centers for Medicare & Medicaid Services",
+      "catalog": "https://data.cms.gov/provider-data/archived-data/hospitals",
+      "url": "https://data.cms.gov/provider-data/sites/default/files/dataset-archives/theme/hospitals/hospitals_2020-10-16.zip",
+      "edition": "2020-10-16",
+      "as_of": "2020-10-16",
+      "publisher_date": "2020-10-16",
+      "date_basis": "CMS hospital archive snapshot date",
+      "last_modified": "Wed, 24 Jun 2026 18:07:48 GMT",
+      "captured_at": "2026-12-20T02:12:18+00:00",
+      "members": [
+        {
+          "period_key": 2019,
+          "measures": [
+            "MORT_30_HF"
+          ],
+          "name": "ynj2-r877.csv",
+          "bytes": 21986711,
+          "sha256": "3da60c1567a5be5eab191aa678d3779d208831c55f9c5d6818c38e62bfae4f51"
+        },
+        {
+          "period_key": 2019,
+          "measures": [
+            "READM_30_HF"
+          ],
+          "name": "632h-zaca.csv",
+          "bytes": 19263813,
+          "sha256": "129ae38b8c32fed111853e9ca37fdd726c8d9dd8ab9b1fdb0be73c03ce4cb5dc"
+        }
+      ],
+      "path": "data/raw/clinical_history/hospitals_2020-10-16.zip",
+      "bytes": 14966863,
+      "sha256": "b98a03865d76fbcc50398caabaca355d6aa5a9ee55d48d910dd1567c3acea277",
+      "rows": 9756
+    },
+    {
+      "kind": "cms",
+      "id": "cms-2021-10-27",
+      "name": "Hospital Compare / Care Compare hospital snapshot",
+      "publisher": "Centers for Medicare & Medicaid Services",
+      "catalog": "https://data.cms.gov/provider-data/archived-data/hospitals",
+      "url": "https://data.cms.gov/provider-data/sites/default/files/dataset-archives/theme/hospitals/hospitals_2021-10-27.zip",
+      "edition": "2021-10-27",
+      "as_of": "2021-10-27",
+      "publisher_date": "2021-10-27",
+      "date_basis": "CMS hospital archive snapshot date",
+      "last_modified": "Wed, 24 Jun 2026 18:07:51 GMT",
+      "captured_at": "2026-12-20T02:12:21+00:00",
+      "members": [
+        {
+          "period_key": 2020,
+          "measures": [
+            "MORT_30_HF"
+          ],
+          "name": "Complications_and_Deaths-Hospital.csv",
+          "bytes": 21937410,
+          "sha256": "52a786ed07a58dcb541f3f1a74fc6bf904ed58ff2c55649480db27db4edb526a"
+        },
+        {
+          "period_key": 2020,
+          "measures": [
+            "READM_30_HF"
+          ],
+          "name": "Unplanned_Hospital_Visits-Hospital.csv",
+          "bytes": 19226608,
+          "sha256": "537459fa987776c69505efa3540c52284981b7e974330ad3b07457bc2aa387f9"
+        }
+      ],
+      "path": "data/raw/clinical_history/hospitals_2021-10-27.zip",
+      "bytes": 14769479,
+      "sha256": "4fcaeea27c81a382b029b4ffb28689590a4192027475dd69112437a01c4bcdae",
+      "rows": 9710
+    },
+    {
+      "kind": "cms",
+      "id": "cms-2022-10-06",
+      "name": "Hospital Compare / Care Compare hospital snapshot",
+      "publisher": "Centers for Medicare & Medicaid Services",
+      "catalog": "https://data.cms.gov/provider-data/archived-data/hospitals",
+      "url": "https://data.cms.gov/provider-data/sites/default/files/dataset-archives/theme/hospitals/hospitals_2022-10-06.zip",
+      "edition": "2022-10-06",
+      "as_of": "2022-10-06",
+      "publisher_date": "2022-10-06",
+      "date_basis": "CMS hospital archive snapshot date",
+      "last_modified": "Wed, 24 Jun 2026 18:07:55 GMT",
+      "captured_at": "2026-12-20T02:12:18+00:00",
+      "members": [
+        {
+          "period_key": 2021,
+          "measures": [
+            "MORT_30_HF"
+          ],
+          "name": "hospitals_10_2022/Complications_and_Deaths-Hospital.csv",
+          "bytes": 22452204,
+          "sha256": "a5f31b763fcf930561a97777711aad3ae484fb6fffea577766eccdd0184092d9"
+        },
+        {
+          "period_key": 2021,
+          "measures": [
+            "READM_30_HF"
+          ],
+          "name": "hospitals_10_2022/Unplanned_Hospital_Visits-Hospital.csv",
+          "bytes": 19299874,
+          "sha256": "5b2df290e4c7f4289619826fa5869ef3a3520f4b683ae0231c3dc7b2e1c323c2"
+        }
+      ],
+      "path": "data/raw/clinical_history/hospitals_2022-10-06.zip",
+      "bytes": 14753205,
+      "sha256": "cd258649ad9b0ae9928321a891a6060c85fe90b87f6e7be5b2ad9d81e0359038",
+      "rows": 9690
+    },
+    {
+      "kind": "cms",
+      "id": "cms-2023-11-06",
+      "name": "Hospital Compare / Care Compare hospital snapshot",
+      "publisher": "Centers for Medicare & Medicaid Services",
+      "catalog": "https://data.cms.gov/provider-data/archived-data/hospitals",
+      "url": "https://data.cms.gov/provider-data/sites/default/files/dataset-archives/theme/hospitals/hospitals_2023-11-06.zip",
+      "edition": "2023-11-06",
+      "as_of": "2023-11-06",
+      "publisher_date": "2023-11-06",
+      "date_basis": "CMS hospital archive snapshot date",
+      "last_modified": "Wed, 24 Jun 2026 18:07:59 GMT",
+      "captured_at": "2026-12-20T02:12:18+00:00",
+      "members": [
+        {
+          "period_key": 2022,
+          "measures": [
+            "MORT_30_HF"
+          ],
+          "name": "hospitals_11_2023/Complications_and_Deaths-Hospital.csv",
+          "bytes": 21890067,
+          "sha256": "bc4ea81dbbc4b3c28cb1acd043a7f75c77b4225d4df9783ae8da70ade34ba986"
+        },
+        {
+          "period_key": 2022,
+          "measures": [
+            "READM_30_HF"
+          ],
+          "name": "hospitals_11_2023/Unplanned_Hospital_Visits-Hospital.csv",
+          "bytes": 19238222,
+          "sha256": "92b982baf5bf688ee2af18224b4c7361de70c70640b2996c3f9273cc8869dfc5"
+        }
+      ],
+      "path": "data/raw/clinical_history/hospitals_2023-11-06.zip",
+      "bytes": 16527213,
+      "sha256": "2a39f58397aeed70bb4281e85b57f41aa84322c9c6eb0c760c2d8d5e62e4534f",
+      "rows": 9658
+    },
+    {
+      "kind": "cms",
+      "id": "cms-2024-10-30",
+      "name": "Hospital Compare / Care Compare hospital snapshot",
+      "publisher": "Centers for Medicare & Medicaid Services",
+      "catalog": "https://data.cms.gov/provider-data/archived-data/hospitals",
+      "url": "https://data.cms.gov/provider-data/sites/default/files/dataset-archives/theme/hospitals/hospitals_2024-10-30.zip",
+      "edition": "2024-10-30",
+      "as_of": "2024-10-30",
+      "publisher_date": "2024-10-30",
+      "date_basis": "CMS hospital archive snapshot date",
+      "last_modified": "Wed, 24 Jun 2026 18:08:02 GMT",
+      "captured_at": "2026-12-20T02:12:15+00:00",
+      "members": [
+        {
+          "period_key": 2023,
+          "measures": [
+            "MORT_30_HF"
+          ],
+          "name": "Complications_and_Deaths-Hospital.csv",
+          "bytes": 21688607,
+          "sha256": "8103448981d6db414d329cfb9fd164da641c17bbfb45b858ab423b6b401f97bd"
+        },
+        {
+          "period_key": 2023,
+          "measures": [
+            "READM_30_HF"
+          ],
+          "name": "Unplanned_Hospital_Visits-Hospital.csv",
+          "bytes": 19015950,
+          "sha256": "c0a54310cfa69c80db1d7d4cfeb9ffe422eabe205f1afb93d2d523eeef4374dd"
+        }
+      ],
+      "path": "data/raw/clinical_history/hospitals_2024-10-30.zip",
+      "bytes": 15146617,
+      "sha256": "c0bb9ca111aeec16b9220da52b1aa5b33582284ecfd9cf29f1c3c39f1250ae8b",
+      "rows": 9558
+    },
+    {
+      "kind": "cms",
+      "id": "cms-2025-11-26",
+      "name": "Hospital Compare / Care Compare hospital snapshot",
+      "publisher": "Centers for Medicare & Medicaid Services",
+      "catalog": "https://data.cms.gov/provider-data/archived-data/hospitals",
+      "url": "https://data.cms.gov/provider-data/sites/default/files/dataset-archives/theme/hospitals/hospitals_2025-11-26.zip",
+      "edition": "2025-11-26",
+      "as_of": "2025-11-26",
+      "publisher_date": "2025-11-26",
+      "date_basis": "CMS hospital archive snapshot date",
+      "last_modified": "Wed, 24 Jun 2026 18:08:04 GMT",
+      "captured_at": "2026-12-20T02:12:17+00:00",
+      "members": [
+        {
+          "period_key": 2024,
+          "measures": [
+            "MORT_30_HF"
+          ],
+          "name": "Complications_and_Deaths-Hospital.csv",
+          "bytes": 22972135,
+          "sha256": "5f405b483d12ae14965361a28813a88882e981bd5a314c0a86902e76f23232bc"
+        },
+        {
+          "period_key": 2024,
+          "measures": [
+            "READM_30_HF"
+          ],
+          "name": "Unplanned_Hospital_Visits-Hospital.csv",
+          "bytes": 19020895,
+          "sha256": "8fa23dc8b0179072ceda440842a6f20251780b8de66a3c12baa3d8562179a149"
+        }
+      ],
+      "path": "data/raw/clinical_history/hospitals_2025-11-26.zip",
+      "bytes": 15810924,
+      "sha256": "f3d447ccb50d2ba189c19bbb0d84f72031452bb36ca03b51df9e0d8924b52e72",
+      "rows": 9582
+    },
+    {
+      "id": "ynj2-r877",
+      "name": "Complications and Deaths - Hospital",
+      "publisher": "Centers for Medicare & Medicaid Services (CMS)",
+      "catalog": "https://data.cms.gov/provider-data/dataset/ynj2-r877",
+      "metadata_url": "https://data.cms.gov/provider-data/api/1/metastore/schemas/dataset/items/ynj2-r877",
+      "metadata_path": "data/raw/outcomes/ynj2-r877.json",
+      "metadata_sha256": "7bc16e24979d238803d5dcfe9e7280033389ef78753cd244468e6d1cd6a49c0e",
+      "metadata_bytes": 1307,
+      "metadata_json": "{\"accessLevel\":\"public\",\"landingPage\":\"https:\\/\\/data.cms.gov\\/provider-data\\/dataset\\/ynj2-r877\",\"bureauCode\":[\"009:38\"],\"issued\":\"2023-07-05\",\"@type\":\"dcat:Dataset\",\"modified\":\"2026-11-20\",\"released\":\"2026-12-07\",\"keyword\":[\"Complications\",\"Death\",\"Mortality\",\"Hip Knee\",\"PSI\"],\"contactPoint\":{\"@type\":\"vcard:Contact\",\"fn\":\"Hospital Compare\",\"hasEmail\":\"cmsqualitysupport@servicenowservices.com\",\"hasURL\":\"https:\\/\\/cmsqualitysupport.servicenowservices.com\\/qnet_qa\"},\"publisher\":{\"@type\":\"org:Organization\",\"name\":\"Centers for Medicare \\u0026 Medicaid Services (CMS)\"},\"identifier\":\"ynj2-r877\",\"description\":\"Complications and deaths - provider data. This data set includes provider-level data for the hip\\/knee complication measure, the CMS Patient Safety Indicators, and 30-day death rates.\",\"title\":\"Complications and Deaths - Hospital\",\"programCode\":[\"009:000\"],\"distribution\":[{\"@type\":\"dcat:Distribution\",\"downloadURL\":\"https:\\/\\/data.cms.gov\\/provider-data\\/sites\\/default\\/files\\/resources\\/6af7c44d77436e5a1caac3ce39a83fe9_1795241115\\/Complications_and_Deaths-Hospital.csv\",\"mediaType\":\"text\\/csv\",\"describedBy\":\"https:\\/\\/data.cms.gov\\/provider-data\\/sites\\/default\\/files\\/data_dictionaries\\/hospital\\/HOSPITAL_Data_Dictionary.pdf\",\"describedByType\":\"application\\/pdf\"}],\"theme\":[\"Hospitals\"]}",
+      "edition": "2026-12-07",
+      "publisher_date": "2026-12-07",
+      "as_of": "2026-12-07",
+      "modified": "2026-11-20",
+      "url": "https://data.cms.gov/provider-data/sites/default/files/resources/6af7c44d77436e5a1caac3ce39a83fe9_1795241115/Complications_and_Deaths-Hospital.csv",
+      "path": "data/raw/outcomes/Complications_and_Deaths-Hospital.csv",
+      "bytes": 22645481,
+      "sha256": "bef8b0df0727a0760529fd3a0c4d5b32e6f1fe2b1e7953e36b322a33762f35e0",
+      "captured_at": "2026-12-20T01:49:05+00:00",
+      "last_modified": "Sat, 21 Nov 2026 06:05:23 GMT",
+      "encoding": "utf-8-sig",
+      "rows": 95740,
+      "measure": "MORT_30_HF",
+      "measure_name": "Death rate for heart failure patients",
+      "begin": "2022-07-01",
+      "end": "2025-06-30",
+      "unit": "percent",
+      "methods": "https://data.cms.gov/provider-data/topics/hospitals/complications-deaths",
+      "definition": "Risk-standardized all-cause mortality within 30 days of admission for heart failure.",
+      "kind": "current"
+    },
+    {
+      "id": "632h-zaca",
+      "name": "Unplanned Hospital Visits - Hospital",
+      "publisher": "Centers for Medicare & Medicaid Services (CMS)",
+      "catalog": "https://data.cms.gov/provider-data/dataset/632h-zaca",
+      "metadata_url": "https://data.cms.gov/provider-data/api/1/metastore/schemas/dataset/items/632h-zaca",
+      "metadata_path": "data/raw/outcomes/632h-zaca.json",
+      "metadata_sha256": "bfd0ba08dfcbf56b4d20f57d3d086f9e9a5253874a1a80ebcc3823b96fd1c1e0",
+      "metadata_bytes": 1628,
+      "metadata_json": "{\"accessLevel\":\"public\",\"landingPage\":\"https:\\/\\/data.cms.gov\\/provider-data\\/dataset\\/632h-zaca\",\"bureauCode\":[\"009:38\"],\"issued\":\"2023-07-05\",\"@type\":\"dcat:Dataset\",\"modified\":\"2026-10-20\",\"released\":\"2026-11-12\",\"keyword\":[\"Unplanned Hospital Visits\",\"Readmissions\",\"Excess Days in Acute Care\",\"Outpatient Surgery\",\"Outpatient\",\"Pneumonia\",\"Acute Myocardial Infarction\",\"Heart Failure\",\"Chronic Obstructive Pulmonary Disease\",\"Coronary Artery Bypass Graft\",\"Colonoscopy\",\"Total Hip and\\/or Total Knee Arthroplasty\"],\"contactPoint\":{\"@type\":\"vcard:Contact\",\"fn\":\"Hospital Compare\",\"hasEmail\":\"cmsqualitysupport@servicenowservices.com\",\"hasURL\":\"https:\\/\\/cmsqualitysupport.servicenowservices.com\\/qnet_qa\"},\"publisher\":{\"@type\":\"org:Organization\",\"name\":\"Centers for Medicare \\u0026 Medicaid Services (CMS)\"},\"identifier\":\"632h-zaca\",\"description\":\"Unplanned Hospital Visits: provider data. This data set includes provider data for the hospital return days (or excess days in acute care [EDAC]) measures, the unplanned readmissions measures, and measures of unplanned hospital visits after outpatient procedures.\",\"title\":\"Unplanned Hospital Visits - Hospital\",\"programCode\":[\"009:000\"],\"distribution\":[{\"@type\":\"dcat:Distribution\",\"downloadURL\":\"https:\\/\\/data.cms.gov\\/provider-data\\/sites\\/default\\/files\\/resources\\/30edc1d0417a34b58affcc2495a02b0a_1792599927\\/Unplanned_Hospital_Visits-Hospital.csv\",\"mediaType\":\"text\\/csv\",\"describedBy\":\"https:\\/\\/data.cms.gov\\/provider-data\\/sites\\/default\\/files\\/data_dictionaries\\/hospital\\/HOSPITAL_Data_Dictionary.pdf\",\"describedByType\":\"application\\/pdf\"}],\"theme\":[\"Hospitals\"]}",
+      "edition": "2026-11-12",
+      "publisher_date": "2026-11-12",
+      "as_of": "2026-11-12",
+      "modified": "2026-10-20",
+      "url": "https://data.cms.gov/provider-data/sites/default/files/resources/30edc1d0417a34b58affcc2495a02b0a_1792599927/Unplanned_Hospital_Visits-Hospital.csv",
+      "path": "data/raw/outcomes/Unplanned_Hospital_Visits-Hospital.csv",
+      "bytes": 18761989,
+      "sha256": "c89470bb1fa175dbe4765c4f61609cc02d14bf321006eb2408886a8173b029d7",
+      "captured_at": "2026-12-20T01:48:44+00:00",
+      "last_modified": "Wed, 21 Oct 2026 16:43:21 GMT",
+      "encoding": "utf-8-sig",
+      "rows": 67018,
+      "measure": "READM_30_HF",
+      "measure_name": "Heart failure (HF) 30-Day Readmission Rate",
+      "begin": "2023-07-01",
+      "end": "2025-06-30",
+      "unit": "percent",
+      "methods": "https://data.cms.gov/provider-data/topics/hospitals/unplanned-hospital-visits",
+      "definition": "Risk-standardized unplanned all-cause readmission within 30 days of discharge after a heart failure stay.",
+      "kind": "current"
+    }
+  ],
+  "counts": {
+    "rows": 144638,
+    "periods": [
+      {
+        "measure": "MORT_30_HF",
+        "begin": "2008-07-01",
+        "end": "2011-06-30",
+        "source": "sacarny-hospital-compare",
+        "rows": 4738,
+        "reported": 3961,
+        "unflagged": 3961,
+        "intervals": 3961
+      },
+      {
+        "measure": "READM_30_HF",
+        "begin": "2008-07-01",
+        "end": "2011-06-30",
+        "source": "sacarny-hospital-compare",
+        "rows": 4738,
+        "reported": 4041,
+        "unflagged": 4041,
+        "intervals": 4041
+      },
+      {
+        "measure": "MORT_30_HF",
+        "begin": "2009-07-01",
+        "end": "2012-06-30",
+        "source": "sacarny-hospital-compare",
+        "rows": 4795,
+        "reported": 3936,
+        "unflagged": 3936,
+        "intervals": 3936
+      },
+      {
+        "measure": "READM_30_HF",
+        "begin": "2009-07-01",
+        "end": "2012-06-30",
+        "source": "sacarny-hospital-compare",
+        "rows": 4795,
+        "reported": 4025,
+        "unflagged": 4025,
+        "intervals": 4025
+      },
+      {
+        "measure": "MORT_30_HF",
+        "begin": "2010-07-01",
+        "end": "2013-06-30",
+        "source": "sacarny-hospital-compare",
+        "rows": 4748,
+        "reported": 3844,
+        "unflagged": 3844,
+        "intervals": 3844
+      },
+      {
+        "measure": "READM_30_HF",
+        "begin": "2010-07-01",
+        "end": "2013-06-30",
+        "source": "sacarny-hospital-compare",
+        "rows": 4748,
+        "reported": 3941,
+        "unflagged": 3941,
+        "intervals": 3941
+      },
+      {
+        "measure": "MORT_30_HF",
+        "begin": "2011-07-01",
+        "end": "2014-06-30",
+        "source": "sacarny-hospital-compare",
+        "rows": 4759,
+        "reported": 3782,
+        "unflagged": 3782,
+        "intervals": 3782
+      },
+      {
+        "measure": "READM_30_HF",
+        "begin": "2011-07-01",
+        "end": "2014-06-30",
+        "source": "sacarny-hospital-compare",
+        "rows": 4759,
+        "reported": 3869,
+        "unflagged": 3869,
+        "intervals": 3869
+      },
+      {
+        "measure": "MORT_30_HF",
+        "begin": "2012-07-01",
+        "end": "2015-06-30",
+        "source": "sacarny-hospital-compare",
+        "rows": 4818,
+        "reported": 3618,
+        "unflagged": 3618,
+        "intervals": 3618
+      },
+      {
+        "measure": "READM_30_HF",
+        "begin": "2012-07-01",
+        "end": "2015-06-30",
+        "source": "sacarny-hospital-compare",
+        "rows": 4818,
+        "reported": 3650,
+        "unflagged": 3650,
+        "intervals": 3650
+      },
+      {
+        "measure": "MORT_30_HF",
+        "begin": "2013-07-01",
+        "end": "2016-06-30",
+        "source": "sacarny-hospital-compare",
+        "rows": 4812,
+        "reported": 3582,
+        "unflagged": 3582,
+        "intervals": 3582
+      },
+      {
+        "measure": "READM_30_HF",
+        "begin": "2013-07-01",
+        "end": "2016-06-30",
+        "source": "sacarny-hospital-compare",
+        "rows": 4812,
+        "reported": 3638,
+        "unflagged": 3638,
+        "intervals": 3638
+      },
+      {
+        "measure": "MORT_30_HF",
+        "begin": "2014-07-01",
+        "end": "2017-06-30",
+        "source": "cms-2019-03-04",
+        "rows": 4956,
+        "reported": 3665,
+        "unflagged": 3662,
+        "intervals": 3665
+      },
+      {
+        "measure": "READM_30_HF",
+        "begin": "2014-07-01",
+        "end": "2017-06-30",
+        "source": "cms-2019-03-04",
+        "rows": 4956,
+        "reported": 3731,
+        "unflagged": 3728,
+        "intervals": 3731
+      },
+      {
+        "measure": "MORT_30_HF",
+        "begin": "2015-07-01",
+        "end": "2018-06-30",
+        "source": "cms-2019-10-31",
+        "rows": 4929,
+        "reported": 3614,
+        "unflagged": 3610,
+        "intervals": 3614
+      },
+      {
+        "measure": "READM_30_HF",
+        "begin": "2015-07-01",
+        "end": "2018-06-30",
+        "source": "cms-2019-10-31",
+        "rows": 4929,
+        "reported": 3689,
+        "unflagged": 3686,
+        "intervals": 3689
+      },
+      {
+        "measure": "MORT_30_HF",
+        "begin": "2016-07-01",
+        "end": "2019-06-30",
+        "source": "cms-2020-10-16",
+        "rows": 4878,
+        "reported": 3564,
+        "unflagged": 3564,
+        "intervals": 3564
+      },
+      {
+        "measure": "READM_30_HF",
+        "begin": "2016-07-01",
+        "end": "2019-06-30",
+        "source": "cms-2020-10-16",
+        "rows": 4878,
+        "reported": 3631,
+        "unflagged": 3631,
+        "intervals": 3631
+      },
+      {
+        "measure": "MORT_30_HF",
+        "begin": "2017-07-01",
+        "end": "2019-12-01",
+        "source": "cms-2021-10-27",
+        "rows": 4855,
+        "reported": 3341,
+        "unflagged": 3341,
+        "intervals": 3341
+      },
+      {
+        "measure": "READM_30_HF",
+        "begin": "2017-07-01",
+        "end": "2019-12-01",
+        "source": "cms-2021-10-27",
+        "rows": 4855,
+        "reported": 3412,
+        "unflagged": 3412,
+        "intervals": 3412
+      },
+      {
+        "measure": "MORT_30_HF",
+        "begin": "2018-07-01",
+        "end": "2021-06-30",
+        "source": "cms-2022-10-06",
+        "rows": 4845,
+        "reported": 3224,
+        "unflagged": 3190,
+        "intervals": 3224
+      },
+      {
+        "measure": "READM_30_HF",
+        "begin": "2018-07-01",
+        "end": "2021-06-30",
+        "source": "cms-2022-10-06",
+        "rows": 4845,
+        "reported": 3300,
+        "unflagged": 3273,
+        "intervals": 3300
+      },
+      {
+        "measure": "MORT_30_HF",
+        "begin": "2019-07-01",
+        "end": "2022-06-30",
+        "source": "cms-2023-11-06",
+        "rows": 4829,
+        "reported": 3069,
+        "unflagged": 3026,
+        "intervals": 3069
+      },
+      {
+        "measure": "READM_30_HF",
+        "begin": "2019-07-01",
+        "end": "2022-06-30",
+        "source": "cms-2023-11-06",
+        "rows": 4829,
+        "reported": 3137,
+        "unflagged": 3087,
+        "intervals": 3137
+      },
+      {
+        "measure": "MORT_30_HF",
+        "begin": "2020-07-01",
+        "end": "2023-06-30",
+        "source": "cms-2024-10-30",
+        "rows": 4779,
+        "reported": 3149,
+        "unflagged": 3096,
+        "intervals": 3149
+      },
+      {
+        "measure": "READM_30_HF",
+        "begin": "2020-07-01",
+        "end": "2023-06-30",
+        "source": "cms-2024-10-30",
+        "rows": 4779,
+        "reported": 3199,
+        "unflagged": 3149,
+        "intervals": 3199
+      },
+      {
+        "measure": "MORT_30_HF",
+        "begin": "2021-07-01",
+        "end": "2024-06-30",
+        "source": "cms-2025-11-26",
+        "rows": 4791,
+        "reported": 3107,
+        "unflagged": 3032,
+        "intervals": 3107
+      },
+      {
+        "measure": "READM_30_HF",
+        "begin": "2021-07-01",
+        "end": "2024-06-30",
+        "source": "cms-2025-11-26",
+        "rows": 4791,
+        "reported": 3156,
+        "unflagged": 3082,
+        "intervals": 3156
+      },
+      {
+        "measure": "MORT_30_HF",
+        "begin": "2022-07-01",
+        "end": "2025-06-30",
+        "source": "ynj2-r877",
+        "rows": 4787,
+        "reported": 3040,
+        "unflagged": 2981,
+        "intervals": 0
+      },
+      {
+        "measure": "READM_30_HF",
+        "begin": "2023-07-01",
+        "end": "2025-06-30",
+        "source": "632h-zaca",
+        "rows": 4787,
+        "reported": 3243,
+        "unflagged": 3184,
+        "intervals": 0
+      }
+    ],
+    "by_source": {
+      "sacarny-hospital-compare": 57340,
+      "cms-2019-03-04": 9912,
+      "cms-2019-10-31": 9858,
+      "cms-2020-10-16": 9756,
+      "cms-2021-10-27": 9710,
+      "cms-2022-10-06": 9690,
+      "cms-2023-11-06": 9658,
+      "cms-2024-10-30": 9558,
+      "cms-2025-11-26": 9582,
+      "ynj2-r877": 4787,
+      "632h-zaca": 4787
+    }
+  },
+  "output": {
+    "path": "data/raw/clinical_history/measures.csv",
+    "columns": [
+      "ccn",
+      "measure",
+      "begin",
+      "end",
+      "score",
+      "denominator",
+      "lower",
+      "higher",
+      "footnote",
+      "status",
+      "source_record",
+      "source",
+      "name",
+      "state",
+      "comparison",
+      "released",
+      "pandemic",
+      "population",
+      "flags",
+      "member"
+    ],
+    "encoding": "utf-8",
+    "rows": 144638,
+    "bytes": 31764437,
+    "sha256": "ab3793ce02755a3752bc4b28d9aff37260bdea7f99a351e1fae8bb58c8b8fba2"
+  },
+  "source_record": "One-based data record excluding the header within the member or direct CSV.",
+  "limitations": [
+    "Historical CMS publication dates are unknown for the research archive. Use the measured windows.",
+    "Overlapping rolling periods are dependent. Pandemic reporting and risk models changed.",
+    "Readmission results ending 2025 include Medicare Advantage and a shorter window. National comparisons and bounds in the latest release were withheld."
+  ]
+}

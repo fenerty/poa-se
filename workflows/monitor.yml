@@ -1,0 +1,43 @@
+name: Check CMS cost reports
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 9 7 * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cms-monitor
+  cancel-in-progress: false
+
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          # Exclude prior reports and site data so only this run can supply an artifact.
+          sparse-checkout: |
+            config
+            pipeline
+            tests
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Run isolated monitor tests
+        run: python -m unittest discover -s tests -p test_monitor.py -v
+      - name: Compare CMS editions with the pinned inputs
+        id: monitor
+        run: python pipeline/monitor.py
+      - name: Retain the comparison for review
+        if: always() && (steps.monitor.outcome == 'success' || steps.monitor.outcome == 'failure')
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: cms-monitor
+          path: data/monitor/latest.json
+          if-no-files-found: error
+          retention-days: 14

@@ -1,0 +1,51 @@
+{
+  "ccn": "121300",
+  "figures": {
+    "patient": 31805583,
+    "other": 271956,
+    "expense": 39054090,
+    "operating": -6976551,
+    "support": 7978533,
+    "excess": 1001982
+  },
+  "sources": [
+    {
+      "title": "FY2016 annual report and financial statements, department communication 262",
+      "url": "https://data.capitol.hawaii.gov/sessions/session2017/Bills/DC262_.PDF",
+      "publisher": "Hawaii Health Systems Corporation via the Hawaii State Legislature",
+      "published": "2017-01-19",
+      "checked": "2026-12-20",
+      "locator": "PDF pp. 1, 27, 56 and 91. Rotate p. 56 clockwise and read the Kauai Veterans Memorial Hospital column between Kahuku and Samuel Mahelona.",
+      "finding": "Net patient revenue of $31,805,583 plus $271,956 other operating revenue less $39,054,090 expenses yields a $6,976,551 operating loss. Net nonoperating revenue of $7,978,533 brings the excess before capital contributions to $1,001,982.",
+      "scope": "Facility schedule for the year ended June 30, 2016. The date is the legislative transmittal. The $4 million savings on p. 91 cover the Kauai Region, including a second hospital.",
+      "path": "data/raw/cases/hhsc-fy2016-dc262.pdf",
+      "captured_at": "2026-12-20T03:37:50+00:00",
+      "bytes": 4591580,
+      "sha256": "82c4ae236de9629c72a835781df53cf177d91557467ece2db66f62e28d0fb194"
+    },
+    {
+      "title": "HHSC FY2016 financial report and audit opinion",
+      "url": "https://files.hawaii.gov/auditor/Reports/2016/HHSCFinancialAuditReport2016.pdf#page=49",
+      "publisher": "Hawaii Office of the Auditor",
+      "published": null,
+      "checked": "2026-12-20",
+      "locator": "PDF pp. 4–5, 20, 28 and 49. The facility schedule is printed p. 47. The audit is dated December 28, 2016.",
+      "finding": "The searchable schedule confirms the six figures above. Net patient revenue is after doubtful accounts. The $8,395,000 general state appropriation sits outside operating revenue.",
+      "scope": "The facility schedule supplements HHSC’s financial statements. This is another copy of the same financial evidence. The audit opinion does not establish the correctness of a Medicare worksheet cell.",
+      "bytes": 615179,
+      "sha256": "2536df6bc1b3fbe4252daebd82553d90dfcb77f88305f9c70a53992fafb271a4"
+    },
+    {
+      "title": "HHSC FY2017 financial report and audit findings",
+      "url": "https://files.hawaii.gov/auditor/Reports/2017/HHSCFinancialAuditReport2017.pdf#page=48",
+      "publisher": "Hawaii Office of the Auditor",
+      "published": null,
+      "checked": "2026-12-20",
+      "locator": "PDF pp. 4, 48 and 54. See the Kauai Veterans Memorial Hospital column on printed p. 46 and finding 2017-04 on printed p. 52. Audit dated December 12, 2017.",
+      "finding": "The following year’s facility schedule shows $33,019,908 net patient revenue, $10,753 more than CMS report 652505. A separate audit finding describes year-end adjustments for the Kauai Region.",
+      "scope": "Year ended June 30, 2017. The regional finding covers both Kauai hospitals in a later year. It cannot explain report 627251.",
+      "bytes": 1344092,
+      "sha256": "ec1b67b4225dc5e93de374d95d8ce1ef73053132d2a5c7bdde10ea84606e4939"
+    }
+  ]
+}

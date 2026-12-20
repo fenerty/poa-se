@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The $5.33 billion line at Loma Linda · Present on Admission: Standard Error</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="panel.css"><link rel="stylesheet" href="signals.css">
+<script defer src="release.js"></script><script defer src="common.js"></script>
+<script defer src="watch-data.js"></script><script defer src="signals.js"></script>
+</head><body data-page="signals"><a class="skip" href="#main">Skip to investigation</a>
+<header id="mast"></header><main class="shell" id="main">
+<div class="intro headline">
+<p class="eyebrow">Financial investigation &nbsp; / &nbsp; Loma Linda, California</p>
+<h1>The $5.33 billion line at Loma Linda</h1>
+<p>One entry in a 2014 Medicare cost report almost doubled gross patient revenue. The inpatient amount matches the subtotal above it to the dollar. How much of a national finding rests on that line?</p></div>
+<div class="sectionlinks"><a href="#test">Test the impact</a><a href="#record">Check the sources</a><a href="#national">Compare four hospitals</a><a href="#search">Search unusual changes</a></div>
+<section class="spreadsheet" aria-labelledby="headline"><div><p class="eyebrow">CCN 050327 &nbsp; / &nbsp; 2014</p>
+<h2 id="headline">An 80.77% patient-service margin</h2>
+<p>Margins were negative in the years on either side. The cost report labels line 27 “Observation.” A year earlier, the same line totaled $29.84 million.</p>
+<a href="history.html?ccn=050327#report-2014-5692">Open the hospital record →</a></div>
+<div class="ledger" id="ledger"></div></section>
+<section class="read-section" id="test"><p class="eyebrow">01 &nbsp; / &nbsp; Sensitivity</p>
+<h2>One report flips the average</h2>
+<p class="context">We compared the years before and after 20 hospitals first reported shared CEO compensation. For Loma Linda that means 2012 and 2014. Ten margins rose and ten fell. The median change was −0.12 percentage points.</p>
+<div class="picks" id="switches" role="group" aria-label="Compare calculations">
+<button data-scenario="asFiled" aria-pressed="true">As reported</button><button data-scenario="omit" aria-pressed="false">Omit Loma Linda</button>
+<button data-scenario="withoutLine" aria-pressed="false">Remove line 27</button><button data-scenario="crosscheck" aria-pressed="false">Use worksheet C figures</button></div>
+<div id="scenario" aria-live="polite"></div>
+<p class="small">Each hospital counts once. Both worksheet experiments hold allowances and expenses fixed. The intended amount remains unknown. All published source amounts are preserved. <a href="transitions.html#outcomes">See the original analysis and matched peers</a>.</p></section>
+<section class="read-section" id="record"><p class="eyebrow">02 &nbsp; / &nbsp; Reconciliation</p>
+<h2>Three ways to check the story</h2>
+<div class="paper"><div><h3>Inside the cost report</h3>
+<p>Home health is $55,489,149 on G‑2 line 22 and $5,489,149 on C line 101. The $50 million difference exactly explains the gap between the outpatient subtotal and line 27.</p>
+<p>Worksheet C lists $33,055,575 in observation charges. Substituting both C entries leaves gross revenue just $6,891 below C’s total charges. Revenue and charges can legitimately differ.</p></div>
+<div><h3>Across revisions</h3>
+<p>The $5.33 billion amount appears in an amended report processed in 2018 and the later settlement processed in 2023. All 27 selected G‑2 and G‑3 cells agree.</p>
+<p>Reported beds changed from 746 to 323 across these two versions. Both show 272,374 available bed days and 28,607 discharges. A revision can change one measure while leaving others intact.</p></div>
+<div><h3>Across organizations</h3>
+<p>In January 2014 the university announced interim duties for its CEO. A successor took both interim roles on July 1. The children’s hospital received a <a href="https://www.hhs.gov/about/agencies/dab/decisions/alj-decisions/2020/alj-cr5713/index.html">separate license on November 16</a>.</p>
+<p>Those dates help explain changing scope. They cannot establish the cause of a repeated amount or date the start of shared leadership. <a href="events.html?ccn=050327&event=llu-interim-2014">Examine the announcements →</a></p></div></div>
+<div class="source-controls"><h3>Independent public records</h3><label>Calendar year <select id="recordYear"><option>2012</option><option>2013</option><option selected>2014</option><option>2015</option></select></label></div>
+<div id="independent" aria-live="polite"></div>
+<p class="small">California reports by facility. Medicare reports by provider. Form 990 covers the nonprofit. The figures describe different scopes and should stay separate. California’s 2014 extract excludes independent audit adjustments.</p>
+<details><summary>Inspect the Medicare worksheet cells and source files</summary><div class="receipt" id="cells"></div></details>
+<div class="toolbar"><a href="../docs/hcris_trace.md">Worksheet reconciliation</a><a href="../docs/watch.md">Screening method</a><a href="community.html?fips=06071&year=2014">San Bernardino County in 2014</a></div>
+</section>
+<section class="read-section" id="national"><p class="eyebrow">03 &nbsp; / &nbsp; National screen · 2011–2024</p>
+<h2>Three other spikes, three different clues</h2>
+<p class="context" id="funnel"></p>
+<div class="picks" id="caseButtons" role="group" aria-label="Hospital to examine"></div>
+<div id="anomaly" aria-live="polite"></div><p class="context"><a href="integrity.html#research">See how all three additional cases affect our other analyses →</a></p>
+<details><summary>How the screen works and where else amounts repeat</summary><div id="limits" class="receipt"></div></details>
+</section>
+<section class="read-section" id="search"><p class="eyebrow">04 &nbsp; / &nbsp; Year-over-year changes</p>
+<h2>Find other reports worth checking</h2><p id="population" class="context"></p>
+<div class="signalfilters"><label>Hospital, state or CCN<input type="search" id="flagSearch" placeholder="Try Kauai or 050327"></label>
+<label>Screen<select id="flagRule"><option value="jump">Margin moved at least 30 points</option><option value="divergence">Revenue doubled or halved with steady costs</option></select></label>
+<label>Ending file year<select id="flagYear"><option value="">All years</option></select></label></div>
+<div class="source-controls"><p role="status" id="flagCount"></p><div><button id="priorFlags">Previous</button> <button id="moreFlags">Next</button></div></div>
+<div id="flagList"></div>
+<p class="small">Ordered by absolute movement. Percentage-point changes can be extreme with a small revenue denominator. Open a provider history to check periods and scope. <a href="tracker.html#watch">Review source editions and checks</a>.</p></section>
+</main><footer id="foot"></footer></body></html>

@@ -1,0 +1,58 @@
+name: Review leadership announcements
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '43 9 * * 1'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: leadership-news
+  cancel-in-progress: false
+
+jobs:
+  discover:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /pipeline/news.py
+            /pipeline/news_triage.py
+            /docs/agent-triage.md
+            /config/news-notes.json
+            /config/news.lock.json
+            /data/monitor/news.json
+            /site/news-data.js
+            /tests/test_news.py
+            /tests/test_news_triage.py
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Verify the selected inbox and run offline fixtures
+        run: |
+          python pipeline/news.py --verify
+          python -B -m unittest discover -s tests -p 'test_news*.py' -v
+      - name: Stage one candidate without publishing
+        id: poll
+        run: python pipeline/news.py --poll
+      - name: Prepare a read-only handoff even when the collection fails
+        if: always()
+        run: |
+          mkdir -p data/monitor
+          python -B -m pipeline.news_triage --mode candidate > data/monitor/news-triage.json
+      - name: Retain this run's candidate and triage packet
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: leadership-news
+          path: |
+            data/monitor/news-candidate.json
+            data/monitor/news-triage.json
+          if-no-files-found: error
+          retention-days: 14

@@ -1,0 +1,92 @@
+{
+  "name": "Provisional HCRIS FY2025 hospital identities",
+  "catalog_url": "https://www.cms.gov/data-research/statistics-trends-and-reports/cost-reports/cost-reports-fiscal-year/hospital-2010-fy-2025-1",
+  "release_url": "https://www.cms.gov/data-research/statistics-trends-and-reports/cost-reports",
+  "schema_url": "https://www.cms.gov/files/zip/hospital2010-documentation.zip",
+  "worksheet_url": "https://www.cms.gov/files/document/r25p240i.pdf#page=498",
+  "editions": [
+    {
+      "id": "cms-hcris-fy2025",
+      "name": "HCRIS FY2025 hospital report identities (CMS-2552-10)",
+      "year": 2025,
+      "publisher": "Centers for Medicare & Medicaid Services",
+      "as_of": "2026-09-30",
+      "publisher_date": "2026-10-06",
+      "date_basis": "CMS Cost Reports release and as-of date",
+      "url": "https://downloads.cms.gov/FILES/HCRIS/HOSP10FY2025.ZIP",
+      "path": "data/raw/provisional/HOSP10FY2025.ZIP",
+      "bytes": 83547522,
+      "sha256": "6c6bfd9dfcd0ea76e7fa9628df2f22a2239e7930a109f887e297cf333b832bba",
+      "captured_at": "2026-12-20T01:30:27+00:00",
+      "last_modified": "Mon, 05 Oct 2026 23:50:02 GMT",
+      "rows": 3805,
+      "rpt": {
+        "name": "HOSP10_2025_rpt.csv",
+        "sha256": "d8ff4b21e5011fea64ef416f0dd4234ccc2d8370e3fd2419aa2423cb749f67b4",
+        "bytes": 356694,
+        "rows": 3805,
+        "encoding": "ascii"
+      },
+      "alpha": {
+        "name": "HOSP10_2025_alpha.csv",
+        "sha256": "c5e4972883ba74f49c6c60bf20ae2121901c420ca4b5759de5905d286eb110ef",
+        "bytes": 90154088,
+        "rows": 2332725,
+        "encoding": "ascii"
+      }
+    }
+  ],
+  "counts": {
+    "rows": 3805,
+    "unique_ccns": 3771,
+    "full_year": 3556,
+    "rpt_dates_only": 49,
+    "status": {
+      "1": 3374,
+      "2": 252,
+      "4": 1,
+      "5": 178
+    }
+  },
+  "output": {
+    "path": "data/raw/provisional/reports.csv",
+    "columns": [
+      "ccn",
+      "begin",
+      "end",
+      "report",
+      "record",
+      "name",
+      "address",
+      "city",
+      "state",
+      "zip",
+      "status",
+      "name_record",
+      "address_record",
+      "city_record",
+      "state_record",
+      "zip_record",
+      "ccn_record",
+      "begin_record",
+      "end_record"
+    ],
+    "bytes": 648260,
+    "rows": 3805,
+    "sha256": "7202399739d4a6b59415ed1d083ff9a1771d836741b5546a352364d4efe1723d",
+    "encoding": "utf-8"
+  },
+  "source_record": "record is the one-based headerless RPT data record. Each *_record refers to the corresponding one-based ALPHA row.",
+  "status_codes": {
+    "1": "As submitted",
+    "2": "Settled without audit",
+    "3": "Settled with audit",
+    "4": "Reopened",
+    "5": "Amended"
+  },
+  "limitations": [
+    "FY2025 reports are incomplete and can be revised. Retain this release vintage.",
+    "The original ZIP includes an unused numeric member. The extract contains only report identities, dates, filing statuses and source references.",
+    "The raw fiscal-year release and annual CMS financial public use file are separate editions."
+  ]
+}

@@ -1,0 +1,156 @@
+{
+  "mode": "head",
+  "started_at": "2026-12-20T04:06:29+00:00",
+  "lock_sha256": "5954088819b715336acff15a2afee8f563b140c999aa51f87350b64a56dcf8b2",
+  "errors": [],
+  "editions": [
+    {
+      "year": 2011,
+      "url": "https://downloads.cms.gov/FILES/HCRIS/HOSP10FY2011.ZIP",
+      "status": "unchanged",
+      "changes": [],
+      "bytes": 136911382,
+      "last_modified": "Mon, 05 Oct 2026 23:47:58 GMT",
+      "sha256": null,
+      "downloaded_bytes": 0
+    },
+    {
+      "year": 2012,
+      "url": "https://downloads.cms.gov/FILES/HCRIS/HOSP10FY2012.ZIP",
+      "status": "unchanged",
+      "changes": [],
+      "bytes": 139153577,
+      "last_modified": "Mon, 05 Oct 2026 23:48:08 GMT",
+      "sha256": null,
+      "downloaded_bytes": 0
+    },
+    {
+      "year": 2013,
+      "url": "https://downloads.cms.gov/FILES/HCRIS/HOSP10FY2013.ZIP",
+      "status": "unchanged",
+      "changes": [],
+      "bytes": 140955634,
+      "last_modified": "Mon, 05 Oct 2026 23:48:19 GMT",
+      "sha256": null,
+      "downloaded_bytes": 0
+    },
+    {
+      "year": 2014,
+      "url": "https://downloads.cms.gov/FILES/HCRIS/HOSP10FY2014.ZIP",
+      "status": "unchanged",
+      "changes": [],
+      "bytes": 139663440,
+      "last_modified": "Mon, 05 Oct 2026 23:48:27 GMT",
+      "sha256": null,
+      "downloaded_bytes": 0
+    },
+    {
+      "year": 2015,
+      "url": "https://downloads.cms.gov/FILES/HCRIS/HOSP10FY2015.ZIP",
+      "status": "unchanged",
+      "changes": [],
+      "bytes": 139591078,
+      "last_modified": "Mon, 05 Oct 2026 23:48:40 GMT",
+      "sha256": null,
+      "downloaded_bytes": 0
+    },
+    {
+      "year": 2016,
+      "url": "https://downloads.cms.gov/FILES/HCRIS/HOSP10FY2016.ZIP",
+      "status": "unchanged",
+      "changes": [],
+      "bytes": 139117658,
+      "last_modified": "Mon, 05 Oct 2026 23:48:43 GMT",
+      "sha256": null,
+      "downloaded_bytes": 0
+    },
+    {
+      "year": 2017,
+      "url": "https://downloads.cms.gov/FILES/HCRIS/HOSP10FY2017.ZIP",
+      "status": "unchanged",
+      "changes": [],
+      "bytes": 139098891,
+      "last_modified": "Mon, 05 Oct 2026 23:48:56 GMT",
+      "sha256": null,
+      "downloaded_bytes": 0
+    },
+    {
+      "year": 2018,
+      "url": "https://downloads.cms.gov/FILES/HCRIS/HOSP10FY2018.ZIP",
+      "status": "unchanged",
+      "changes": [],
+      "bytes": 139460292,
+      "last_modified": "Mon, 05 Oct 2026 23:49:10 GMT",
+      "sha256": null,
+      "downloaded_bytes": 0
+    },
+    {
+      "year": 2019,
+      "url": "https://downloads.cms.gov/FILES/HCRIS/HOSP10FY2019.ZIP",
+      "status": "unchanged",
+      "changes": [],
+      "bytes": 138909879,
+      "last_modified": "Mon, 05 Oct 2026 23:49:12 GMT",
+      "sha256": null,
+      "downloaded_bytes": 0
+    },
+    {
+      "year": 2020,
+      "url": "https://downloads.cms.gov/FILES/HCRIS/HOSP10FY2020.ZIP",
+      "status": "unchanged",
+      "changes": [],
+      "bytes": 137366306,
+      "last_modified": "Mon, 05 Oct 2026 23:49:31 GMT",
+      "sha256": null,
+      "downloaded_bytes": 0
+    },
+    {
+      "year": 2021,
+      "url": "https://downloads.cms.gov/FILES/HCRIS/HOSP10FY2021.ZIP",
+      "status": "unchanged",
+      "changes": [],
+      "bytes": 136901310,
+      "last_modified": "Mon, 05 Oct 2026 23:49:29 GMT",
+      "sha256": null,
+      "downloaded_bytes": 0
+    },
+    {
+      "year": 2022,
+      "url": "https://downloads.cms.gov/FILES/HCRIS/HOSP10FY2022.ZIP",
+      "status": "unchanged",
+      "changes": [],
+      "bytes": 136452978,
+      "last_modified": "Mon, 05 Oct 2026 23:49:47 GMT",
+      "sha256": null,
+      "downloaded_bytes": 0
+    },
+    {
+      "year": 2023,
+      "url": "https://downloads.cms.gov/FILES/HCRIS/HOSP10FY2023.ZIP",
+      "status": "unchanged",
+      "changes": [],
+      "bytes": 136799140,
+      "last_modified": "Mon, 05 Oct 2026 23:49:50 GMT",
+      "sha256": null,
+      "downloaded_bytes": 0
+    },
+    {
+      "year": 2024,
+      "url": "https://downloads.cms.gov/FILES/HCRIS/HOSP10FY2024.ZIP",
+      "status": "unchanged",
+      "changes": [],
+      "bytes": 135705434,
+      "last_modified": "Mon, 05 Oct 2026 23:50:08 GMT",
+      "sha256": null,
+      "downloaded_bytes": 0
+    }
+  ],
+  "expected": 14,
+  "changed_years": [],
+  "status": "unchanged",
+  "checked": 14,
+  "hashes_verified": 0,
+  "downloaded_bytes": 0,
+  "checked_at": "2026-12-20T04:06:30+00:00",
+  "seconds": 1.236
+}

@@ -1,0 +1,45 @@
+# Reader experience and delivery
+
+Start at the [hospital finance dashboard](../site/explore.html). The map shows the share of hospitals that lost money on patient care. The trend divides total patient-service income by total net patient revenue. A single large hospital can move that ratio even when most hospitals report losses. Change the location, hospital type, fiscal year or exclusion rule and inspect the denominator alongside the result.
+
+The [state comparisons](../site/reversals.html) isolate the 46 state, hospital type and year combinations where omitting all flagged reports changes the sign of the pooled margin. The [external evidence review](../site/proof.html) checks 16 reports against public records. Only Eastern Maine also appears among the 147 flagged reports in the state comparisons. Four of the 16 reconcile to an outside figure, eight have numerical support, three establish only the reporting scope and one remains an illustrative scenario. A sensitivity result alone cannot establish a filing error.
+
+The [national investigation](../site/national.html) connects the screening rules to a searchable report list and a comparison of file editions. The [provider profile](../site/profile.html) loads the selected provider’s records from disk. The [financial cases](../site/integrity.html) show the filed result, the effect of omission and a specific accounting scenario. The [atlas](../site/index.html) retains its original report links and eligibility rules.
+
+## How to use it
+
+1. On the dashboard, select **Load Maine above** to see 2022 short-term hospitals. Compare the share reporting a loss with the pooled margin. Open [Eastern Maine report 800403](../site/profile.html?ccn=200033&report=800403) and follow the [state reconciliation](../site/national.html#maine).
+2. In the [Maine reversal](../site/reversals.html?case=ME-STH-2022), omit one report at a time. Compare the result with the [external evidence for Eastern Maine](../site/proof.html?report=800403). The [review methods](proof.md) explain the difference between sensitivity and reconciliation. In the [Madonna example](proof-network.md), three provider numbers share one hospital-wide result.
+3. Try both CEO comparisons on the dashboard. The [2024 study](../site/study.html) examines differences across hospitals. The [longitudinal study](../site/transitions.html) examines changes around a reporting event. The [Loma Linda investigation](../site/signals.html) shows why one extreme report matters to that second analysis.
+4. Use **Find hospital** or the slash key to search by name, city, state or provider number. The index uses each provider’s latest eligible report. Follow [ownership](../site/history.html) for historical names and [role dates](../site/events.html) for independent appointment records.
+5. Follow the [engineering walkthrough](portfolio.md) and [tracker](../site/tracker.html#proof) for source editions, capture dates, checksums and validation. The [field guide](../site/guide.html#proof) explains how to interpret the flags.
+
+## Design choices and free references
+
+| Principle | Local implementation | Reference |
+| --- | --- | --- |
+| Reduce competing choices | Put the most consequential result and the hospital lookup first. Group research and sources in the navigation. | [Impeccable design guidance](https://impeccable.style/) |
+| Preserve the selected case | Place the case list beside the evidence on wide screens and stack them on narrow screens. Retain the chosen outcome and identifiers in the URL. | [Google adaptive list and detail layouts](https://developer.android.com/develop/adaptive-apps/guides/list-detail) |
+| Explain the pattern in words | Show headline, units, denominators, signed changes and uncertainty. Provide text and individual records alongside chart marks. | [Apple Human Interface Guidelines for charts](https://developer.apple.com/design/human-interface-guidelines/charts) |
+| Keep precise quantities accessible | Offer exact annual counts in a table with row and column headers and local scrolling. | [US Web Design System tables](https://designsystem.digital.gov/components/table/) |
+| Support keyboard and touch | Use native controls and dialog focus handling, visible focus, Escape dismissal, and generous touch targets on major actions. | [W3C target size guidance](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html) |
+
+No design resource is loaded remotely by a page. The white masthead pairs a compact, single-color [POA monogram](../site/mark.svg) with the complete publication title. The O borrows the shape of lowercase sigma. The [tab icon](../site/favicon.svg) uses the same shape. Both omit the small subscript for legibility. Cobalt highlights selections and links. Navy headings, a white masthead and orange chart accents carry through the atlas, research and source pages. Color supplements explicit labels. Desktop browser tests emulate narrow viewports. They cannot establish formal accessibility conformance, physical-device performance or screen reader usability.
+
+## Portfolio address
+
+[Present on Admission: Standard Error](https://apf.fyi/poa-se/) pairs the A3 monogram with “A second opinion on U.S. healthcare data.” The [source repository](https://github.com/fenerty/poa-se) maintains code, tests, source locks and selected extracts on `main`. The `gh-pages` branch contains only the reviewed static edition. GitHub Pages [inherits the user domain](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/about-custom-domains-and-github-pages) without a custom domain in this repository.
+
+Run `python -B -m pipeline.pages OUTPUT_DIR` from the project root. Use an empty, new destination. It calls the same verified asset selector as the offline ZIP. The root serves the dashboard, with the historical atlas at `site/index.html`. Preserve the relative links and `.nojekyll`. Run `node tests/project-path.cjs` with POA_RELEASE pointing to that output and Playwright available. Verify root, rankings, the map, profiles, the release checksums and the résumé links following a deployment. Deploy only the approved output to the Pages branch. Do not push the build workspace to Pages.
+
+The two collection definitions under `workflows/` are inactive examples. A static publication does not enable unattended refreshes. Raw inputs, local workspaces and private notes remain excluded.
+
+## Delivery model
+
+Extract the entire ZIP and open `START.html` in a browser. Keep the folders together so scripts, maps and records can load locally. No server or database is required. The review edition includes the interactive site, documentation, evidence registers, source locks, release manifests and selected code and tests. The original PDFs, returns, workbooks, national input archives and analytical databases remain with the full project. Publisher links need internet access. Full pipeline replays use the original workspace.
+
+The package includes the selected proof manifest and `drivers.csv` together under `data/proof/<id>/`. The CSV lists each omitted report in the 46 groups that changed sign. Import provider numbers and report IDs as text to preserve leading zeros. The summary for a group repeats on each member row. Count each group once when reporting group totals. The larger national source export stays with the full project.
+
+To rebuild from the full project root, run `python pipeline/portable.py`. The builder checks the selected evidence release against its national parent, browser data, calculation inputs and report table. It also checks every selected provider file against the national manifest. It writes a ZIP under `data/delivery/` and reads each archived entry back to verify its bytes. The ZIP includes `checksums.json` with the SHA-256 digest of every other entry. Original document verification requires the source captures in the full project.
+
+Hospital search loads its index on first use. Provider profiles use the first two characters of the Medicare provider number to select a file. The historical pay archive groups annual records into 16 files loaded by organization. For future hosting, retain versioned targets for bookmarked evidence and serve them with compression. Monitor delivery size and hosting costs as new editions are added.

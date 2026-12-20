@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hospital financial reliability · Present on Admission: Standard Error</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="panel.css"><link rel="stylesheet" href="profile.css">
+<script defer src="release.js"></script><script defer src="common.js"></script>
+<script defer src="national-data.js"></script><script defer src="proof-data.js"></script><script defer src="campus-data.js"></script><script defer src="profile.js"></script>
+</head><body data-page="profile">
+<a class="skip" href="#main">Skip to hospital profile</a><header id="mast"></header>
+<main class="shell" id="main">
+<div class="profile-top">
+ <div>
+  <p class="eyebrow"><a href="national.html">Financial reliability</a> &nbsp; / &nbsp; Hospital profile</p>
+  <h1 id="profileName">Hospital financial reliability</h1>
+  <p id="profileIdentity"></p>
+ </div>
+ <div class="profile-find">
+  <label for="profileSearch">Find a hospital, city or Medicare provider number</label>
+  <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+  <input id="profileSearch" type="search" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="profileResults" placeholder="Try Loma Linda or 121300">
+  <div id="profileResults" role="listbox" aria-label="Hospital matches" hidden></div>
+  <span class="sr" id="profileSearchStatus" role="status"></span>
+ </div>
+</div>
+<p id="profileMessage" role="status">Reading local hospital reports…</p>
+<noscript>Enable JavaScript to open the local hospital records.</noscript>
+<div id="profileBody" hidden>
+ <section class="profile-timeline" aria-labelledby="timelineTitle">
+  <div class="line">
+   <h2 id="timelineTitle">Patient service margin</h2>
+   <div class="timeline-key" id="profileKey"></div>
+  </div>
+  <div id="profileTimeline" role="group" aria-label="Choose a CMS file year"></div>
+  <a id="selectedYear" href="#profileDetail"></a>
+  <p class="small" id="timelineGuide"></p>
+  <div class="timeline-foot">
+   <span id="profileCounts"></span>
+   <a href="#reportList">All reports and periods ↓</a>
+  </div>
+  <div id="periodChanges"></div>
+ </section>
+ <div id="profileReports" role="group" aria-label="Reports in selected file year"></div>
+ <section id="profileDetail" aria-labelledby="profileHeading">
+  <div id="profileLead" aria-live="polite" aria-atomic="true"></div>
+  <div class="profile-grid" id="profileEvidence">
+   <section aria-labelledby="checksHeading" id="screening">
+    <p class="eyebrow">01 &nbsp; / &nbsp; Screening evidence</p>
+    <h2 id="checksHeading">What did the checks find?</h2>
+    <p id="profileScope" class="context"></p>
+    <div id="profileChecks"></div>
+   </section>
+   <div>
+    <section aria-labelledby="factsHeading" id="figures">
+     <p class="eyebrow">02 &nbsp; / &nbsp; Current CMS file</p>
+     <h2 id="factsHeading">Reported amounts</h2>
+     <div id="profileFacts"></div>
+    </section>
+    <section aria-labelledby="revisionHeading" id="revisions">
+     <p class="eyebrow">03 &nbsp; / &nbsp; Earlier edition</p>
+     <h2 id="revisionHeading">What changed?</h2>
+     <div id="profileRevision"></div>
+    </section>
+   </div>
+  </div>
+  <section id="profileSources" aria-label="Source records"></section>
+ </section>
+ <details id="reportList"><summary>All reports and periods for this provider number</summary>
+  <div class="scroll-table" role="region" aria-label="Reports by CMS file year" tabindex="0"><table id="profileTable"></table></div>
+ </details>
+ <p class="small" id="profileVersion"></p>
+</div>
+<div class="toolbar profile-links">
+ <a href="national.html">National results</a>
+ <a href="integrity.html">Three investigations</a>
+ <a href="tracker.html#national">Source editions</a>
+</div>
+</main><footer id="foot"></footer>
+</body></html>

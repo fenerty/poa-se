@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hospital systems &amp; community benefit · Present on Admission: Standard Error</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="mission.css">
+<script defer src="release.js"></script><script defer src="common.js"></script>
+<script defer src="mission-data.js"></script><script defer src="study-data.js"></script><script defer src="mission.js"></script>
+</head>
+<body data-page="mission">
+<a class="skip" href="#main">Skip to community benefit</a>
+<header id="mast"></header>
+<main class="shell" id="main">
+  <div class="intro">
+    <p class="eyebrow">Community benefit &nbsp; / &nbsp; Form 990 · Tax year 2024</p>
+    <h1>Which hospitals share a filing?</h1>
+    <p>Follow a nonprofit’s reported benefits to its hospitals, financial reports and system affiliations. Compare who pays the CEO across filings.</p>
+    <div class="toolbar jump"><a href="#coverage" id="lift"></a><a href="#pay">Executive compensation ↓</a><a href="#compare">Community benefit ↓</a><a href="study.html">Leadership study →</a></div>
+  </div>
+  <div class="search-line">
+    <label>Find a filing, hospital or system<input type="search" placeholder="Name, EIN, CCN, NPI or city" id="lookup" autocomplete="off"></label>
+    <label>Relationship<select id="status"><option value="">All filings</option><option value="one">Single listing</option><option value="many">Multiple listings</option><option value="matched">Matched hospital</option><option value="added">New financial links</option><option value="exceptions">New links lacking confirmation</option><option value="nppes">NPPES alias match</option><option value="later">Preliminary FY 2025</option><option value="pending">Identity under review</option><option value="pay">Reconciled CEO role</option><option value="related">Pay from related organizations</option><option value="review">Needs review</option><option value="unmatched">Unmatched listing</option><option value="amended">Amended filing</option><option value="comparable">Comparison cohort</option></select></label>
+    <label>System in 2023<select id="sys"><option value="">All linked and unlinked</option></select></label>
+    <button id="clear">Reset</button>
+  </div>
+  <div class="line examples"><span>Examples &nbsp; <a href="?filing=OID-202601349349309360">Lancaster General</a> · <a href="?filing=OID-202630299349301573">Three Illinois hospitals</a> · <a href="?system=HSI00001126">UPMC</a> · <a href="?ccn=450431">One hospital, two filers</a></span>
+    <span><a href="?filing=OID-202631349349303833#facilities">Follow an NPI</a> · <a href="?filing=OID-202632259349301503#facilities">FY 2025 preview</a></span></div>
+  <div class="select-result" id="results">
+    <span id="found" role="status"></span><label>Selected return<select id="filing"></select></label>
+    <div><button id="back" aria-label="Previous filing">←</button> <button id="forward" aria-label="Next filing">→</button></div>
+  </div>
+  <div id="systemCard"></div>
+  <article id="profile"></article>
+  <section class="block" id="pay">
+    <p class="eyebrow">Executive compensation &nbsp; / &nbsp; Calendar 2024</p>
+    <h2>Who pays the chief executive?</h2>
+    <p id="payIntro"></p>
+    <div class="segment" role="group" aria-label="Compensation sample">
+      <button data-pay="all">All qualifying filings with a CEO match</button>
+      <button data-pay="single">One listed facility</button>
+      <button data-pay="no_repeats">Exclude recurring names</button>
+    </div>
+    <div id="payResult" class="tile" aria-live="polite"></div>
+    <p class="small">Each observation represents a return. An executive may appear on multiple returns, especially across a system. Excluding recurring names removes every occurrence of those names. Names alone cannot establish identity.</p>
+    <div id="payDetail"></div>
+    <div class="toolbar"><a href="?status=pay#results">Inspect CEO disclosures</a><a href="?filing=OID-202642269349302224#role">Riverwood · filer pay</a><a href="?filing=OID-202631349349303833#role">Aspirus Medford · related pay</a></div>
+  </section>
+  <section class="block" id="compare">
+    <p class="eyebrow">Investigation 01 / First look</p>
+    <h2>How does the mix of benefits change?</h2>
+    <p>Compare the composition of net community benefit across qualifying filings. Each return enters once, even when it lists multiple hospitals. The shares below weight dollars equally.</p>
+    <div class="segment" role="group" aria-label="Facility scope"><button id="all">All qualifying filings</button><button id="single">One listed facility</button></div>
+    <div id="mix" class="tile" aria-live="polite"></div>
+    <div class="line study-head"><h3>One filing, one matched hospital</h3><label>Group by<select id="sign"><option value="net">Overall net income</option><option value="service">Patient service income</option></select></label></div>
+    <div class="toolbar study-head"><label>Link evidence <select id="confirmation"><option value="full">All accepted links</option><option value="qies">Separate CMS check agrees</option><option value="direct">Original links only</option></select></label><a href="#coverage">How we checked links ↓</a></div>
+    <div id="pairStats" aria-live="polite"></div>
+    <p class="small" id="studyNote"></p>
+    <details><summary>Who entered the comparison?</summary><div class="receipt" id="rules"></div></details>
+  </section>
+  <section class="block" id="coverage">
+    <p class="eyebrow">Evidence &amp; limitations</p><h2>How far can we trace the money?</h2>
+    <div id="progress" class="tile"></div>
+    <div id="validation"></div>
+    <div id="counts"></div>
+    <p class="note">A system association is context, not permission to assign a filer’s dollars to its hospitals or to the entire network. The 2023 affiliation index comes from a pinned third-party extract. Later ownership can differ.</p>
+    <div class="line"><a href="guide.html#links">Read the matching rules ↗</a><a href="tracker.html#nonprofit">Inspect the source editions ↗</a></div>
+  </section>
+</main>
+<footer id="foot"></footer>
+</body></html>

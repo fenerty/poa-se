@@ -1,0 +1,266 @@
+{
+  "745084": {
+    "verdict": "corroborated",
+    "headline": "The pharmacy amount closes a revenue gap to within $1",
+    "detail": "The 990 shows $500,584,661 of patient revenue and a $21,986,926 uncollectible provision. Their difference is $478,597,735. CMS net patient revenue plus one $4,709,533 pharmacy entry is $478,597,736. The provider fee and physician allocation also match the return to the dollar.",
+    "limitation": "The return lists one hospital but does not itemize the $4,709,533. The arithmetic cannot establish how the pharmacy revenue entered the books or justify subtracting it.",
+    "sources": [
+      {
+        "title": "Medical Center of the Rockies · 2019 Form 990",
+        "url": "https://gt990datalake-rawdata.s3.amazonaws.com/EfileData/XmlFiles/202111349349306776_public.xml",
+        "publisher": "IRS Form 990 via GivingTuesday’s 990 Data Lake",
+        "locator": "EIN 043730045, return 202111349349306776, period ended June 30, 2020. Part VIII line 2, Part IX other expenses, Schedule D Parts XI–XII line 4b explanations, Schedule H Parts III and V, Schedule I Part II.",
+        "checked": "2026-12-20",
+        "published": null,
+        "path": "data/raw/proof/state/202111349349306776.xml",
+        "bytes": 121904,
+        "captured_at": "2026-12-20T04:25:52+00:00",
+        "sha256": "a1d545f46bc27faa097bb0f55c47e49c5f651870acfe025585bb53a489a25782"
+      }
+    ],
+    "searched": [
+      "Colorado hospital financial transparency submissions and UCHealth reports for June 2020",
+      "Original Form 990 patient revenue, uncollectibles, provider fees and recipient grants",
+      "Exact pharmacy amount in the return and public financial statements"
+    ],
+    "figures": {
+      "patient": 500584661,
+      "bad_debt": 21986926,
+      "patient_less_bad_debt": 478597735,
+      "cms_net": 473888203,
+      "pharmacy": 4709533,
+      "cms_net_plus_pharmacy": 478597736,
+      "residual": 1,
+      "provider_fee": 20495357,
+      "physician_allocation": 59847192
+    }
+  },
+  "807878": {
+    "verdict": "corroborated",
+    "headline": "Shands reports similar totals for a broader group",
+    "detail": "CMS net patient revenue plus the $24,041,628 other operating entry totals $1,588,773,470. The audit shows $1,589,245,000 for the obligated group and $1,546,981,000 for the hospital column alone. The group’s university support is $609 below the CMS affiliate expense.",
+    "limitation": "The audit combines several services in the group and reports thousands of dollars. Neither the group nor the hospital column isolates the repeated amount. The comparison cannot establish double counting.",
+    "sources": [
+      {
+        "title": "Shands Teaching Hospital and Clinics · FY2019 audit",
+        "url": "https://www.fa.ufl.edu/wp-content/uploads/2019/06/2019_Shands_Teaching_Hospital_Audited_FS.pdf",
+        "publisher": "University of Florida",
+        "locator": "PDF pp. 15–16 and 60 (printed p. 58). Compare UF Health Shands Hospital with Total Obligated Group, including the transfer to the university. Audit dated September 25, 2019. Amounts in thousands.",
+        "checked": "2026-12-20",
+        "published": null,
+        "path": "data/raw/proof/state/shands-audit-fy2019.pdf",
+        "bytes": 429746,
+        "captured_at": "2026-12-20T04:25:52+00:00",
+        "sha256": "9a9bf49db6333c77376eac88cbd256ad976713a0364d0455ac524858436f19b6"
+      },
+      {
+        "title": "Shands Teaching Hospital and Clinics · 2018 Form 990",
+        "url": "https://gt990datalake-rawdata.s3.amazonaws.com/EfileData/XmlFiles/202041959349300419_public.xml",
+        "publisher": "IRS Form 990 via GivingTuesday’s 990 Data Lake",
+        "locator": "EIN 591943502, return 202041959349300419. Period through June 30, 2019. Part VIII line 2 and Schedule H Part V list the filer revenue and Gainesville facility.",
+        "checked": "2026-12-20",
+        "published": null,
+        "path": "data/raw/proof/state/202041959349300419.xml",
+        "bytes": 249127,
+        "captured_at": "2026-12-20T04:25:52+00:00",
+        "sha256": "0485a2ff8ae36244971ff803125d6116551d8ddd243941da872a8dea04959297"
+      }
+    ],
+    "searched": [
+      "UF audited consolidating schedule and 2019 operating revenue categories",
+      "Florida AHCA hospital financial reporting and FHURS public documentation",
+      "Original Form 990 net patient services, grants and facility scope"
+    ],
+    "figures": {
+      "cms_net": 1564731842,
+      "other_operating_entry": 24041628,
+      "cms_subtotal": 1588773470,
+      "hospital_patient": 1521614000,
+      "hospital_other": 25367000,
+      "hospital_operating": 1546981000,
+      "group_patient": 1563894000,
+      "group_other": 25351000,
+      "group_operating": 1589245000,
+      "group_gap": 471530,
+      "cms_affiliate_expense": 67469609,
+      "group_transfers": 67469000,
+      "transfer_gap": 609,
+      "return_patient": 1571355353
+    }
+  },
+  "825229": {
+    "verdict": "corroborated",
+    "headline": "Minnesota’s broader figures match gross charges exactly",
+    "detail": "Minnesota reports $670,854,628 in hospital charges and $67,789,768 in clinic charges. Together they match CMS gross charges of $738,644,396. The institution’s net patient revenue is $33 above CMS and its excess over expenses is $14 below CMS.",
+    "limitation": "The hospital-only statement excludes clinic activity. Neither the broader totals nor the filing’s account of population care management identifies the $2,556,098 offset separately.",
+    "sources": [
+      {
+        "title": "Minnesota HCCIS · 2024 fiscal year-end data",
+        "url": "https://www.health.state.mn.us/data/economics/hccis/docs/hccis2024.xlsx",
+        "publisher": "Minnesota Department of Health",
+        "locator": "Sheet “Hosp 2023” has a 2024 title in A1. Filter column A to hospital 142 and B to 2024. Rows 81685–81702, codes 0201, 0207, 0210, 0219, 0220 and 0300. Values in D.",
+        "checked": "2026-12-20",
+        "published": null,
+        "path": "data/raw/proof/state/mn-hccis-fy2024.xlsx",
+        "bytes": 2810520,
+        "captured_at": "2026-12-20T04:26:11+00:00",
+        "sha256": "18c8004502970dd025e1e28199971e74c6271797296039104e3f9b75e16baaa6"
+      },
+      {
+        "title": "Minnesota Hospital Annual Report · 2024 reporting form",
+        "url": "https://www.health.state.mn.us/data/economics/hccis/docs/har2024.xlsx",
+        "publisher": "Minnesota Department of Health",
+        "locator": "2024 HAR rows 67–90 define institution-level measures. Row 95 begins the hospital-only statement. HCCIS_ID row 100 identifies the hospital.",
+        "checked": "2026-12-20",
+        "published": null,
+        "path": "data/raw/proof/state/mn-har2024.xlsx",
+        "bytes": 1313054,
+        "captured_at": "2026-12-20T04:28:32+00:00",
+        "sha256": "e55e4a6527a3ae658b7dfa58581beea3ec63329030935d32870c87f35fb2b4cc"
+      },
+      {
+        "title": "Minnesota Hospitals Bottom Line · hospital-only comparison",
+        "url": "https://www.health.state.mn.us/data/economics/hccis/docs/bottomline.xlsx",
+        "publisher": "Minnesota Department of Health",
+        "locator": "2024 tab, rows 2–4 and 23. Hospital ID 142, Brainerd, fiscal year ended June 30, 2024. Columns F, H and R.",
+        "checked": "2026-12-20",
+        "published": null,
+        "path": "data/raw/proof/state/mn-bottomline.xlsx",
+        "bytes": 127145,
+        "captured_at": "2026-12-20T04:28:32+00:00",
+        "sha256": "9ca608e07acd9852f9cb91b77858e9598b1f80de448ab415fb9cc95e57e8b4b1"
+      },
+      {
+        "title": "Minnesota HCCIS hospital directory",
+        "url": "https://www.health.state.mn.us/data/economics/hccis/docs/hosplist.xlsx",
+        "publisher": "Minnesota Department of Health",
+        "locator": "Hospital List, row 103, columns B–J. ID 142, Essentia Health–St. Joseph’s Medical Center, 523 North Third Street, Brainerd. Directory as of June 9, 2026.",
+        "checked": "2026-12-20",
+        "published": null,
+        "path": "data/raw/proof/state/mn-hosplist.xlsx",
+        "bytes": 36032,
+        "captured_at": "2026-12-20T04:28:32+00:00",
+        "sha256": "912efbb69fea9e44fb74169fa6425cb9dbe03627f46bae9a259ebe6168265cd6"
+      },
+      {
+        "title": "St. Joseph’s Medical Center · 2023 Form 990",
+        "url": "https://gt990datalake-rawdata.s3.amazonaws.com/EfileData/XmlFiles/202541269349300824_public.xml",
+        "publisher": "IRS Form 990 via GivingTuesday’s 990 Data Lake",
+        "locator": "EIN 410695602, return 202541269349300824. Schedule H Part V facility identity and Part VI needs assessment discussion of population care management.",
+        "checked": "2026-12-20",
+        "published": null,
+        "path": "data/raw/proof/state/202541269349300824.xml",
+        "bytes": 212826,
+        "captured_at": "2026-12-20T04:25:53+00:00",
+        "sha256": "f2bb919f52f8ce7ce567566c03973e4f9851bd7aba0950255ac3a382dfc308dd"
+      }
+    ],
+    "searched": [
+      "Minnesota HCCIS annual fiscal data, definitions and facility identifiers",
+      "Hospital-only financial report compared with the broader institution submission",
+      "Original Form 990 program revenue and Schedule H narrative"
+    ],
+    "figures": {
+      "hospital_gross": 670854628,
+      "clinic_gross": 67789768,
+      "institution_gross": 738644396,
+      "institution_adjustments": 432325372,
+      "institution_net": 306319024,
+      "institution_excess": 28237204,
+      "cms_net": 306318991,
+      "cms_income": 28237218,
+      "net_gap": 33,
+      "excess_gap": -14,
+      "hospital_net": 267711437,
+      "hospital_excess": 33109914,
+      "population_care": 2556098
+    }
+  },
+  "844075": {
+    "verdict": "corroborated",
+    "headline": "Georgia’s survey classifies $323,534,055 as non-hospital charges",
+    "detail": "The survey assigns $238,350,808 of adjustments to those charges. The remaining $85,183,247 plus $988,632,567 of net hospital revenue equals CMS net patient revenue exactly. The prior year also shows non-hospital charges, with no matching amount reported as other expense.",
+    "limitation": "The hospital survey draws on an earlier CMS cost report and permits formula allocations. It does not independently verify the equal miscellaneous expense. The audit consolidates Northside and its subsidiaries.",
+    "sources": [
+      {
+        "title": "Northside Cherokee · DSH survey for September 2024",
+        "url": "https://compliance.northside.com/docs/librariesprovider128/2026/nh-cherokee/disproportionate-share-hospital-survey.pdf",
+        "publisher": "Northside Hospital",
+        "locator": "PDF pp. 1–2. Section D identifies CCN 110008 and the October 2023 to September 2024 period. F-1 line 1 and F-3 lines 26–29, 37. The source report was processed February 28, 2025.",
+        "checked": "2026-12-20",
+        "published": null,
+        "path": "data/raw/proof/state/cherokee-dsh-fy2024.pdf",
+        "bytes": 1039205,
+        "captured_at": "2026-12-20T04:27:06+00:00",
+        "sha256": "9e9717c642329b875055bda1ab0d2721898b6e5e3be542a2c223d6bb3a45b07f"
+      },
+      {
+        "title": "Northside Cherokee · preceding DSH survey",
+        "url": "https://compliance.northside.com/docs/librariesprovider128/2025/nh-cherokee/disproportionate-share-hospital-survey.pdf",
+        "publisher": "Northside Hospital",
+        "locator": "PDF pp. 2–3, Sections D and F-3, lines 26–29. Cost year ended September 30, 2023. Used only to compare the preceding period.",
+        "checked": "2026-12-20",
+        "published": null,
+        "path": "data/raw/proof/state/cherokee-dsh.pdf",
+        "bytes": 373851,
+        "captured_at": "2026-12-20T04:26:10+00:00",
+        "sha256": "2679504be2fe9677ede0bff1cb9c603a196cf87ce4c88d6266cd5737df8e7ed8"
+      },
+      {
+        "title": "Northside Hospital and subsidiaries · consolidated FY2024 audit",
+        "url": "https://compliance.northside.com/docs/librariesprovider128/2025/audited-financial-statement.pdf",
+        "publisher": "Northside Hospital",
+        "locator": "PDF pp. 2–3 and 6. Independent report dated January 14, 2025. Consolidated operating results in thousands. No separate Cherokee column.",
+        "checked": "2026-12-20",
+        "published": null,
+        "path": "data/raw/proof/state/northside-audit-fy2024.pdf",
+        "bytes": 136933,
+        "captured_at": "2026-12-20T04:26:10+00:00",
+        "sha256": "39d82226737503181411e5c6f5a7c3b239be31552dd8e072dd0eb06bc07a9355"
+      },
+      {
+        "title": "Northside Hospital · 2023 Form 990",
+        "url": "https://gt990datalake-rawdata.s3.amazonaws.com/EfileData/XmlFiles/202522279349302587_public.xml",
+        "publisher": "IRS Form 990 via GivingTuesday’s 990 Data Lake",
+        "locator": "EIN 581954432, return 202522279349302587. Part VIII line 2 and Schedule H Part V, facility 4 of 5. Fiscal year ended September 30, 2024.",
+        "checked": "2026-12-20",
+        "published": null,
+        "path": "data/raw/proof/state/202522279349302587.xml",
+        "bytes": 482300,
+        "captured_at": "2026-12-20T04:25:53+00:00",
+        "sha256": "1e59fa0bcf756cd6cad0c03267fc85fb2670c3a684c4995a963f381ee339f864"
+      },
+      {
+        "title": "Northside Cherokee · 2024 Annual Hospital Questionnaire",
+        "url": "https://compliance.northside.com/docs/librariesprovider128/2025/nh-cherokee/annual-hospital-questionnaire.pdf",
+        "publisher": "Northside Hospital",
+        "locator": "PDF p. 1, Part A. Confirms the facility, Canton address and Medicare number. Covers calendar 2024, so its utilization figures are excluded.",
+        "checked": "2026-12-20",
+        "published": null,
+        "path": "data/raw/proof/state/cherokee-ahq-2024.pdf",
+        "bytes": 230635,
+        "captured_at": "2026-12-20T04:26:10+00:00",
+        "sha256": "248ec258ce2b41a3a06fb0ce98efdbe531940675d4191b1d5769188fdd551d4a"
+      }
+    ],
+    "searched": [
+      "Georgia Department of Community Health annual hospital financial survey catalog",
+      "Northside’s 2025 and 2026 disclosures, including two DSH cost years and the annual questionnaire",
+      "Consolidated financial statements and Northside’s five-facility Form 990"
+    ],
+    "figures": {
+      "gross": 4078454351,
+      "adjustments": 3004638537,
+      "cms_net": 1073815814,
+      "nonhospital_gross": 323534055,
+      "nonhospital_adjustments": 238350808,
+      "nonhospital_net": 85183247,
+      "hospital_net": 988632567,
+      "misc_expense": 323534055,
+      "patient_days": 102446,
+      "prior_nonhospital_gross": 304913669,
+      "group_patient": 6607292000,
+      "return_patient": 7462543504
+    }
+  }
+}

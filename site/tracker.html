@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Build tracker · Present on Admission: Standard Error</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<style>
+ .tiles .tile>span+a{display:block;margin-top:8px}
+ #proofMetrics .tile{display:flex;flex-direction:column}
+ #proofMetrics .tile>a{margin-top:auto;padding-top:10px}
+ #proofScope{margin-top:12px}
+ #originLedger{margin:24px 0;overflow-wrap:anywhere}
+ #originLedger>summary{font-weight:650;color:var(--accent)}
+ #originLedger>summary span{font-size:14px;color:var(--quiet);font-weight:400}
+ #originLedger section{padding:20px 0;border-top:1px solid var(--line)}
+ #originLedger section:first-child{border-top:0;padding-top:0}
+ #originLedger section h2{font-size:26px;margin-bottom:8px}
+ #originLedger section>.toolbar{margin:12px 0}
+ #originLedger article{padding:10px 14px;background:white;border-left:3px solid var(--line);margin-top:8px}
+ #originLedger article p{margin:3px 0}
+ #originLedger article code{font-size:12px}
+ @media(max-width:460px){#newsMetrics,#campusMetrics,#geisingerMetrics,#persistenceMetrics{grid-template-columns:1fr}}
+ @media(max-width:420px){#proofMetrics{grid-template-columns:1fr}}
+</style>
+<script defer src="release.js"></script><script defer src="common.js"></script>
+<script defer src="sources.js"></script><script defer src="opportunities.js"></script>
+<script defer src="monitor.js"></script><script defer src="mission-data.js"></script>
+<script defer src="campus-data.js"></script><script defer src="persistence-data.js"></script>
+<script defer src="geisinger-data.js"></script><script defer src="news-data.js"></script>
+<script defer src="edition-ledger.js"></script>
+<script defer src="origins-data.js"></script><script defer src="phc4-data.js"></script>
+<script defer src="340b-data.js"></script><script defer src="research-trace-data.js"></script>
+<script defer src="proof-data.js"></script>
+<script defer src="study-data.js"></script><script defer src="panel-data.js"></script><script defer src="watch-data.js"></script><script defer src="integrity-data.js"></script><script defer src="national-data.js"></script><script defer src="national-ledger.js"></script><script defer src="integrity-ledger.js"></script><script defer src="watch-ledger.js"></script><script defer src="roadmap.js"></script><script defer src="evidence.js"></script>
+</head><body data-page="tracker">
+<a class="skip" href="#main">Skip to content</a>
+<header id="mast"></header><main class="shell" id="main">
+<div class="intro"><p class="eyebrow">Engineering / Release evidence</p><h1>Build tracker</h1><p>Follow a source from its publication date to the checked release. Inspect the editions behind the atlas, the <a href="#nonprofit">hospital linkage and executive compensation</a>, including the checks on each source.</p></div>
+<div class="toolbar"><a href="#proof">Report reviews</a><a href="#national">National checks</a><a href="#integrity">Case files</a><a href="#watch">Investigations</a><a href="#longitudinal">Annual backfill</a><a href="#study">Leadership study</a><a href="#nonprofit">2024 filings</a><a href="#editions">Cost reports</a><a href="#proposals">Proposals</a><a href="../docs/delivery.md">Design and delivery</a></div>
+<div class="toolbar"><a href="#origins">Patient origins</a><a href="#phc4">Pennsylvania finances</a><a href="#sites340b">340B registrations</a><a href="#research-trace">Research citations</a><a href="#campus">Shared totals</a><a href="#persistence">Earlier editions</a><a href="#geisinger">Geisinger</a><a href="#news">News monitor</a></div>
+<details class="observation"><summary>Portfolio edition · poa-se</summary><p>The <a href="https://apf.fyi/poa-se/">public dashboard</a> and the offline edition use the same selected analytical releases. See <a href="https://github.com/fenerty/poa-se">source code</a> and <a href="../docs/delivery.md#portfolio-address">delivery notes</a>. Collection workflows remain templates.</p></details>
+<details id="originLedger"><summary>Patient origins and external checks &nbsp; <span>Four local analyses · Files, dates and checksums</span></summary>
+ <div class="receipt">
+  <section id="origins">
+   <p class="eyebrow" id="originRelease"></p><h2>Where Medicare patients live</h2>
+   <p>For each hospital, use visible 2024 Medicare discharge counts by home ZIP. Estimate county shares from the population of each overlapping tract and the fraction of its land in the Census ZIP area. The main comparison requires at least 90% of visible discharges to map to counties with all three measures. Suppressed counts stay unallocated in that comparison.</p>
+   <p>These weights describe patient origins. They leave every tax return’s community benefit unchanged.</p>
+   <div class="toolbar"><a href="origins.html#geisinger">Geisinger example</a><a href="origins.html#model">Model results</a><a href="guide.html#origins">Definitions</a><a id="originManifest">Manifest</a><a id="originCSV">Comparison CSV</a><a href="origins-data.js">Browser data</a><a href="../config/origins.lock.json">Source lock</a><a href="../docs/origins.md">Methods</a></div>
+   <div id="originFiles"></div>
+   <p><a href="#watch">County estimates</a> · <a href="#study">Study cohort</a> · <a href="#nonprofit">Filing links</a> · <a href="../pipeline/origins.py">Builder</a> · <a href="../tests/test_origins.py">Independent checks</a></p>
+  </section>
+  <section id="phc4">
+   <p class="eyebrow" id="phc4Release"></p><h2>Pennsylvania reporting periods</h2>
+   <p id="phc4Finding"></p>
+   <p>Each state table uses published millions and percentages. The full replay compares PDF cells with the visually checked values and verifies fiscal notes, the audit column, tax filings and CMS periods.</p>
+   <div class="toolbar"><a href="origins.html#scope">Reporting boundaries</a><a href="guide.html#phc4">Definitions</a><a href="phc4-data.js">Browser data</a><a href="../config/phc4.lock.json">Source lock</a><a href="../docs/phc4.md">Methods</a><a href="../pipeline/phc4.py">Builder</a><a href="../tests/test_phc4.py">Tests</a></div>
+   <div id="phc4Files"></div>
+   <p><a href="#proof">Reused audit schedules and tax returns</a> · <a href="#national">CMS statement projection</a></p>
+  </section>
+  <section id="sites340b">
+   <p class="eyebrow" id="siteRegistrationRelease"></p><h2>340B hospital and outpatient registrations</h2>
+   <p id="siteRegistrationFinding"></p>
+   <p>Both parent identifiers and the Medicare provider number must agree. The source workbook includes contacts and stays outside the review package. The dated participating flag cannot establish earlier coverage.</p>
+   <div class="toolbar"><a href="origins.html#scope">Check the scope</a><a href="guide.html#sites340b">Definitions</a><a href="340b-data.js">Browser data</a><a href="../config/340b.lock.json">Source lock</a><a href="../docs/340b.md">Methods</a><a href="../pipeline/sites340b.py">Builder</a><a href="../tests/test_sites340b.py">Tests</a></div>
+   <div id="siteRegistrationFiles"></div>
+  </section>
+  <section id="research-trace">
+   <p class="eyebrow" id="traceRelease"></p><h2>Following a financial figure into research</h2>
+   <p id="traceFinding"></p>
+   <p>A matching input or a citation does not establish that a study included a particular hospital in its final analysis. Each source records its finding and limits. The two academic CSVs were retained as separate compressed ZIP members.</p>
+   <div class="toolbar"><a href="trace.html?report=800403">Eastern Maine</a><a href="trace.html?report=830141">Mercy Walworth</a><a href="trace.html#ranking">Rank comparison</a><a href="guide.html#research-trace">Definitions</a><a href="research-trace-data.js">Browser data</a><a href="../config/research-trace.json">Source register</a><a href="../docs/research-trace.md">Methods</a><a href="../pipeline/research_trace.py">Builder</a><a href="../tests/test_research_trace.py">Tests</a></div>
+   <div id="traceFiles"></div>
+  </section>
+ </div>
+</details>
+<section class="block" id="campus" style="overflow-wrap:anywhere">
+ <p class="eyebrow" id="campusRelease"></p>
+ <div class="line"><h2>Shared financial totals</h2><a href="guide.html#campus">How to interpret a match ↗</a></div>
+ <p class="comparison" id="campusFinding"></p>
+ <div id="campusMetrics" class="tiles"></div>
+ <div class="toolbar"><a href="campus.html?report=830141">Review a match</a><a href="#editions">CMS summary files</a><a id="campusManifest">Manifest</a><a id="campusCSV">Comparison CSV</a><a href="campus-data.js">Browser data</a><a href="../docs/campus.md">Methods</a></div>
+ <details id="campusInputs"><summary>Input files and selection rules</summary>
+  <div class="receipt"><p>The analysis reuses all 14 annual CMS summary files, including their gross patient revenue, total assets and discharge fields. Only distinct provider numbers with the same reporting boundaries can form a group. A separate comparison relaxes the dollar threshold by up to $10 per figure. No report is removed from the atlas.</p><div id="campusHashes"></div></div>
+ </details>
+</section>
+<section class="block" id="persistence" style="overflow-wrap:anywhere">
+ <p class="eyebrow" id="persistenceRelease"></p>
+ <div class="line"><h2>Signals across report editions</h2><a href="guide.html#persistence">How to read persistence ↗</a></div>
+ <p class="comparison" id="persistenceFinding"></p>
+ <div id="persistenceMetrics" class="tiles"></div>
+ <div class="toolbar"><a href="editions.html?report=783847">Inspect Parkland</a><a id="persistenceManifest">Manifest</a><a id="persistenceCSV">Comparison CSV</a><a href="persistence-data.js">Browser data</a><a href="../docs/persistence.md">Methods</a></div>
+ <details id="persistenceInputs"><summary>Archive coverage and release checks</summary>
+  <div class="receipt"><p>We pair provider numbers and exact reporting dates across the February 2023 NBER archive and October 2026 CMS edition. The older files lack the comparable cohort needed for the annual margin change rule. The FY 2022 comparison stands apart. There are no FY 2023–24 archive files.</p><div id="persistenceHashes"></div>
+   <div class="toolbar"><a href="#national">National source files</a><a href="../tests/test_persistence.py">Replay checks</a></div></div>
+ </details>
+</section>
+<section class="block" id="geisinger" style="overflow-wrap:anywhere">
+ <p class="eyebrow" id="geisingerRelease"></p>
+ <div class="line"><h2>Geisinger leadership records</h2><a href="guide.html#geisinger">What the dates establish ↗</a></div>
+ <p class="comparison" id="geisingerFinding"></p>
+ <div id="geisingerMetrics" class="tiles"></div>
+ <div class="toolbar"><a href="events.html?q=Geisinger#register">Reviewed notices</a><a href="events.html?event=geisinger-risant-2024">Risant closing</a><a href="../config/geisinger.json">Register</a><a href="geisinger-data.js">Browser data</a><a href="../docs/geisinger.md">Source notes</a></div>
+ <details id="geisingerNotices"><summary>Publisher pages, dates and CMS records</summary>
+  <div class="receipt"><p>These are manually reviewed web references. Original articles stay with their publishers. The first Medicare provider number supplies local context. Additional numbers identify other hospitals named by the source.</p><div id="geisingerSources"></div></div>
+ </details>
+ <details id="geisingerInputs"><summary>Reviewed extension and parent releases</summary>
+  <div class="receipt"><p>The extension preserves the original leadership register and study population. Each hospital link uses a locked CMS file year and a one-based record after the header. The offline checks verify those identifiers and date boundaries. A reviewer must reopen the source pages to verify their wording.</p><div id="geisingerHashes"></div>
+   <div class="toolbar"><a href="#watch">Original investigation</a><a href="../tests/test_geisinger.py">Provider and period tests</a></div></div>
+ </details>
+</section>
+<section class="block" id="news" style="overflow-wrap:anywhere">
+ <p class="eyebrow" id="newsRelease"></p>
+ <div class="line"><h2>Leadership news monitor</h2><a href="guide.html#news">From lead to evidence ↗</a></div>
+ <p class="comparison" id="newsFinding"></p>
+ <div id="newsMetrics" class="tiles"></div>
+ <p class="comparison">The triage replay routes five manual annotations and one date conflict for review. A separate simulation adds one failed request. These examples do not change the live register or send a message.</p>
+ <div class="toolbar"><a href="news.html">Open the inbox</a><a href="news.html#audit">Review collection</a><a href="../data/monitor/news.json">URL index and leads</a><a href="../config/news.lock.json">Source checks</a><a href="../docs/news.md">Methods</a><a href="../docs/agent-triage.md">Agent triage</a><a href="../data/monitor/triage.json">Replay</a><a href="../data/monitor/triage-simulation.json">Simulation</a></div>
+ <details id="newsSources"><summary>Newsroom directories and individual notices</summary>
+  <div class="receipt"><p>Response sizes and SHA-256 values describe the retrieved bytes. The local files keep structured fields and checksums. Publisher pages require internet access. A manually read page has no recorded article checksum.</p><div id="newsEntries"></div></div>
+ </details>
+ <details id="newsWorkflow"><summary>Schedule, limitations and verification</summary>
+  <div class="receipt"><p>The weekly workflow is prepared for Mondays at 09:43 UTC. This local snapshot gives no evidence of an active hosted schedule. Both publisher directories cover selected URL patterns for 36 months. A title or link can miss a change, and a keyword can identify a role outside a hospital.</p>
+  <p>Automated requests encountered an access challenge on Geisinger article pages. Manual readings supplement the URL scan. Henry Ford Health articles use an automated parser. A human must validate the appointment, scope, dates and hospital link before adding a timeline entry.</p>
+  <div id="newsNotes"></div><div class="toolbar"><a href="../pipeline/news.py">Collector</a><a href="../workflows/news.yml">Proposed schedule</a><a href="../config/news-notes.json">Manual readings</a><a href="../tests/test_news.py">Verification tests</a><a href="news-data.js">Browser data</a></div></div>
+ </details>
+</section>
+<section id="proof" class="block" style="overflow-wrap:anywhere">
+ <p class="eyebrow" id="proofRelease"></p>
+ <div class="line"><h2>Report reviews and state margin reversals</h2><a href="guide.html#proof">How to read the findings ↗</a></div>
+ <p id="proofScope"></p>
+ <div class="tiles" id="proofMetrics"></div>
+ <div class="toolbar"><a href="proof.html?report=811195">Braxton scenario</a><a href="reversals.html?case=PA-CAH-2024">Pennsylvania comparison</a><a id="proofManifest">Release manifest</a><a id="proofCSV">Reports driving reversals · CSV</a><a href="proof-data.js">Browser data</a></div>
+ <details id="proofReports"><summary id="proofReportTitle">Review decisions</summary><div id="proofCases"></div></details>
+ <details id="proofLedger">
+  <summary id="proofLedgerTitle">Inspect source editions</summary>
+  <p id="proofSourceNote" class="small"></p>
+  <div class="choices" style="margin:12px 0"><label style="flex-wrap:wrap">Filter sources<input type="search" autocomplete="off" id="proofQuery" placeholder="Try Braxton, 811195 or 2024"></label><span id="proofFound" class="small" role="status"></span></div>
+  <div id="proofSources"></div>
+ </details>
+ <details id="proofInputs">
+  <summary>Model, source registers and verification</summary>
+  <div class="receipt">
+   <p>The report reviews use exact CMS report numbers. The state comparison removes each qualifying report once, even when it triggered several rules. The analysis tests the broad exclusion, individual reports and alternative thresholds.</p>
+   <div id="proofHashes"></div>
+   <div class="toolbar"><a href="../docs/proof.md">Reproduce the calculations</a><a href="../tests/test_proof.py">Independent evidence checks</a><a href="../tests/test_drivers.py">Reversal tests</a><a href="../docs/proof-public.md">Public hospital cases</a><a href="../docs/proof-network.md">Shared reporting</a><a href="../docs/proof-state.md">State comparisons</a><a href="#national">National inputs</a></div>
+  </div>
+ </details>
+</section>
+<section id="national" class="block"></section>
+<section id="integrity" class="block"></section>
+<section id="watch" class="block"></section>
+<section id="longitudinal" class="block"></section>
+<div class="banner" id="release"><h2>Phase 1 · Financial atlas</h2><p id="summary"></p>
+<a href="index.html">Open atlas ↗</a> &nbsp; · &nbsp; <a id="bundle">Release manifest ↗</a> &nbsp; · &nbsp; <a href="../docs/runbook.md">Runbook ↗</a></div>
+<div class="tiles" id="metrics"></div>
+<div id="operations" class="observation"></div>
+<section id="study" class="block"></section>
+<section id="nonprofit" class="block"></section>
+<p><a href="#milestones">Jump to the delivery plan ↓</a> &nbsp; · &nbsp; <a href="#proposals">Explore planned data sources ↓</a></p>
+<section class="block">
+  <div class="line"><h2>Source editions</h2><a href="../config/cms.lock.json">CMS source lock ↗</a></div>
+  <p>Each CMS edition was located in the publisher catalog, captured, typed in DuckDB and checked against the original CSV. The public site uses selected extracts. Source checks run in the full workspace. The map geometry is a separate reference.</p>
+  <div id="editions"></div>
+</section>
+<section class="block">
+ <div class="line"><h2>Validation &amp; outputs</h2><a href="../warehouse/checks.sql">Open SQL checks ↗</a></div>
+ <div class="pair"><div class="tile" id="tests"></div><div class="tile" id="files"></div></div>
+ <p class="small">First local release · <a href="../docs/verification.md">Rebuild and failure drill</a> · <a href="../tests/replay.py">Test program</a></p>
+</section>
+<section id="milestones" class="block">
+  <div class="line"><h2>Delivery plan</h2><a href="../PLAN.md">Read the project plan ↗</a></div>
+  <div id="stages"></div>
+</section>
+<section id="proposals" class="block catalog">
+  <div class="line"><h2>Research opportunities</h2><span class="tag pending">Proposals only</span></div>
+  <p>Start with a question. Each entry includes the observation, how to connect it, and where that connection can fail. No proposed source contributes to the current atlas.</p>
+  <div class="choices"><label>Search<input type="search" id="q" placeholder="Try wages, ownership or disaster"></label>
+    <label>Focus<select id="group"><option value="all">All proposals</option><option value="planned">Core roadmap</option><option value="extras">Context &amp; identity</option><option value="outside">Outside healthcare</option></select></label></div>
+  <p class="small" id="matched" role="status"></p>
+  <div id="ideas"></div>
+</section>
+</main><footer id="foot"></footer>
+</body></html>

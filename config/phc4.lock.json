@@ -1,0 +1,269 @@
+{
+  "version": 1,
+  "units": [
+    "Net patient revenue in whole millions",
+    "Total operating expenses in whole millions",
+    "Operating margin in percentage points",
+    "Total margin in percentage points"
+  ],
+  "locator": "PDF page numbers start at one. Figures use the current year column in the Individual Hospital Data tables. Hospital matches are reviewed by name and geography.",
+  "editions": [
+    {
+      "id": "phc4-v1-2024",
+      "year": 2024,
+      "publisher": "Pennsylvania Health Care Cost Containment Council",
+      "title": "Financial Analysis 2024, Volume One, General Acute Care Hospitals",
+      "published": "2025-07-17",
+      "publication_notice": "https://www.phc4.org/news-and-press-releases/phc4s-financial-analysis-of-general-acute-care-hospitals-in-pennsylvania-shows-significant-changes-in-margins/",
+      "catalog_url": "https://www.phc4.org/reports/financial-analysis-fiscal-year-2024/",
+      "url": "https://www.phc4.org/wp-content/uploads/Financial-Analysis-2024-Volume-One.pdf",
+      "path": "data/raw/phc4/2024-volume-one.pdf",
+      "bytes": 1341594,
+      "sha256": "115ab8c0524a6760a2ed1b1174d998bbf2d1d2dabef9b51b3543669ac2787af3",
+      "captured_at": "2026-12-20T14:01:31.729614+00:00",
+      "about_page": 3,
+      "definitions_page": 31,
+      "footnote_page": 32,
+      "facilities": [
+        {
+          "ccn": "391306",
+          "name": "Endless Mountains",
+          "city": "MONTROSE",
+          "report": "817617",
+          "source_page": 23,
+          "margin_page": 24,
+          "footnotes": [
+            1
+          ],
+          "figures": [
+            20,
+            24,
+            -16.44,
+            -12.82
+          ],
+          "audit": {
+            "audit_page": 29,
+            "net": 20657451,
+            "contributions": 5100,
+            "other": 255410,
+            "operating_revenue": 20917961,
+            "expenses": 24053531,
+            "operating_income": -3135570,
+            "investment": 263423,
+            "surplus": -2872147
+          }
+        },
+        {
+          "ccn": "390003",
+          "name": "Geisinger Bloomsburg",
+          "city": "BLOOMSBURG",
+          "report": "844320",
+          "source_page": 20,
+          "margin_page": 20,
+          "footnotes": [
+            1,
+            3,
+            5
+          ],
+          "figures": [
+            75,
+            73,
+            8.68,
+            6.37
+          ]
+        },
+        {
+          "ccn": "390006",
+          "name": "Geisinger Danville",
+          "city": "DANVILLE",
+          "report": "825435",
+          "source_page": 20,
+          "margin_page": 20,
+          "footnotes": [
+            1,
+            3,
+            5
+          ],
+          "figures": [
+            1690,
+            1579,
+            12.51,
+            12.4
+          ]
+        },
+        {
+          "ccn": "390048",
+          "name": "Geisinger Lewistown",
+          "city": "LEWISTOWN",
+          "report": "844707",
+          "source_page": 20,
+          "margin_page": 20,
+          "footnotes": [
+            1,
+            3,
+            5
+          ],
+          "figures": [
+            195,
+            179,
+            12.61,
+            8.78
+          ]
+        },
+        {
+          "ccn": "390270",
+          "name": "Geisinger Wyoming Valley",
+          "city": "WILKES BARRE",
+          "report": "832673",
+          "source_page": 23,
+          "margin_page": 24,
+          "footnotes": [
+            1,
+            5
+          ],
+          "figures": [
+            825,
+            741,
+            12.84,
+            13.47
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phc4-v1-2025",
+      "year": 2025,
+      "publisher": "Pennsylvania Health Care Cost Containment Council",
+      "title": "Financial Analysis 2025, Volume One, General Acute Care Hospitals",
+      "published": "2026-06-11",
+      "publication_notice": "https://www.phc4.org/news-and-press-releases/twenty-six-percent-of-pa-general-acute-care-hospitals-post-negative-total-margins-in-fiscal-year-2025/",
+      "catalog_url": "https://www.phc4.org/reports/financial-analysis-fiscal-year-2025/",
+      "url": "https://www.phc4.org/wp-content/uploads/FinRprt-2025-Vol-One.pdf",
+      "path": "data/raw/phc4/2025-volume-one.pdf",
+      "bytes": 852754,
+      "sha256": "7dc72479ab9110b6815f227154bdb35844ae2f2008f10d7499da706c0a827265",
+      "captured_at": "2026-12-20T14:01:45.065024+00:00",
+      "about_page": 3,
+      "definitions_page": 29,
+      "footnote_page": 30,
+      "facilities": [
+        {
+          "ccn": "391306",
+          "name": "Endless Mountains",
+          "city": "MONTROSE",
+          "report": "837482",
+          "source_page": 22,
+          "margin_page": 23,
+          "footnotes": [
+            1
+          ],
+          "figures": [
+            17,
+            25,
+            -40.92,
+            -35.59
+          ],
+          "audit": {
+            "audit_page": 33,
+            "net": 17731764,
+            "contributions": 433415,
+            "other": 201027,
+            "operating_revenue": 18366206,
+            "expenses": 24987508,
+            "operating_income": -6621302,
+            "investment": 243537,
+            "surplus": -6377765
+          }
+        },
+        {
+          "ccn": "390003",
+          "name": "Geisinger Bloomsburg",
+          "city": "BLOOMSBURG",
+          "report": "836271",
+          "source_page": 19,
+          "margin_page": 19,
+          "footnotes": [
+            1,
+            5
+          ],
+          "figures": [
+            84,
+            73,
+            15.12,
+            18.68
+          ]
+        },
+        {
+          "ccn": "390006",
+          "name": "Geisinger Danville",
+          "city": "DANVILLE",
+          "report": "820613",
+          "source_page": 19,
+          "margin_page": 19,
+          "footnotes": [
+            1,
+            5
+          ],
+          "figures": [
+            1819,
+            1694,
+            11.72,
+            13.47
+          ]
+        },
+        {
+          "ccn": "390048",
+          "name": "Geisinger Lewistown",
+          "city": "LEWISTOWN",
+          "report": "832830",
+          "source_page": 19,
+          "margin_page": 19,
+          "footnotes": [
+            1
+          ],
+          "figures": [
+            242,
+            209,
+            15.06,
+            16.65
+          ]
+        },
+        {
+          "ccn": "390270",
+          "name": "Geisinger Wyoming Valley",
+          "city": "WILKES BARRE",
+          "report": "819153",
+          "source_page": 22,
+          "margin_page": 23,
+          "footnotes": [
+            1
+          ],
+          "figures": [
+            950,
+            844,
+            12.24,
+            14.71
+          ]
+        }
+      ]
+    }
+  ],
+  "filing": {
+    "oid": "OID-202543219349319044",
+    "year": 2024,
+    "ein": "240795959",
+    "submitted": "2025-11-17T15:44:48-06:00",
+    "publisher": "IRS e-file, public XML mirror",
+    "title": "Geisinger Medical Center, 2024 Form 990",
+    "url": "https://gt990datalake-rawdata.s3.amazonaws.com/EfileData/XmlFiles/202543219349319044_public.xml",
+    "path": "data/raw/phc4/202543219349319044.xml",
+    "bytes": 298619,
+    "sha256": "98deb186dd2cdf1e5e2b2d424f45bc6fbc536fe3dcbd298152739a6006fea24c",
+    "captured_at": "2026-12-20T14:03:16.316532+00:00"
+  },
+  "reused": {
+    "config/proof-pa.lock.json": "a06fac2cfd9fda394e3a3367ce38cede8d6959ca345bd8b964a67f7ff7427044",
+    "config/proof-bridges.lock.json": "2ac9e101d9e863b657fce7b6c22c256bcca8150c84796f2fe78f048fca3fa026",
+    "config/revisions.lock.json": "4d6f034c5aadab7f4af8d5574a8157235c9f899244395dfd53e56cb2a36c3585"
+  }
+}

@@ -1,0 +1,268 @@
+{
+  "id": "3ef3f3ddf1a2c047",
+  "inputs": {
+    "atlas": "8444ff6172dc2394",
+    "mission": "41ff039c56e6d39d",
+    "ownership": {
+      "editions": [
+        {
+          "id": "ownership",
+          "name": "Hospital Change of Ownership",
+          "publisher": "CMS",
+          "edition": "2026-09-29",
+          "catalog": "https://data.cms.gov/provider-characteristics/hospitals-and-other-facilities/hospital-change-of-ownership",
+          "catalog_title": "Hospital Change of Ownership : 2026-09-01",
+          "catalog_period_start": "2026-07-01",
+          "catalog_period_end": "2026-09-30",
+          "dictionary": "https://data.cms.gov/sites/default/files/2026-07/Hospital_CHOW_Data_Dictionary.pdf",
+          "documentation": "https://data.cms.gov/sites/default/files/2026-07/Hospital_CHOW_Data_Guidance.pdf",
+          "publisher_date": "2026-10-19",
+          "date_basis": "CMS catalog modification date. Edition uses the CSV filename date.",
+          "catalog_resource_id": "a78e5b6a-d1ee-4078-98d1-1415c704a028",
+          "url": "https://data.cms.gov/sites/default/files/2026-10/f94c78c7-c3b0-4935-bc54-a1f4126703c0/Hospital_CHOW_2026.09.29.csv",
+          "last_modified": "Fri, 02 Oct 2026 16:00:43 GMT",
+          "captured_at": "2026-12-20T01:48:16+00:00",
+          "path": "data/raw/ownership/Hospital_CHOW_2026.09.29.csv",
+          "bytes": 253613,
+          "sha256": "a8cb5111dee64780f2c5bd9b10fdd304140848eeeee2e4b2c5012c7421533648",
+          "rows": 779,
+          "encoding": "cp1252"
+        }
+      ],
+      "counts": {
+        "rows": 779,
+        "by_type": {
+          "AM": 116,
+          "CH": 663,
+          "CO": 0
+        },
+        "same_ccn_by_type": {
+          "AM": 2,
+          "CH": 648,
+          "CO": 0
+        },
+        "unique_ccns": 891,
+        "first_effective_date": "2016-01-01",
+        "last_effective_date": "2026-06-01"
+      },
+      "output": {
+        "path": "data/raw/ownership/events.csv",
+        "bytes": 195473,
+        "sha256": "6bf155f656388b1714902c1a00af4407de9f3d36b1f37aa0c22c6ed0735dcaf1",
+        "encoding": "utf-8",
+        "rows": 779,
+        "columns": [
+          "effective_date",
+          "transaction_code",
+          "transaction_type",
+          "buyer_ccn",
+          "buyer_name",
+          "buyer_dba",
+          "buyer_enrollment_id",
+          "buyer_associate_id",
+          "buyer_npi",
+          "buyer_state",
+          "seller_ccn",
+          "seller_name",
+          "seller_dba",
+          "seller_enrollment_id",
+          "seller_associate_id",
+          "seller_npi",
+          "seller_state",
+          "source_record"
+        ]
+      }
+    },
+    "outcomes": {
+      "name": "CMS Care Compare hospital heart failure rates",
+      "editions": [
+        {
+          "id": "ynj2-r877",
+          "name": "Complications and Deaths - Hospital",
+          "publisher": "Centers for Medicare & Medicaid Services (CMS)",
+          "catalog": "https://data.cms.gov/provider-data/dataset/ynj2-r877",
+          "metadata_url": "https://data.cms.gov/provider-data/api/1/metastore/schemas/dataset/items/ynj2-r877",
+          "metadata_path": "data/raw/outcomes/ynj2-r877.json",
+          "metadata_sha256": "7bc16e24979d238803d5dcfe9e7280033389ef78753cd244468e6d1cd6a49c0e",
+          "metadata_bytes": 1307,
+          "metadata_json": "{\"accessLevel\":\"public\",\"landingPage\":\"https:\\/\\/data.cms.gov\\/provider-data\\/dataset\\/ynj2-r877\",\"bureauCode\":[\"009:38\"],\"issued\":\"2023-07-05\",\"@type\":\"dcat:Dataset\",\"modified\":\"2026-11-20\",\"released\":\"2026-12-07\",\"keyword\":[\"Complications\",\"Death\",\"Mortality\",\"Hip Knee\",\"PSI\"],\"contactPoint\":{\"@type\":\"vcard:Contact\",\"fn\":\"Hospital Compare\",\"hasEmail\":\"cmsqualitysupport@servicenowservices.com\",\"hasURL\":\"https:\\/\\/cmsqualitysupport.servicenowservices.com\\/qnet_qa\"},\"publisher\":{\"@type\":\"org:Organization\",\"name\":\"Centers for Medicare \\u0026 Medicaid Services (CMS)\"},\"identifier\":\"ynj2-r877\",\"description\":\"Complications and deaths - provider data. This data set includes provider-level data for the hip\\/knee complication measure, the CMS Patient Safety Indicators, and 30-day death rates.\",\"title\":\"Complications and Deaths - Hospital\",\"programCode\":[\"009:000\"],\"distribution\":[{\"@type\":\"dcat:Distribution\",\"downloadURL\":\"https:\\/\\/data.cms.gov\\/provider-data\\/sites\\/default\\/files\\/resources\\/6af7c44d77436e5a1caac3ce39a83fe9_1795241115\\/Complications_and_Deaths-Hospital.csv\",\"mediaType\":\"text\\/csv\",\"describedBy\":\"https:\\/\\/data.cms.gov\\/provider-data\\/sites\\/default\\/files\\/data_dictionaries\\/hospital\\/HOSPITAL_Data_Dictionary.pdf\",\"describedByType\":\"application\\/pdf\"}],\"theme\":[\"Hospitals\"]}",
+          "edition": "2026-12-07",
+          "publisher_date": "2026-12-07",
+          "as_of": "2026-12-07",
+          "modified": "2026-11-20",
+          "url": "https://data.cms.gov/provider-data/sites/default/files/resources/6af7c44d77436e5a1caac3ce39a83fe9_1795241115/Complications_and_Deaths-Hospital.csv",
+          "path": "data/raw/outcomes/Complications_and_Deaths-Hospital.csv",
+          "bytes": 22645481,
+          "sha256": "bef8b0df0727a0760529fd3a0c4d5b32e6f1fe2b1e7953e36b322a33762f35e0",
+          "captured_at": "2026-12-20T01:49:05+00:00",
+          "last_modified": "Sat, 21 Nov 2026 06:05:23 GMT",
+          "encoding": "utf-8-sig",
+          "rows": 95740,
+          "measure": "MORT_30_HF",
+          "measure_name": "Death rate for heart failure patients",
+          "begin": "2022-07-01",
+          "end": "2025-06-30",
+          "unit": "percent",
+          "methods": "https://data.cms.gov/provider-data/topics/hospitals/complications-deaths",
+          "definition": "Risk-standardized all-cause mortality within 30 days of admission for heart failure."
+        },
+        {
+          "id": "632h-zaca",
+          "name": "Unplanned Hospital Visits - Hospital",
+          "publisher": "Centers for Medicare & Medicaid Services (CMS)",
+          "catalog": "https://data.cms.gov/provider-data/dataset/632h-zaca",
+          "metadata_url": "https://data.cms.gov/provider-data/api/1/metastore/schemas/dataset/items/632h-zaca",
+          "metadata_path": "data/raw/outcomes/632h-zaca.json",
+          "metadata_sha256": "bfd0ba08dfcbf56b4d20f57d3d086f9e9a5253874a1a80ebcc3823b96fd1c1e0",
+          "metadata_bytes": 1628,
+          "metadata_json": "{\"accessLevel\":\"public\",\"landingPage\":\"https:\\/\\/data.cms.gov\\/provider-data\\/dataset\\/632h-zaca\",\"bureauCode\":[\"009:38\"],\"issued\":\"2023-07-05\",\"@type\":\"dcat:Dataset\",\"modified\":\"2026-10-20\",\"released\":\"2026-11-12\",\"keyword\":[\"Unplanned Hospital Visits\",\"Readmissions\",\"Excess Days in Acute Care\",\"Outpatient Surgery\",\"Outpatient\",\"Pneumonia\",\"Acute Myocardial Infarction\",\"Heart Failure\",\"Chronic Obstructive Pulmonary Disease\",\"Coronary Artery Bypass Graft\",\"Colonoscopy\",\"Total Hip and\\/or Total Knee Arthroplasty\"],\"contactPoint\":{\"@type\":\"vcard:Contact\",\"fn\":\"Hospital Compare\",\"hasEmail\":\"cmsqualitysupport@servicenowservices.com\",\"hasURL\":\"https:\\/\\/cmsqualitysupport.servicenowservices.com\\/qnet_qa\"},\"publisher\":{\"@type\":\"org:Organization\",\"name\":\"Centers for Medicare \\u0026 Medicaid Services (CMS)\"},\"identifier\":\"632h-zaca\",\"description\":\"Unplanned Hospital Visits: provider data. This data set includes provider data for the hospital return days (or excess days in acute care [EDAC]) measures, the unplanned readmissions measures, and measures of unplanned hospital visits after outpatient procedures.\",\"title\":\"Unplanned Hospital Visits - Hospital\",\"programCode\":[\"009:000\"],\"distribution\":[{\"@type\":\"dcat:Distribution\",\"downloadURL\":\"https:\\/\\/data.cms.gov\\/provider-data\\/sites\\/default\\/files\\/resources\\/30edc1d0417a34b58affcc2495a02b0a_1792599927\\/Unplanned_Hospital_Visits-Hospital.csv\",\"mediaType\":\"text\\/csv\",\"describedBy\":\"https:\\/\\/data.cms.gov\\/provider-data\\/sites\\/default\\/files\\/data_dictionaries\\/hospital\\/HOSPITAL_Data_Dictionary.pdf\",\"describedByType\":\"application\\/pdf\"}],\"theme\":[\"Hospitals\"]}",
+          "edition": "2026-11-12",
+          "publisher_date": "2026-11-12",
+          "as_of": "2026-11-12",
+          "modified": "2026-10-20",
+          "url": "https://data.cms.gov/provider-data/sites/default/files/resources/30edc1d0417a34b58affcc2495a02b0a_1792599927/Unplanned_Hospital_Visits-Hospital.csv",
+          "path": "data/raw/outcomes/Unplanned_Hospital_Visits-Hospital.csv",
+          "bytes": 18761989,
+          "sha256": "c89470bb1fa175dbe4765c4f61609cc02d14bf321006eb2408886a8173b029d7",
+          "captured_at": "2026-12-20T01:48:44+00:00",
+          "last_modified": "Wed, 21 Oct 2026 16:43:21 GMT",
+          "encoding": "utf-8-sig",
+          "rows": 67018,
+          "measure": "READM_30_HF",
+          "measure_name": "Heart failure (HF) 30-Day Readmission Rate",
+          "begin": "2023-07-01",
+          "end": "2025-06-30",
+          "unit": "percent",
+          "methods": "https://data.cms.gov/provider-data/topics/hospitals/unplanned-hospital-visits",
+          "definition": "Risk-standardized unplanned all-cause readmission within 30 days of discharge after a heart failure stay."
+        }
+      ],
+      "counts": {
+        "rows": 9574,
+        "measures": {
+          "MORT_30_HF": {
+            "rows": 4787,
+            "reported": 3040,
+            "unflagged": 2981,
+            "unavailable": 1747,
+            "footnotes": {
+              "1": 1224,
+              "19": 172,
+              "29": 59,
+              "5": 328,
+              "7": 23,
+              "none": 2981
+            }
+          },
+          "READM_30_HF": {
+            "rows": 4787,
+            "reported": 3243,
+            "unflagged": 3184,
+            "unavailable": 1544,
+            "footnotes": {
+              "1": 1013,
+              "19": 172,
+              "23": 1,
+              "29": 58,
+              "5": 353,
+              "7": 6,
+              "none": 3184
+            }
+          }
+        }
+      },
+      "output": {
+        "path": "data/raw/outcomes/measures.csv",
+        "sha256": "c2fc7e6f355362a6fe1b7f926591c2d945b7b95b7d1a6899d9188e6ae3a61cc0",
+        "bytes": 1179743,
+        "rows": 9574,
+        "columns": [
+          "ccn",
+          "measure",
+          "begin",
+          "end",
+          "score",
+          "denominator",
+          "lower",
+          "higher",
+          "footnote",
+          "status",
+          "source_record",
+          "source",
+          "name",
+          "state",
+          "comparison"
+        ],
+        "encoding": "utf-8"
+      },
+      "source_record": "One-based CSV data row, excluding header, before filtering.",
+      "footnotes_url": "https://data.cms.gov/provider-data/topics/hospitals/about-data",
+      "footnotes": {
+        "1": "Too few cases to report",
+        "5": "Results unavailable this period",
+        "7": "No eligible cases",
+        "19": "Reporting program participation restriction",
+        "23": "Hospital reported claims or encounter discrepancies",
+        "29": "Partial performance period under CMS exception"
+      },
+      "notice_url": "https://data.cms.gov/provider-data/topics/hospitals/measures-and-current-data-collection-periods",
+      "limitations": [
+        "CMS identifies inaccurate national comparisons and interval estimates. Both are unavailable in these distributions. The notice does not withdraw reported point estimates.",
+        "The windows, index events and eligible populations differ. Neither rate is limited to calendar 2024.",
+        "Footnotes 23 and 29 can accompany numeric scores. Preserve them for exclusions or sensitivity checks."
+      ]
+    },
+    "mission_js": "bf8f03dadf3392c9c982d56eedb23dbe1fed4110d3e903922ffd36dbd874fb46",
+    "db": "1e3aa752e366ae4df95aa21701bf409ebe201ce60933f3e882118866af998d06",
+    "finance": "bda55b1c8afec95db5b3e5f78ebba828fe6e8cba866fa70a72343aabbcef6337",
+    "model": {
+      "pipeline/study.py": "721eb934c34e68f30ca53dc5b2798e43febb4f985fca8d9106992eef9070e08a",
+      "pipeline/history.py": "9975df3c52221bd103a64f7490c6449c7097d9ab028deb0ac8f6a53519432085",
+      "pipeline/ownership.py": "355e2f1a66febde1cd929b6502f5aff63f5e11c776f6ef2f5037bba0134499b2",
+      "pipeline/leadership.py": "b723020cd6b256501247dc546e58eaf4bf10842e795c11fcb118819fc3efef83",
+      "pipeline/cohort.py": "34bdf262a00a37dfb60f5ab995bec6b6d0f5caee74babc6dcfc4d32dff141cdd",
+      "pipeline/regression.py": "b1a783f3ef0750d0739223b6e629a9c583b8dd192e5fab8d7bba45624e1b5830",
+      "pipeline/outcomes.py": "00b3d6876c658eca2d54ace7546ea28c46c94283e27d69d28c3aeec5dbdf6c1e",
+      "pipeline/pay.py": "3bf2fb716371a7dc2424d348ec4ff67061defc2e2ab0d2a9abbfb7e23d9fe1a8",
+      "pipeline/linkage.py": "7e980877cacef5bee25a6ad248f948b28f7151ccfc60d316bee33c67a1e17ad0",
+      "pipeline/capture.py": "2239c1d35a3eb540df33e01b57e348cc740bcdf9af98b70d28a52d9b6362c86d",
+      "docs/study-plan.md": "c6ded909ad021148f4e1e26750033c722d80d3aae5fac5befbe1d3385cbf8911",
+      "config/identity-reviews.json": "3fc46617dc365a9cdab2e44228077c397dc1b107746048814a3d8ea736da0361"
+    },
+    "engine": {
+      "duckdb": "1.5.6",
+      "numpy": "2.3.5",
+      "scipy": "1.16.3"
+    }
+  },
+  "files": {
+    "analysis_rows.parquet": {
+      "bytes": 42778,
+      "sha256": "a95f95b59f26a1844aeead93b97cc2187ac7798bd0650fda301dc6c2a6894c99"
+    },
+    "clinical_rates.parquet": {
+      "bytes": 94151,
+      "sha256": "955a5a9170be048698096338f6168869f4635eb6dc35888940b18edef03265df"
+    },
+    "history-data.js": {
+      "bytes": 15294174,
+      "sha256": "7fee17e5c50ebb326e51ce6a8b5b7915f226ece398e45873768912ed4073266f"
+    },
+    "ownership_events.parquet": {
+      "bytes": 70566,
+      "sha256": "d25002c2560b910e46999ea23fe3970feaffbcfe4dc1b75e7633e7c07681ca94"
+    },
+    "provider_history.parquet": {
+      "bytes": 1346358,
+      "sha256": "cf0bff44210b9ead3d17f082a2746f712158a1a8e02b35b24bda5d803af0d303"
+    },
+    "role_evidence.parquet": {
+      "bytes": 10648,
+      "sha256": "2b75aa296eb8c8d45c1cde14d099da2f80ce8870ea50e6fb1d553d10efa64f71"
+    },
+    "study-data.js": {
+      "bytes": 593406,
+      "sha256": "1b89ac57bcee346ce56805dc30ef9a419e13afd803a133f95e904807daf63625"
+    }
+  }
+}

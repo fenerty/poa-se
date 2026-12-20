@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Financial integrity across US hospitals · Present on Admission: Standard Error</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="panel.css"><link rel="stylesheet" href="national.css">
+<script defer src="release.js"></script><script defer src="common.js"></script>
+<script defer src="national-data.js"></script><script defer src="national.js"></script>
+</head><body data-page="national"><a class="skip" href="#main">Skip to findings</a><header id="mast"></header>
+<main class="shell" id="main">
+<div class="intro headline"><p class="eyebrow">Financial integrity &nbsp; / &nbsp; US Medicare hospital cost reports · 2011–2024</p>
+<h1>One number changed Maine’s story.</h1>
+<p>Sixteen of Maine’s 17 short-term hospitals reported losses on patient services in 2022. Add up all 17 and the state showed a surplus. The explanation starts in Bangor, on a worksheet entry labeled 27.02.</p></div>
+<div class="sectionlinks"><a href="#maine">Follow the entry</a><a href="#screen">National findings</a><a href="#revision">Track revisions</a><a href="#map">Test state results</a><a href="#studies">Check research</a><a href="profile.html">Find a hospital ↗</a></div>
+<section id="maine" class="maine"><div><p class="eyebrow">Eastern Maine Medical Center &nbsp; / &nbsp; 200033</p>
+<h2>$1,179,340,387 appears twice.</h2><p>Line 18 lists this amount as inpatient revenue. Line 27.02 repeats it. Both flow into gross patient revenue. Every tested accounting equation can still balance.</p>
+<a href="profile.html?ccn=200033&report=800403">Open the hospital’s record →</a></div>
+<div class="casePad"><h3>Maine’s pooled patient-service margin</h3><p class="small">Short-term hospitals · FY 2022</p>
+<div id="mainePlot"></div>
+<div id="maineChoice" class="picks" role="group" aria-label="Maine sensitivity"><button data-case="base">As filed</button><button data-case="omit">Omit hospital</button><button data-case="test">Subtract once</button></div>
+<div id="maineSummary" aria-live="polite"></div></div></section>
+<section class="chapter"><div class="prosePair"><div><p class="eyebrow">Independent comparison</p><h2>Check a second set of books</h2>
+<p>Maine’s Health Data Organization publishes hospital-level figures drawn from audited statements. Subtract the repeated amount once and gross revenue agrees to the dollar. Net patient revenue differs by $1 and overall income by $3.</p>
+<p>The arithmetic is unusually close. It cannot tell us how the amount got there. This illustration holds all other entries fixed. The atlas retains the filed figures.</p></div><div id="reconcile"></div></div>
+<div class="sectionlinks"><a href="trace.html#ranking">Test the published ranking →</a><a href="../docs/eastern-maine.md">Read the case notes</a><a href="https://mhdo.maine.gov/_pdf/Report_B_All_Financial_Hosp_v5.0.Rmd.pdf#page=87">Maine financial statement ↗</a><a href="index.html?state=ME&year=2022&type=STH&q=200033#hospitals">Original atlas ↗</a></div></section>
+<section class="chapter" id="screen"><p class="eyebrow">01 &nbsp; / &nbsp; National findings</p><h2>How many more reports warrant a look?</h2>
+<div id="score"></div><div class="sectionlinks"><a href="proof.html">Review the evidence for all 16 new matches →</a><a href="reversals.html">Trace the 46 reversals →</a></div>
+<p class="context">We expanded the search from the base line to the additional entries hospitals can add beneath it. The focused checks look for exact matches and accounting conflicts. The wider screen adds unusual patterns that can have ordinary explanations.</p>
+<div id="scopeNotes"></div><p class="small">Select a hospital to inspect its worksheet cells, fiscal dates and earlier editions. The new-to-review filter compares report IDs against the previous screen.</p>
+<div class="fieldRow"><label>Search reports<input type="search" id="query" placeholder="Name, CCN, state or report"></label><label>Which reports?<select id="tier"><option value="new">New to review</option><option value="focus" selected>Focused checks</option><option value="all">All flags</option></select></label>
+<label>Test<select id="rule"><option value="">All checks</option></select></label><label>File year<select id="fileYear"><option value="">All years</option></select></label></div>
+<div id="queue"></div>
+<aside class="lesson"><h3>When a match explains a number</h3><p>At Reeves Memorial Medical Center in Louisiana, a $28,485,425 transfer on revenue line 27.01 also appears on expense line 27.03. Service income was $27.45 million. After other income and expenses the hospital lost $292,640 overall. The offset recurs in 2016 and 2017 at different amounts. A program looking only at the base line misses all three.</p>
+<a href="proof.html?report=605672">Check all three transfers against the audit →</a></aside>
+</section>
+<section class="chapter" id="revision"><p class="eyebrow">02 &nbsp; / &nbsp; The same fiscal period in two releases</p>
+<h2>When yesterday’s surplus becomes a loss</h2><div class="prosePair"><div><p>South Nassau Communities Hospital reported the same gross patient revenue and operating expenses in both versions of its 2021 report. The earlier allowance field was blank. A later settlement recorded $3.03 billion in allowances.</p><p>The change reverses the sign of patient-service income. The hospital still reported positive overall income. Each version describes the same year of care.</p>
+<a href="profile.html?ccn=330198&report=813015">Compare the two records →</a></div><div id="nassau"></div></div>
+<div id="revisionCounts"></div>
+<div class="fieldRow revisionFilters"><label>Search changes<input id="revSearch" type="search" placeholder="Provider, state or report"></label>
+<label>Change<select id="revType"><option value="flip">Service loss status</option><option value="overall">Overall loss status</option><option value="moves">Margin moved ≥5 points</option><option value="all">Any financial field</option></select></label></div>
+<div id="revList"></div></section>
+<section class="chapter" id="map"><p class="eyebrow">03 &nbsp; / &nbsp; State and national effects</p>
+<h2>Which results depend on the flagged reports?</h2><p class="context" id="mapNote"></p>
+<div class="fieldRow geography"><label>Geography<select id="geo"></select></label><label>Hospital type<select id="kind"><option value="STH">Short-term</option><option value="CAH">Critical access</option></select></label><label>File year<select id="mapYear"></select></label></div>
+<div class="sectionlinks" id="examples"><button data-preset="ME,STH,2022">Maine</button><button data-preset="HI,CAH,2015">Hawaii</button><button data-preset="US,STH,2018">US short-term</button><button data-preset="NY,STH,2021">New York</button></div>
+<div id="mapEffect" aria-live="polite"></div>
+<p class="small">The loss rate counts hospitals equally. Pooled margin divides combined patient-service income by combined net patient revenue. Removing a report changes the denominator. Extreme values and real distress can both trigger checks. Exclusions illustrate sensitivity and can introduce selection bias.</p></section>
+<section class="chapter" id="studies"><p class="eyebrow">04 &nbsp; / &nbsp; Research sensitivity</p>
+<h2>What holds up across the studies?</h2>
+<p class="context">The historical comparison changes direction when Loma Linda drops out. Both confidence intervals include zero. The 2024 associations between pay, shared reporting and margins remain positive. These are observational estimates.</p>
+<div class="fieldRow researchControls"><label>Set aside<select id="subset"><option value="narrow">Focused flags</option><option value="broad" selected>All flags</option></select></label><label>How much?<select id="policy"><option value="dependent">Only affected financial inputs</option><option value="complete">Entire linked observations</option></select></label></div>
+<div id="results" aria-live="polite"></div>
+<div class="sectionlinks"><a href="../docs/sensitivity.md">Sensitivity methods ↗</a><a href="transitions.html">Leadership study</a><a href="study.html">2024 study</a><a href="community.html">County study</a></div></section>
+<section class="chapter" id="method"><h2>How to audit the findings</h2><p class="context">Each report keeps its original provider number, filing dates, line references and release. A flag prompts review. Absence of a flag says only that the selected checks found nothing to report.</p>
+<div class="sectionlinks"><a href="tracker.html#national">Source editions</a><a href="profile.html">Hospital profiles</a><a href="../docs/national.md">Rules and limits</a><a href="../docs/revisions.md">Revision methods</a><a href="signals.html">Loma Linda</a><a href="integrity.html">Three more cases</a></div></section>
+</main><footer id="foot"></footer></body></html>

@@ -1,0 +1,230 @@
+{
+  "605672": {
+    "verdict": "reconciled",
+    "headline": "The 2015 audit confirms a $28,485,425 transfer",
+    "detail": "Reeves reported an access grant program for other rural hospitals. The audited grant expense equals both CMS entries. Removing that amount from CMS gross patient revenue leaves $8,114,718, exactly the district’s gross charges before charity care.",
+    "limitation": "The transfer appears in different expense categories across reports. Later comparative statements also regroup some grant revenue.",
+    "sources": [
+      {
+        "title": "Reeves Memorial Medical Center, 2015 financial statements",
+        "url": "https://app.lla.state.la.us/PublicReports.nsf/0/82B762BBBEF34DCE862580020055AF80/%24FILE/00010509.pdf",
+        "publisher": "Union Parish Hospital Service District Wards 3, 4 and 10, via Louisiana Legislative Auditor",
+        "locator": "PDF pp. 3, 6, 13, 33 and 43. Management discussion, statement of revenues and expenses, Note 20 and other expenses schedule. Auditor’s report dated June 20, 2016.",
+        "checked": "2026-12-20",
+        "published": null,
+        "path": "data/raw/proof/public/reeves-2015.pdf",
+        "bytes": 1803360,
+        "sha256": "06774700fa698d7a83961e4ef1e8e559f5e9e6b7d34b49a8703e874fa755997b",
+        "captured_at": "2026-12-20T04:25:29+00:00"
+      },
+      {
+        "title": "Reeves Memorial Medical Center, 2016 financial statements",
+        "url": "https://app.lla.state.la.us/PublicReports.nsf/39FFAB916DF6EEA68625815A005577BE/%24FILE/00014DA2.pdf",
+        "publisher": "Union Parish Hospital Service District Wards 3, 4 and 10, via Louisiana Legislative Auditor",
+        "locator": "PDF pp. 7–8, 14, 30 and 34. Management discussion, expense statement, Note 12 patient revenue and Note 20 access grants. Auditor’s report dated June 26, 2017.",
+        "checked": "2026-12-20",
+        "published": null,
+        "path": "data/raw/proof/public/reeves-2016.pdf",
+        "bytes": 1861795,
+        "sha256": "b8cc55eed3ab3e371986a95fb6f50630075198cb5578a25079f8f95a45a4a70f",
+        "captured_at": "2026-12-20T04:25:30+00:00"
+      },
+      {
+        "title": "Reeves Memorial Medical Center, revised 2017 financial statements",
+        "url": "https://app.lla.state.la.us/PublicReports.nsf/E292C04C6D6B127986258312005AD0CB/%24FILE/0001A6A9.pdf",
+        "publisher": "Union Parish Hospital Service District Wards 3, 4 and 10, via Louisiana Legislative Auditor",
+        "locator": "PDF pp. 7, 10–11, 17, 33 and 36–37. Management discussion, expense statement, Note 12 gross charges and Note 19 grant expense. Release stamp on p. 1.",
+        "checked": "2026-12-20",
+        "published": "2018-09-26",
+        "path": "data/raw/proof/public/reeves-2017.pdf",
+        "bytes": 17319256,
+        "sha256": "f00ad0c98c0da0815b4f496a6f0a74da56c1e951eb7c78dab3310b312323a139",
+        "captured_at": "2026-12-20T04:25:33+00:00"
+      }
+    ],
+    "searched": [
+      "Louisiana Legislative Auditor financial statements for Union Parish Hospital Service District Wards 3, 4 and 10",
+      "Gross charges, grant revenue, grant expense and management discussion in overlapping annual reports"
+    ],
+    "figures": {
+      "transfer": 28485425,
+      "gross_charges": 8114718,
+      "district_operating_income": -226112,
+      "grant_revenue_in_2017_comparison": 29484021,
+      "net_without_transfer": 6532887,
+      "service_without_transfer": -1038625
+    }
+  },
+  "639627": {
+    "verdict": "reconciled",
+    "headline": "The 2016 audit confirms a $16,454,575 transfer",
+    "detail": "Reeves reported an access grant program for other rural hospitals. The audited grant expense equals both CMS entries. Removing that amount from CMS gross patient revenue leaves $11,365,349, exactly the district’s gross charges before charity care.",
+    "limitation": "The district reported funds still awaiting distribution at year-end. The recorded expense does not establish payment timing.",
+    "sources": [
+      {
+        "title": "Reeves Memorial Medical Center, 2016 financial statements",
+        "url": "https://app.lla.state.la.us/PublicReports.nsf/39FFAB916DF6EEA68625815A005577BE/%24FILE/00014DA2.pdf",
+        "publisher": "Union Parish Hospital Service District Wards 3, 4 and 10, via Louisiana Legislative Auditor",
+        "locator": "PDF pp. 7–8, 14, 30 and 34. Management discussion, expense statement, Note 12 patient revenue and Note 20 access grants. Auditor’s report dated June 26, 2017.",
+        "checked": "2026-12-20",
+        "published": null,
+        "path": "data/raw/proof/public/reeves-2016.pdf",
+        "bytes": 1861795,
+        "sha256": "b8cc55eed3ab3e371986a95fb6f50630075198cb5578a25079f8f95a45a4a70f",
+        "captured_at": "2026-12-20T04:25:30+00:00"
+      },
+      {
+        "title": "Reeves Memorial Medical Center, revised 2017 financial statements",
+        "url": "https://app.lla.state.la.us/PublicReports.nsf/E292C04C6D6B127986258312005AD0CB/%24FILE/0001A6A9.pdf",
+        "publisher": "Union Parish Hospital Service District Wards 3, 4 and 10, via Louisiana Legislative Auditor",
+        "locator": "PDF pp. 7, 10–11, 17, 33 and 36–37. Management discussion, expense statement, Note 12 gross charges and Note 19 grant expense. Release stamp on p. 1.",
+        "checked": "2026-12-20",
+        "published": "2018-09-26",
+        "path": "data/raw/proof/public/reeves-2017.pdf",
+        "bytes": 17319256,
+        "sha256": "f00ad0c98c0da0815b4f496a6f0a74da56c1e951eb7c78dab3310b312323a139",
+        "captured_at": "2026-12-20T04:25:33+00:00"
+      }
+    ],
+    "searched": [
+      "Louisiana Legislative Auditor financial statements for Union Parish Hospital Service District Wards 3, 4 and 10",
+      "Gross charges, grant revenue, grant expense and management discussion in overlapping annual reports"
+    ],
+    "figures": {
+      "transfer": 16454575,
+      "gross_charges": 11365349,
+      "district_operating_income": 325128,
+      "grant_revenue_in_2017_comparison": 17069680,
+      "net_without_transfer": 8269428,
+      "service_without_transfer": 4671
+    }
+  },
+  "663909": {
+    "verdict": "reconciled",
+    "headline": "The 2017 audit confirms a $19,056,375 transfer",
+    "detail": "Reeves reported an access grant program for other rural hospitals. The audited grant expense equals both CMS entries. Removing that amount from CMS gross patient revenue leaves $17,369,217, exactly the district’s gross charges before charity care.",
+    "limitation": "The revenue note reports $19,797,654 of access grants. The $19,056,375 tie is to the grant expense and the flow-through described by management.",
+    "sources": [
+      {
+        "title": "Reeves Memorial Medical Center, revised 2017 financial statements",
+        "url": "https://app.lla.state.la.us/PublicReports.nsf/E292C04C6D6B127986258312005AD0CB/%24FILE/0001A6A9.pdf",
+        "publisher": "Union Parish Hospital Service District Wards 3, 4 and 10, via Louisiana Legislative Auditor",
+        "locator": "PDF pp. 7, 10–11, 17, 33 and 36–37. Management discussion, expense statement, Note 12 gross charges and Note 19 grant expense. Release stamp on p. 1.",
+        "checked": "2026-12-20",
+        "published": "2018-09-26",
+        "path": "data/raw/proof/public/reeves-2017.pdf",
+        "bytes": 17319256,
+        "sha256": "f00ad0c98c0da0815b4f496a6f0a74da56c1e951eb7c78dab3310b312323a139",
+        "captured_at": "2026-12-20T04:25:33+00:00"
+      }
+    ],
+    "searched": [
+      "Louisiana Legislative Auditor financial statements for Union Parish Hospital Service District Wards 3, 4 and 10",
+      "Gross charges, grant revenue, grant expense and management discussion in overlapping annual reports"
+    ],
+    "figures": {
+      "transfer": 19056375,
+      "gross_charges": 17369217,
+      "district_operating_income": 1008433,
+      "grant_revenue_in_2017_comparison": 19797654,
+      "net_without_transfer": 9293898,
+      "service_without_transfer": 82672
+    }
+  },
+  "723678": {
+    "verdict": "corroborated",
+    "headline": "The district puts physician clinics in outpatient revenue",
+    "detail": "The 2019 district schedule lists $97,694,275 of outpatient physician clinic revenue and a dash for inpatient clinics. CMS reports $3,354,772 inpatient for both physician clinics and professional fees. Three other service totals agree exactly.",
+    "limitation": "Removing one entry leaves CMS gross revenue $1,736,069 above the district schedule. The district blends Riverside into its accounts. The auditor gives no assurance on the detailed service schedule.",
+    "sources": [
+      {
+        "title": "Citizens Memorial Hospital District financial statements, May 31, 2019",
+        "url": "https://auditor.mo.gov/LocalGov/ViewReportFile/24720",
+        "publisher": "Citizens Memorial Hospital District, via Missouri State Auditor",
+        "locator": "District 02-084-0001, filing 35094. PDF pp. 4, 11, 14 and 36. Auditor’s scope, operating statement, Note 1 and supplemental net patient service revenue. Issued November 20, 2019.",
+        "checked": "2026-12-20",
+        "published": "2019-11-20",
+        "path": "data/raw/proof/public/citizens-2019.pdf",
+        "bytes": 151047,
+        "sha256": "2887df2efab5b3ccb79585966f0b91198e22a5331f3d2dd15353ce6e93f7ad45",
+        "captured_at": "2026-12-20T04:27:13+00:00"
+      },
+      {
+        "title": "Citizens Memorial Hospital District financial statements, May 31, 2020",
+        "url": "https://auditor.mo.gov/LocalGov/ViewReportFile/29752",
+        "publisher": "Citizens Memorial Hospital District, via Missouri State Auditor",
+        "locator": "Filing 39466. PDF pp. 4, 12 and 39–40. The same 2019 district totals and supplemental service breakdown appear in the comparative columns. Issued November 17, 2020.",
+        "checked": "2026-12-20",
+        "published": "2020-11-17",
+        "path": "data/raw/proof/public/citizens-2020.pdf",
+        "bytes": 494716,
+        "sha256": "eb862cc7a755e6dd8aa1eb1f8db9727e17197e9c8baa67ee1b9bf669fdcfa850",
+        "captured_at": "2026-12-20T04:27:13+00:00"
+      }
+    ],
+    "searched": [
+      "Missouri State Auditor, Polk County, district 02-084-0001, annual filings 35094 and 39466",
+      "FY2019 service schedule and the same year’s comparative figures in the FY2020 report",
+      "Adjacent CMS fiscal periods for provider 260195"
+    ],
+    "figures": {
+      "repeated": 3354772,
+      "district_gross": 423017058,
+      "district_inpatient": 84031119,
+      "district_outpatient": 338985939,
+      "district_net": 137653453,
+      "district_clinics_outpatient": 97694275,
+      "gross_gap": 5090841,
+      "gross_gap_after_one_removal": 1736069
+    }
+  },
+  "811195": {
+    "verdict": "scenario",
+    "headline": "Two entries explain the reported surplus to within $2",
+    "detail": "The two lines repeat both $351,726 inpatient and $5,016,881 outpatient. Setting aside one $5,368,607 total and the separate $1,955,819 pharmacy line leaves $408,367 of net income. Braxton’s return reconciles to $408,365.",
+    "limitation": "The repeated line alone leaves a $1,955,821 gap. The hospital’s financial schedule separates retail pharmacy revenue but cannot establish which CMS entries belong in patient revenue.",
+    "sources": [
+      {
+        "title": "West Virginia University Health System, 2024 consolidated financial statements",
+        "url": "https://hscrc.maryland.gov/Documents/Strong%20als%20Folder/Audited%20Financials%20-%20ar-rev/FY%202024/Garrett%20Regional%20WVUHS%20Financial%20Statements%20FY%202024.pdf",
+        "publisher": "West Virginia University Health System, via Maryland Health Services Cost Review Commission",
+        "locator": "PDF pp. 4 and 56 (printed p. 53). Auditor’s supplementary information opinion dated April 17, 2025. Consolidating Schedule of Operations, Braxton County Memorial Hospital column, thousands of dollars.",
+        "checked": "2026-12-20",
+        "published": null,
+        "path": "data/raw/proof/public/braxton-wvuhs-2024.pdf",
+        "bytes": 2112040,
+        "sha256": "5db452a2d90291a49c3917a216d9f7ed09ede497ae3d31ba58ff35023f8aa042",
+        "captured_at": "2026-12-20T04:25:34+00:00"
+      },
+      {
+        "title": "Braxton County Memorial Hospital, 2024 Form 990",
+        "url": "https://gt990datalake-rawdata.s3.amazonaws.com/EfileData/XmlFiles/202503189349303120_public.xml",
+        "publisher": "Braxton County Memorial Hospital, public IRS return via GT 990 Data Lake",
+        "locator": "EIN 55-0611919, OID-202503189349303120, return timestamp November 14, 2025. Part I and Schedule D, Parts XI–XIII, reconcile audited revenue and expenses to the return.",
+        "checked": "2026-12-20",
+        "published": null,
+        "path": "data/raw/proof/public/braxton-202503189349303120.xml",
+        "bytes": 141551,
+        "sha256": "245423cef2ead4f095940c3d4ca39e480de3ffd3948bb47942e8641d81770f13",
+        "captured_at": "2026-12-20T04:25:34+00:00"
+      }
+    ],
+    "searched": [
+      "WVU Health System FY2024 consolidating schedule, Braxton hospital column",
+      "Braxton County Memorial Hospital 2024 Form 990, Schedule D audit reconciliation",
+      "CMS G-2 inpatient and outpatient components, G-3 other income and expenses"
+    ],
+    "figures": {
+      "inpatient": 351726,
+      "outpatient": 5016881,
+      "repeated_total": 5368607,
+      "pharmacy": 1955819,
+      "audited_revenue": 29987408,
+      "audited_expenses": 29579043,
+      "audited_excess": 408365,
+      "illustrative_patient_revenue": 26857822,
+      "illustrative_income": 408367,
+      "remaining_gap": 2
+    }
+  }
+}
