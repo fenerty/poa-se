@@ -6,6 +6,7 @@ from zipfile import ZipFile
 from pipeline import sites340b as sites
 
 
+@unittest.skipUnless((sites.ROOT / "data/raw/340b").is_dir(), "HRSA workbook and Medicare CSVs")
 class Registrations(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

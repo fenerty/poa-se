@@ -33,6 +33,7 @@ def filing(meta):
     return root
 
 
+@unittest.skipUnless((ROOT / "data/raw/national").is_dir(), "National report warehouse and supporting documents")
 class ProofTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

@@ -108,6 +108,7 @@ class HiddenCountFixtures(unittest.TestCase):
         self.assertEqual(origins.robust_shifts(rows),dict(n=2,shifted=[2,2,1],retained=[1,1,0]))
 
 
+@unittest.skipUnless((ROOT / "data/raw/origins").is_dir(), "Patient origin files")
 class OriginAudit(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

@@ -36,7 +36,7 @@ No design resource is loaded remotely by a page. The white masthead pairs a comp
 
 ## Portfolio address
 
-[Present on Admission: Standard Error](https://apf.fyi/poa-se/) pairs the A3 monogram with “A second opinion on U.S. healthcare data.” The [source repository](https://github.com/fenerty/poa-se) maintains code, tests, source locks and selected extracts on `main`. The `gh-pages` branch contains only the reviewed static edition. GitHub Pages [inherits the user domain](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/about-custom-domains-and-github-pages) without a custom domain in this repository.
+[Present on Admission: Standard Error](https://apf.fyi/poa-se/) pairs the A3 monogram with “A second opinion on U.S. healthcare data.” The [source repository](https://github.com/fenerty/poa-se) maintains code, tests, source locks and selected extracts on `main`. The site’s Source code links open that repository. The [`gh-pages` branch](https://github.com/fenerty/poa-se/tree/gh-pages) contains only the reviewed static edition. Compare its [checksum manifest](https://apf.fyi/poa-se/checksums.json) with the staged copy before treating a release as live. GitHub Pages [inherits the user domain](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/about-custom-domains-and-github-pages) without a custom domain in this repository.
 
 Run `python -B -m pipeline.pages OUTPUT_DIR` from the project root. Use an empty, new destination. It calls the same verified asset selector as the offline ZIP. The root opens Eastern Maine. Keep the separate dashboard at `site/dashboard.html` and the historical atlas at `site/index.html`. Preserve the relative links and `.nojekyll`. Run `node tests/project-path.cjs` with POA_RELEASE pointing to that output and Playwright available. Verify root, rankings, the map, profiles, the release checksums and the résumé links following a deployment. Deploy only the approved output to the Pages branch. Do not push the build workspace to Pages.
 
@@ -44,7 +44,7 @@ The two collection definitions under `workflows/` are inactive examples. A stati
 
 ## Publication investigations
 
-The local edition adds [Holy Family](../site/holy-family.html), the [profitability replay](../site/profitability.html) and [California](../site/california.html). Their shared browser evidence is loaded by those pages and the tracker. The original dashboards, reports and archives stay local. The [methods](investigations.md) include the edition checks. Publish the selected Pages tree separately.
+The portfolio includes [Holy Family](../site/holy-family.html), the [profitability replay](../site/profitability.html) and [California](../site/california.html). Their shared browser evidence is loaded by those pages and the tracker. The original dashboards, reports and archives stay local. The [methods](investigations.md) include the edition checks.
 
 ## Delivery model
 

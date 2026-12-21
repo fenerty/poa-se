@@ -16,6 +16,7 @@ def read(name):
 
 C=json.loads((ROOT/'site/campus-data.js').read_bytes().split(b' = ',1)[1][:-2])
 
+@unittest.skipUnless((ROOT / "data/raw/cms").is_dir(), "Original cost report CSVs")
 class Campus(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

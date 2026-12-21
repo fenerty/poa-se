@@ -71,7 +71,7 @@ by("foot").innerHTML=`
     <a href="tracker.html#${tracker}">Sources &amp; checks <span>Files and validation results</span></a>
   </div>`:""}
   <div class="shell line"><span>Present on Admission: Standard Error &nbsp; / &nbsp; <a href="https://apf.fyi/">Austin P. Fenerty</a></span>
-  <span class="footLinks"><a href="library.html?topic=all">Full index</a><a href="library.html?topic=archive">Research archive</a><a href="https://github.com/fenerty/poa-se/tree/gh-pages">Source code ↗</a></span></div>`;
+  <span class="footLinks"><a href="library.html?topic=all">Full index</a><a href="library.html?topic=archive">Research archive</a><a href="https://github.com/fenerty/poa-se">Source code ↗</a></span></div>`;
 }
 // Preserve links into collapsed analyses, including links copied from earlier editions.
 (()=>{

@@ -1,10 +1,18 @@
 # Local operations
 
-[Project plan](../PLAN.md) · [Build tracker](../site/tracker.html) · [Field guide](../site/guide.html)
+[Project plan](../PLAN.md) · [Sources & checks](https://apf.fyi/poa-se/site/tracker.html) · [Methods](https://apf.fyi/poa-se/site/guide.html)
 
 Run from the Present on Admission: Standard Error root with Python 3.12 and DuckDB from [requirements.txt](../requirements.txt). The bundled [atlas](../site/index.html) and [Form 990 explorer](../site/mission.html) run without a server, account or API key. The commands assume an activated environment. The monthly [monitor](monitor.md) is prepared for hosting. GitHub Pages serves a reviewed static snapshot. Both monitoring jobs are inactive templates under `workflows/`.
 
+## Test a source checkout
+
+Open `site/explore.html` locally. On Python 3.12, `python -B -m pipeline.portfolio_inputs --verify` validates the dashboard projection and implementation excerpts using the standard library. For the complete Python suite, install `requirements-audit.txt`, then run `python -B -m unittest discover -s tests -v`. Each skip names an unavailable source family, warehouse table or prerequisite. Inspect those reasons before interpreting a result. A complete release check requires the retained inputs and zero skips.
+
+For browser checks install Playwright for Node and Chromium in an isolated environment, then run `node tests/browser.cjs` from the repository root. Set `MOC_BROWSER` to use an existing Chromium-based browser instead. The suite blocks external page requests. The project-path check uses a staged Pages build as described [below](#site-navigation-and-evidence).
+
 ## Verify a release
+
+The following checks require the full build environment, including the original downloads. Use the pinned versions of Python packages in [requirements-audit.txt](../requirements-audit.txt).
 
 ```sh
 python pipeline/capture.py --verify

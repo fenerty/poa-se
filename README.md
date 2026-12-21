@@ -1,79 +1,78 @@
+<img align="right" width="86" src="site/mark.svg" alt="POA">
+
 # Present on Admission: Standard Error
 
 **A second opinion on U.S. healthcare data.**
 
-[Austin P. Fenerty](https://apf.fyi/) · [Hosted edition](https://apf.fyi/poa-se/) · [Case studies](site/library.html)
+[Austin P. Fenerty](https://apf.fyi/) · Healthcare data engineering · Python, DuckDB, SQL and Parquet
 
-I trace hospital numbers from public filings into published conclusions. I check whether the sources describe the same people, place and time, then test what changes when they disagree.
+[Explore the portfolio](https://apf.fyi/poa-se/) · [National dashboard](https://apf.fyi/poa-se/site/dashboard.html) · [Data lineage explorer](https://apf.fyi/poa-se/site/observatory.html#lineage)
 
-## Start with one question
+## Which Maine hospital earned more patient revenue?
 
-[What put Eastern Maine at the top of the list?](site/explore.html) A ranking put it $338 million ahead of Maine Medical Center. The state’s accounts put it $662 million behind. Switch between the two sources, then see what happens to Maine’s combined margin when you leave one hospital out.
+A published ranking put Eastern Maine **$338 million ahead** of Maine Medical Center. Maine’s hospital accounts put it **$662 million behind**.
 
-| If you have time for one more | Try this |
-| --- | --- |
-| Two nearly identical poverty rates in different communities | [Compare where Geisinger’s patients live](site/origins.html) |
-| A definition that reverses a trend | [Check the workers behind Geisinger’s contract labor figure](site/labor.html) |
-| A federal estimate you can reconstruct | [See which Arizona hospitals stood to gain](site/retirement.html) |
-| An engineering decision you can reproduce | [Match ten revenues to 6,069 rows](site/observatory.html#maineMatch) or [trace a $34.5 million difference to a worksheet line](site/observatory.html#lineage) |
+I matched all ten published revenue figures to individual Medicare records. Two lines on Eastern Maine’s worksheet each contributed the same $1.18 billion to gross revenue. Counting it once brought net patient revenue within **$1** of the state figure.
 
-## Go straight to the work
+The other hospital’s $179.5 million difference remains open. The Medicare snapshot postdates the ranking, so the matches alone cannot establish which file the publisher used.
 
-- [National dashboard](site/dashboard.html). The dashboard tests exclusions. The atlas shows original filings. Profiles, ownership records and Form 990s provide context.
-- [Engineering](site/observatory.html). The Medicare warehouse preserves distinct editions. Compare provider identifiers or trace all 119 wage differences to individual lines.
-- [Methods](site/guide.html) explains the calculations and limits. [Sources & checks](site/tracker.html) shows where to verify each result.
-- [Search the research archive](site/library.html?topic=archive) for earlier leadership studies, experimental analyses and unresolved leads.
+[Compare the two sources](https://apf.fyi/poa-se/site/trace.html#pair) · [Replay the ten matches](https://apf.fyi/poa-se/site/observatory.html#maineMatch) · [Inspect the matching code](pipeline/research_trace.py#L118) · [Check the arithmetic](docs/research-trace.md#which-hospital-led)
 
-## Run locally
+## How I built the Medicare warehouse
 
-Open `START.html` after extracting the complete review ZIP. In a prepared workspace, open `site/explore.html`. Each works offline. Publisher links require internet access. The updated portfolio is verified locally and the hosted edition may differ.
+I preserved **15 archive editions, 92,299 filings and 967,098 worksheet cells**. A filing keeps its original report number, fiscal dates, source file and row. Each release records the code and file checksums needed to reproduce it.
 
-The [project plan](PLAN.md) describes how work is selected. The [runbook](docs/runbook.md) covers source capture, validation and releases. Keep the source bytes and warehouse local. The portable package contains browser extracts, supporting code and evidence.
+At the University of Washington, a later cost report omitted **$34,505,484 and 221,660 hours** of physician administration. Six Medicare wage releases retained the entry. I traced all 119 discrepancies in the comparison to individual worksheet lines. The arithmetic identifies what changed. Whether a payment was wrong is a separate question.
 
-## Rebuild from pinned inputs
+[![The lineage explorer follows two Medicare sources to the University of Washington's $34,505,484 difference. Line 15 explains the full amount.](docs/medicare-lineage.png)](https://apf.fyi/poa-se/site/observatory.html#lineage)
+
+| Engineering question | Decision | Implementation and tests |
+| --- | --- | --- |
+| What if a build fails halfway through? | Validate a candidate before switching the selected release. Reuse an identical build. | [Release selection](pipeline/medicare.py#L260) · [Failure tests](tests/test_medicare.py) |
+| Can a shared identifier merge two hospitals? | Keep facility, enrollment and filing identifiers separate. One NPI led to Sanford hospitals in two states. | [Provider matching](warehouse/relationships.sql) · [Identity tests](tests/test_relationships.py) |
+| Would a refresh miss a revision? | Compare four update rules on 6,079 paired filings. Status and receipt date missed 459 cost changes. | [Comparison SQL](warehouse/wage_comparison.sql) · [Try the rules](https://apf.fyi/poa-se/site/observatory.html#refresh) |
+| Does each difference add up? | Check wages and wage-related costs separately, preserve missing cells and reconcile signed changes in cents. | [Calculation](pipeline/wage_bridge.py#L119) · [Reconciliation tests](tests/test_reconciliation.py) |
+
+## Try another question
+
+- [Geisinger](https://apf.fyi/poa-se/site/origins.html) · Why did the gap in area poverty shrink from 3.60 percentage points to 0.01 when I used patient origins?
+- [Arizona](https://apf.fyi/poa-se/site/retirement.html) · Why would 53 other hospitals have received 95.3% of a modeled payment increase that auditors helped prevent?
+
+## Run the checks
+
+After cloning `main`, open `site/explore.html` in a browser. The interactive portfolio runs offline. The publisher links require internet access.
+
+**Start with Python 3.12.** These checks use only the standard library. They verify the dashboard figures, detect mismatched releases and compare the code in the explorer with the selected source files.
+
+```sh
+python -B -m pipeline.portfolio_inputs --verify
+python -B -m unittest discover -s tests -p "test_portfolio_inputs.py" -v
+```
 
 <details>
-<summary>Reproduction environment and earlier pipeline commands</summary>
+<summary>Run the full Python suite and browser tests</summary>
 
-Use Python 3.12 in a fresh environment. The base warehouse uses DuckDB. The study adds NumPy and SciPy. The independent audit adds statsmodels and pandas. Node is used for site checks. The commands below cover the atlas through the leadership panel. For the later investigations, restore the pinned source records and follow the [runbook](docs/runbook.md#phase-2-investigation-release) in order. The portable review copy omits raw inputs.
+From the repository root in a fresh Python 3.12 virtual environment, run
 
 ```sh
 python -m pip install -r requirements-audit.txt
-python pipeline/capture.py
-python pipeline/build.py
-python pipeline/nonprofit.py
-python pipeline/systems.py --fetch
-python pipeline/narratives.py --fetch
-python pipeline/historical.py --fetch
-python pipeline/npi.py --fetch
-python pipeline/qies.py --fetch
-python pipeline/provisional.py --fetch
-python pipeline/pay.py --fetch
-python pipeline/mission.py
-python pipeline/ownership.py --fetch
-python pipeline/outcomes.py --fetch
-python pipeline/study.py
-python pipeline/benefit_history.py --fetch
-python pipeline/benefit_floors.py
-python pipeline/pay_history.py --fetch
-python pipeline/clinical_history.py --fetch
-python pipeline/panel.py
-python tests/audit_transitions.py
-python tests/audit_study.py
-python pipeline/monitor.py
-python pipeline/reconcile.py
-python tests/audit_mission.py
-node tests/check-mission.cjs
-node tests/check-study.cjs
-node tests/check-panel.cjs
+python -B -m unittest discover -s tests -v
 ```
 
-After rebuilding the national screen, run `python -B pipeline/proof.py` in a working copy. [Verify the case review and margin reversals](docs/runbook.md#independent-evidence-and-margin-reversals) before packaging with `python -B pipeline/portable.py`. The checks compare selected source bytes, report keys, exact dollars and every local group against the published results.
+For this release, **347 tests passed** in a clean checkout. The other 87 require retained sources or build outputs. **All 434 passed** in the full build environment. The public checks include the ten ranking matches against 6,069 records and all 119 wage reconciliations.
 
-Run `python tests/audit_links.py` with the retained baseline `data/mission/86254ebb96738d22/mission-data.js` to verify the improvement independently. The NPPES national ZIP stays compressed locally. The public-facing browser uses selected evidence only. A checkout without generated files requires the exact locked sources. If a distribution no longer matches its checksum, recover the original from a retained copy. The [runbook](docs/runbook.md) explains non-destructive refreshes, failure handling and validation.
+For the offline browser suite, use Node.js with Playwright and Chromium installed.
+
+```sh
+node tests/browser.cjs
+```
+
+The [runbook](docs/runbook.md#test-a-source-checkout) covers setup, full-source checks and release verification. [Medicare rebuild instructions](docs/medicare.md#reproduce-locally) list the inputs for the warehouse.
 
 </details>
 
-## Reuse and provenance
+## What’s in the repository
 
-The project uses content-addressed captures, verified local release selection, an independent count check and edition-level source evidence. The map reuses the simplified 2017 U.S. Census state boundaries from the exploratory prototype, with a [geography lock](config/geography.lock.json) and license in [states.js](site/states.js). The old release, data, credentials and runtime are not dependencies.
+`main` contains the source, tests, source inventories and selected public extracts. [GitHub Pages](https://github.com/fenerty/poa-se/tree/gh-pages) serves a smaller release. Original downloads, private working files and analytical databases stay outside the repository. The historical path `data/raw/cases/trace.json` holds a [generated worksheet extract](pipeline/case_trace.py) for four providers. The monitoring templates are inactive.
+
+[Methods](https://apf.fyi/poa-se/site/guide.html) · [Sources & checks](https://apf.fyi/poa-se/site/tracker.html) · [Release manifest](https://apf.fyi/poa-se/checksums.json) · [Map source](config/geography.lock.json) and [license](site/states.js)

@@ -96,6 +96,7 @@ def scenarios(groups, remove):
     return flips, removed
 
 
+@unittest.skipUnless((ROOT / "data/raw/national").is_dir(), "National report warehouse")
 class TestDrivers(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

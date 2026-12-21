@@ -1,9 +1,13 @@
 """Keep historical case denominators and the source of each dollar estimate distinct."""
-from unittest import TestCase
+from pathlib import Path
+from unittest import TestCase, skipUnless
 
 from pipeline.wage_precedents import verify
 
+ROOT = Path(__file__).resolve().parents[1]
 
+
+@skipUnless((ROOT / "data/raw/wage-precedents").is_dir(), "Historical wage source documents")
 class WageHistoryTests(TestCase):
     @classmethod
     def setUpClass(cls):

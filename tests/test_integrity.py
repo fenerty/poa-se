@@ -53,6 +53,7 @@ def screen(a, b):
     return delta, abs(delta) >= 30, stable and (ratio >= 2 or ratio <= .5)
 
 
+@unittest.skipUnless(any((ROOT / "data/studies").glob("*/provider_history.parquet")), "Study provider history and original inputs")
 class Integrity(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

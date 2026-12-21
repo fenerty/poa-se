@@ -294,7 +294,7 @@ def collect():
         raise ValueError("Inconsistent releases")
     pid=panel["id"]
     paths=["site/"+p+".html" for p in PAGES]+["site/"+p for p in ASSETS]
-    companion={"README.md","workflows/monitor.yml","requirements.txt","requirements-study.txt","requirements-audit.txt","tests/check-site.cjs",
+    companion={"README.md","docs/medicare-lineage.png","workflows/monitor.yml","requirements.txt","requirements-study.txt","requirements-audit.txt","tests/check-site.cjs",
                "pipeline/pay.py","pipeline/provisional.py"}
     paths+=sorted(companion)
     paths+=["config/geisinger.json","config/news.lock.json","config/news-notes.json","data/monitor/news.json",

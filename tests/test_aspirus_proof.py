@@ -1,9 +1,13 @@
 """General-fund cross-checks and scope controls on the fixed hospital roster."""
-from unittest import TestCase
+from pathlib import Path
+from unittest import TestCase, skipUnless
 
 from pipeline.aspirus_proof import verify
 
+ROOT = Path(__file__).resolve().parents[1]
 
+
+@skipUnless((ROOT / "data/raw/aspirus-proof").is_dir(), "Aspirus source documents")
 class AspirusTests(TestCase):
     @classmethod
     def setUpClass(cls):

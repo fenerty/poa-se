@@ -15,6 +15,7 @@ def data(name):
     return json.loads((ROOT / "site" / (name + "-data.js")).read_bytes().split(b" = ", 1)[1][:-2])
 
 
+@unittest.skipUnless(any((ROOT / "data/panels").glob("*/annual.parquet")), "Annual panel warehouse")
 class Sensitivity(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

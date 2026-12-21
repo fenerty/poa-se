@@ -10,8 +10,14 @@ from pipeline import research_trace as trace
 class TraceTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.d = trace.run()
+        # The published extract is available even when the original archive is absent.
+        cls.d = json.loads(trace.OUTPUT.read_bytes().removeprefix(b"window.MOC_TRACE = ").rstrip(b";\r\n"))
         cls.rows = {r["report"]:r for r in cls.d["rows"]}
+
+    @unittest.skipUnless((trace.ROOT / "data/raw/research-trace").is_dir(), "Original research sources")
+    def test_rebuild_from_originals(self):
+        # run() verifies byte equality with the selected release.
+        self.assertEqual(trace.run()["id"], self.d["id"])
 
     def test_crosswalk(self):
         expected = {
@@ -81,14 +87,23 @@ class TraceTests(unittest.TestCase):
         self.assertEqual(board["summary"]["rows"],6069)
         path = trace.ROOT/"site"/"data"/board["atlas"]/"2022.js"
         atlas = json.loads(path.read_bytes().split(b" = ",1)[1][:-2])
+        self.assertEqual(len(atlas), board["summary"]["rows"])
+        for r in entries:
+            matches = [row for row in atlas if row[7] == r["net"]]
+            self.assertEqual(len(matches), 1)
+            data, = [row for row in atlas if row[11] == r['report']]
+            self.assertEqual(matches, [data])
+            self.assertEqual((data[0],data[5],data[6],data[7],data[11],data[12]+1),
+                             (r["ccn"],r["begin"],r["end"],r["net"],r["report"],r["line"]))
+
+    @unittest.skipUnless((trace.ROOT / "data/raw/cms").is_dir(), "Original Medicare summary")
+    def test_matches_against_original_csv(self):
+        board = self.d["ranking"]
         with (trace.ROOT/board["summary"]["path"]).open(encoding="utf-8-sig",newline="") as f:
             summary = list(csv.DictReader(f))
-        for r in entries:
+        for r in board["entries"]:
             matches = [i for i,v in enumerate(summary,2) if v["Net Patient Revenue"]==str(r["net"])]
             self.assertEqual(matches,[r["line"]])
-            data, = [a for a in atlas if a[11]==r["report"]]
-            self.assertEqual((data[0],data[5],data[6],data[7],data[12]+1),
-                             (r["ccn"],r["begin"],r["end"],r["net"],r["line"]))
 
     def test_two_state_reports_reverse_the_lead(self):
         board = self.d["ranking"]
@@ -111,12 +126,17 @@ class TraceTests(unittest.TestCase):
                 self.assertEqual(src[key],meta[key])
             self.assertEqual(src["url"],meta["url"].split("#")[0])
 
-    def test_state_pair_rejects_wrong_hospital_period_or_digest(self):
+    def test_state_pair_rejects_wrong_hospital_or_period(self):
         first,second = self.d["ranking"]["entries"][:2]
         maine = json.loads((trace.ROOT/"config/eastern-maine.json").read_bytes())
         for wrong in (dict(second,ccn="200033"),dict(second,end="2022-12-31")):
             with self.assertRaisesRegex(ValueError,"period"):
                 trace.state_pair(maine,first,wrong)
+
+    @unittest.skipUnless((trace.ROOT / "data/raw/national").is_dir(), "Original state accounts")
+    def test_state_pair_rejects_wrong_digest(self):
+        first,second = self.d["ranking"]["entries"][:2]
+        maine = json.loads((trace.ROOT/"config/eastern-maine.json").read_bytes())
         for i in range(2):
             with self.subTest(pdf=i),self.assertRaisesRegex(ValueError,"Changed input"):
                 sources = maine["sources"].copy()
@@ -134,6 +154,7 @@ class TraceTests(unittest.TestCase):
             with self.subTest(lines=lines),self.assertRaises(ValueError):
                 trace.state_value(lines,"Maine Medical Center",years)
 
+    @unittest.skipUnless((trace.ROOT / "data/raw/research-trace").is_dir(), "Captured ranking")
     def test_reject_changed_article(self):
         source = next(f for f in self.d["files"] if f["id"]=="definitive")
         text = trace.source(source).decode("utf-8")
