@@ -19,6 +19,7 @@ class Phc4Tests(unittest.TestCase):
         script = (ROOT/"site/phc4-data.js").read_bytes()
         cls.data = json.loads(script.removeprefix(b"window.MOC_PHC4 = ").removesuffix(b";\n"))
 
+    @unittest.skipUnless((ROOT / "data/raw/phc4").is_dir(), "Requires data/raw/phc4")
     def test_publisher_identity(self):
         for path,h in self.data["inputs"].items():
             self.assertEqual(sha256((ROOT/path).read_bytes()).hexdigest(),h)
@@ -27,6 +28,7 @@ class Phc4Tests(unittest.TestCase):
             self.assertEqual((len(data),sha256(data).hexdigest()),(source["bytes"],source["sha256"]))
         self.assertEqual([q["published"] for q in self.data["editions"]],["2025-07-17","2026-06-11"])
 
+    @unittest.skipUnless((ROOT / "data/raw/phc4").is_dir(), "Requires data/raw/phc4")
     def test_geisinger_filing(self):
         doc = ET.parse(ROOT/self.lock["filing"]["path"])
         self.assertEqual(doc.findtext(".//{*}Filer/{*}EIN"), "240795959")
@@ -43,6 +45,7 @@ class Phc4Tests(unittest.TestCase):
         self.assertEqual(f["percent"],7.5)
         self.assertEqual(round(100*f["benefit"]/f["expenses"],2),f["percent"])
 
+    @unittest.skipUnless((ROOT / "data/raw/national").is_dir(), "Requires data/raw/national")
     def test_missing_period_not_imputed(self):
         data = self.data
         self.assertEqual((len(data["rows"]),len(data["unmatched"])),(2,8))
@@ -82,6 +85,7 @@ class Phc4Tests(unittest.TestCase):
             self.assertNotEqual(round(patient/1e6),r["phc4_net_m"])
 
     @unittest.skipUnless(importlib.util.find_spec("pypdf"),"Optional PDF source check requires pypdf")
+    @unittest.skipUnless((ROOT / "data/raw/phc4").is_dir(), "Requires data/raw/phc4")
     def test_original_tables(self):
         from pypdf import PdfReader
         for e, source, margin, row, comparison in zip(self.data["editions"],(23,22),(24,23),

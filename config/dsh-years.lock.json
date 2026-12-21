@@ -1,0 +1,71 @@
+{
+  "ancillary": "7cd01484055bd1d0",
+  "ancillary_sha256": "1dc8a0c4a0ab66e600a41db2d9fd70748d21fe62523fa113276ccd629a383ff8",
+  "editions": [
+    {
+      "publisher": "CMS",
+      "title": "FY 2023 Medicare DSH supplemental data",
+      "id": "dsh23",
+      "url": "https://www.cms.gov/files/zip/fy-2023-ipps-final-rule-and-correcting-amendment-medicare-dsh-supplemental-data-file-updated.zip",
+      "published": null,
+      "modified": "Thu, 17 Nov 2022 21:12:51 GMT",
+      "captured_at": "2026-12-20T20:20:06.992940+00:00",
+      "bytes": 1109330,
+      "sha256": "13a9cd5829c56aa43789955e059e54b1c743d5ce961ddc1a0be75fcdb395f9cf",
+      "locator": "CN FY 2023 row 223 and CN FY2023 Mergers row 8",
+      "path": "data/raw/dsh-years/dsh23-13a9cd5829c5.zip"
+    },
+    {
+      "publisher": "CMS",
+      "title": "FY 2024 Medicare DSH supplemental data",
+      "id": "dsh24",
+      "url": "https://www.cms.gov/files/zip/fy-2024-ipps-final-rule-and-correction-notice-medicare-dsh-supplemental-data-file.zip",
+      "published": null,
+      "modified": "Fri, 29 Sep 2023 20:27:53 GMT",
+      "captured_at": "2026-12-20T20:20:06.891940+00:00",
+      "bytes": 1156313,
+      "sha256": "2664548877f04dfffdcafebbffc0753a6f028642cd684f3e65e583ad8fb8dec0",
+      "locator": "CN FY2024 row 212 and FR FY2024 Mergers row 8",
+      "path": "data/raw/dsh-years/dsh24-2664548877f0.zip"
+    },
+    {
+      "publisher": "CMS",
+      "title": "FY 2026 Medicare DSH supplemental data",
+      "id": "dsh26",
+      "url": "https://www.cms.gov/files/zip/fy2026-ipps-fr-medicare-dsh-supplemental-data-file.zip",
+      "published": null,
+      "modified": "Mon, 02 Mar 2026 19:31:42 GMT",
+      "captured_at": "2026-12-20T20:20:06.871938+00:00",
+      "bytes": 591337,
+      "sha256": "204bdb60500e84f114efb28bf3aaa0e4f7c02eb2f8a52c0a8102351238ca004a",
+      "locator": "Data rows 333 and 461, File Layout and all projected DSH rows",
+      "path": "data/raw/dsh-years/dsh26-204bdb60500e.zip"
+    },
+    {
+      "publisher": "CMS",
+      "title": "FY 2027 Medicare DSH supplemental data",
+      "id": "dsh27",
+      "url": "https://www.cms.gov/files/zip/fy2027-ipps-fr-medicare-dsh-supplemental-data-file.zip",
+      "published": null,
+      "modified": "Fri, 25 Sep 2026 17:10:43 GMT",
+      "captured_at": "2026-12-20T20:20:07.126937+00:00",
+      "bytes": 1128854,
+      "sha256": "7146db43871a9b4cbb733fe735f833a82c9565773c8d8eac2486846b9109eb78",
+      "locator": "CN FY 2027 rows 334, 460, 1826 and 1872, File Layout and all projected DSH rows",
+      "path": "data/raw/dsh-years/dsh27-7146db43871a.zip"
+    },
+    {
+      "publisher": "Federal Register",
+      "title": "FY 2027 IPPS final rule",
+      "id": "dshPools27",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2026-08-04/html/2026-15833.htm",
+      "published": "2026-08-04",
+      "modified": "Wed, 12 Aug 2026 21:53:59 GMT",
+      "captured_at": "2026-12-20T20:22:53.958139+00:00",
+      "bytes": 5900182,
+      "sha256": "f171f0eaaceb5e57a3f845c41bf44dd802673424a0f228cd84d5fdc7b673c405",
+      "locator": "91 FR 49823–28, 50423. Worksheet S-10 reviews, March cutoff, FY 2026 and FY 2027 pools",
+      "path": "data/raw/dsh-years/dshPools27-f171f0eaaceb.html"
+    }
+  ]
+}

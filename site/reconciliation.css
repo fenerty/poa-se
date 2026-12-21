@@ -1,0 +1,87 @@
+.recSection{border-top:1px solid var(--line);padding:30px 0;scroll-margin-top:24px}
+.recGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);align-items:start;gap:20px clamp(22px,4vw,50px);margin-top:17px}
+.recGrid>*{min-width:0}
+#compare>p:not(.eyebrow){max-width:85ch}
+.recExamples{display:flex;align-items:center;flex-wrap:wrap;gap:0 20px;margin-top:10px}
+.recExamples button,#uwTrace{min-height:38px;text-align:left}
+.recExamples button[aria-pressed=true]{font-weight:700;color:var(--ink)}
+.iChoice button[aria-pressed=true]:hover{background:var(--ink)}
+.recSearch{display:grid;gap:4px}
+.recSearch input{min-width:0;width:100%}
+#transferProvider{display:block;min-width:0;width:100%;margin:9px 0 16px;text-overflow:ellipsis}
+#transferEvidence{overflow-wrap:anywhere}
+#transition .iPanel{min-width:0}
+#scopeChoice{margin:0 0 15px}
+#resultCount{margin-top:10px;color:var(--quiet)}
+.recHead,#ranking button{display:grid;grid-template-columns:minmax(0,1fr) minmax(76px,25%) 85px;align-items:center;gap:8px;text-align:right;padding:8px 10px}
+.recHead{font-size:12px;color:var(--quiet);padding-top:14px}
+.recHead>:first-child,#ranking button>:first-child{text-align:left}
+.recHead>:nth-child(2){text-align:center}
+#ranking{overflow:auto;max-height:515px;border-block:1px solid var(--line);scrollbar-gutter:stable}
+#ranking button{background:white;position:relative;border-radius:0;border:0;border-bottom:1px solid var(--line);width:100%;min-height:55px;font-weight:500;font-size:13px;line-height:1.3}
+#ranking button:hover,#ranking button[aria-pressed=true]{background:var(--faint)}
+#ranking button[aria-pressed=true]{box-shadow:inset 3px 0 var(--accent)}
+#ranking button:focus-visible{outline-offset:-3px}
+#ranking button:last-child{border-bottom:0}
+#ranking small{display:block;font-size:12px;color:var(--quiet);margin-top:3px}
+.recAxis{height:9px;background:#e1e7f7;position:relative}
+.recAxis:after{position:absolute;top:-4px;left:50%;bottom:-4px;border-left:1px solid var(--quiet);content:""}
+.recAxis i{display:block;height:100%;position:absolute;background:currentColor}
+.recPlus{color:var(--accent)}
+.recMinus{color:var(--warm)}
+#uwResult .iHero strong,#reportTrace .iHero strong{font-size:clamp(30px,3vw,40px)}
+#uwResult .iHero,#reportTrace .iHero{margin-top:14px}
+#uwTrace{margin-top:8px}
+.recEquation{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:13px}
+.recEquation div{padding:11px 12px;background:var(--faint);border-radius:5px}
+.recEquation b{display:block;font:normal clamp(20px,1.7vw,26px) var(--serif);letter-spacing:-.03em}
+.recHeading{font:normal clamp(22px,2vw,27px)/1.2 var(--serif);letter-spacing:-.02em}
+.recTable{width:100%;font-size:14px;line-height:1.4;text-align:right;border-collapse:collapse;margin-top:15px}
+.recTable thead th{color:var(--quiet);background:var(--faint);font-size:13px}
+.recTable small{display:block;font-size:12px}
+.recTable :is(th,td){border-bottom:1px solid var(--line);padding:8px 5px;vertical-align:top}
+.recTable th:first-child{text-align:left}
+.recTable tbody th{font-weight:500}
+.recTable .recUsed{font-weight:650;color:var(--accent)}
+.recTable .recUsed th{font-weight:650}
+.recFocus{border-left:3px solid var(--accent);padding:12px 15px;background:var(--faint);margin-top:15px;font-size:14px}
+.recBreakdown{padding-top:9px}
+.recBreakdown summary{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:8px;font-size:15px}
+.recBreakdown summary b{white-space:nowrap}
+.recBreakdown details .recTable{margin:0 0 10px}
+.recBreakdown details .recTable th:first-child{min-width:78px}
+#wageHistory .recHeading{font-size:24px}
+#replayChoice{margin-top:12px}
+#replayResult .recHeading{font-size:22px}
+#replayResult .recTable :is(td,th){font-size:13px}
+#replayResult .recTable td{white-space:nowrap}
+#wageHistory .recTable,#receipts .recTable{font-size:13px}
+.recAudit{margin-top:12px}
+.recAudit li{padding:6px 0}
+.recAudit small{display:block}
+@media(max-width:930px){
+ .recGrid{grid-template-columns:100%}
+ #ranking{max-height:290px}
+ .recSection{padding:24px 0}
+}
+@media(max-width:570px){
+ .recSearch input{font-size:16px}
+ .recEquation{grid-template-columns:100%}
+ .recEquation div{display:flex;gap:4px 8px;align-items:baseline;justify-content:space-between;flex-wrap:wrap}
+ .recEquation b{font-size:19px}
+ .recHead,#ranking button{grid-template-columns:minmax(0,1fr) 70px 70px;padding-inline:7px;gap:5px}
+ #ranking button{font-size:12px}
+ #ranking{max-height:235px}
+ .recHead{font-size:11px}
+ .recTable :is(th,td){padding:8px 3px;font-size:12px}
+ .recTable small{font-size:11px}
+ .recBreakdown summary{grid-template-columns:1fr auto}
+ .iPanel{padding:14px}
+ #replayResult .recTable :is(td,th){font-size:12px}
+}
+@media(max-width:380px){
+ .recHead,#ranking button{grid-template-columns:minmax(0,1fr) 54px 68px}
+ .recHead span:nth-child(2){font-size:10px}
+ .recTable :is(th,td){padding:7px 2px}
+ .recBreakdown summary{grid-template-columns:100%;gap:2px}
+}

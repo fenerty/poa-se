@@ -1,7 +1,10 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Following the figures · Present on Admission: Standard Error</title>
+<title>What put Eastern Maine at the top of the list? · Present on Admission: Standard Error</title>
+<meta name="description" content="Austin P. Fenerty traces a nearly $1 billion swing in the lead between two Maine hospitals to the published ranking, Medicare worksheets and state accounts.">
+<meta property="og:title" content="What put Eastern Maine at the top of the list? · Present on Admission: Standard Error">
+<meta property="og:description" content="A second opinion on U.S. healthcare data.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="panel.css"><link rel="stylesheet" href="trace.css">
 <script defer src="release.js"></script><script defer src="common.js"></script>
@@ -9,28 +12,78 @@
 </head><body data-page="trace"><a class="skip" href="#main">Skip to findings</a>
 <header id="mast"></header>
 <main class="shell" id="main">
-<div class="intro"><p class="eyebrow"><a href="national.html">National screen</a> &nbsp; / &nbsp; Research trace</p>
-<h1>Where did the numbers go?</h1>
-<p>Eight unusual hospital reports reappear in a public research dataset. Follow the amounts into calendar years and a published ranking, then see where the evidence stops.</p></div>
+<section id="ranking" class="rankGrid" aria-labelledby="rankTitle">
+ <div class="rankLead">
+  <p class="eyebrow">Hospital finances &nbsp; / &nbsp; Bangor, Maine</p>
+  <h1 id="rankTitle">What put Eastern Maine at the top of the list?</h1>
+  <p class="tByline">By <a href="https://apf.fyi/">Austin P. Fenerty</a> &nbsp;·&nbsp; Healthcare data engineering</p>
+  <p class="tLede">A ranking by net patient revenue put Eastern Maine <strong>$338 million</strong> ahead of Maine Medical Center. In Maine’s own figures it trailed by <strong>$662 million</strong>.</p>
+  <p>That’s a nearly <strong>$1 billion</strong> swing in the lead. I matched all ten revenue figures in <a id="rankSource">Definitive Healthcare’s June 2024 list</a> to Medicare. Then I checked both leaders against <a id="statePairLink">Maine’s FY2022 hospital accounts</a>.</p>
+  <p>A repeated subtotal explains nearly all of Eastern Maine’s discrepancy. Try replacing just that hospital’s revenue with the state figure to see whether the lead changes hands.</p>
+  <details id="pair"><summary>Compare both hospitals in both sources</summary>
+   <div id="pairNumbers"></div>
+   <p>Maine’s two publications agree. Both use unconsolidated hospital accounts. The ranking gives no dates for individual hospitals. The two Medicare matches cover October 2021 to September 2022.</p>
+   <p>I can explain nearly all of Eastern Maine’s difference with a repeated subtotal. Maine Medical Center’s $179.5 million difference remains open. Reporting scope could differ.</p>
+   <div class="source-line"><a id="statePeer">Maine Medical Center, p. 47 ↗</a><a id="stateEast">Eastern Maine, p. 87 ↗</a><a href="#rankMatches">How I matched the records ↓</a></div>
+  </details>
+ </div>
+ <div class="bars">
+  <div class="line"><h2>Net patient revenue</h2>
+   <button id="tScenario" type="button" aria-pressed="false" aria-controls="rankBars rankConclusion">Use the state figure for Eastern Maine</button></div>
+  <p id="rankConclusion" aria-live="polite"></p>
+  <div id="rankBars"></div>
+  <p class="small">Open a hospital row for its Medicare records. The test holds the other nine figures fixed, including Maine Medical Center’s.</p>
+ </div>
+ <div class="rankProof">
+  <h2>Why does $1.18 billion appear twice?</h2>
+  <p>I found the same $1,179,340,387 on lines 18 and 27.02 of Eastern Maine’s Medicare worksheet G-2. Both feed inpatient revenue. I subtracted one copy of the repeated amount, keeping allowances fixed.</p>
+  <dl id="rankMath"></dl>
+  <p>Gross revenue then agrees exactly with the state’s hospital table. Net revenue comes within $1. That supports counting the subtotal once. I can’t tell how it got there twice.</p>
+  <div class="source-line"><a href="profile.html?ccn=200033&amp;report=800403#profileDetail">Eastern Maine’s Medicare report →</a><a id="stateSource">State table, p. 87 ↗</a><a href="#worksheetCells">Check the worksheet cells ↓</a></div>
+  <details id="worksheetCells">
+   <summary>Follow the subtotal into the total</summary>
+   <p><strong>1. Find the two entries.</strong> In Medicare’s FY2022 numeric file, look up provider 200033, report 800403, worksheet G-2, column 1. Records 7,399,690 and 7,399,694 each show $1,179,340,387.</p>
+   <p><strong>2. Check what got added.</strong> Line 28 counts both entries. Inpatient revenue of $2,358,680,774 plus outpatient revenue of $1,306,029,816 gives the $3,664,710,590 on G-3, record 7,399,703.</p>
+   <p><strong>3. Test one copy.</strong> Subtract $1,179,340,387 from gross revenue and keep allowances of $1,615,203,461 fixed. That leaves $870,166,742 in net patient revenue. The state reports $870,166,743.</p>
+   <p><a href="../docs/eastern-maine.md">Full reconciliation and limitations (Markdown)</a></p>
+  </details>
+ </div>
+</section>
+<section class="rankAudit" aria-label="Check the ranking">
+ <details id="rankMatches">
+  <summary>How I checked the ten matches</summary>
+  <p>I searched all <span id="rankCount"></span> rows in the CMS FY2022 summary. Each revenue figure occurs exactly once. The city, discharge count and bed count also match in each case. The publisher calls the last field staffed beds. CMS calls it number of beds. Agreement alone doesn’t establish identical definitions.</p>
+  <p>The two leaders report the same period, October 1, 2021 through September 30, 2022. The ten hospitals span three fiscal periods. Two worksheet report numbers differ from the summary IDs. Open Maine Medical Center or St. Joseph to compare both versions.</p>
+  <p>The list omits fiscal dates and Medicare report IDs. My CMS snapshot postdates publication, so I can’t establish which records the publisher used or whether the list has since changed. The substitution tests this list only.</p>
+  <p class="small" id="rankCitation"></p>
+  <div class="source-line"><a id="rankCSV">Download CMS summary ↗</a><a href="tracker.html#fy2022">CMS source and checksum →</a><a href="tracker.html#research-trace">Publication record →</a><a href="observatory.html#maineMatch">Run the ten matches in Engineering →</a></div>
+ </details>
+ <details id="rankYears"><summary>How one amount changes two research years</summary>
+  <p>The same reported amount appears in Adam Sacarny’s research data. The fiscal year straddles January 1. I substituted the state figure and left adjacent reports and day weights untouched.</p>
+  <div id="rankEffect"></div>
+  <p>These are synthetic calendar totals rounded after calculation. The scenario cannot establish an effect on any published study.</p>
+  <a href="trace.html?report=800403#research">Reconstruct both original totals →</a>
+ </details>
+</section>
+<details class="caseMore" id="researchCheck">
+<summary>Trace Eastern Maine and seven other hospitals into a public research dataset</summary>
+<section id="research" aria-labelledby="researchTitle">
+<div class="intro"><p class="eyebrow">Research use &nbsp; / &nbsp; Eight selected reports</p>
+<h2 id="researchTitle">Can we tell if these figures reached a study?</h2>
+<p>Adam Sacarny’s public research dataset contains the same revenue figure for Eastern Maine. I found all eight selected Medicare reports there, including cases where an audit explains the unusual amount. I couldn’t verify that any particular figure entered a published model.</p></div>
 <div class="traceStrip" id="traceStats"></div>
 <section class="traceBox" aria-label="Trace a hospital report">
  <div class="traceBar"><label>Hospital and CMS file year<select id="traceReport"></select></label>
  <div class="source-line"><button id="tPrev">← Previous</button><button id="tNext">Next →</button><a id="tLink">Case link</a></div></div>
  <article id="traceDetail" aria-live="polite"></article>
 </section>
-<section id="ranking" class="rankGrid">
- <div><p class="eyebrow">Published ranking &nbsp; / &nbsp; Maine</p>
- <h2>Would Eastern Maine still come first?</h2>
- <p>The April 2024 HospitalView list puts Eastern Maine ahead of Maine Medical Center. Its revenue matches the Medicare filing to the dollar.</p>
- <p>Replace only that amount with the state’s hospital figure. This exercise holds the other nine entries fixed. The published list omits fiscal periods and report IDs, so the match cannot establish where the publisher got its figure.</p>
- <div class="source-line"><a id="rankSource">Published list ↗</a><a id="stateSource">State table ↗</a><a href="national.html#maine">Investigate Maine →</a></div></div>
- <div class="bars"><div class="line"><h3>Net patient revenue</h3><button id="tScenario" aria-pressed="false">Use state figure</button></div>
- <div id="rankBars" aria-live="polite"></div><p class="small">The bars compare the two hospitals at the top of the original list. The rank calculation checks all ten.</p></div>
 </section>
 <section id="methods"><p class="eyebrow">Research evidence</p><h2>What can each source establish?</h2>
- <p>One <a id="paperLink">Dallas Fed working paper</a> cites Sacarny’s data for its 2012–2019 hospital analysis. <a href="trace.html?report=742827">Loma Linda</a> fits the dates and nonprofit description. Kauai and Reeves are government facilities. We could not verify the input edition or whether any target reached a model. Any effect on the paper’s estimates remains unknown.</p>
+ <p>One <a id="paperLink">Dallas Fed working paper</a> cites Sacarny’s data for its 2012–2019 hospital analysis. <a href="trace.html?report=742827">Loma Linda</a> fits the dates and nonprofit description. Kauai and Reeves are government facilities. I could not verify the input edition or whether any target reached a model. Any effect on the paper’s estimates remains unknown.</p>
  <div id="traceSources"></div>
  <details id="queryLog"><summary>Search log and limits</summary><p>Targeted searches for exact amounts, available datasets and study methods. Search results change over time. Failure to find a public record does not establish exclusion.</p><ol></ol></details>
  <div class="source-line"><a href="../docs/research-trace.md">Reproduction notes</a><a href="../config/research-trace.json">Source fingerprints</a><a href="../pipeline/research_trace.py">Calculation code</a><span id="tVersion"></span></div>
 </section>
+</details>
+<div class="source-line"><a href="national.html#maine">See how the same subtotal affects Maine’s statewide margin →</a></div>
 </main><footer id="foot"></footer></body></html>

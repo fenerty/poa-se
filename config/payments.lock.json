@@ -1,0 +1,121 @@
+{
+  "editions": [
+    {
+      "id": "h25",
+      "publisher": "CMS",
+      "title": "FY2025 HCRIS archive",
+      "locator": "RPT and NMRC • FY2025 reports 830085, 836643, 839049 and Minnesota search",
+      "url": "https://downloads.cms.gov/FILES/HCRIS/HOSP10FY2025.ZIP",
+      "path": "data/raw/payments/h25-6c6bfd9dfcd0.zip",
+      "bytes": 83547522,
+      "sha256": "6c6bfd9dfcd0ea76e7fa9628df2f22a2239e7930a109f887e297cf333b832bba",
+      "modified": "Mon, 05 Oct 2026 23:50:02 GMT",
+      "captured_at": "2026-12-20T20:20:05.921941+00:00",
+      "published": null
+    },
+    {
+      "id": "t18",
+      "publisher": "CMS",
+      "title": "Medicare DSH Table 18",
+      "locator": "CMS-1808-IFC Table 18.txt • 050007, 050324, 050775",
+      "url": "https://www.cms.gov/files/zip/fy-2025-ipps-final-rule-table-18.zip",
+      "path": "data/raw/payments/t18-c0d104e755b9.zip",
+      "bytes": 339524,
+      "sha256": "c0d104e755b909c2a627460a2a6a59de446ed499c47db2c019287406c747b43e",
+      "modified": "Thu, 03 Oct 2024 17:53:56 GMT",
+      "captured_at": "2026-12-20T20:22:12.155022+00:00",
+      "published": null
+    },
+    {
+      "id": "ipsf25",
+      "publisher": "CMS",
+      "title": "Inpatient Provider Specific File • July 2025",
+      "locator": "IPSF_INP • providerCcn, effectiveDate, uncompensatedCareAmount",
+      "url": "https://www.cms.gov/files/zip/psf-parquet-july-2025.zip",
+      "path": "data/raw/payments/ipsf25-71e11d0deea7.zip",
+      "bytes": 34632958,
+      "sha256": "71e11d0deea79f4ad458df286d1232cfefe92318bc6eaecde10386324f730dac",
+      "modified": "Wed, 28 Jan 2026 20:30:07 GMT",
+      "captured_at": "2026-12-20T20:22:30.047298+00:00",
+      "published": null
+    },
+    {
+      "id": "ipsf26",
+      "publisher": "CMS",
+      "title": "Inpatient Provider Specific File • July 2026",
+      "locator": "IPSF_INP • providerCcn, effectiveDate, uncompensatedCareAmount",
+      "url": "https://www.cms.gov/files/zip/psf-parquet-july-2026.zip",
+      "path": "data/raw/payments/ipsf26-bf9788c1f529.zip",
+      "bytes": 33784178,
+      "sha256": "bf9788c1f5293dad8aa1108805fd0040293b25f2bab0934a23e4f9d13efb6e0c",
+      "modified": "Wed, 26 Aug 2026 17:37:39 GMT",
+      "captured_at": "2026-12-20T20:22:29.490297+00:00",
+      "published": null
+    },
+    {
+      "id": "ipsf27",
+      "publisher": "CMS",
+      "title": "Inpatient Provider Specific File • November 2026",
+      "locator": "IPSF_INP • providerCcn, effectiveDate, uncompensatedCareAmount",
+      "url": "https://www.cms.gov/files/zip/psf-parquet-november-2026.zip",
+      "path": "data/raw/payments/ipsf27-987708fdc4eb.zip",
+      "bytes": 34621025,
+      "sha256": "987708fdc4eb732fb3406d71c33fadc31f0f0f084a27c2ee2e5f512622591e7b",
+      "modified": "Tue, 15 Dec 2026 13:25:11 GMT",
+      "captured_at": "2026-12-20T20:22:30.563297+00:00",
+      "published": null
+    },
+    {
+      "id": "psfPage",
+      "publisher": "CMS",
+      "title": "Provider Specific File",
+      "locator": "CMS • contractor maintenance and prospective payment use",
+      "url": "https://www.cms.gov/medicare/payment/prospective-payment-systems/provider-specific-data-public-use-parquet-format",
+      "path": "data/raw/payments/psfPage-265d315fa8d9.html",
+      "bytes": 199324,
+      "sha256": "265d315fa8d96cb9880ff5b55e59f28356c8ed31512ba3eeb580f3eee2239b42",
+      "modified": "Sun, 20 Dec 2026 18:20:29 GMT",
+      "captured_at": "2026-12-20T20:22:12.672036+00:00",
+      "published": null
+    },
+    {
+      "id": "nant",
+      "publisher": "HHS OIG",
+      "title": "Nantucket Cottage Hospital wage index",
+      "locator": "Findings • 2015 payment effects on 55 other hospitals",
+      "url": "https://oig.hhs.gov/reports/all/2017/nantucket-cottage-hospital-did-not-accurately-report-certain-wage-data-resulting-in-overpayments-to-massachusetts-hospitals/",
+      "path": "data/raw/payments/nant-be3503c93548.html",
+      "bytes": 49109,
+      "sha256": "be3503c93548b2c19405ef13ccc531962a1f291f71c41b425859a5d7bf936b6e",
+      "modified": null,
+      "captured_at": "2026-12-20T20:22:29.274298+00:00",
+      "published": null
+    },
+    {
+      "id": "rwmc",
+      "publisher": "HHS OIG",
+      "title": "Roger Williams Medical Center outlier payments",
+      "locator": "PDF pp. 9–10 • DRGs 478 and 473",
+      "url": "https://oig.hhs.gov/documents/audit/3349/A-01-01-00517-Complete%20Report.pdf",
+      "path": "data/raw/payments/rwmc-c13aeb9e533c.pdf",
+      "bytes": 615385,
+      "sha256": "c13aeb9e533c5128a8d6b3d2079e42cc7d8f3d424aefce92d5f13e03f1713942",
+      "modified": null,
+      "captured_at": "2026-12-20T20:22:13.180022+00:00",
+      "published": null
+    },
+    {
+      "id": "psfRule",
+      "publisher": "CMS",
+      "title": "Change Request 13734",
+      "locator": "PDF p. 12 • FY2025 field 57 and claims",
+      "url": "https://www.cms.gov/files/document/r12869cp.pdf",
+      "path": "data/raw/payments/psfRule-6d396205a44e.pdf",
+      "bytes": 377339,
+      "sha256": "6d396205a44e236884e6e97476952d053d817f38be0ab80da616e8cbaf89b914",
+      "modified": null,
+      "captured_at": "2026-12-20T20:28:15.306509+00:00",
+      "published": null
+    }
+  ]
+}

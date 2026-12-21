@@ -1,24 +1,32 @@
 # Reader experience and delivery
 
-Start at the [hospital finance dashboard](../site/explore.html). The map shows the share of hospitals that lost money on patient care. The trend divides total patient-service income by total net patient revenue. A single large hospital can move that ratio even when most hospitals report losses. Change the location, hospital type, fiscal year or exclusion rule and inspect the denominator alongside the result.
+The [opening investigation](../site/explore.html) compares a published Maine ranking with state accounts. Follow the [two hospitals](../site/trace.html#pair) or [replay the ten matches](../site/observatory.html#maineMatch). The homepage map passes the selected state, year, hospital type and exclusion rule to the full dashboard. A second comparison links to [Geisinger’s patient origins](../site/origins.html). The [labor investigation](../site/labor.html) checks 20 published figures in two editions. Verify the [release register](../site/tracker.html#research-trace) separately on each deployment.
+
+The [hospital finance dashboard](../site/dashboard.html) opens directly from the main navigation. Its four labeled links lead to the financial atlas, hospital profiles, ownership history and nonprofit tax filings. The map shows the share of hospitals that lost money on patient care. The trend divides total patient-service income by total net patient revenue. A single large hospital can move that ratio even when most hospitals report losses. Change the location, hospital type, fiscal year or exclusion rule and inspect the denominator alongside the result.
 
 The [state comparisons](../site/reversals.html) isolate the 46 state, hospital type and year combinations where omitting all flagged reports changes the sign of the pooled margin. The [external evidence review](../site/proof.html) checks 16 reports against public records. Only Eastern Maine also appears among the 147 flagged reports in the state comparisons. Four of the 16 reconcile to an outside figure, eight have numerical support, three establish only the reporting scope and one remains an illustrative scenario. A sensitivity result alone cannot establish a filing error.
 
 The [national investigation](../site/national.html) connects the screening rules to a searchable report list and a comparison of file editions. The [provider profile](../site/profile.html) loads the selected provider’s records from disk. The [financial cases](../site/integrity.html) show the filed result, the effect of omission and a specific accounting scenario. The [atlas](../site/index.html) retains its original report links and eligibility rules.
 
+## How to choose a path
+
+The [case library](../site/library.html) presents four worked examples. [Engineering](../site/observatory.html) connects worksheet records to filings, provider relationships, SQL and checks. It loads the FY2022 summary only when a visitor requests a Maine replay. Search the [full index](../site/library.html?topic=all) for every study and tool. The URL preserves search and topic.
+
+The dashboard, atlas and provider profiles serve different questions. The dashboard tests inclusion rules. The atlas compares definitions and preserves eligibility details. Profiles show the longitudinal record of a single provider. The [Methods page](../site/guide.html) and [Sources & checks page](../site/tracker.html) open the requested topic, including saved links to sections and source records.
+
 ## How to use it
 
-1. On the dashboard, select **Load Maine above** to see 2022 short-term hospitals. Compare the share reporting a loss with the pooled margin. Open [Eastern Maine report 800403](../site/profile.html?ccn=200033&report=800403) and follow the [state reconciliation](../site/national.html#maine).
+1. On the dashboard, select **Load Maine** to see 2022 short-term hospitals. Compare the share reporting a loss with the pooled margin. Open [Eastern Maine report 800403](../site/profile.html?ccn=200033&report=800403) and follow the [state reconciliation](../site/national.html#maine).
 2. In the [Maine reversal](../site/reversals.html?case=ME-STH-2022), omit one report at a time. Compare the result with the [external evidence for Eastern Maine](../site/proof.html?report=800403). The [review methods](proof.md) explain the difference between sensitivity and reconciliation. In the [Madonna example](proof-network.md), three provider numbers share one hospital-wide result.
-3. Try both CEO comparisons on the dashboard. The [2024 study](../site/study.html) examines differences across hospitals. The [longitudinal study](../site/transitions.html) examines changes around a reporting event. The [Loma Linda investigation](../site/signals.html) shows why one extreme report matters to that second analysis.
+3. Use the [research archive](../site/library.html?topic=archive) for both CEO comparisons. The [2024 study](../site/study.html) examines differences across hospitals. The [longitudinal study](../site/transitions.html) examines changes around a reporting event. The [Loma Linda investigation](../site/signals.html) shows why one extreme report matters to that second analysis.
 4. Use **Find hospital** or the slash key to search by name, city, state or provider number. The index uses each provider’s latest eligible report. Follow [ownership](../site/history.html) for historical names and [role dates](../site/events.html) for independent appointment records.
-5. Follow the [engineering walkthrough](portfolio.md) and [tracker](../site/tracker.html#proof) for source editions, capture dates, checksums and validation. The [field guide](../site/guide.html#proof) explains how to interpret the flags.
+5. Follow the [engineering walkthrough](portfolio.md) and [tracker](../site/tracker.html#proof) for source editions, capture dates, checksums and validation. The [Methods page](../site/guide.html#proof) explains how to interpret the flags.
 
 ## Design choices and free references
 
 | Principle | Local implementation | Reference |
 | --- | --- | --- |
-| Reduce competing choices | Put the most consequential result and the hospital lookup first. Group research and sources in the navigation. | [Impeccable design guidance](https://impeccable.style/) |
+| Reduce competing choices | Start with one comparison. Explain each destination and link directly to it. | [Impeccable design guidance](https://impeccable.style/) |
 | Preserve the selected case | Place the case list beside the evidence on wide screens and stack them on narrow screens. Retain the chosen outcome and identifiers in the URL. | [Google adaptive list and detail layouts](https://developer.android.com/develop/adaptive-apps/guides/list-detail) |
 | Explain the pattern in words | Show headline, units, denominators, signed changes and uncertainty. Provide text and individual records alongside chart marks. | [Apple Human Interface Guidelines for charts](https://developer.apple.com/design/human-interface-guidelines/charts) |
 | Keep precise quantities accessible | Offer exact annual counts in a table with row and column headers and local scrolling. | [US Web Design System tables](https://designsystem.digital.gov/components/table/) |
@@ -28,11 +36,15 @@ No design resource is loaded remotely by a page. The white masthead pairs a comp
 
 ## Portfolio address
 
-[Present on Admission: Standard Error](https://apf.fyi/poa-se/) pairs the A3 monogram with “A second opinion on U.S. healthcare data.” The [source repository](https://github.com/fenerty/poa-se) maintains code, tests, source locks and selected extracts on `main`. The `gh-pages` branch contains only the reviewed static edition. GitHub Pages [inherits the user domain](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/about-custom-domains-and-github-pages) without a custom domain in this repository.
+[Present on Admission: Standard Error](https://apf.fyi/poa-se/) pairs the A3 monogram with “A second opinion on U.S. healthcare data.” The [source repository](https://github.com/fenerty/poa-se) maintains code, tests, source locks and selected extracts on `main`. The site’s Source code links open that repository. The [`gh-pages` branch](https://github.com/fenerty/poa-se/tree/gh-pages) contains only the reviewed static edition. Compare its [checksum manifest](https://apf.fyi/poa-se/checksums.json) with the staged copy before treating a release as live. GitHub Pages [inherits the user domain](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/about-custom-domains-and-github-pages) without a custom domain in this repository.
 
-Run `python -B -m pipeline.pages OUTPUT_DIR` from the project root. Use an empty, new destination. It calls the same verified asset selector as the offline ZIP. The root serves the dashboard, with the historical atlas at `site/index.html`. Preserve the relative links and `.nojekyll`. Run `node tests/project-path.cjs` with POA_RELEASE pointing to that output and Playwright available. Verify root, rankings, the map, profiles, the release checksums and the résumé links following a deployment. Deploy only the approved output to the Pages branch. Do not push the build workspace to Pages.
+Run `python -B -m pipeline.pages OUTPUT_DIR` from the project root. Use an empty, new destination. It calls the same verified asset selector as the offline ZIP. The root opens Eastern Maine. Keep the separate dashboard at `site/dashboard.html` and the historical atlas at `site/index.html`. Preserve the relative links and `.nojekyll`. Run `node tests/project-path.cjs` with POA_RELEASE pointing to that output and Playwright available. Verify root, rankings, the map, profiles, the release checksums and the résumé links following a deployment. Deploy only the approved output to the Pages branch. Do not push the build workspace to Pages.
 
 The two collection definitions under `workflows/` are inactive examples. A static publication does not enable unattended refreshes. Raw inputs, local workspaces and private notes remain excluded.
+
+## Publication investigations
+
+The portfolio includes [Holy Family](../site/holy-family.html), the [profitability replay](../site/profitability.html) and [California](../site/california.html). Their shared browser evidence is loaded by those pages and the tracker. The original dashboards, reports and archives stay local. The [methods](investigations.md) include the edition checks.
 
 ## Delivery model
 

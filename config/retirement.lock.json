@@ -1,0 +1,361 @@
+{
+  "editions": [
+    {
+      "url": "https://oig.hhs.gov/documents/audit/5837/A-01-17-00510-Complete%20Report.pdf",
+      "bytes": 2410478,
+      "sha256": "b2b1b4bb32cedd5eb91ad5e1f5dafb6a1c9df9b9d9d97f9a441fc1f8943b67a0",
+      "modified": null,
+      "captured_at": "2026-12-20T22:00:21.086429+00:00",
+      "id": "az",
+      "title": "St. Joseph’s Hospital and Medical Center • A-01-17-00510",
+      "locator": "PDF pp. 4, 13–15 and 23 • home office allocations and Arizona estimate",
+      "publisher": "HHS Office of Inspector General",
+      "path": "data/raw/retirement/az-b2b1b4bb32ce.pdf",
+      "published": null
+    },
+    {
+      "url": "https://oig.hhs.gov/documents/audit/5835/A-01-17-00509-Complete%20Report.pdf",
+      "bytes": 2685972,
+      "sha256": "ad4c35c87d9a0c93f91ab5907bdbcbae02b54025ec8f00f3922791566b23c3f6",
+      "modified": null,
+      "captured_at": "2026-12-20T22:00:20.837603+00:00",
+      "id": "ri",
+      "title": "Rhode Island Hospital • A-01-17-00509",
+      "locator": "PDF pp. 4 and 17 • general ledger and averaging errors",
+      "publisher": "HHS Office of Inspector General",
+      "path": "data/raw/retirement/ri-ad4c35c87d9a.pdf",
+      "published": null
+    },
+    {
+      "url": "https://oig.hhs.gov/documents/audit/3467/A-01-05-00504-Complete%20Report.pdf",
+      "bytes": 858179,
+      "sha256": "cfe19d249921e01f48467a29c91085d33745ae91945817c2d27e6f258d7bc2b5",
+      "modified": null,
+      "captured_at": "2026-12-20T22:00:09.180443+00:00",
+      "id": "nine",
+      "title": "Pension and other postretirement benefit costs • A-01-05-00504",
+      "locator": "PDF pp. 6, 14–15 • nine selected hospitals with errors",
+      "publisher": "HHS Office of Inspector General",
+      "path": "data/raw/retirement/nine-cfe19d249921.pdf",
+      "published": null
+    },
+    {
+      "url": "https://oig.hhs.gov/documents/audit/9745/A-04-07-06034-Complete%20Report.pdf",
+      "bytes": 1052984,
+      "sha256": "40222ae0048307a7380c6c062a74071efda6fe3372cc2551cc88fdfdc5935484",
+      "modified": null,
+      "captured_at": "2026-12-20T22:00:08.647237+00:00",
+      "id": "broward",
+      "title": "Broward General Medical Center • A-04-07-06034",
+      "locator": "PDF pp. 1 and 14 • thrift amounts",
+      "publisher": "HHS Office of Inspector General",
+      "path": "data/raw/retirement/broward-40222ae00483.pdf",
+      "published": null
+    },
+    {
+      "url": "https://www.cms.gov/medicare/medicare-fee-for-service-payment/acuteinpatientpps/downloads/fy2019-cms-1694-fr-tables-1a-1e.zip",
+      "bytes": 13874,
+      "sha256": "25ac540581b31b96a47a5c737debc5698323e682f1a19f4031d9146df31f7ed9",
+      "modified": "2019-09-12T11:37:18+00:00",
+      "captured_at": "2026-12-20T22:05:47.827596+00:00",
+      "id": "rates",
+      "title": "FY2019 IPPS final rule • Tables 1A–1E",
+      "locator": "Corrected operating labor and capital base rates",
+      "publisher": "CMS",
+      "path": "data/raw/retirement/rates-25ac540581b3.zip",
+      "published": null
+    },
+    {
+      "url": "https://www.cms.gov/medicare/medicare-fee-for-service-payment/acuteinpatientpps/downloads/fy2019-cms-1694-fr-impact.zip",
+      "bytes": 3237914,
+      "sha256": "be2374676059aa4115863dcbb7d65f001132aab265f0f16b3e9ecdc59259be14",
+      "modified": "2019-09-13T01:05:24+00:00",
+      "captured_at": "2026-12-20T22:06:06.056166+00:00",
+      "id": "impact",
+      "title": "FY2019 IPPS final rule • Impact File",
+      "locator": "Corrected Arizona rows 95–157, BILLS and TACMIV36",
+      "publisher": "CMS",
+      "path": "data/raw/retirement/impact-be2374676059.zip",
+      "published": null
+    },
+    {
+      "id": "me_audit_2024",
+      "publisher": "MaineHealth System via the Federal Audit Clearinghouse",
+      "title": "MaineHealth System consolidated financial statements, FY 2024 and 2023",
+      "locator": "2024-09-GSAFAC-0000372567, note 13, printed pages 36–38 and 40 (PDF pages 38–40 and 42), and merger scope on PDF p. 32",
+      "url": "https://app.fac.gov/dissemination/report/pdf/2024-09-GSAFAC-0000372567",
+      "modified": "Thu, 26 Jun 2025 16:50:26 GMT",
+      "captured_at": "2026-12-20T22:06:47.852525+00:00",
+      "path": "data/raw/retirement/me_audit_2024-0bdb5b4ade6d.pdf",
+      "bytes": 667291,
+      "sha256": "0bdb5b4ade6de738ede52d931846373a4387ddfa5f7ed1c90d7b7d5b53cc4379",
+      "published": null
+    },
+    {
+      "id": "me_sb_2020",
+      "publisher": "U.S. Department of Labor, EBSA",
+      "title": "Form 5500 Schedule SB, 2020 single-employer defined benefit plan",
+      "locator": "EIN 010238552 plan 001, CSV row 1935, ACK_ID and SB_TOT_EMPLR_CONTRIB_AMT",
+      "url": "https://askebsa.dol.gov/FOIA%20Files/2020/Latest/F_SCH_SB_2020_Latest.zip",
+      "modified": "Tue, 01 Dec 2026 13:33:04 GMT",
+      "captured_at": "2026-12-20T22:03:10.023780+00:00",
+      "path": "data/raw/retirement/me_sb_2020-8ecbb6236b7a.zip",
+      "bytes": 7192762,
+      "sha256": "8ecbb6236b7a74c465e550ba5a9afc55a9766d56f4f7307cafdfb90a290cf88d",
+      "published": null
+    },
+    {
+      "id": "me_sb_part1_2020",
+      "publisher": "U.S. Department of Labor, EBSA",
+      "title": "Form 5500 Schedule SB, 2020 Part IV line 18 contributions",
+      "locator": "F_SCH_SB_PART1, CSV rows 63680–63698, ACK_ID, SB_CONTRIB_DATE and SB_CONTRIB_EMPLR_AMT",
+      "url": "https://askebsa.dol.gov/FOIA%20Files/2020/Latest/F_SCH_SB_PART1_2020_Latest.zip",
+      "modified": "Tue, 01 Dec 2026 13:33:18 GMT",
+      "captured_at": "2026-12-20T22:03:10.212222+00:00",
+      "path": "data/raw/retirement/me_sb_part1_2020-b08d63ae4f2d.zip",
+      "bytes": 886028,
+      "sha256": "b08d63ae4f2d455b73f5441232df7f8c618b7ba07eecd244d4d43e268709c8f6",
+      "published": null
+    },
+    {
+      "id": "me_sb_2021",
+      "publisher": "U.S. Department of Labor, EBSA",
+      "title": "Form 5500 Schedule SB, 2021 single-employer defined benefit plan",
+      "locator": "EIN 010238552 plan 001, CSV row 28501, ACK_ID and SB_TOT_EMPLR_CONTRIB_AMT",
+      "url": "https://askebsa.dol.gov/FOIA%20Files/2021/Latest/F_SCH_SB_2021_Latest.zip",
+      "modified": "Tue, 01 Dec 2026 13:33:05 GMT",
+      "captured_at": "2026-12-20T22:02:28.054320+00:00",
+      "path": "data/raw/retirement/me_sb_2021-95cc82cc64b8.zip",
+      "bytes": 7301852,
+      "sha256": "95cc82cc64b80437afd31d1e93c86e4d02238f2171dd3fb0b0539c6333001c3a",
+      "published": null
+    },
+    {
+      "id": "me_sb_part1_2021",
+      "publisher": "U.S. Department of Labor, EBSA",
+      "title": "Form 5500 Schedule SB, 2021 Part IV line 18 contributions",
+      "locator": "F_SCH_SB_PART1, CSV rows 24554–24567, ACK_ID, SB_CONTRIB_DATE and SB_CONTRIB_EMPLR_AMT",
+      "url": "https://askebsa.dol.gov/FOIA%20Files/2021/Latest/F_SCH_SB_PART1_2021_Latest.zip",
+      "modified": "Tue, 01 Dec 2026 13:33:18 GMT",
+      "captured_at": "2026-12-20T22:02:29.568307+00:00",
+      "path": "data/raw/retirement/me_sb_part1_2021-6f4b9716b6ba.zip",
+      "bytes": 874101,
+      "sha256": "6f4b9716b6bacb5d8491e1df18106db8a1abf8f32d63d3ea8d3d1306f6b80928",
+      "published": null
+    },
+    {
+      "id": "me_sb_2022",
+      "publisher": "U.S. Department of Labor, EBSA",
+      "title": "Form 5500 Schedule SB, 2022 single-employer defined benefit plan",
+      "locator": "EIN 010238552 plan 001, CSV row 14475, ACK_ID and SB_TOT_EMPLR_CONTRIB_AMT",
+      "url": "https://askebsa.dol.gov/FOIA%20Files/2022/Latest/F_SCH_SB_2022_Latest.zip",
+      "modified": "Tue, 01 Dec 2026 13:33:07 GMT",
+      "captured_at": "2026-12-20T22:01:48.930666+00:00",
+      "path": "data/raw/retirement/me_sb_2022-9c97aa991586.zip",
+      "bytes": 7414697,
+      "sha256": "9c97aa991586d92b33c425c646e8bb8db1740d297c43bf7a19d6f25bda88de77",
+      "published": null
+    },
+    {
+      "id": "me_sb_part1_2022",
+      "publisher": "U.S. Department of Labor, EBSA",
+      "title": "Form 5500 Schedule SB, 2022 Part IV line 18 contributions",
+      "locator": "F_SCH_SB_PART1, CSV rows 14470–14476, ACK_ID, SB_CONTRIB_DATE and SB_CONTRIB_EMPLR_AMT",
+      "url": "https://askebsa.dol.gov/FOIA%20Files/2022/Latest/F_SCH_SB_PART1_2022_Latest.zip",
+      "modified": "Tue, 01 Dec 2026 13:33:19 GMT",
+      "captured_at": "2026-12-20T22:02:29.321938+00:00",
+      "path": "data/raw/retirement/me_sb_part1_2022-da5e31a8e414.zip",
+      "bytes": 882650,
+      "sha256": "da5e31a8e414266ccb60634610f753f446f526ed3c068fc4d3cbd5baafd485ee",
+      "published": null
+    },
+    {
+      "id": "me_sb_2023",
+      "publisher": "U.S. Department of Labor, EBSA",
+      "title": "Form 5500 Schedule SB, 2023 single-employer defined benefit plan",
+      "locator": "EIN 010238552 plan 001, CSV row 32189, ACK_ID and SB_TOT_EMPLR_CONTRIB_AMT",
+      "url": "https://askebsa.dol.gov/FOIA%20Files/2023/Latest/F_SCH_SB_2023_Latest.zip",
+      "modified": "Tue, 01 Dec 2026 13:33:09 GMT",
+      "captured_at": "2026-12-20T22:01:48.943541+00:00",
+      "path": "data/raw/retirement/me_sb_2023-62700022738b.zip",
+      "bytes": 7284359,
+      "sha256": "62700022738be1b4173808b65b88c56782992a927ec616b9376173f2c08663b7",
+      "published": null
+    },
+    {
+      "id": "me_sb_part1_2023",
+      "publisher": "U.S. Department of Labor, EBSA",
+      "title": "Form 5500 Schedule SB, 2023 Part IV line 18 contributions",
+      "locator": "F_SCH_SB_PART1, CSV rows 60020–60028, ACK_ID, SB_CONTRIB_DATE and SB_CONTRIB_EMPLR_AMT",
+      "url": "https://askebsa.dol.gov/FOIA%20Files/2023/Latest/F_SCH_SB_PART1_2023_Latest.zip",
+      "modified": "Tue, 01 Dec 2026 13:33:19 GMT",
+      "captured_at": "2026-12-20T22:02:28.873868+00:00",
+      "path": "data/raw/retirement/me_sb_part1_2023-bfe0ea88c066.zip",
+      "bytes": 832247,
+      "sha256": "bfe0ea88c066cb466368d0b803001783e03e4051ef9f8ae02273ffc597a6126c",
+      "published": null
+    },
+    {
+      "id": "me_sb_2024",
+      "publisher": "U.S. Department of Labor, EBSA",
+      "title": "Form 5500 Schedule SB, 2024 single-employer defined benefit plan",
+      "locator": "EIN 010238552 plan 001, CSV row 12923, ACK_ID and SB_TOT_EMPLR_CONTRIB_AMT",
+      "url": "https://askebsa.dol.gov/FOIA%20Files/2024/Latest/F_SCH_SB_2024_Latest.zip",
+      "modified": "Tue, 01 Dec 2026 13:33:11 GMT",
+      "captured_at": "2026-12-20T22:01:50.102639+00:00",
+      "path": "data/raw/retirement/me_sb_2024-389d867ebc70.zip",
+      "bytes": 7025456,
+      "sha256": "389d867ebc70b88f1a3610389ff3aaec4e56fb4e8a94286f1810b67d1d5d72da",
+      "published": null
+    },
+    {
+      "id": "me_sb_part1_2024",
+      "publisher": "U.S. Department of Labor, EBSA",
+      "title": "Form 5500 Schedule SB, 2024 Part IV line 18 contributions",
+      "locator": "F_SCH_SB_PART1, CSV rows 41749–41760, ACK_ID, SB_CONTRIB_DATE and SB_CONTRIB_EMPLR_AMT",
+      "url": "https://askebsa.dol.gov/FOIA%20Files/2024/Latest/F_SCH_SB_PART1_2024_Latest.zip",
+      "modified": "Tue, 01 Dec 2026 13:33:19 GMT",
+      "captured_at": "2026-12-20T22:02:29.087806+00:00",
+      "path": "data/raw/retirement/me_sb_part1_2024-f3b5b34dd202.zip",
+      "bytes": 765572,
+      "sha256": "f3b5b34dd2021078328b8a092da66d15ccac101af36b39a3d4e257e49a942e05",
+      "published": null
+    },
+    {
+      "id": "me_pbgc",
+      "publisher": "Pension Benefit Guaranty Corporation",
+      "title": "Single-employer pension plans, November 2026 edition",
+      "locator": "Sheet 1, row 11409, plan ID 6349, EIN 010238552, PN 001",
+      "url": "https://www.pbgc.gov/sites/default/files/singleemployerlist.xlsx",
+      "modified": "Thu, 05 Nov 2026 21:12:55 GMT",
+      "captured_at": "2026-12-20T22:08:23.530982+00:00",
+      "path": "data/raw/retirement/me_pbgc-ef9ba0b2a44a.xlsx",
+      "bytes": 2451613,
+      "sha256": "ef9ba0b2a44a335e45171e2e6a097d8a8a2f1fe9fce635c6d9385cc292120783",
+      "published": null
+    },
+    {
+      "id": "w28",
+      "publisher": "CMS",
+      "title": "FY2028 preliminary wage index • May 2026",
+      "locator": "S-3 PUF, John Dempsey row 533 and Maine Medical Center row 1246 • dates and Part III totals",
+      "url": "https://www.cms.gov/files/zip/fy-2028-preliminary-wage-index-puf.zip",
+      "modified": "Thu, 21 May 2026 14:43:07 GMT",
+      "captured_at": "2026-12-20T22:10:11.773934+00:00",
+      "path": "data/raw/retirement/w28-0f00b493ca52.zip",
+      "bytes": 3466043,
+      "sha256": "0f00b493ca52e873ea95cd4c7974dcbe469dca2ac3b3507a371321e6cdf4dc67",
+      "published": null
+    },
+    {
+      "id": "arp",
+      "publisher": "Connecticut Office of the State Comptroller",
+      "title": "Alternate Retirement Program summary • June 2025",
+      "locator": "PDF p. 1 • plan type and employer contribution rates for both tiers",
+      "url": "https://osc.ct.gov/wp-content/uploads/2025/06/ARP-Summary.pdf",
+      "path": "data/raw/retirement/arp-49328d1547d9.pdf",
+      "bytes": 164268,
+      "sha256": "49328d1547d9adc0851ade6b667da89ee569a711684179c768943696647fea14",
+      "modified": "Thu, 12 Jun 2025 15:03:58 GMT",
+      "captured_at": "2026-12-20T22:20:42.464054+00:00",
+      "published": null
+    }
+  ],
+  "projections": {
+    "2011": {
+      "path": "data/raw/retirement-extract/2011.csv",
+      "bytes": 1845752,
+      "sha256": "975a351f1158d79220a84302c1988e7622841224d84fbc720b6de4ba9b2bf336",
+      "rows": 62377
+    },
+    "2012": {
+      "path": "data/raw/retirement-extract/2012.csv",
+      "bytes": 1896604,
+      "sha256": "141fea24bf8ccb6fd883378db6815783f31af628066f09508b00815e515f3c07",
+      "rows": 63998
+    },
+    "2013": {
+      "path": "data/raw/retirement-extract/2013.csv",
+      "bytes": 1892879,
+      "sha256": "79faad4e68a59a67f91d6c5e633bcdabea867b3cddf87845fbbd863a3dda6cc5",
+      "rows": 63808
+    },
+    "2014": {
+      "path": "data/raw/retirement-extract/2014.csv",
+      "bytes": 1885923,
+      "sha256": "f1c516bd856b95dc26e50dcbc975e11c2644dcb9a6012c31b7c3dd3e2e8c0a47",
+      "rows": 63754
+    },
+    "2015": {
+      "path": "data/raw/retirement-extract/2015.csv",
+      "bytes": 1861403,
+      "sha256": "88f085c3e53fdf30f1b8b70d0c33e5fd212531e5e68f996ab89a508ae44fdd8d",
+      "rows": 62914
+    },
+    "2016": {
+      "path": "data/raw/retirement-extract/2016.csv",
+      "bytes": 1968062,
+      "sha256": "b123f803c1cf13073815f34d564998c63b025546ba4f6477ddf4e1045971ef4a",
+      "rows": 66450
+    },
+    "2017": {
+      "path": "data/raw/retirement-extract/2017.csv",
+      "bytes": 1939425,
+      "sha256": "8d026df72f665d3ee34b357526d343fb79b28a5d8e70974971b39411374ae353",
+      "rows": 65408
+    },
+    "2018": {
+      "path": "data/raw/retirement-extract/2018.csv",
+      "bytes": 1941720,
+      "sha256": "0c552e0a7bc1a7bca7338139b0d245e1a02a36c2aed518ef252229cff6698e41",
+      "rows": 65417
+    },
+    "2019": {
+      "path": "data/raw/retirement-extract/2019.csv",
+      "bytes": 1945937,
+      "sha256": "74c57e1d32372e7cb8d2ccc000c42ef055bca225887af46e185619251a08adf1",
+      "rows": 65555
+    },
+    "2020": {
+      "path": "data/raw/retirement-extract/2020.csv",
+      "bytes": 1922849,
+      "sha256": "d049d35965b6377152ac30f725f01a4c59d182416454431b7e2af96312f114a4",
+      "rows": 64700
+    },
+    "2021": {
+      "path": "data/raw/retirement-extract/2021.csv",
+      "bytes": 1950328,
+      "sha256": "74fc9969b10066c326dcb28794abbb07f09d791d1ffcaa489b4280fe70392603",
+      "rows": 65559
+    },
+    "2022": {
+      "path": "data/raw/retirement-extract/2022.csv",
+      "bytes": 1937894,
+      "sha256": "ac75041c05b2d057f8bf6a96367998000d0c2bda258bfb5313ef6a95b6834c21",
+      "rows": 64999
+    },
+    "2023": {
+      "path": "data/raw/retirement-extract/2023.csv",
+      "bytes": 1930463,
+      "sha256": "a126d0bbe62c2142fe9ef7ace530a076b30ca60348a52c5f3e3be2a88f5e40bc",
+      "rows": 64823
+    },
+    "2024": {
+      "path": "data/raw/retirement-extract/2024.csv",
+      "bytes": 1886296,
+      "sha256": "83f28b21bbf7d4caa876d0b274f27e1f4f005559b5469f2cee61775e6bd3417f",
+      "rows": 63336
+    },
+    "earlier": {
+      "path": "data/raw/retirement-extract/earlier.csv",
+      "bytes": 1898018,
+      "sha256": "ba0000c5f5efa0bed7f937fc8d9ef5743385703f867dfe87ac0610ab96be6335",
+      "rows": 64000
+    }
+  },
+  "reports": {
+    "path": "data/raw/national/reports.parquet",
+    "bytes": 40890385,
+    "sha256": "5db8e38011c6810a375670b07688b45594f3e315356d67b70cd095718ebb458e"
+  }
+}

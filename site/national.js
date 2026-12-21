@@ -20,7 +20,7 @@ function story(key){
    const val=ratio(m[id]);
    return `<div class="dbars ${id===key?"lit":""}"><span>${label}</span><div><i style="width:${Math.abs(val)*4}%;${val<0?"right:10%;background:#ca4317":"left:90%"}"></i></div><b>${pct(val)}</b></div>`;
  }).join("");
- by("maineSummary").innerHTML=`<b>${x[1]} of ${x[0]} reported service losses.</b><br>Combined service income &nbsp; ${cash(x[4])}${key==="test"?"<br>Illustration only.":""}`;
+ by("maineSummary").innerHTML=`<b>${x[1]} of ${x[0]} ${key==="test"?"would show service losses under this assumption":"reported service losses"}.</b><br>Combined service income &nbsp; ${cash(x[4])}${key==="test"?"<br>Illustration only.":""}`;
 }
 by("maineChoice").querySelectorAll("button").forEach(b=>b.onclick=()=>story(b.dataset.case));story("base");
 by("reconcile").innerHTML=t(["Bangor · 2022","Medicare","Subtract once","Maine"],[["Gross revenue","gross"],["Net patient revenue","net"],["Operating expenses","expenses"],["Overall income","income"]].map(([label,key])=>[label,cash(m.case[key]),cash(m.illustration[key]),cash(m.outside.figures[key==="net"?"patient":key])]))+'<p class="small">October 1, 2021 – September 30, 2022 · Report 800403 · Form 2552-10 · As submitted</p>';

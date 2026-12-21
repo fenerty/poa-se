@@ -2,13 +2,14 @@
 from collections import Counter, defaultdict
 import csv
 from hashlib import sha256
+from itertools import chain, product
 import json
 from pathlib import Path
 import unittest
 
 import duckdb
 import numpy as np
-from scipy import linalg, sparse, stats
+from scipy import linalg, optimize, sparse, stats
 from scipy.sparse.csgraph import connected_components
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -75,6 +76,39 @@ def fitted(rows, origin, state):
     return g,outcomes
 
 
+class HiddenCountFixtures(unittest.TestCase):
+    def test_exact_integer_search(self):
+        from pipeline import origins
+        # Brute force includes both endpoints, every interior count and no hidden ZIPs.
+        cases = [(4,.25), (11,1), (5,.75), (4,.5)]
+        for count in range(len(cases)+1):
+            cells = cases[:count]
+            results = []
+            for ns in product(range(1,11),repeat=count):
+                mass = 21 + sum(n*w for n,(_,w) in zip(ns,cells))
+                results.append((21*5 + sum(n*w*x for n,(x,w) in zip(ns,cells)))/mass)
+            np.testing.assert_allclose(origins.scenario_range(21,5,cells),[min(results),max(results)])
+
+    def test_split_partial_unmapped_and_no_visible(self):
+        from pipeline import origins
+        areas = {f:dict(values=[x]*3) for f,x in [('a',3),('b',15),('c',10)]}
+        shares = {'visible':{'c':1},'split':{'a':.25,'b':.25,'other':.5},'missing':{'other':1}}
+        hidden = [('split',None,None,3),('missing',None,None,4),('unknown',None,None,5)]
+        p = origins.profile([('visible',20,30,2)]+hidden,'a',areas,shares)
+        # One shared count for the split ZIP, contributing half its volume at rate 9.
+        self.assertEqual((p['hidden'],p['hiddenMapped']),(3,1))
+        np.testing.assert_allclose(p['ranges'],[[245/25,204.5/20.5]]*3)
+        self.assertIsNone(origins.profile(hidden,'a',areas,shares)['ranges'])
+        self.assertIsNone(origins.profile([],'a',areas,shares)['hsaRows'])
+
+    def test_direction_and_threshold(self):
+        from pipeline import origins
+        rows = [dict(home=[4,6,5],origin=[5,5,5.99],ranges=[[5,7],[4,5],[6,7]]),
+                dict(home=[4,6,5],origin=[6,4,3],ranges=[[4.99,8],[7,8],[2,4.01]])]
+        self.assertEqual(origins.robust_shifts(rows),dict(n=2,shifted=[2,2,1],retained=[1,1,0]))
+
+
+@unittest.skipUnless((ROOT / "data/raw/origins").is_dir(), "Patient origin files")
 class OriginAudit(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -97,7 +131,7 @@ class OriginAudit(unittest.TestCase):
             CREATE TEMP TABLE stays AS
             SELECT MEDICARE_PROV_NUM ccn, ZIP_CD_OF_RESIDENCE z, TOTAL_CASES='*' masked,
                    nullif(TOTAL_CASES,'*')::int stays, nullif(TOTAL_DAYS_OF_CARE,'*')::int days_in,
-                   TOTAL_CHARGES charges
+                   TOTAL_CHARGES charges, row_number() OVER () + 1 csv_row
             FROM hsa WHERE MEDICARE_PROV_NUM<>chr(26);
             CREATE TEMP TABLE areas AS
             SELECT fips, poverty_pct::double poverty, uninsured_pct::double uninsured,
@@ -184,10 +218,23 @@ class OriginAudit(unittest.TestCase):
         self.assertEqual(set(d["map"]),{f"42{x:03d}" for x in range(1,134,2)})
         self.assertTrue(all(p.startswith("M") and p.endswith("Z") for p in d["map"].values()))
         meta = json.loads((self.dest/"manifest.json").read_bytes())
+        digest = sha256(json.dumps(d["inputs"],separators=(",",":")).encode()).hexdigest()
+        self.assertEqual(digest[:16],meta["id"])
+        self.assertEqual(meta["id"],d["id"])
+        self.assertEqual(meta["suppression"],d["suppression"])
         for name,source in meta["files"].items():
             raw = (self.dest/name).read_bytes()
+            self.assertEqual(len(raw),source["bytes"])
             self.assertEqual(sha256(raw).hexdigest(),source["sha256"])
         self.assertEqual((ROOT/"site/origins-data.js").read_bytes(),(self.dest/"origins-data.js").read_bytes())
+
+    def test_landing_page_extract(self):
+        source = (ROOT/"site/origins-lead.js").read_bytes()
+        self.assertEqual(source,(self.dest/"origins-lead.js").read_bytes())
+        lead = json.loads(source.removeprefix(b"window.MOC_ORIGINS_LEAD = ").removesuffix(b";\n"))
+        expected = {k:self.d[k] for k in ("id","filing","suppression")}
+        expected["examples"] = {c:self.d["examples"][c] for c in ("390006","390270")}
+        self.assertEqual(lead,expected)
 
     def test_origin_and_home_comparisons(self):
         with (self.dest/"comparisons.csv").open(encoding="utf8",newline="") as f:
@@ -200,12 +247,21 @@ class OriginAudit(unittest.TestCase):
         for r in self.d["comparisons"]:
             c = r["ccn"]
             home = self.baseline[c]
-            for k in ("benefit","fips","report","oid","home","begin","end"):
+            for k in ("benefit","fips","report","oid","home","begin","end","kind"):
                 self.assertEqual(r[k],home[k])
+            self.assertEqual(exported[c]["kind"],r["kind"])
             self.assertEqual(r["reason"],self.cohort[c])
             self.assertEqual(r["reason"],exported[c]["reason"])
             _,masked,total,_ = self.cell_counts.get(c,(0,0,0,0))
             self.assertEqual((r["hidden"],r["visible"]),(masked,total))
+            self.assertEqual(int(exported[c]["hiddenMapped"]),r["hiddenMapped"])
+            locators = [exported[c][k] for k in ("hsaFirstRow","hsaLastRow")]
+            self.assertEqual(locators,list(map(str,r["hsaRows"])) if r["hsaRows"] else ["",""])
+            limits = [exported[c]["scenario_"+end+"_"+k] for k in METRICS for end in ("min","max")]
+            if r["ranges"] is None:
+                self.assertEqual(limits,[""]*6)
+            else:
+                self.assertEqual(list(map(float,limits)),[v for pair in r["ranges"] for v in pair])
             if (c,"cases") not in self.values:
                 self.assertIsNone(r["mapped"])
                 self.assertIsNone(r["origin"])
@@ -258,6 +314,59 @@ class OriginAudit(unittest.TestCase):
                         self.assertEqual(record["values"],self.areas[record["fips"]])
                         self.assertAlmostEqual(record["share"],self.masses[c,k][record["fips"]]/retained)
 
+    def test_hidden_ranges_and_retained_shifts(self):
+        # Rebuild a per-ZIP weighted numerator and usable fraction directly from DuckDB.
+        hidden = defaultdict(list)
+        for c,_,*parts in self.db.sql("""
+            SELECT ccn,z,sum(weight),sum(weight*poverty),sum(weight*uninsured),sum(weight*unemployment)
+            FROM stays JOIN sample USING(ccn) JOIN shares USING(z) JOIN areas USING(fips)
+            WHERE masked GROUP BY ccn,z
+        """).fetchall():
+            hidden[c].append(parts)
+        rows = {c:[first,last] for c,first,last in self.db.sql("""
+            SELECT ccn,min(csv_row),max(csv_row) FROM stays JOIN sample USING(ccn) GROUP BY ccn
+        """).fetchall()}
+        observed = {}
+        comparisons = ((r["ccn"],r) for r in self.d["comparisons"])
+        for c,p in chain(self.d["examples"].items(),comparisons):
+            self.assertEqual(p["hsaRows"],rows.get(c))
+            if c in rows:
+                self.assertEqual(rows[c][1]-rows[c][0]+1,self.cell_counts[c][0])
+            self.assertEqual(p["hiddenMapped"],len(hidden[c]))
+            if (c,"cases") not in self.mapped:
+                self.assertIsNone(p["ranges"])
+                continue
+            mass = self.mapped[c,"cases"]
+            weights,*numerators = np.array(hidden[c]).reshape(-1,4).T
+            ranges = []
+            # Independent root-finding check. At an extremum the optimized sum of
+            # deviations from that candidate rate is zero. No sorting or greedy steps.
+            for x,v in zip(self.values[c,"cases"],numerators,strict=True):
+                def extreme(combine):
+                    def residual(rate):
+                        one = v-weights*rate
+                        return mass*(x-rate)+combine(one,10*one).sum()
+                    return optimize.brentq(residual,0,100)
+                ranges.append([extreme(np.minimum),extreme(np.maximum)])
+            np.testing.assert_allclose(p["ranges"],ranges,rtol=1e-10,err_msg=c)
+            observed[c] = np.array(ranges)
+        a,b = observed["390006"][0],observed["390270"][0]
+        self.assertGreater(a[1]-b[0],0)
+        self.assertAlmostEqual(b[1]-a[0],.62168454037154)
+        self.assertEqual((len(hidden["390006"]),len(hidden["390270"])),(441,302))
+        result = self.d["suppression"]
+        self.assertEqual((result["minCases"],result["maxCases"],result["threshold"]),(1,10,1))
+        for mode,expected in (("all",(444,106,71)),("calendar",(219,46,33))):
+            sample = [c for c,r in self.baseline.items() if self.cohort[c]=="Included" and
+                      (mode=="all" or (r["begin"],r["end"])==("2024-01-01","2024-12-31"))]
+            home = np.array([self.baseline[c]["home"] for c in sample])
+            delta = np.array([self.values[c,"cases"] for c in sample])-home
+            lo,hi = np.moveaxis(np.array([observed[c] for c in sample]),2,0)
+            shifted = (abs(delta)>=1).sum(axis=0)
+            retained = (((delta>=1)&(lo>=home+1))|((delta<=-1)&(hi<=home-1))).sum(axis=0)
+            self.assertEqual((len(sample),shifted[0],retained[0]),expected)
+            self.assertEqual(result[mode],dict(n=len(sample),shifted=shifted.tolist(),retained=retained.tolist()))
+
     def test_all_paired_slopes_and_joint_inference(self):
         families = {}
         all_differences = []
@@ -292,4 +401,6 @@ class OriginAudit(unittest.TestCase):
 
 
 if __name__=="__main__":
+    import sys
+    sys.path.insert(0,str(ROOT))  # Allow the fixture tests to import the builder when run by path.
     unittest.main()

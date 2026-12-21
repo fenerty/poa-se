@@ -1,0 +1,69 @@
+{
+  "editions": [
+    {
+      "id": "aspRelease",
+      "publisher": "CMS",
+      "title": "Cost report release notice",
+      "locator": "New Cost Report Data Available / update September 30, 2026",
+      "published": "2026-10-06",
+      "path": "data/raw/aspirus-proof/aspRelease-71fa2c93d309.html",
+      "url": "https://www.cms.gov/data-research/statistics-trends-and-reports/cost-reports",
+      "modified": "Sun, 20 Dec 2026 17:55:53 GMT",
+      "captured_at": "2026-12-20T20:20:00.697940+00:00",
+      "bytes": 202264,
+      "sha256": "71fa2c93d3093316d78175fefb5245c034890aae1c692bdbcb2df3279cd484f0"
+    },
+    {
+      "id": "aspStatus",
+      "publisher": "CMS",
+      "title": "Hospital 2010 data dictionary",
+      "locator": "HCRIS_DataDictionary.csv / RPT_STUS_CD and HOSP2010_README.txt / section 2",
+      "published": null,
+      "path": "data/raw/aspirus-proof/aspStatus-dc5eac80548e.zip",
+      "url": "https://www.cms.gov/files/zip/hospital2010-documentation.zip",
+      "modified": "Thu, 19 Dec 2019 17:39:03 GMT",
+      "captured_at": "2026-12-20T20:23:58.827382+00:00",
+      "bytes": 1066422,
+      "sha256": "dc5eac80548ee28483e54d6b4edfe87725f5984a73fb0d24ee57d21ada4b6aea"
+    },
+    {
+      "id": "aspGuide",
+      "publisher": "CMS",
+      "title": "Hospital cost reporting instructions, Transmittal 24",
+      "locator": "PDF pp. 352 and 357 / sections 4040 and 4040.2",
+      "published": "2025-09-26",
+      "path": "data/raw/aspirus-proof/aspGuide-9ad2239f5ad9.pdf",
+      "url": "https://www.cms.gov/files/document/r24p240i.pdf",
+      "modified": "Fri, 26 Sep 2025 10:29:52 GMT",
+      "captured_at": "2026-12-20T20:23:14.743894+00:00",
+      "bytes": 5257277,
+      "sha256": "9ad2239f5ad9d409c0d03c1c8d0a6a3608c35442862c725c086770bf1a162af3"
+    },
+    {
+      "id": "aspDuluth",
+      "publisher": "Cause IQ",
+      "title": "Aspirus St Luke’s Hospital, Form 990 summary",
+      "locator": "EIN 41-0714079 / June 2025 / revenues, expenses, assets, rent",
+      "published": null,
+      "path": "data/raw/aspirus-proof/aspDuluth-ba78448bf640.html",
+      "url": "https://www.causeiq.com/organizations/st-lukes-hospital-of-duluth,410714079/",
+      "modified": null,
+      "captured_at": "2026-12-20T20:21:27.792260+00:00",
+      "bytes": 171480,
+      "sha256": "ba78448bf640eb968cf2eb61c5532c58877e7635fad93df6b31927b786bd90b9"
+    },
+    {
+      "id": "aspLake",
+      "publisher": "Cause IQ",
+      "title": "Aspirus Lake View Hospital, Form 990 summary",
+      "locator": "EIN 41-0786046 / June 2025 / revenues, expenses, assets, rent",
+      "published": null,
+      "path": "data/raw/aspirus-proof/aspLake-b4fcb4acc688.html",
+      "url": "https://www.causeiq.com/organizations/lake-view-memorial-hospital,410786046/",
+      "modified": null,
+      "captured_at": "2026-12-20T20:21:27.839256+00:00",
+      "bytes": 163056,
+      "sha256": "b4fcb4acc688cb8d727592df58064b9008dc73b6cfaaa559d9d84a15819eee99"
+    }
+  ]
+}

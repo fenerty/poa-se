@@ -1,0 +1,318 @@
+{
+  "publication": "58b185d3a41fecc5",
+  "retained": "dec7ea74c08dbab5",
+  "projection": "5db8e38011c6810a375670b07688b45594f3e315356d67b70cd095718ebb458e",
+  "editions": [
+    {
+      "publisher": "California HCAI",
+      "title": "2019 hospital financial records",
+      "locator": "April 2022 extract • Medicare ID 05-0007 / row ID 259",
+      "published": null,
+      "id": "ca19",
+      "url": "https://data.chhs.ca.gov/api/3/action/datastore_search?resource_id=c09beb74-f89f-49a7-b296-bb2fb46331d3&limit=1000",
+      "modified": null,
+      "captured_at": "2026-12-20T19:49:11.530102+00:00",
+      "path": "data/raw/ancillary/ca19-45658a66565c.json",
+      "bytes": 2126659,
+      "sha256": "45658a66565c9bc32581b0c5d7666e34412d128cb26b58a1848857ca1d225d1d"
+    },
+    {
+      "publisher": "California HCAI",
+      "title": "2021 hospital financial records",
+      "locator": "October 2023 extract • Medicare IDs 05-0324 and 05-0775 / row IDs 348, 413",
+      "published": null,
+      "id": "ca21",
+      "url": "https://data.chhs.ca.gov/api/3/action/datastore_search?resource_id=48e753b3-db5a-4ddf-b88c-3a726e13b5e3&limit=1000",
+      "modified": null,
+      "captured_at": "2026-12-20T19:49:11.720454+00:00",
+      "path": "data/raw/ancillary/ca21-879b99742ffd.json",
+      "bytes": 2238223,
+      "sha256": "879b99742ffdeb27e7b748bbb3bade39a5f7395c1545ed72f582ef4a45bf33b5"
+    },
+    {
+      "publisher": "Arizona DHS",
+      "title": "St. Mary’s Hospital uniform report",
+      "locator": "MED-0254 / calendar 2023 / Hospital UAR B7, B29, B33–34, B138, B148 and B164",
+      "published": null,
+      "id": "azUar",
+      "url": "https://apps.azdhs.gov/HFCR/Reports/FacilityReports?SelectedFacilities=100126441&SearchCriteria=MARY&FacilityTypeId=1&PreLoadSearch=False&GoToUpLoadScreen=False&ExternalSearch=True",
+      "modified": null,
+      "captured_at": "2026-12-20T19:53:42.867820+00:00",
+      "path": "data/raw/ancillary/azUar-11a871760834.xlsx",
+      "bytes": 59678,
+      "sha256": "11a87176083410319d0f58c19f91d8ac101ce4dcc237843ddb3a2f56cb44dbf2",
+      "source_filename": "MED0254_202406_FY2023_UAR.xlsx"
+    },
+    {
+      "publisher": "Arizona DHS",
+      "title": "St. Mary’s Medicare filing",
+      "locator": "Prepared November 28, 2023 / PDF pp. 1, 66, 152–153",
+      "published": null,
+      "id": "azMedicare",
+      "url": "https://apps.azdhs.gov/HFCR/Reports/FacilityReports?SelectedFacilities=100126441&SearchCriteria=MARY&FacilityTypeId=1&PreLoadSearch=False&GoToUpLoadScreen=False&ExternalSearch=True",
+      "modified": null,
+      "captured_at": "2026-12-20T19:53:42.874825+00:00",
+      "path": "data/raw/ancillary/azMedicare-1c8331b67538.pdf",
+      "bytes": 894304,
+      "sha256": "1c8331b6753854ad97e3db3ded73c880b14195ac77ee086a93b62a1a6987d476",
+      "source_filename": "MED0254_202406_FY2023_MCR.pdf"
+    },
+    {
+      "publisher": "Minnesota Department of Health",
+      "title": "2025 hospital accounts",
+      "locator": "2025 HCCIS institutions 143 and 72 / revenue, deductions, expenses and income",
+      "published": null,
+      "id": "mn25",
+      "url": "https://www.health.state.mn.us/data/economics/hccis/docs/hccis2025.xlsx",
+      "modified": "Mon, 07 Dec 2026 20:42:12 GMT",
+      "captured_at": "2026-12-20T19:47:38.620464+00:00",
+      "path": "data/raw/ancillary/mn25-ebf6598750d8.xlsx",
+      "bytes": 2686077,
+      "sha256": "ebf6598750d8acea42cd43ada437cedb05886540f40be673882cc99aff044af6"
+    },
+    {
+      "publisher": "Minnesota Department of Health",
+      "title": "Minnesota hospital margins",
+      "locator": "2024 and 2025 / rows 39 and 124 / year ends and operating margins",
+      "published": null,
+      "id": "mnMargins",
+      "url": "https://www.health.state.mn.us/data/economics/hccis/docs/margins.xlsx",
+      "modified": "Mon, 07 Dec 2026 20:46:05 GMT",
+      "captured_at": "2026-12-20T19:48:23.367437+00:00",
+      "path": "data/raw/ancillary/mnMargins-6a7c16179061.xlsx",
+      "bytes": 198261,
+      "sha256": "6a7c16179061947d174c9a142873cbacc31253d3853f35c96775dad4f2053129"
+    },
+    {
+      "publisher": "Minnesota Department of Health",
+      "title": "2025 hospital annual report dictionary",
+      "locator": "Institution fields and IDs / HCCIS_ID rows 94 and 51",
+      "published": null,
+      "id": "mnDic",
+      "url": "https://www.health.state.mn.us/data/economics/hccis/docs/har2025.xlsx",
+      "modified": "Mon, 01 Dec 2025 20:26:27 GMT",
+      "captured_at": "2026-12-20T19:49:37.152500+00:00",
+      "path": "data/raw/ancillary/mnDic-ba9e3f82301c.xlsx",
+      "bytes": 1322344,
+      "sha256": "ba9e3f82301c5b86cec0dd1fac8c7a126f9265bae8af86dc98e87673cde0ccae"
+    },
+    {
+      "publisher": "Hospital Statistics",
+      "title": "Aspirus St. Luke’s Hospital",
+      "locator": "CCN 240047 / 2025 patient-care margin",
+      "published": null,
+      "id": "mnStats",
+      "url": "https://hospitalstatistics.com/hospital/mn/duluth/aspirus-st-luke-s-hospital-240047/",
+      "modified": null,
+      "captured_at": "2026-12-20T19:48:55.570495+00:00",
+      "path": "data/raw/ancillary/mnStats-11f665f1ff30.html.txt",
+      "bytes": 65511,
+      "sha256": "11f665f1ff30e6d3ba4245684128353e1a67046cf476a1ff69dd97fdb034163e"
+    },
+    {
+      "publisher": "PayerPrice",
+      "title": "St. Luke’s Hospital",
+      "locator": "Report 837284 / provider identifiers and margin definitions",
+      "published": null,
+      "id": "mnPayer",
+      "url": "https://payerprice.com/hospitals/st-lukes-hospital-of-duluth-240047",
+      "modified": null,
+      "captured_at": "2026-12-20T19:48:55.949360+00:00",
+      "path": "data/raw/ancillary/mnPayer-6d2d77eda84f.html.txt",
+      "bytes": 794957,
+      "sha256": "6d2d77eda84f09edd8e286e61a2025ea78f40401d68409a1e7cd20b378c89705"
+    },
+    {
+      "publisher": "Velarion Records",
+      "title": "St. Luke’s Hospital",
+      "locator": "Provider 240047 / fiscal 2025 revenue change",
+      "published": null,
+      "id": "mnVel",
+      "url": "https://www.velarionrecords.com/hospital/240047",
+      "modified": null,
+      "captured_at": "2026-12-20T19:48:55.808157+00:00",
+      "path": "data/raw/ancillary/mnVel-e9f56d579010.html.txt",
+      "bytes": 205833,
+      "sha256": "e9f56d579010b5ccef119ce3ff4e5ef0ed41aa813f9cd5283ca8d6f57e1555fe"
+    },
+    {
+      "publisher": "DataPorium",
+      "title": "Aspirus hospitals",
+      "locator": "FY2025 / 17-member roster, hospital totals and financial narrative",
+      "published": null,
+      "id": "mnAspirus",
+      "url": "https://dataporium.tech/healthcare/health-systems/aspirus",
+      "modified": null,
+      "captured_at": "2026-12-20T19:52:21.939433+00:00",
+      "path": "data/raw/ancillary/mnAspirus-87bef5c52ec4.html.txt",
+      "bytes": 298696,
+      "sha256": "87bef5c52ec4b03fe4e8774c061e16be049aefd1f147b100f3695d87c15f47e5"
+    },
+    {
+      "publisher": "Hospital Statistics",
+      "title": "Aspirus financials",
+      "locator": "FY2025 / 17 hospital reports / exact revenue, expenses, income and operating margin",
+      "published": null,
+      "id": "mnHs",
+      "url": "https://hospitalstatistics.com/system/aspirus/",
+      "modified": null,
+      "captured_at": "2026-12-20T19:54:18.278678+00:00",
+      "path": "data/raw/ancillary/mnHs-3d72f0ba2c7f.html.txt",
+      "bytes": 60967,
+      "sha256": "3d72f0ba2c7f68bde2be8c18e51b5c834c66e136bdc9d64e61bc4a462f5981b5"
+    },
+    {
+      "publisher": "CMS",
+      "title": "FY 2025 Medicare DSH supplemental data",
+      "locator": "File layout, final rule and correction notice data rows 342 and 477. All projected recipients.",
+      "published": null,
+      "id": "dsh25",
+      "url": "https://www.cms.gov/files/zip/fy-2025-ipps-final-medicare-dsh-supplemental-data-file.zip",
+      "modified": null,
+      "captured_at": "2026-12-20T19:57:16.726069+00:00",
+      "path": "data/raw/ancillary/dsh25-b1f54231fb27.zip",
+      "bytes": 1506710,
+      "sha256": "b1f54231fb27b635ba2551c8e54734288112c549ef43474a599128595e7440a9"
+    },
+    {
+      "publisher": "CMS",
+      "title": "Form 2552-10 instructions, revision 18",
+      "locator": "Worksheet S-10 / pp. 128, 132, 134",
+      "published": null,
+      "id": "s10guide",
+      "url": "https://www.cms.gov/files/document/r18p240ipdf.pdf",
+      "modified": "Thu, 05 Jan 2023 14:01:48 GMT",
+      "captured_at": "2026-12-20T20:00:17.491055+00:00",
+      "path": "data/raw/ancillary/s10guide-bcd279d6c175.pdf",
+      "bytes": 2490836,
+      "sha256": "bcd279d6c175a9ee26dee9648725c3b8ffdba823bdf0f03cb5ec9e76e449842f"
+    },
+    {
+      "publisher": "CMS",
+      "title": "FY 2025 IPPS final rule",
+      "locator": "Uncompensated care amount / PDF p. 845",
+      "published": null,
+      "id": "fy25rule",
+      "url": "https://public-inspection.federalregister.gov/2024-17021.pdf",
+      "modified": "Tue, 06 Aug 2024 16:01:17 GMT",
+      "captured_at": "2026-12-20T20:00:34.267520+00:00",
+      "path": "data/raw/ancillary/fy25rule-7defa179867f.pdf",
+      "bytes": 7097060,
+      "sha256": "7defa179867f757379e3c31f517ae56f970e749260bb63caf2449dca5c1b6263"
+    }
+  ],
+  "worksheets": [
+    {
+      "year": 2011,
+      "path": "data/raw/ancillary-worksheets/c-2011.parquet",
+      "sha256": "b8e55733d93c43e640579c2f580e353f54749f7d9dddf2db0542b35f6cf2fe13",
+      "archive_sha256": "80a5364cfb976b0f8500c23b891fdc07719e8efb399b262de21886a995a76256",
+      "bytes": 2780435,
+      "rows": 370955
+    },
+    {
+      "year": 2012,
+      "path": "data/raw/ancillary-worksheets/c-2012.parquet",
+      "sha256": "90f8f84a832421f3ce9d34018b17624b19b3799710e990a2440c388c9280881a",
+      "archive_sha256": "6bd2f78e4c4229ebccf788cb1f3da6c25ce9d4aa3f70d99b5077f280c50c2f6c",
+      "bytes": 2826498,
+      "rows": 376733
+    },
+    {
+      "year": 2013,
+      "path": "data/raw/ancillary-worksheets/c-2013.parquet",
+      "sha256": "147151ead47222ed98ddea8423054c1bbceb61712c42855d006c38575b8955a9",
+      "archive_sha256": "6693b8174b9d6d10c3dab75f7bdaad829c33b9feabea6367d02827a233163951",
+      "bytes": 2851176,
+      "rows": 380354
+    },
+    {
+      "year": 2014,
+      "path": "data/raw/ancillary-worksheets/c-2014.parquet",
+      "sha256": "eb522f778b5cbff2d322bcf230383752a177d5e1fe2562f0bbdae3d8f7343fb0",
+      "archive_sha256": "9608b4a65830a25b423a7a68f44b53dc3fc35c1cc163309a1530b7fb1bb20662",
+      "bytes": 2862237,
+      "rows": 381463
+    },
+    {
+      "year": 2015,
+      "path": "data/raw/ancillary-worksheets/c-2015.parquet",
+      "sha256": "6e23a3a3139e5c6160860bdf44767c2b2234b8d5724b740808110ddb923855e1",
+      "archive_sha256": "45e2fe181aa3dc648fc7ea169ea7c72c25127ddbda699b8b148cf99b968ba367",
+      "bytes": 2856257,
+      "rows": 380381
+    },
+    {
+      "year": 2016,
+      "path": "data/raw/ancillary-worksheets/c-2016.parquet",
+      "sha256": "5806bca4448d5202b568a40e4e03687fde5256787c191b0a7d83061961b6dee9",
+      "archive_sha256": "f1215113d3458437ac973c14d2250fe6a19406efd9bb5d63d76258cff4693daf",
+      "bytes": 2855767,
+      "rows": 378882
+    },
+    {
+      "year": 2017,
+      "path": "data/raw/ancillary-worksheets/c-2017.parquet",
+      "sha256": "20fd096a674b61be5dae639f3a2659a94a5fe2bb608622a0d43011b9820b1d8d",
+      "archive_sha256": "b3f66b7188b2dfb08e4d8ead4a3004cf5db8e144b54eebabb6f2b551ccdb45cb",
+      "bytes": 2870938,
+      "rows": 379884
+    },
+    {
+      "year": 2018,
+      "path": "data/raw/ancillary-worksheets/c-2018.parquet",
+      "sha256": "57f4431394ee53c454180a805069d3edb962e52970d3ef0bf178223d8924c33f",
+      "archive_sha256": "2a3e60f4e4e88410d90df790e6d2c1d0f23d7883eba57be1ce32b22dacbc373a",
+      "bytes": 2866727,
+      "rows": 379691
+    },
+    {
+      "year": 2019,
+      "path": "data/raw/ancillary-worksheets/c-2019.parquet",
+      "sha256": "962c0268b4d1b5761da0e2b5d82e03f01c6b295f1ae8528852a17ca5d8dc67f6",
+      "archive_sha256": "a1b7f2048034d1c00a6b366d87f1ea57a73867f8778091d4bbafaa43c0cf2012",
+      "bytes": 2847033,
+      "rows": 376625
+    },
+    {
+      "year": 2020,
+      "path": "data/raw/ancillary-worksheets/c-2020.parquet",
+      "sha256": "6248e3a599fbb56947ebcc72de70f65c987e514a3f5c486627b2ba3be7fe9bb6",
+      "archive_sha256": "90a42362736f9ab479a8907474ce93ced20929fa72ce69a59125eebef1eb522d",
+      "bytes": 2817846,
+      "rows": 372017
+    },
+    {
+      "year": 2021,
+      "path": "data/raw/ancillary-worksheets/c-2021.parquet",
+      "sha256": "db5218aae7d32929cf1bd49818594f46d5954ea6836b29b6c18de0ebce92c36c",
+      "archive_sha256": "7f00467c060c24f79833352530255ad751b5138bcdf0eb8304e5875e5bcd4275",
+      "bytes": 2825144,
+      "rows": 371708
+    },
+    {
+      "year": 2022,
+      "path": "data/raw/ancillary-worksheets/c-2022.parquet",
+      "sha256": "42addde52fd3e0f723e919eef1295ddf6a1df2c73292cd17aed8c7619c1ab16e",
+      "archive_sha256": "02b0ba92cb36cf8fc996779e0b8406164d3a74fd15305c515697592f82974415",
+      "bytes": 2821362,
+      "rows": 370692
+    },
+    {
+      "year": 2023,
+      "path": "data/raw/ancillary-worksheets/c-2023.parquet",
+      "sha256": "ab1cbf03b7c65b62aad2e168b87b44482ef9b90690789c6b1afc62e58a08b996",
+      "archive_sha256": "fff18bb36d8b448fc7ea5961415307255fe602e0344b8d44b1f7df75b9a6c321",
+      "bytes": 2832574,
+      "rows": 371621
+    },
+    {
+      "year": 2024,
+      "path": "data/raw/ancillary-worksheets/c-2024.parquet",
+      "sha256": "cbe8676e44b0f2aea88c5dc6afb0c93fc908c8cdde46c5dc305307e34ab49509",
+      "archive_sha256": "291749abb7dca4d20aa93e7a5f6c560c4052206a626b8755963a7891b0dc8af2",
+      "bytes": 2837296,
+      "rows": 371823
+    }
+  ]
+}

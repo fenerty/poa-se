@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What did 146,210 extra hours change? · Present on Admission: Standard Error</title>
+<meta property="og:title" content="What did 146,210 extra hours change? · Present on Admission: Standard Error">
+<meta name="description" content="Austin P. Fenerty follows a payroll error at Wilkes Medical Center through 69 Medicare wage indexes and tests Ohio’s statewide wage floor.">
+<meta property="og:description" content="A second opinion on U.S. healthcare data.">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="panel.css"><link rel="stylesheet" href="investigations.css">
+<script defer src="release.js"></script><script defer src="common.js"></script>
+<script defer src="wage-data.js"></script><script defer src="wage.js"></script>
+</head><body data-page="wage"><a class="skip" href="#main">Skip to the evidence</a>
+<header id="mast"></header>
+<main class="shell investigation" id="main">
+<details class="caseContents">
+ <summary>On this page</summary>
+ <nav class="iSeries" aria-label="On this page">
+  <a href="#wilkes">Wilkes payroll</a>
+  <a href="#providers">69 hospital indexes</a>
+  <a href="#skilled">Skilled nursing rates</a>
+  <a href="#ohio">Ohio correction</a>
+  <a href="#formats">Compare file formats</a>
+  <a href="#floor">State wage floors</a>
+ </nav>
+</details>
+ <section class="iLead" id="wilkes">
+  <div>
+   <p class="eyebrow">Medicare wage index &nbsp; / &nbsp; North Carolina, FY2024</p>
+   <h1>What did 146,210 extra hours change?</h1>
+  <p class="tByline">By <a href="https://apf.fyi/">Austin P. Fenerty</a> · December 20, 2026</p>
+   <p class="iIntro">Some hours at Wilkes Medical Center were counted twice. After Medicare corrected the mistake, <strong>41 of 85 North Carolina hospital wage indexes went up.</strong> So did 28 more outside the state.</p>
+   <p>Medicare adjusts the labor portion of a hospital stay for local wages. A hospital with too many hours in the denominator looks cheaper per hour. If it helps set the minimum for its state, other hospitals can feel the difference.</p>
+   <p>The <a data-ref="cn24">federal correction</a> names provider 340064. The <a data-ref="ncLicense">state license list</a> identifies Wilkes. Of 3,129 payroll records, only this one changed. The notice leaves open who introduced the duplicate.</p>
+  </div>
+  <div class="iPanel">
+   <p class="eyebrow">Wilkes Medical Center &nbsp; / &nbsp; North Wilkesboro</p>
+   <div class="iChoice" role="group" id="payroll" aria-label="Payroll version">
+    <button aria-pressed="false">Original rule</button><button aria-pressed="true">Correction</button>
+   </div>
+   <div id="hourly" aria-live="polite"></div>
+   <p class="iSmall">The first line of the payroll worksheet fell by 146,210 hours. After Medicare’s adjustments the denominator fell by 137,112. Adjusted wages rose by about $11,230.</p>
+   <details><summary>Where did the extra hours appear?</summary><div id="history"></div>
+    <p>The later settled report agrees with all 17 revised numeric fields. A related-organization line has 146,208 hours, two short of the difference. The records cannot establish which hours overlapped.</p>
+   </details>
+  </div>
+ </section>
+ <section class="iSection" id="providers">
+  <div><p class="eyebrow">The spillover &nbsp; / &nbsp; Acute inpatient care</p>
+   <h2>Other hospitals account for 99% of the estimated increase</h2>
+   <p>Thirty North Carolina records followed the rural floor from 0.8795 to 0.8803. Wilkes itself used the Charlotte rate through reclassification. Medicare also recalculated minimums for areas without a rural benchmark and a county adjustment.</p>
+   <p>At the volumes and case mix in the <a data-ref="i24">CMS impact file</a>, the 39 matched North Carolina providers would gain about <strong>$507,000</strong> in standard base payments. Only $3,757 of that difference belongs to Wilkes. Two records lack volume.</p>
+   <p>The correction took effect October 1, 2023. These estimates compare two rate schedules for the same cases. We have no evidence that Medicare paid the original rates for a year.</p>
+   <details><summary>See volumes, exclusions and assumptions</summary><p>Multiply transfer-adjusted cases by adjusted case mix, the $4,028.62 labor amount in <a data-ref="pay24">Table 1B</a> and the index change. Removing all records with a hospital-specific rate leaves 23 providers and $326,461.</p><div id="ncModel"></div></details>
+  </div>
+  <div class="iPanel"><p class="eyebrow">All 69 changes &nbsp; / &nbsp; <a data-ref="t24">Table 2</a></p>
+   <div id="states" class="iChoice" role="group" aria-label="Jurisdiction"></div>
+   <div id="roster" aria-live="polite"></div>
+   <details><summary>Compare provider numbers and indexes</summary><div id="changed"></div></details>
+   <p class="iSmall">The comparison covers 3,343 numeric provider identifiers. The 29 separately listed campus rows were unchanged. The dollar estimate covers North Carolina only.</p>
+  </div>
+ </section>
+ <section class="iSection" id="skilled">
+  <div><p class="eyebrow">Beyond hospitals &nbsp; / &nbsp; FY2024</p>
+   <h2>One payroll correction moved national nursing rates by pennies</h2>
+   <p>The <a data-ref="snf24">skilled nursing correction</a> names the same provider. The rural North Carolina nursing facility wage index rose from <a data-ref="snfTableF">0.7962</a> to <a data-ref="snfTableCN">0.7992</a>. With 71.1% allocated to labor, the index alone adds $2.13 per $1,000 before other changes.</p>
+   <p>To keep projected spending in balance, Medicare lowered a national factor from 0.9997 to 0.9996. Nine of twelve daily base components fell. A patient’s rate depends on their care needs. Adding these changes together would give a misleading total.</p>
+   <p>Medicare also revised indexes for <a data-ref="irf24">inpatient rehabilitation</a> and <a data-ref="ipf24">psychiatric facilities</a>.</p>
+  </div>
+  <div class="iPanel"><p class="eyebrow">National base amounts &nbsp; / &nbsp; Dollars per day</p>
+   <div id="nursing"></div>
+   <p class="iSmall">Compare the <a data-ref="snf24fr">original rule</a> with the correction. A nationwide change to a component can be small even when the local wage adjustment moves in the opposite direction.</p>
+  </div>
+ </section>
+ <details class="caseMore" id="ohioRates">
+ <summary>Did all of Medicare’s files reflect the Ohio correction?</summary>
+<section class="iSection" id="ohio">
+  <div><p class="eyebrow">Ohio &nbsp; / &nbsp; FY2027</p>
+   <h2>What was a Toledo classification error worth in Cleveland?</h2>
+   <p>The Toledo Hospital canceled its request for rural status on time. <a data-ref="c27">CMS says it counted Toledo anyway.</a> Including its 12.3 million hours at $50.74 lowered the group’s average. The published floor rose from 0.8812 to 0.8888 when CMS corrected the files.</p>
+   <p>Of 123 Ohio providers, 59 moved between those exact values. The same correction restored a Mississippi hospital to the national calculation. To isolate Toledo, I put just that hospital back into the corrected Ohio group and held national factors fixed.</p>
+   <p>For Cleveland Clinic alone, the difference comes to <strong>$1.21 million</strong> at the volume and case mix in Medicare’s impact file.</p>
+   <p>Across 50 other providers the difference works out to <strong>$6.04 million</strong> at CMS’s projected volume and case mix. Excluding 13 with hospital-specific rates leaves $5.42 million. This is a sensitivity test of the standard operating rate.</p>
+  </div>
+  <div class="iPanel"><p class="eyebrow">Ohio’s rural floor &nbsp; / &nbsp; Fixed national factors</p>
+   <div class="iChoice" id="toledo" role="group" aria-label="Ohio rural group">
+    <button aria-pressed="true">With Toledo</button><button aria-pressed="false">Without Toledo</button>
+   </div>
+   <div id="ohModel" aria-live="polite"></div>
+   <p class="iSmall">The original national average and multiplier differ slightly. Holding them at corrected values puts the starting floor at 0.8813. No claim or remittance data enter this test.</p>
+   <details><summary>Check the 59 Ohio providers</summary>
+    <p>Six lack volume in the <a data-ref="i27">impact file</a>, two terminated before the fiscal year, and Toledo is excluded from the estimate for other hospitals. The estimate uses the <a data-ref="pay27">$4,245.76 labor amount</a> and a 0.0075 difference.</p>
+    <p>For Cleveland Clinic, multiply 11,159.59 transfer-adjusted cases by a case mix of 3.4079, then by $4,245.76 and 0.0075. That gives $1,211,021.31 for provider 360180, row 2065.</p>
+    <div id="ohRows"></div>
+   </details>
+  </div>
+ </section>
+ <section class="iSection" id="formats">
+  <div><p class="eyebrow">Reproducibility &nbsp; / &nbsp; FY2027</p>
+   <h2>The correction depends on which file you open</h2>
+   <p>In the <a data-ref="t27">CMS tables downloaded December 20, 2026</a>, the text copies of Tables 2, 3 and 4A labeled as corrections match the original files byte for byte. The corresponding Excel sheets changed.</p>
+   <p>Of 3,178 shared numeric providers, <strong>2,671 have a different payment index</strong> in the corrected workbook. Only 64 differences reach 0.0010. Of those, 62 are in Ohio. The workbook adds Mississippi’s Forrest General Hospital, which the text omits. Several corrections and national adjustments happened together.</p>
+   <p>Every one of the 3,075 corrected impact records agrees with Excel. Medicare’s <a data-ref="java">pricing software data</a> also carry the corrected Ohio floor. I found no evidence that Medicare priced claims using the stale text.</p>
+  </div>
+  <div class="iPanel"><p class="eyebrow">Same label &nbsp; / &nbsp; Different results</p>
+   <div id="formatsTable"></div>
+   <p class="iSmall">Use the correction worksheet. Match the transition index when present, otherwise the capped index. Validate against the impact file before relying on the result.</p>
+   <p><a href="connecticut.html#replay">See what happened when a public analysis used the text file →</a></p>
+   <details><summary>See the 64 largest differences</summary><div id="largeChanges"></div></details>
+   <details><summary>Verify matching text files</summary><div id="hashes"></div></details>
+  </div>
+ </section>
+</details>
+ <details class="caseMore" id="stateFloors">
+ <summary>Where can one hospital still set the statewide minimum?</summary>
+<section class="iSection" id="floor">
+  <div><p class="eyebrow">Where to look next &nbsp; / &nbsp; FY2027</p>
+   <h2>Which states still depend on one hospital?</h2>
+   <p>I reconstructed 49 rural benchmarks using the <a data-ref="w27">Medicare wage files</a>. Several groups can qualify. The group with the highest average wage wins. In three states that group consisted of a single hospital.</p>
+   <p>Connecticut’s John Dempsey Hospital showed a $37.3 million increase in wage-related costs across releases. Nearly all of it was already in the proposal. Its reclassification also changed. The revision alone cannot explain the final floor.</p>
+   <p><a href="connecticut.html">Two versions of Dempsey’s Medicare filing</a> now explain the change. The hospital audit supports the underlying state payment. The exact split between plans remains open.</p>
+   <p><a href="federal.html#audits">What happened when auditors traced an inflated wage floor to one hospital in Massachusetts? →</a></p>
+  </div>
+  <div class="iPanel"><p class="eyebrow">One remaining provider &nbsp; / &nbsp; Corrected rule</p>
+   <div class="iChoice" id="single" role="group" aria-label="Single-hospital floor"><button aria-pressed="true">Connecticut</button><button aria-pressed="false">Massachusetts</button><button aria-pressed="false">New Hampshire</button></div>
+   <div id="floorGroup" aria-live="polite"></div>
+   <details><summary>Check the three Connecticut releases</summary><div id="ctRows"></div><p>These amounts cover July 2023 through June 2024. Twenty Connecticut indexes rose from proposal to correction and seven fell.</p></details>
+  </div>
+ </section>
+</details>
+ <div class="iEnd"><a href="../docs/wage.md">Reproduce the wage index comparisons</a></div>
+ <p class="iSmall" id="iVersion"></p>
+</main><footer id="foot"></footer></body></html>

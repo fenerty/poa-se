@@ -1,4 +1,23 @@
-body[data-page=origins] .intro p:not(.eyebrow){max-width:810px;color:var(--quiet);font-size:18px;margin-top:14px}
+.gDecision{margin:14px 0 0;color:var(--quiet)}
+.gDecision a{font-weight:700}
+.oStudy .oPane.gMissing{margin:14px 0;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center}
+.oStudy .gEndpoints{background:var(--faint);border-radius:8px}
+.oStudy .gEndpoints p{margin:12px 0 0}
+#oVerdict strong{color:var(--ink)}
+#oCounties .pPair{display:grid;gap:1px}
+#oShared .pPair,#oCounties .pPair{font-variant-numeric:tabular-nums}
+#oReach details,#oCases{border-bottom:0}
+#robustness{margin-bottom:24px}
+#robustness .gChoice{max-width:490px}
+.gCounts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding:22px 0;font-size:16px;line-height:1.35}
+.gCounts>div{border-left:2px solid var(--line);padding-left:18px;max-width:305px}
+.gCounts strong{font:normal 42px/1.15 var(--serif);letter-spacing:-.055em;display:block;color:var(--accent);margin-bottom:4px}
+.gCounts>div:last-child{border-color:var(--accent)}
+#oCases label{display:grid;gap:5px;max-width:570px;margin:0 0 14px}
+#oCases .pLinks,#oHiddenAudit+.pLinks{margin-bottom:16px}
+#oCaseResult{max-width:790px}
+@media(max-width:920px){.oStudy .oPane.gMissing{grid-template-columns:minmax(0,1fr);gap:0}}
+@media(max-width:660px){.gCounts{grid-template-columns:1fr;gap:14px}.gCounts>div{max-width:none;display:grid;align-items:center;grid-template-columns:65px 1fr;gap:10px;padding-left:10px;font-size:15px}.gCounts strong{font-size:34px;margin:0}}
 .oTools{display:flex;align-items:end;flex-wrap:wrap;gap:12px 22px;padding:18px 24px}
 .oTools label,.oStudy>label,#scope label,#oLookup label{display:grid;gap:4px;flex:1;min-width:0}
 .oTools label:first-child{flex:1.2}.oTools a{line-height:42px;font-size:14px}.oTools select,#scope select,.oStudy select{font-size:15px;padding:8px;width:100%;min-width:0;text-overflow:ellipsis}

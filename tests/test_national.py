@@ -92,6 +92,7 @@ def evidence(x, cluster, carry, jump, margin):
     return {k for k, (ok, _) in checks.items() if ok}, {k for k, (ok, flag) in checks.items() if ok and flag}
 
 
+@unittest.skipUnless((ROOT / "data/raw/national").is_dir(), "National report warehouse and earlier releases")
 class National(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

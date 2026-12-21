@@ -1,0 +1,126 @@
+{
+  "checked": "2026-12-20",
+  "scope": "Supplement to the exploratory AtlantiCare citation notebook. No new site selection.",
+  "files": [
+    {
+      "id": "cityjson",
+      "url": "https://hospitalprism.com/api/hospitals/atlanticare-regional-medical-center-atlantic-city-campus-nj/json",
+      "final": "https://hospitalprism.com/api/hospitals/atlanticare-regional-medical-center-atlantic-city-campus-nj/json",
+      "captured_at": "2026-12-20T17:39:57.053419+00:00",
+      "modified": null,
+      "path": "data/raw/geisinger-network/atlanticare/cityjson-ec1acf2215a2.json",
+      "bytes": 359590,
+      "sha256": "ec1acf2215a2af75863a5b748524b9eb90c9311cb958b0ce0fc038a5c3c8fcc1",
+      "locator": "City Campus hospital.provider_number, operations and financials_history, 2021",
+      "published": null
+    },
+    {
+      "id": "dict",
+      "url": "https://hospitalprism.com/data",
+      "final": "https://hospitalprism.com/data",
+      "captured_at": "2026-12-20T17:40:47.338358+00:00",
+      "modified": null,
+      "path": "data/raw/geisinger-network/atlanticare/dict-6dd7564d295c.html.txt",
+      "bytes": 356998,
+      "sha256": "6dd7564d295c83fbe7cdfb3bc3186cff82a8353beb1cb3fd58169dcf16680ca8",
+      "locator": "Hospital Prism data dictionary, CMS Hospital Cost Reports, sidebar display",
+      "published": null
+    },
+    {
+      "id": "history",
+      "url": "https://www.atlanticare.org/about-us",
+      "final": "https://www.atlanticare.org/about-us",
+      "captured_at": "2026-12-20T17:39:56.259328+00:00",
+      "modified": "Sun, 20 Dec 2026 16:09:06 GMT",
+      "path": "data/raw/geisinger-network/atlanticare/history-68bd709091f2.html.txt",
+      "bytes": 134401,
+      "sha256": "68bd709091f2adb7c5e8538c46b055b3c6e927266a748ee76a5e7d29b936c82e",
+      "locator": "About AtlantiCare, 2005 timeline entry",
+      "published": null
+    },
+    {
+      "id": "instructions",
+      "url": "https://www.cms.gov/files/document/r17p240i.pdf",
+      "final": "https://www.cms.gov/files/document/r17p240i.pdf",
+      "captured_at": "2026-12-20T17:39:57.634256+00:00",
+      "modified": "Wed, 28 Sep 2022 15:30:16 GMT",
+      "path": "data/raw/geisinger-network/atlanticare/instructions-1d46666422ac.pdf",
+      "bytes": 4301961,
+      "sha256": "1d46666422acaaad58c7b78ce470d2bb64ac009cf61595e5eee941474073bee9",
+      "locator": "Form CMS-2552-10 instructions sections 4005.1 and 4040.3-4, PDF pp. 68-71 and 317-319",
+      "published": null
+    },
+    {
+      "id": "mainjson",
+      "url": "https://hospitalprism.com/api/hospitals/atlanticare-regional-medical-center-mainland-campus-nj/json",
+      "final": "https://hospitalprism.com/api/hospitals/atlanticare-regional-medical-center-mainland-campus-nj/json",
+      "captured_at": "2026-12-20T17:39:58.101300+00:00",
+      "modified": null,
+      "path": "data/raw/geisinger-network/atlanticare/mainjson-57285681e3fe.json",
+      "bytes": 38743,
+      "sha256": "57285681e3fe987b4582d9800de4d411f5ac285057af85e63925ea14290b8198",
+      "locator": "Mainland Campus hospital.provider_number, operations and financials_history",
+      "published": null
+    },
+    {
+      "id": "nicu",
+      "url": "https://www.atlanticare.org/services/womens-health/maternity/nicu",
+      "final": "https://www.atlanticare.org/services/womens-health/maternity/nicu",
+      "captured_at": "2026-12-20T17:39:56.247717+00:00",
+      "modified": "Fri, 18 Dec 2026 05:51:13 GMT",
+      "path": "data/raw/geisinger-network/atlanticare/nicu-3adf9c1a6093.html.txt",
+      "bytes": 116885,
+      "sha256": "3adf9c1a60933fb83d16a230f79cb7abf6edfc5adf1bf3a4a096877c26280b33",
+      "locator": "CHOP and the Mainland Level III nursery",
+      "published": null
+    },
+    {
+      "id": "paper",
+      "url": "https://mdpi-res.com/d_attachment/admsci/admsci-14-00192/article_deploy/admsci-14-00192.pdf",
+      "final": "https://mdpi-res.com/d_attachment/admsci/admsci-14-00192/article_deploy/admsci-14-00192.pdf",
+      "captured_at": "2026-12-20T17:39:56.999965+00:00",
+      "modified": "Tue, 27 Aug 2024 10:31:07 GMT",
+      "path": "data/raw/geisinger-network/atlanticare/paper-da7c6c1a11a4.pdf",
+      "bytes": 301711,
+      "sha256": "da7c6c1a11a496dc656428ea9b2b78aaa8343c0e596d01ba9f888768e7ad3bef",
+      "locator": "Beauvais et al., methods 2.2 and 2.5, Tables 1 and 2, PDF pp. 4-6 and 8",
+      "published": "2024-08-27"
+    },
+    {
+      "id": "rule",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2006-08-18/html/06-6692.htm",
+      "final": "https://www.govinfo.gov/content/pkg/FR-2006-08-18/html/06-6692.htm",
+      "captured_at": "2026-12-20T17:40:47.184452+00:00",
+      "modified": "Tue, 23 Sep 2025 02:43:09 GMT",
+      "path": "data/raw/geisinger-network/atlanticare/rule-1ac9553609f8.html.txt",
+      "bytes": 2686115,
+      "sha256": "1ac9553609f8da9d59f7790bcb3263c1b315b4cc07fbc02da9a310106b32dd6d",
+      "locator": "CMS final rule, Federal Register Vol 71 p. 48068, multicampus cost reports",
+      "published": "2006-08-18"
+    },
+    {
+      "id": "survey21",
+      "url": "https://healthapps.nj.gov/facilities/documents/xvtf11.pdf",
+      "final": "https://healthapps.nj.gov/facilities/documents/xvtf11.pdf",
+      "captured_at": "2026-12-20T17:39:57.292405+00:00",
+      "modified": "Mon, 06 Dec 2021 19:00:13 GMT",
+      "path": "data/raw/geisinger-network/atlanticare/survey21-fdf826035d28.pdf",
+      "bytes": 58439,
+      "sha256": "fdf826035d2838b57a635b3969cda67475df6acedca1947c0772e7541d8c09b7",
+      "locator": "CMS-2567, NJ survey XVTF11, p. 1; survey on October 12, 2021",
+      "published": null
+    },
+    {
+      "id": "taxxml",
+      "url": "https://gt990datalake-rawdata.s3.amazonaws.com/EfileData/XmlFiles/202222989349300232_public.xml",
+      "final": "https://gt990datalake-rawdata.s3.amazonaws.com/EfileData/XmlFiles/202222989349300232_public.xml",
+      "captured_at": "2026-12-20T17:40:46.704764+00:00",
+      "modified": "Fri, 26 Sep 2025 22:32:19 GMT",
+      "path": "data/raw/geisinger-network/atlanticare/taxxml-5a0702cae17e.xml",
+      "bytes": 268635,
+      "sha256": "5a0702cae17e05a2ba72db29fabb5896026dbc6820d96580f32bbeccf4cd0dd0",
+      "locator": "Group return 202222989349300232, Schedule H parts III and V; filed October 25, 2022",
+      "published": null
+    }
+  ]
+}

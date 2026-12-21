@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "scope": "Schedule H Part V tax year 2023. Compare same-period named locations only. The listing does not identify a Medicare billing entity.",
+  "columns": ["ccn", "record", "ein", "qies_record", "reason"],
+  "reviews": [
+    ["241347", 1650, "453791176", 6146, "Canby, Minnesota. Compare the subordinate EIN and the state license with Canton."],
+    ["431333", 1658, "453791176", 10202, "Canton-Inwood, South Dakota. Same group return and subordinate EIN, separate license."],
+    ["241381", 1643, "453791176", 6180, "Thief River Falls, Sanford Parkway. The other site shares this city and ZIP."],
+    ["244018", 1661, "453791176", 6205, "Behavioral center. The filing spells the street LA BREE and the directory uses LABREE."],
+    ["360144", 3476, "912153073", 8523, "South Pointe. QIES and the tax listing agree on Harvard Road. Preserve the conflicting cost report address."],
+    ["360230", 3464, "912153073", 8580, "Hillcrest. Match Mayfield Road separately on the group return."],
+    ["390036", 617, "251801532", 9328, "Heritage Valley Beaver at Dutch Ridge Road."],
+    ["390037", 618, "251801532", 9329, "Heritage Valley Sewickley at Blackburn Road. The ownership event names a different counterparty."],
+    ["460001", 3670, "942854057", 11691, "Utah Valley in Provo. Compare the two state license fields."],
+    ["460023", 3674, "942854057", 11712, "American Fork. Preserve directional street components."],
+    ["520019", 1346, "391390638", 12407, "Rhinelander at North Shore Drive. The two shared identifiers have clinic names in NPPES."],
+    ["521313", 1347, "391390638", 12590, "Tomahawk. QIES includes suite 100 at the same street. State license 1016."]
+  ]
+}

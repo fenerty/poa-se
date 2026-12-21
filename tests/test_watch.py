@@ -16,6 +16,7 @@ class Investigation(unittest.TestCase):
         cls.w=get('watch-data.js')
         cls.c=get('context-data.js')
 
+    @unittest.skipUnless((ROOT / "data/raw/worksheet").is_dir(), "Requires data/raw/worksheet")
     def test_all_years_and_exact_repeats(self):
         tests=sized=total=0
         hits=[]
@@ -47,6 +48,7 @@ class Investigation(unittest.TestCase):
         self.assertEqual([r['program'] for r in ev['taxes'] if r['year']==2014],[1249192094])
         self.assertEqual(sorted(r['net'] for r in ev['california'] if r['year']==2014),[290123457,963790819])
 
+    @unittest.skipUnless((ROOT / "data/raw/cms").is_dir(), "Requires data/raw/cms")
     def test_peak_dollars_from_public_csv(self):
         cases=self.w['cases']
         self.assertEqual({r['report'] for r in cases},{'742827','820416','627251','664093'})

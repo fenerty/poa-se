@@ -1,0 +1,540 @@
+{
+  "as_of": "2026-12-20",
+  "scope": "Exploratory copies only. No additions to selected editions.",
+  "files": [
+    {
+      "url": "https://hospitalprism.com/systems/geisinger-health-part-of-risant-health/intel",
+      "final": "https://hospitalprism.com/systems/geisinger-health-part-of-risant-health/intel",
+      "id": "prism",
+      "captured_at": "2026-12-20T17:00:15.307973+00:00",
+      "modified": null,
+      "sha256": "0d33005bdfd4d64ca4f5c9e4e734de4603213f73a4849b1a0f7f60344d915bb8",
+      "path": "data/raw/geisinger-network/prism-0d33005bdfd4.html.txt",
+      "bytes": 146182
+    },
+    {
+      "url": "https://hospitalprism.com/systems/geisinger-health-part-of-risant-health",
+      "final": "https://hospitalprism.com/systems/geisinger-health-part-of-risant-health",
+      "id": "system",
+      "captured_at": "2026-12-20T17:00:19.427896+00:00",
+      "modified": null,
+      "sha256": "52dbd79b662076df82a4de1172ce6f399a155aa4f50ccf9a4131dade8e01c84e",
+      "path": "data/raw/geisinger-network/system-52dbd79b6620.html.txt",
+      "bytes": 807751
+    },
+    {
+      "url": "https://hospitalprism.com/hospitals/geisinger-bloomsburg-hospital-pa",
+      "final": "https://hospitalprism.com/hospitals/geisinger-bloomsburg-hospital-pa",
+      "id": "gp0",
+      "captured_at": "2026-12-20T17:00:44.231685+00:00",
+      "modified": null,
+      "sha256": "30a979e2c8fdfc1ac19971eb513961370522f55a97b477760836f59e090c1dca",
+      "path": "data/raw/geisinger-network/gp0-30a979e2c8fd.html.txt",
+      "bytes": 540882
+    },
+    {
+      "url": "https://hospitalprism.com/hospitals/geisinger-community-medical-center-pa",
+      "final": "https://hospitalprism.com/hospitals/geisinger-community-medical-center-pa",
+      "id": "gp1",
+      "captured_at": "2026-12-20T17:00:44.298306+00:00",
+      "modified": null,
+      "sha256": "5c9aa07d6d1ae228801b27bc0709704529192f02b5b1def54a8d9bf23ce23d2c",
+      "path": "data/raw/geisinger-network/gp1-5c9aa07d6d1a.html.txt",
+      "bytes": 542674
+    },
+    {
+      "url": "https://hospitalprism.com/hospitals/geisinger-jersey-shore-hospital-pa",
+      "final": "https://hospitalprism.com/hospitals/geisinger-jersey-shore-hospital-pa",
+      "id": "gp2",
+      "captured_at": "2026-12-20T17:00:44.465194+00:00",
+      "modified": null,
+      "sha256": "37d6072f67f56253b16f72eccbe1c729941002e6ea65b31f186c869ae94b21a4",
+      "path": "data/raw/geisinger-network/gp2-37d6072f67f5.html.txt",
+      "bytes": 528156
+    },
+    {
+      "url": "https://hospitalprism.com/hospitals/geisinger-lewistown-hospital-pa",
+      "final": "https://hospitalprism.com/hospitals/geisinger-lewistown-hospital-pa",
+      "id": "gp3",
+      "captured_at": "2026-12-20T17:00:43.650584+00:00",
+      "modified": null,
+      "sha256": "0c7c57533ced6912b627099a98856ace10612994f630c944ae46a14a0a7e18a4",
+      "path": "data/raw/geisinger-network/gp3-0c7c57533ced.html.txt",
+      "bytes": 496778
+    },
+    {
+      "url": "https://hospitalprism.com/hospitals/geisinger-medical-center-pa",
+      "final": "https://hospitalprism.com/hospitals/geisinger-medical-center-pa",
+      "id": "gp4",
+      "captured_at": "2026-12-20T17:00:44.148428+00:00",
+      "modified": null,
+      "sha256": "7cfccbcee8519c06c6d24af830a7b1a59a6dc3e87def0b914a8bebf2ec0696ba",
+      "path": "data/raw/geisinger-network/gp4-7cfccbcee851.html.txt",
+      "bytes": 555356
+    },
+    {
+      "url": "https://hospitalprism.com/hospitals/geisinger-shamokin-area-community-hospital-pa",
+      "final": "https://hospitalprism.com/hospitals/geisinger-shamokin-area-community-hospital-pa",
+      "id": "gp5",
+      "captured_at": "2026-12-20T17:00:44.248357+00:00",
+      "modified": null,
+      "sha256": "2d784970e401ab82d8f9a03ee21d15407b4f6e0a93b7c42c13f02fee27939975",
+      "path": "data/raw/geisinger-network/gp5-2d784970e401.html.txt",
+      "bytes": 208177
+    },
+    {
+      "url": "https://hospitalprism.com/hospitals/geisinger-wyoming-valley-medical-center-pa",
+      "final": "https://hospitalprism.com/hospitals/geisinger-wyoming-valley-medical-center-pa",
+      "id": "gp6",
+      "captured_at": "2026-12-20T17:00:45.699808+00:00",
+      "modified": null,
+      "sha256": "15ee4ef1bc4d91b16eee02d583c7e679220455bf62da42e324e65bf68bd3b629",
+      "path": "data/raw/geisinger-network/gp6-15ee4ef1bc4d.html.txt",
+      "bytes": 556651
+    },
+    {
+      "url": "https://hospitalprism.com/hospitals/geisinger-behavioral-health-center-danville-pa",
+      "final": "https://hospitalprism.com/hospitals/geisinger-behavioral-health-center-danville-pa",
+      "id": "gp7",
+      "captured_at": "2026-12-20T17:03:13.271209+00:00",
+      "modified": null,
+      "sha256": "68206fc0097bfa30e1edf237e03500479516240a04dcace8134ed231cd253774",
+      "path": "data/raw/geisinger-network/gp7-68206fc0097b.html.txt",
+      "bytes": 166772
+    },
+    {
+      "url": "https://hospitalprism.com/hospitals/geisinger-behavioral-health-center-northeast-pa",
+      "final": "https://hospitalprism.com/hospitals/geisinger-behavioral-health-center-northeast-pa",
+      "id": "gp8",
+      "captured_at": "2026-12-20T17:03:13.171006+00:00",
+      "modified": null,
+      "sha256": "a95ac54060b32ee70b4924faec102fc60a8f1400c4e5470a8988c23a88e4cf12",
+      "path": "data/raw/geisinger-network/gp8-a95ac54060b3.html.txt",
+      "bytes": 213537
+    },
+    {
+      "url": "https://hospitalprism.com/hospitals/geisinger-encompass-health-rehabilitation-hospital-was-geisinger-healthsouth-rehabilitation-hospital-pa",
+      "final": "https://hospitalprism.com/hospitals/geisinger-encompass-health-rehabilitation-hospital-was-geisinger-healthsouth-rehabilitation-hospital-pa",
+      "id": "gp9",
+      "captured_at": "2026-12-20T17:03:13.261262+00:00",
+      "modified": null,
+      "sha256": "7a62ff406df4903ae0f1eb1b6dc9050e615e51eb3f9dd7beed1ee8f664b43030",
+      "path": "data/raw/geisinger-network/gp9-7a62ff406df4.html.txt",
+      "bytes": 230080
+    },
+    {
+      "url": "https://hospitalprism.com/hospitals/geisinger-janet-weis-childrens-hospital-pa",
+      "final": "https://hospitalprism.com/hospitals/geisinger-janet-weis-childrens-hospital-pa",
+      "id": "gp10",
+      "captured_at": "2026-12-20T17:03:13.171006+00:00",
+      "modified": null,
+      "sha256": "4c03e771d5decf789720f677bad3748473c57524c56e9fa2715c313a1ccbdf46",
+      "path": "data/raw/geisinger-network/gp10-4c03e771d5de.html.txt",
+      "bytes": 221629
+    },
+    {
+      "url": "https://hospitalprism.com/hospitals/geisinger-medical-center-muncy-pa",
+      "final": "https://hospitalprism.com/hospitals/geisinger-medical-center-muncy-pa",
+      "id": "gp11",
+      "captured_at": "2026-12-20T17:03:12.387134+00:00",
+      "modified": null,
+      "sha256": "666ba3bb26ff924575e3324b6dfa31f490d6cfd0b6d95ec223f9e519b0b9258a",
+      "path": "data/raw/geisinger-network/gp11-666ba3bb26ff.html.txt",
+      "bytes": 371793
+    },
+    {
+      "url": "https://hospitalprism.com/hospitals/geisinger-south-wilkes-barre-pa",
+      "final": "https://hospitalprism.com/hospitals/geisinger-south-wilkes-barre-pa",
+      "id": "gp12",
+      "captured_at": "2026-12-20T17:03:13.004541+00:00",
+      "modified": null,
+      "sha256": "174ad2932af7293059bd98e3c912e46ae4efad31c0a4026ea1433661bbe9c66f",
+      "path": "data/raw/geisinger-network/gp12-174ad2932af7.html.txt",
+      "bytes": 207386
+    },
+    {
+      "url": "https://hospitalprism.com/hospitals/richard-marion-pearsall-heart-hospital-pa",
+      "final": "https://hospitalprism.com/hospitals/richard-marion-pearsall-heart-hospital-pa",
+      "id": "gp13",
+      "captured_at": "2026-12-20T17:03:14.355523+00:00",
+      "modified": null,
+      "sha256": "87b9b0bf1ae767f3c227196c151eefbba12cc99946c347f1a0fd678e73824810",
+      "path": "data/raw/geisinger-network/gp13-87b9b0bf1ae7.html.txt",
+      "bytes": 222792
+    },
+    {
+      "url": "https://990s.foundationcenter.org/990_pdf_archive/232/232891807/232891807_200706_990.pdf",
+      "final": "https://990s.foundationcenter.org/990_pdf_archive/232/232891807/232891807_200706_990.pdf",
+      "id": "corpus",
+      "captured_at": "2026-12-20T17:01:51.870636+00:00",
+      "modified": "Thu, 22 Jun 2017 05:50:20 GMT",
+      "sha256": "475396457b11c5c23ed23d4c982e713dcfcac35928f8be61c8e953fc460c8d7a",
+      "path": "data/raw/geisinger-network/corpus-475396457b11.pdf",
+      "bytes": 872032
+    },
+    {
+      "url": "https://990s.foundationcenter.org/990_pdf_archive/236/236291113/236291113_200806_990.pdf",
+      "final": "https://990s.foundationcenter.org/990_pdf_archive/236/236291113/236291113_200806_990.pdf",
+      "id": "gc",
+      "captured_at": "2026-12-20T17:01:51.919007+00:00",
+      "modified": "Thu, 22 Jun 2017 06:08:03 GMT",
+      "sha256": "26606a688a4aef3b64acd5fc718518ba2cf2f8facc24ffba0089caa4470abfe0",
+      "path": "data/raw/geisinger-network/gc-26606a688a4a.pdf",
+      "bytes": 1775333
+    },
+    {
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A14604867%20AND%20SRC%3AMED&resultType=core&format=json",
+      "final": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A14604867%20AND%20SRC%3AMED&resultType=core&format=json",
+      "id": "pennXML",
+      "captured_at": "2026-12-20T17:05:34.210072+00:00",
+      "modified": null,
+      "sha256": "59a521b6c4bec925e2b0edfea4520a6aa5b9a5cc34aa250b9b72dd6449d430e7",
+      "path": "data/raw/geisinger-network/pennXML-59a521b6c4be.html.txt",
+      "bytes": 4888
+    },
+    {
+      "url": "https://rochesterbeacon.com/wp-content/uploads/2023/02/GeisingerHealth_SACR-1.pdf",
+      "final": "https://rochesterbeacon.com/wp-content/uploads/2023/02/GeisingerHealth_SACR-1.pdf",
+      "id": "g2021",
+      "captured_at": "2026-12-20T17:00:44.548616+00:00",
+      "modified": "Tue, 21 Feb 2023 20:48:33 GMT",
+      "sha256": "fba3b735c025d39467d61b6aeccf738dcfb21c67dbf7b7fc4b62ce538929eacb",
+      "path": "data/raw/geisinger-network/g2021-fba3b735c025.pdf",
+      "bytes": 512885
+    },
+    {
+      "url": "https://www.atlanticare.org/sites/default/files/pdf/about-us/financial-reporting/2021/atlanticare-health-system-inc-and-affiliates-audited-financial-statements-2021.pdf",
+      "final": "https://www.atlanticare.org/sites/default/files/pdf/about-us/financial-reporting/2021/atlanticare-health-system-inc-and-affiliates-audited-financial-statements-2021.pdf",
+      "id": "a2021",
+      "captured_at": "2026-12-20T17:00:44.816168+00:00",
+      "modified": "Fri, 06 Jun 2025 19:22:35 GMT",
+      "sha256": "ee997dd0808ae143113ca30271d9eb26f674b4cee481d6548edf383bb4432912",
+      "path": "data/raw/geisinger-network/a2021-ee997dd0808a.pdf",
+      "bytes": 276540
+    },
+    {
+      "url": "https://pennstatehealthnews.org/2020/10/holy-spirit-health-system-to-transfer-from-geisinger-to-penn-state-health-on-sunday-nov-1/",
+      "final": "https://pennstatehealthnews.org/2020/10/holy-spirit-health-system-to-transfer-from-geisinger-to-penn-state-health-on-sunday-nov-1/",
+      "id": "psu",
+      "captured_at": "2026-12-20T17:00:44.765597+00:00",
+      "modified": null,
+      "sha256": "97a4486ec2d6f69d7b46ea625596350b87b267861b2f05b536793931a8bf45c9",
+      "path": "data/raw/geisinger-network/psu-97a4486ec2d6.html.txt",
+      "bytes": 64058
+    },
+    {
+      "url": "https://nj.gov/njhcffa/meeting/minutes/pdf/2015_10_22.pdf",
+      "final": "https://nj.gov/njhcffa/meeting/minutes/pdf/2015_10_22.pdf",
+      "id": "adc",
+      "captured_at": "2026-12-20T17:03:14.305413+00:00",
+      "modified": "Fri, 13 Nov 2015 16:40:31 GMT",
+      "sha256": "e7d0cfd756ee405f6cc9a3106a882193f80b1cfbc73e787c4966fd25b2ddd34c",
+      "path": "data/raw/geisinger-network/adc-e7d0cfd756ee.pdf",
+      "bytes": 323424
+    },
+    {
+      "url": "https://www.geisinger.org/-/media/OneGeisinger/pdfs/ghs/about-geisinger/chna/2021/GMC-and-GSACH-Community-Health-Needs-Assessment-2021.pdf?hash=E8144FCB6F97E10801726E213244E2AE&sc_lang=en",
+      "final": "https://www.geisinger.org/-/media/OneGeisinger/pdfs/ghs/about-geisinger/chna/2021/GMC-and-GSACH-Community-Health-Needs-Assessment-2021.pdf?hash=E8144FCB6F97E10801726E213244E2AE&sc_lang=en",
+      "id": "chna",
+      "captured_at": "2026-12-20T17:01:52.271113+00:00",
+      "modified": "Fri, 05 Feb 2021 16:05:06 GMT",
+      "sha256": "9f4626f3d83b1dda9d43763d5fabd130b109a16d2d4bc252b4196d68eb64bfb4",
+      "path": "data/raw/geisinger-network/chna-9f4626f3d83b.pdf",
+      "bytes": 3983224
+    },
+    {
+      "url": "https://cdn.clinicaltrials.gov/large-docs/32/NCT03718832/SAP_000.pdf",
+      "final": "https://cdn.clinicaltrials.gov/large-docs/32/NCT03718832/SAP_000.pdf",
+      "id": "plan",
+      "captured_at": "2026-12-20T17:01:52.100329+00:00",
+      "modified": "Tue, 13 Feb 2024 15:45:11 GMT",
+      "sha256": "86e32b5f652a981c115584240c3b5e75e0f7ae25c17533a1eb6b2ae01a02ef1a",
+      "path": "data/raw/geisinger-network/plan-86e32b5f652a.pdf",
+      "bytes": 210178
+    },
+    {
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A38147326%20AND%20SRC%3AMED&resultType=core&format=json",
+      "final": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A38147326%20AND%20SRC%3AMED&resultType=core&format=json",
+      "id": "trialXML",
+      "captured_at": "2026-12-20T17:05:34.139176+00:00",
+      "modified": null,
+      "sha256": "e788f837c19f2dd89a01ba6f9d4373afadf85bdaad362bf3616683879a6afccd",
+      "path": "data/raw/geisinger-network/trialXML-e788f837c19f.html.txt",
+      "bytes": 8009
+    },
+    {
+      "url": "https://uploads5.craft.co/uploads/craft/source/document/5993/73c125beef9967a6.pdf",
+      "final": "https://uploads5.craft.co/uploads/craft/source/document/5993/73c125beef9967a6.pdf",
+      "id": "separation",
+      "captured_at": "2026-12-20T17:01:52.705088+00:00",
+      "modified": "Tue, 26 Apr 2022 09:13:16 GMT",
+      "sha256": "e810c745081d754d26923fe74ef6f0bde61a2dda9a53d043a5f30e70e2d31a1a",
+      "path": "data/raw/geisinger-network/separation-e810c745081d.pdf",
+      "bytes": 808193
+    },
+    {
+      "url": "https://www.phc4.org/wp-content/uploads/fin2018report_volumeone.pdf",
+      "final": "https://www.phc4.org/wp-content/uploads/fin2018report_volumeone.pdf",
+      "id": "sl18",
+      "captured_at": "2026-12-20T17:01:52.899873+00:00",
+      "modified": "Thu, 27 Apr 2023 17:19:17 GMT",
+      "sha256": "a1d09a071e725c4bf57c4c0668ecfdf46e89988a365b0c009b0a398e4833f49c",
+      "path": "data/raw/geisinger-network/sl18-a1d09a071e72.pdf",
+      "bytes": 3437163
+    },
+    {
+      "url": "https://hospitalprism.com/systems/st-lukes-university-health-network/intel",
+      "final": "https://hospitalprism.com/systems/st-lukes-university-health-network/intel",
+      "id": "stlukes",
+      "captured_at": "2026-12-20T17:01:52.638062+00:00",
+      "modified": null,
+      "sha256": "b932ce0fd5b0c1f917e2867ece4d91138a1eb2b3315e1a37a3ef3095cef0d478",
+      "path": "data/raw/geisinger-network/stlukes-b932ce0fd5b0.html.txt",
+      "bytes": 115646
+    },
+    {
+      "url": "https://www.slhn.org/-/media/sluhn/campuses/warren/pdf/financial-reporting/2019/FYE2019-StLukesHealthNetworkControlledEntitiesAuditedConsolidatedFinancialStatementsSupplementalInfo.ashx",
+      "final": "https://www.slhn.org/-/media/sluhn/campuses/warren/pdf/financial-reporting/2019/FYE2019-StLukesHealthNetworkControlledEntitiesAuditedConsolidatedFinancialStatementsSupplementalInfo.ashx",
+      "id": "hs",
+      "captured_at": "2026-12-20T17:03:13.905015+00:00",
+      "modified": "Thu, 14 Nov 2019 13:17:14 GMT",
+      "sha256": "5f7af4841758610debbc3036b4ae755955babef267019dfa269b9910b178bc75",
+      "path": "data/raw/geisinger-network/hs-5f7af4841758.pdf",
+      "bytes": 363156
+    },
+    {
+      "url": "https://www.slhn.org/blog/2019/geisinger-st-lukes-hospital-opens",
+      "final": "https://www.slhn.org/blog/2019/geisinger-st-lukes-hospital-opens",
+      "id": "sl",
+      "captured_at": "2026-12-20T17:01:52.854900+00:00",
+      "modified": null,
+      "sha256": "fa5c376f95e334af41536d95bb8e1456675f9e10f29e122d165745c7b7cc44c0",
+      "path": "data/raw/geisinger-network/sl-fa5c376f95e3.html.txt",
+      "bytes": 134710
+    },
+    {
+      "url": "https://www.healthcatalyst.com/news/mount-nittany-health-selects-health-catalyst-to-drive-population-health-improvements",
+      "final": "https://www.healthcatalyst.com/news/mount-nittany-health-selects-health-catalyst-to-drive-population-health-improvements",
+      "id": "mn",
+      "captured_at": "2026-12-20T17:01:51.493094+00:00",
+      "modified": "Sun, 20 Dec 2026 03:50:20 GMT",
+      "sha256": "c7278bb06c651f22c2950cbebb9d4245a16ec8866acbe42edb72f48f14bef44f",
+      "path": "data/raw/geisinger-network/mn-c7278bb06c65.html.txt",
+      "bytes": 40117
+    },
+    {
+      "url": "https://mountnittany.org/about-us/our-history",
+      "final": "https://mountnittany.org/about-us/our-history",
+      "id": "mnHist",
+      "captured_at": "2026-12-20T17:01:52.487993+00:00",
+      "modified": null,
+      "sha256": "e5dc7d96c9206e99a03f03c54b107145444a4a78e534f5f7d725c7bc8515e6ed",
+      "path": "data/raw/geisinger-network/mnHist-e5dc7d96c920.html.txt",
+      "bytes": 159986
+    },
+    {
+      "url": "https://mountnittany.org/careers",
+      "final": "https://mountnittany.org/careers",
+      "id": "mnCar",
+      "captured_at": "2026-12-20T17:01:52.705088+00:00",
+      "modified": null,
+      "sha256": "99baedfd910f906a2bf2499627e189aa63cc203b18e6e89e480d322b8269024d",
+      "path": "data/raw/geisinger-network/mnCar-99baedfd910f.html.txt",
+      "bytes": 300614
+    },
+    {
+      "url": "https://jobs.geisinger.org/hospital-medicine",
+      "final": "https://jobs.geisinger.org/hospital-medicine",
+      "id": "mntJobs",
+      "captured_at": "2026-12-20T17:01:53.005050+00:00",
+      "modified": null,
+      "sha256": "f997d7d8fb47df5ab9aaf1594030ac61e28ac0e4eaf861638525c773f8760400",
+      "path": "data/raw/geisinger-network/mntJobs-f997d7d8fb47.html.txt",
+      "bytes": 53838
+    },
+    {
+      "url": "https://jobs.geisinger.org/job/state-college/345k-starting-salary-nocturnist-physician-hospitalist/12064/99488957360",
+      "final": "https://jobs.geisinger.org/job/state-college/345k-starting-salary-nocturnist-physician-hospitalist/12064/99488957360",
+      "id": "mnt2",
+      "captured_at": "2026-12-20T17:03:13.755445+00:00",
+      "modified": null,
+      "sha256": "852d73f5b06247aade1d6997d364d2253eab5d9350df760b36558fef1d5cc1bf",
+      "path": "data/raw/geisinger-network/mnt2-852d73f5b062.html.txt",
+      "bytes": 69776
+    },
+    {
+      "url": "https://www.upmc.com/media/news/011116-upmc-health-catalyst-partnership",
+      "final": "https://www.upmc.com/media/news/011116-upmc-health-catalyst-partnership",
+      "id": "upmc",
+      "captured_at": "2026-12-20T17:03:13.630105+00:00",
+      "modified": null,
+      "sha256": "a29abf75437010aca2e11cf8b7c151771cf6f8a13b8f3f5aa8f9b6a90c8891de",
+      "path": "data/raw/geisinger-network/upmc-a29abf754370.html.txt",
+      "bytes": 172340
+    },
+    {
+      "url": "https://www.healthcatalyst.com/news/health-catalyst-announces-winners-of-the-2025-catalyst-awards",
+      "final": "https://www.healthcatalyst.com/news/health-catalyst-announces-winners-of-the-2025-catalyst-awards",
+      "id": "temple",
+      "captured_at": "2026-12-20T17:03:13.404701+00:00",
+      "modified": "Sun, 20 Dec 2026 00:51:31 GMT",
+      "sha256": "f9ee60837ef603d434c14e16f14ede09c8aeb5c19df623e1bc6490cfbf069711",
+      "path": "data/raw/geisinger-network/temple-f9ee60837ef6.html.txt",
+      "bytes": 48897
+    },
+    {
+      "url": "https://www.healthcatalyst.com/learn/success-stories/psychographic-segmentation-lehigh-valley-health-network",
+      "final": "https://www.healthcatalyst.com/learn/success-stories/psychographic-segmentation-lehigh-valley-health-network",
+      "id": "lvhn",
+      "captured_at": "2026-12-20T17:03:13.422049+00:00",
+      "modified": "Sat, 19 Dec 2026 20:43:14 GMT",
+      "sha256": "38fabc855b9a241302dbedc951ca4a40d593d0a85c99db1ef6c00146b506dd38",
+      "path": "data/raw/geisinger-network/lvhn-38fabc855b9a.html.txt",
+      "bytes": 47836
+    },
+    {
+      "url": "https://www.lvhn.org/news/lvhn-now-accepts-geisinger-health-plan-insurance-all-locations",
+      "final": "https://www.lvhn.org/news/lvhn-now-accepts-geisinger-health-plan-insurance-all-locations",
+      "id": "lvins",
+      "captured_at": "2026-12-20T17:05:33.861659+00:00",
+      "modified": "Sun, 20 Dec 2026 01:02:51 GMT",
+      "sha256": "ff7f13ec1ffdef14a7f9849a56538fb4ff2a8f81ee51d633fa7c44ea14b73f2b",
+      "path": "data/raw/geisinger-network/lvins-ff7f13ec1ffd.html.txt",
+      "bytes": 64111
+    },
+    {
+      "url": "https://www.upmc.com/locations/hospitals/muncy/about",
+      "final": "https://www.upmc.com/locations/hospitals/muncy/about",
+      "id": "mpa",
+      "captured_at": "2026-12-20T17:05:33.996631+00:00",
+      "modified": null,
+      "sha256": "ad17ceef23ec03ef43a78bb4b46e013c7179c20a3739c858e4cc40ad3cb5264a",
+      "path": "data/raw/geisinger-network/mpa-ad17ceef23ec.html.txt",
+      "bytes": 171047
+    },
+    {
+      "url": "https://www.wellspan.org/articles/2024/07/web---evangelical-community-hospital-joins-wellspan",
+      "final": "https://www.wellspan.org/articles/2024/07/web---evangelical-community-hospital-joins-wellspan",
+      "id": "well",
+      "captured_at": "2026-12-20T17:01:53.489043+00:00",
+      "modified": null,
+      "sha256": "eca2f26162d12f90b49fedddbeb3a1591d6eef8b5f6ad2f9df5f45107ccfdc40",
+      "path": "data/raw/geisinger-network/well-eca2f26162d1.html.txt",
+      "bytes": 132338
+    }
+  ],
+  "projection": {
+    "path": "data/raw/national/reports.parquet",
+    "sha256": "5db8e38011c6810a375670b07688b45594f3e315356d67b70cd095718ebb458e"
+  },
+  "hsa": {
+    "url": "https://data.cms.gov/sites/default/files/2025-07/8fca1932-adaa-411d-a912-78fb0854a286/Hospital_Service_Area_2024.csv",
+    "path": "data/raw/origins/hsa-2024.csv",
+    "bytes": 26951355,
+    "sha256": "1698b7fb8372ebafe126099e2b2406a841411f6eb2d22f50ca9add545bff5aa8",
+    "captured_at": "2026-12-20T14:01:45+00:00",
+    "modified": "Tue, 01 Jul 2025 12:39:01 GMT",
+    "id": "hsa",
+    "title": "Hospital Service Area, CY 2024",
+    "publisher": "CMS",
+    "rows": 1156701,
+    "catalog_modified": "2025-09-10",
+    "catalog_url": "https://data.cms.gov/data.json",
+    "catalog_sha256": "cdb8e23fd4884bab8bc9e533ea8c3faaaaade105786e4711756f31feadc10a3c",
+    "dataset": "22e11819-48e8-44a8-a036-fd6351f4173a",
+    "method": "https://data.cms.gov/resources/hospital-service-area-methodology"
+  },
+  "worksheets": [
+    {
+      "year": 2017,
+      "id": "hcris-2017",
+      "url": "https://downloads.cms.gov/FILES/HCRIS/HOSP10FY2017.ZIP",
+      "bytes": 139098891,
+      "sha256": "b3f66b7188b2dfb08e4d8ead4a3004cf5db8e144b54eebabb6f2b551ccdb45cb",
+      "captured_at": "2026-12-20T02:41:05+00:00",
+      "path": "data/raw/worksheet/HOSP10FY2017.ZIP",
+      "last_modified": "Mon, 05 Oct 2026 23:48:56 GMT",
+      "rows": 6175,
+      "projection": "data/raw/worksheet/g2-2017.csv",
+      "projection_sha256": "60c56424b6dd2dece539bfb0859afb4adfec98a0d8e9d411d5866968a44a0480"
+    },
+    {
+      "year": 2019,
+      "id": "hcris-2019",
+      "url": "https://downloads.cms.gov/FILES/HCRIS/HOSP10FY2019.ZIP",
+      "bytes": 138909879,
+      "sha256": "a1b7f2048034d1c00a6b366d87f1ea57a73867f8778091d4bbafaa43c0cf2012",
+      "captured_at": "2026-12-20T02:41:14+00:00",
+      "path": "data/raw/worksheet/HOSP10FY2019.ZIP",
+      "last_modified": "Mon, 05 Oct 2026 23:49:12 GMT",
+      "rows": 6125,
+      "projection": "data/raw/worksheet/g2-2019.csv",
+      "projection_sha256": "f47e19f6baac857e641ab50d085528611a68a44cde2f5ab8731df863cb7afd8d"
+    },
+    {
+      "year": 2020,
+      "id": "hcris-2020",
+      "url": "https://downloads.cms.gov/FILES/HCRIS/HOSP10FY2020.ZIP",
+      "bytes": 137366306,
+      "sha256": "90a42362736f9ab479a8907474ce93ced20929fa72ce69a59125eebef1eb522d",
+      "captured_at": "2026-12-20T02:41:29+00:00",
+      "path": "data/raw/worksheet/HOSP10FY2020.ZIP",
+      "last_modified": "Mon, 05 Oct 2026 23:49:31 GMT",
+      "rows": 6060,
+      "projection": "data/raw/worksheet/g2-2020.csv",
+      "projection_sha256": "173fea9138c5a213926c4ae08c23c3d9e76af860814df2e4d84482590d9696b0"
+    },
+    {
+      "year": 2021,
+      "id": "hcris-2021",
+      "url": "https://downloads.cms.gov/FILES/HCRIS/HOSP10FY2021.ZIP",
+      "bytes": 136901310,
+      "sha256": "7f00467c060c24f79833352530255ad751b5138bcdf0eb8304e5875e5bcd4275",
+      "captured_at": "2026-12-20T02:41:20+00:00",
+      "path": "data/raw/worksheet/HOSP10FY2021.ZIP",
+      "last_modified": "Mon, 05 Oct 2026 23:49:29 GMT",
+      "rows": 6058,
+      "projection": "data/raw/worksheet/g2-2021.csv",
+      "projection_sha256": "0387bbeb271a56e778e7292add2dc1626eca15b4b4b5818847f0393122330fc6"
+    },
+    {
+      "year": 2022,
+      "id": "hcris-2022",
+      "url": "https://downloads.cms.gov/FILES/HCRIS/HOSP10FY2022.ZIP",
+      "bytes": 136452978,
+      "sha256": "02b0ba92cb36cf8fc996779e0b8406164d3a74fd15305c515697592f82974415",
+      "captured_at": "2026-12-20T02:41:35+00:00",
+      "path": "data/raw/worksheet/HOSP10FY2022.ZIP",
+      "last_modified": "Mon, 05 Oct 2026 23:49:47 GMT",
+      "rows": 6069,
+      "projection": "data/raw/worksheet/g2-2022.csv",
+      "projection_sha256": "3882ebfec5961578d554e4a14a44a66e62b5a551f95328c0186f64ce666713d1"
+    },
+    {
+      "year": 2023,
+      "id": "hcris-2023",
+      "url": "https://downloads.cms.gov/FILES/HCRIS/HOSP10FY2023.ZIP",
+      "bytes": 136799140,
+      "sha256": "fff18bb36d8b448fc7ea5961415307255fe602e0344b8d44b1f7df75b9a6c321",
+      "captured_at": "2026-12-20T02:41:26+00:00",
+      "path": "data/raw/worksheet/HOSP10FY2023.ZIP",
+      "last_modified": "Mon, 05 Oct 2026 23:49:50 GMT",
+      "rows": 6109,
+      "projection": "data/raw/worksheet/g2-2023.csv",
+      "projection_sha256": "3c1ff57ef72ddf808bd1fc49839ddf44aa3988df095b423e6bc211a92508bee8"
+    },
+    {
+      "year": 2024,
+      "id": "hcris-2024",
+      "url": "https://downloads.cms.gov/FILES/HCRIS/HOSP10FY2024.ZIP",
+      "bytes": 135705434,
+      "sha256": "291749abb7dca4d20aa93e7a5f6c560c4052206a626b8755963a7891b0dc8af2",
+      "captured_at": "2026-12-20T02:41:31+00:00",
+      "path": "data/raw/worksheet/HOSP10FY2024.ZIP",
+      "last_modified": "Mon, 05 Oct 2026 23:50:08 GMT",
+      "rows": 6113,
+      "projection": "data/raw/worksheet/g2-2024.csv",
+      "projection_sha256": "66bcad1348f3523ebdac134ca6fc1d4cb187f0a5cc7d10da721efa0e4f5b6ab8"
+    }
+  ]
+}

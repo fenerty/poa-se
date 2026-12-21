@@ -4,7 +4,7 @@ The [collector](news.md) checks two public newsroom directories. A separate [tri
 
 ## Where an agent should start
 
-From the full project run `python -B -m pipeline.agent_review`. This [read-only check](../pipeline/agent_review.py) verifies the 19 additional local source files against four locks, checks the selected review assets and replays both newsroom packets and the real agent receipt. It emits JSON with source counts, byte totals, the pending decision and blocked groups. A missing input or a changed receipt returns a nonzero exit code. Inspect the indicated lock row or rerun the relevant [source check](runbook.md#patient-origins-and-downstream-use) before continuing. A clean result still requires review and the full test suite. It cannot publish, retrieve originals or validate an editorial conclusion.
+From the full project run `python -B -m pipeline.agent_review`. This [read-only check](../pipeline/agent_review.py) verifies the 319 additional local source records against twenty-one locks, including a ranking transcription, checks the selected review assets and replays both newsroom packets and the real agent receipt. It emits JSON with source counts, byte totals, the pending decision and blocked groups. A missing input or a changed receipt returns a nonzero exit code. Inspect the indicated lock row or rerun the relevant [source check](runbook.md#patient-origins-and-downstream-use) before continuing. A clean result still requires review and the full test suite. It cannot publish, retrieve originals or validate an editorial conclusion.
 
 ## Replay two decisions
 

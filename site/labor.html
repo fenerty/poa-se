@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Did Geisinger spend more on contract labor? · Present on Admission: Standard Error</title>
+<meta name="description" content="Austin P. Fenerty traces a $298 million contract labor figure to employee benefits. Across six Geisinger providers, direct patient care contract labor fell 76%.">
+<meta property="og:title" content="Did Geisinger spend more on contract labor? · Present on Admission: Standard Error">
+<meta property="og:description" content="A second opinion on U.S. healthcare data.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="panel.css"><link rel="stylesheet" href="investigations.css"><link rel="stylesheet" href="labor.css">
+<script defer src="release.js"></script><script defer src="common.js"></script>
+<script defer src="labor-data.js"></script><script defer src="labor.js"></script>
+</head><body data-page="labor"><a class="skip" href="#main">Skip to investigation</a>
+<header id="mast"></header>
+<main class="shell investigation labor" id="main">
+ <section class="iLead" id="result">
+  <div>
+   <p class="eyebrow">Geisinger &nbsp; / &nbsp; Pennsylvania &nbsp; / &nbsp; FY2022–24</p>
+   <h1>Did Geisinger spend more on contract labor?</h1>
+   <p class="tByline">By <a href="https://apf.fyi/">Austin P. Fenerty</a> · Healthcare data engineering</p>
+   <p class="iIntro">Six Geisinger providers reported spending <strong>$124.2 million less</strong> on direct patient care contract labor in 2024 than in 2022. How could the same filings suggest spending rose?</p>
+   <p>I traced a published $298 million contract labor figure to employee benefits across seven providers. Six reported both measures for both full years. For those six, benefits rose 24.7% while direct care contract spending fell 76.0%.</p>
+   <p>Five providers drove the decline. The rehabilitation hospital spent slightly more. Select a provider to see its contribution.</p>
+   <div class="iLinks"><a href="#trace">See how I matched the $298 million ↓</a></div>
+  </div>
+  <div class="iPanel lChart">
+   <label for="provider">Compare the same providers in both years</label>
+   <select id="provider" aria-controls="change"></select>
+   <div aria-live="polite" aria-atomic="true" id="change"></div>
+   <p class="iSmall">Years ended June 30 · Same dollar scale for both measures. Each bar starts at zero.</p>
+   <details id="lHistory"><summary>See all four years and exact amounts</summary><div id="years"></div></details>
+  </div>
+ </section>
+ <section class="iSection" id="trace">
+  <div>
+   <p class="eyebrow">Check the worksheet</p>
+   <h2>What did the $298 million buy?</h2>
+   <p class="iIntro"><a data-ref="geo">Hospital Prism’s AI brief</a> put contract labor at $237 million in 2022 and $298 million in 2024. Adding the benefits amounts reproduces both figures and the reported 7.6% share of net patient revenue in 2024.</p>
+   <p>Take <a href="profile.html?ccn=390006&amp;report=825435#profileDetail">Danville’s 2024 report</a>. The benefits line shows <strong>$147,892,134</strong>. That exact amount sits in <a data-ref="gp4">Prism’s profile data</a> under contract labor. The next page of the Medicare form shows <strong>$25,044,134</strong> for direct care contract labor.</p>
+   <p>The direct care figure covers only part of a hospital’s contracted services. It cannot tell us what the hospital paid specifically for travel nurses.</p>
+   <details><summary>Compare the data dictionary with the Medicare form</summary>
+    <p>Hospital Prism identifies its briefs as AI-generated and publishes a <a data-ref="dictionary" data-hash="#hcris">data dictionary</a>. That transparency makes this check possible. The dictionary points <code>total_contract_labor</code> to Medicare worksheet S-3, Part IV, line 24. On <a data-ref="form" data-hash="#page=12">the form</a>, that line adds up core wage-related costs, including retirement contributions and insurance.</p>
+    <p><a data-ref="manual24" data-hash="#page=102">Medicare’s instructions</a> put the direct patient care contract total for the reporting complex in <a data-ref="form" data-hash="#page=13">Part V, line 1, column 1</a>.</p>
+   </details>
+  </div>
+  <div class="iPanel">
+   <p class="eyebrow">Check the comparison group</p>
+   <h2>Which providers count?</h2>
+   <p>Start with all reports behind the published totals. Switch to the six providers that reported both measures for both full years.</p>
+   <div class="iChoice" role="group" aria-label="Compare provider groups">
+    <button data-cohort="all" aria-pressed="true">Rebuild the brief</button>
+    <button data-cohort="fixed" aria-pressed="false">Hold six fixed</button>
+   </div>
+   <div id="bridge" aria-live="polite"></div>
+   <details><summary>Does a second measure agree?</summary>
+    <p><a data-ref="manual22" data-hash="#page=77">S-3 Part II, line 11</a> covers direct care contract labor for wage reporting. Its column 2 amounts differ from Part V in six of the twelve reports. Both measures point down.</p><div id="crosscheck"></div>
+   </details>
+   <details id="geoDetails"><summary>Inspect the Medicare records</summary><div id="geoRows"></div></details>
+  </div>
+ </section>
+ <details class="caseMore" id="nationalCheck">
+ <summary>Test both measures at 2,395 providers nationwide</summary>
+ <section id="scope" class="lScope">
+  <p class="eyebrow">National comparison &nbsp; / &nbsp; Medicare data only</p>
+  <h2>Would the same mix-up change the answer elsewhere?</h2>
+  <div class="lCases">
+   <div>
+    <p class="iIntro">For 1,560 of 2,395 qualifying providers, the two lines moved in opposite directions between 2022 and 2024.</p>
+    <p>Of those, 1,390 followed Geisinger’s pattern. Their reported benefits rose as direct care contract spending fell. At 170 providers the reverse happened.</p>
+    <p>This is a sensitivity test. It counts providers whose trend would flip if an analyst used the wrong field. It cannot tell us how many publications made that mistake.</p>
+   </div>
+   <div class="iPanel">
+    <h3>Two measures, same fiscal periods</h3>
+    <div id="nationalTest"></div>
+    <p class="iSmall">Each provider counts once. I required one full report in each year, the same calendar boundaries and both dollar values in both years. <a href="../docs/labor.md#national-sensitivity">Check the exclusions →</a></p>
+   </div>
+  </div>
+ </section>
+ </details>
+ <details class="caseMore" id="publicationCheck">
+ <summary>Why an older Medicare file reproduces 19 of 20 published figures</summary>
+ <section class="iSection" id="reuse">
+  <div>
+   <p class="eyebrow">Independent reporting &nbsp; / &nbsp; Hospital rankings</p>
+   <h2>Why did 19 matches become eight?</h2>
+   <p class="iIntro">I checked a separate ranking against the same two contract labor lines. Changing the Medicare edition cut the number of matches from 19 to eight.</p>
+   <p>In January 2023, <a data-ref="ranking">Becker’s Hospital Review</a> published 20 hospital figures from Definitive Healthcare. Using the later Medicare files, I could reproduce only eight. With archived reports much closer to publication, I could reproduce <strong>19 of 20</strong> on at least one of the two contract labor lines. Zero matched benefits in either edition.</p>
+   <p>Saint Vincent, the remaining hospital, has a $130 million match in a report ending January 2022. It covers eleven months of 2021. I kept it outside the count of reports ending in 2021.</p>
+   <p>Neither edition is the publisher’s exact extract. An amount can match more than one field. A revised filing can make a sound historical figure look wrong years later.</p>
+   <details><summary>What the publication search established</summary>
+    <p>I could not verify that any independent study or newsroom used employee benefits as contract labor. The ranking above tests how the data changed over time.</p>
+    <p><a href="https://www.beckershospitalreview.com/finance/kaiser-target-geisinger-posts-366-6m-net-income-in-2023/">Becker’s coverage of Geisinger</a> followed <a data-ref="emma" data-hash="#page=2">management’s disclosure</a> of falling contract hours and rates. A <a href="https://www.beckershospitalreview.com/hospital-management-administration/reducing-the-need-for-contingent-labor-by-leveraging-technology-geisingers-playbook-for-transforming-the-workforce/">sponsored webinar recap</a> reported a $165 million reduction since a workforce program began. Neither measures the six-provider change.</p>
+    <p>A <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11129761/">study of agency staffing</a> also divided agency costs by patient revenue. The authors cite Definitive Healthcare. That similar ratio alone doesn’t identify a worksheet line.</p>
+   </details>
+   <div class="iLinks"><a href="../docs/labor.md#citation-search">Review the searches and limits →</a></div>
+  </div>
+  <div class="iPanel">
+   <p class="eyebrow">Same providers &nbsp; / &nbsp; Same periods</p>
+   <h2>Change the Medicare edition</h2>
+   <div class="iChoice" role="group" aria-label="Choose a filing edition"><button data-print="mirror" aria-pressed="true">2023 archive</button><button data-print="current" aria-pressed="false">2026 files</button></div>
+   <div id="rankTotals" aria-live="polite"></div>
+   <details id="rankDetail"><summary>Check all 20 hospitals</summary><div id="ranking"></div></details>
+  </div>
+ </section>
+ </details>
+ <details class="caseMore" id="profileCheck">
+ <summary>Inspect the original hospital profiles and nine system summaries</summary>
+ <section class="lScope" id="audit">
+  <p class="eyebrow">Audit trail &nbsp; / &nbsp; Field definitions and coverage</p>
+  <h2>How widely does the mapping appear?</h2>
+  <p>The field appears in the public records behind Hospital Prism’s AI summaries. Repeated use of one field by one publisher is a single source of evidence.</p>
+  <div class="lGrid">
+   <div><strong>82 of 82</strong><h3>Profile values matched benefits</h3>
+    <p>From 27 selected hospital pages, 20 yielded 89 provider-years ending in 2020–24. Seven values were blank. Across 17 providers, every populated amount matched Part IV to the dollar.</p></div>
+   <div><strong>0 of 60</strong><h3>Matched direct care contract labor</h3>
+    <p>Sixty of those 82 records also supplied a Part V amount. All 60 differed. I kept the other 22 out of this comparison because a blank tells us nothing about spending.</p></div>
+   <div><strong>8 of 9</strong><h3>FY2024 briefs reproduced by rounding benefits</h3>
+    <p>Two match the captured profiles across their reporting groups. Six more match reconstructions using hospital rosters. UCI Health remains unresolved.</p></div>
+  </div>
+  <p>I chose briefs with a published dollar claim. The public <a data-ref="directory">sitemap</a> listed 139 system summary links. Some can repeat a parent’s analysis. This sample cannot establish a sitewide percentage.</p>
+  <details id="sample"><summary>Audit all 89 profile records and seven pages without rows</summary>
+   <p>I compared the annual records embedded in the public pages. Each Medicare provider number, start date, end date and net patient revenue had to agree. Pick a field to filter the evidence.</p>
+   <label>Records to show <select id="filter"><option value="all">All provider-years</option><option value="both">Both dollar amounts</option><option value="missing">Missing Part V only</option><option value="blank">Blank Prism field</option></select></label>
+   <div id="sampleRows"></div>
+  </details>
+  <details id="briefs"><summary>Check the nine system reconstructions and their limits</summary>
+  <div class="lCases">
+   <div>
+    <h3>Pick a published claim</h3>
+    <div id="caseList"></div>
+    <p class="iSmall">The left amount is the FY2024 figure in the brief. The right amount adds available benefits from the mapped reports.</p>
+   </div>
+   <div class="iPanel" id="caseDetail" aria-live="polite"></div>
+  </div>
+  <p>One example of why the distinction matters is the $90 million savings scenario for UCHealth. Its endpoints reproduce the change in benefits. <a data-ref="uco" data-hash="#page=9">UCHealth management</a> reported falling contract labor and rising benefits in 2023 and 2024. Its consolidated accounts cover a different group. The worksheet comparison alone cannot estimate savings.</p>
+  </details>
+ </section>
+ </details>
+ <div class="iEnd"><a href="../docs/labor.md">Reproduce the contract labor comparison →</a></div>
+</main><footer id="foot"></footer></body></html>

@@ -16,6 +16,10 @@ else:
 ROOT=Path(__file__).resolve().parents[1]
 METRICS=['poverty_pct','uninsured_pct','unemployment_pct']
 TESTS=('cases','days','dominant','single','low','high')
+# Hypothetical cases per suppressed provider-ZIP row, not recovered counts.
+HIDDEN_MIN,HIDDEN_MAX=1,10
+CHANGE_POINTS=1
+
 def require(ok,msg):
     if not ok:raise ValueError(msg)
 
@@ -81,7 +85,10 @@ def encounter_rows(source,wanted):
         if ccn in wanted:
             require((ccn,z) not in seen,'Duplicated ZIP')
             seen.add((ccn,z))
-            selected[ccn].append((z,None if masked else int(n),None if masked else int(days),i))
+            # The reviewed edition groups each CCN contiguously. Count the CSV header as row 1.
+            if selected[ccn]:
+                require(selected[ccn][-1][3]==i,'Noncontiguous HSA provider rows')
+            selected[ccn].append((z,None if masked else int(n),None if masked else int(days),i+1))
     require(i==source['rows']==totals['hidden']+totals['visible'],'HSA count')
     return selected,totals
 
@@ -108,6 +115,52 @@ def context():
     require(len(baseline)==len({r['ccn'] for r in baseline})==county['matched'],'Duplicate study link')
     return county,study,mission,baseline,areas,sites
 
+def scenario_range(mass,mean,cells):
+    """Extrema of the mapped mean, holding ZIP-to-county shares fixed.
+
+    Each hidden ZIP contributes one (rate, usable share) pair. At the minimum,
+    increasing the count of any ZIP below the optimum would lower the mean, so
+    all such ZIPs must be at the upper count limit. ZIPs above it must be at
+    the lower limit. Ties do not matter. Reverse the ordering for the maximum.
+    """
+    ordered=sorted(cells)
+    numerator=mean*mass+HIDDEN_MIN*math.fsum(x*w for x,w in ordered)
+    denominator=mass+HIDDEN_MIN*math.fsum(w for _,w in ordered)
+    def extreme(sequence,sign):
+        a,b=numerator,denominator
+        for rate,share in sequence:
+            if sign*(rate-a/b)<=0:break
+            extra=(HIDDEN_MAX-HIDDEN_MIN)*share
+            a+=rate*extra
+            b+=extra
+        return a/b
+    return [extreme(ordered,-1),extreme(reversed(ordered),1)]
+
+def suppression_ranges(rows,areas,shares,methods):
+    cells=[]
+    for z,n,_,_ in rows:
+        if n is not None:continue
+        # A split ZIP has one count, even where only part of it maps.
+        usable=[(areas[f]['values'],w) for f,w in shares.get(z,{}).items() if f in areas]
+        mass=math.fsum(w for _,w in usable)
+        if not mass:continue
+        require(0<mass<=1+1e-10,'Invalid hidden ZIP weight')
+        rates=[math.fsum(v[k]*w for v,w in usable)/mass for k in range(len(METRICS))]
+        cells.append((rates,mass))
+    visible=methods['cases']
+    if not visible:
+        return len(cells),None  # Never manufacture a visible baseline from hidden counts.
+    for mode,count in (('low',HIDDEN_MIN),('high',HIDDEN_MAX)):
+        total=visible['mapped']+count*math.fsum(w for _,w in cells)
+        require(math.isclose(methods[mode]['mapped'],total,abs_tol=1e-8),'Hidden ZIP mass mismatch')
+    ranges=[]
+    for k,mean in enumerate(visible['values']):
+        lo,hi=scenario_range(visible['mapped'],mean,[(rates[k],w) for rates,w in cells])
+        require(all(lo-1e-9<=methods[mode]['values'][k]<=hi+1e-9 for mode in ('low','high')),
+                'Uniform count scenario outside conditional range')
+        ranges.append([lo,hi])
+    return len(cells),ranges
+
 def profile(rows,home,areas,shares,detail=False):
     hidden=sum(n is None for z,n,d,i in rows)
     visible=sum(n or 0 for z,n,d,i in rows)
@@ -117,7 +170,7 @@ def profile(rows,home,areas,shares,detail=False):
         total=0
         for z,n,days,i in rows:
             if n is None and mode not in ('low','high'):continue
-            value=(1 if mode=='low' else 10) if n is None else days if mode=='days' else n
+            value=(HIDDEN_MIN if mode=='low' else HIDDEN_MAX) if n is None else days if mode=='days' else n
             total+=value
             if not value or z not in shares:continue
             mix=shares[z]
@@ -136,7 +189,22 @@ def profile(rows,home,areas,shares,detail=False):
             metrics['distribution']=[dict(fips=f,share=w/mass,**areas[f])for f,w in weights.most_common()]
             require(abs(sum(r['share']for r in metrics['distribution'])-1)<1e-9,'Total county weight')
         values[mode]=metrics
-    return dict(home=dict(fips=home,**areas[home]),cells=len(rows),hidden=hidden,visible=visible,methods=values)
+    hidden_mapped,ranges=suppression_ranges(rows,areas,shares,values)
+    return dict(home=dict(fips=home,**areas[home]),cells=len(rows),hidden=hidden,visible=visible,methods=values,
+                hsaRows=[rows[0][3],rows[-1][3]] if rows else None,hiddenMapped=hidden_mapped,ranges=ranges)
+
+def robust_shifts(rows):
+    """Count initial changes that retain at least one point in the same direction."""
+    shifted=[0]*len(METRICS)
+    retained=[0]*len(METRICS)
+    for r in rows:
+        for k,(home,origin,(lo,hi)) in enumerate(zip(r['home'],r['origin'],r['ranges'],strict=True)):
+            delta=origin-home
+            if abs(delta)<CHANGE_POINTS:continue
+            shifted[k]+=1
+            if (lo-home if delta>0 else home-hi)>=CHANGE_POINTS:
+                retained[k]+=1
+    return dict(n=len(rows),shifted=shifted,retained=retained)
 
 def groups(rows):
     # Same connected components as sensitivity._county_fit, built once for both models.
@@ -251,7 +319,8 @@ def analyze(fetch=False):
         return paired(rows,[registry[r['ccn']]['methods'][mode]['values'] for r in rows],state)
     models={mode:compare(keep,mode)for mode in ('cases','days','dominant','low','high')}
     models['state']=compare(keep,state=True)
-    models['calendar']=compare([r for r in keep if r['begin']=='2024-01-01' and r['end']=='2024-12-31'])
+    calendar=[r for r in keep if r['begin']=='2024-01-01' and r['end']=='2024-12-31']
+    models['calendar']=compare(calendar)
     models['allVisible']=compare([r for r in baseline if included(r,0)])
     models['strict']=compare([r for r in baseline if included(r,.99)])
     models['single']=compare([r for r in keep if registry[r['ccn']]['methods']['single']],'single')
@@ -263,13 +332,23 @@ def analyze(fetch=False):
         p=registry[r['ccn']]
         m=p['methods']['cases']
         why='Included' if included(r) else 'Below 90% mapped' if m else 'No visible cases' if p['cells'] else 'Absent CCN'
-        comparisons.append(dict(ccn=r['ccn'],hospital=r['hospital'],state=r['state'],report=r['report'],oid=r['oid'],
+        # The study uses the annual summary. The worksheet edition can have a different report ID.
+        require(r['kind'] in ('CAH','STH') and r['begin'][:4]=='2024','Unexpected study report type or period')
+        comparisons.append(dict(ccn=r['ccn'],hospital=r['hospital'],state=r['state'],report=r['report'],oid=r['oid'],kind=r['kind'],
             begin=r['begin'],end=r['end'],benefit=r['benefit'],fips=r['fips'],county=p['home']['county'],
             home=p['home']['values'],visible=p['visible'],hidden=p['hidden'],reason=why,
-            origin=m['values'] if m else None,mapped=m['mapped'] if m else None,homeShare=m['homeShare'] if m else None))
-    deltas=np.asarray([np.subtract(r['origin'],r['home']) for r in comparisons if r['reason']=='Included'])
+            origin=m['values'] if m else None,mapped=m['mapped'] if m else None,homeShare=m['homeShare'] if m else None,
+            hsaRows=p['hsaRows'],hiddenMapped=p['hiddenMapped'],ranges=p['ranges']))
+    selected=[r for r in comparisons if r['reason']=='Included']
+    deltas=np.asarray([np.subtract(r['origin'],r['home']) for r in selected])
     shifts=[dict(medianAbsolute=float(np.median(abs(x))),atLeastOne=int(sum(abs(x)>=1)),
         atLeastTwo=int(sum(abs(x)>=2)),up=int(sum(x>1e-8)),down=int(sum(x< -1e-8)))for x in deltas.T]
+    calendar_ccns={r['ccn'] for r in calendar}
+    suppression=dict(minCases=HIDDEN_MIN,maxCases=HIDDEN_MAX,threshold=CHANGE_POINTS,
+                     all=robust_shifts(selected),calendar=robust_shifts([r for r in selected if r['ccn'] in calendar_ccns]))
+    require(suppression['all']['shifted']==[s['atLeastOne'] for s in shifts]
+            and suppression['all']['n']==models['cases']['n']
+            and suppression['calendar']['n']==models['calendar']['n'],'Suppression sample mismatch')
     totals=dict(stats,zctas=len(shares),grouped=sum(len(d)>1 for d in shares.values()),candidates=len(county['hospitals']),
                 baseline=len(baseline),excluded=dict(Counter(r['reason'] for r in comparisons)))
     inputs=dict(watch=county['id'],study=study['id'],mission=mission['id'],numpy=np.__version__,scipy=scipy.__version__,
@@ -279,7 +358,7 @@ def analyze(fetch=False):
                 names={f:r['county']for f,r in areas.items()if f.startswith('42')},sources=lock['editions'],totals=totals,examples=example,shifts=shifts,
                 models=models,original=county['results'],filing={k:filing[k]for k in
                 ('net','gross','offsets','expense_fraction','assistance','oid','ein','starts','ends')},
-                comparisons=comparisons)
+                suppression=suppression,comparisons=comparisons)
 
 def build(check=False,fetch=False):
     results=analyze(fetch)
@@ -292,18 +371,27 @@ def build(check=False,fetch=False):
         return dict(bytes=len(b),sha256=digest(b))
     results['id']=key
     body=('window.MOC_ORIGINS = '+encode(results)+';\n').encode()
+    lead={k:results[k] for k in ('id','suppression','filing')}
+    lead['examples']={ccn:results['examples'][ccn] for ccn in ('390006','390270')}
+    preview=('window.MOC_ORIGINS_LEAD = '+encode(lead)+';\n').encode()
     stream=io.StringIO(newline='')
     writer=csv.writer(stream)
     cols='ccn state report oid begin end benefit fips visible hidden reason mapped homeShare'.split()
-    writer.writerow(cols+[side+'_'+k for side in ['home','origin'] for k in METRICS])
+    writer.writerow(cols+[side+'_'+k for side in ['home','origin'] for k in METRICS]
+                    +['kind','hsaFirstRow','hsaLastRow','hiddenMapped']
+                    +[end+'_'+k for k in METRICS for end in ('scenario_min','scenario_max')])
     for r in results['comparisons']:
-        writer.writerow([r[k]for k in cols]+r['home']+(r['origin'] or [None]*3))
-    meta={k:results[k] for k in ('id','inputs','sources','totals','models','shifts')}
+        limits=[x for pair in r['ranges'] for x in pair] if r['ranges'] else [None]*(2*len(METRICS))
+        writer.writerow([r[k]for k in cols]+r['home']+(r['origin'] or [None]*3)
+                        +[r['kind']]+(r['hsaRows'] or [None,None])+[r['hiddenMapped']]+limits)
+    meta={k:results[k] for k in ('id','inputs','sources','totals','models','shifts','suppression')}
     meta['files']={'origins-data.js':save(out/'origins-data.js',body),
+                   'origins-lead.js':save(out/'origins-lead.js',preview),
                    'comparisons.csv':save(out/'comparisons.csv',stream.getvalue().encode())}
     save(out/'manifest.json',(json.dumps(meta,indent=2)+'\n').encode())
+    save(ROOT/'site/origins-lead.js',preview)
     save(ROOT/'site/origins-data.js',body)
-    print(key,results['totals'],results['shifts'])
+    print(key,results['totals'],results['shifts'],results['suppression'])
 
 if __name__=='__main__':
     p=argparse.ArgumentParser()

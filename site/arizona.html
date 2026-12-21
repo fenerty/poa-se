@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Did this hospital really lose 84% of its patient revenue? · Present on Admission: Standard Error</title>
+<meta property="og:title" content="Did this hospital really lose 84% of its patient revenue? · Present on Admission: Standard Error">
+<meta property="og:description" content="A second opinion on U.S. healthcare data.">
+<meta name="description" content="Austin P. Fenerty traces an Arizona hospital’s apparent revenue collapse to an $805 million entry, then checks two tax returns.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="panel.css"><link rel="stylesheet" href="investigations.css">
+<script defer src="release.js"></script><script defer src="common.js"></script>
+<script defer src="publication-data.js"></script><script defer src="arizona.js"></script>
+</head><body data-page="arizona"><a class="skip" href="#main">Skip to the evidence</a>
+<header id="mast"></header>
+<main class="shell investigation" id="main">
+ <section class="iLead" id="comparison">
+  <div>
+   <p class="eyebrow">City of Hope Phoenix &nbsp; / &nbsp; Goodyear, Arizona</p>
+   <h1>Did this hospital really lose 84% of its patient revenue?</h1>
+   <p class="tByline">By <a href="https://apf.fyi/">Austin P. Fenerty</a> · December 20, 2026</p>
+   <p class="iIntro">The <a data-source="atlasAZ">published Medicare comparison</a> shows an <strong>83.6% drop</strong>. The hospital’s tax returns show a <strong>6.7% increase</strong> for the same dates.</p>
+   <p>I traced the difference to the starting year. An $805 million entry appears to count nearly every charge a second time. Take it out once, and the Medicare comparison shows a 6.4% increase.</p>
+   <p>Hospital Finance Atlas accurately shows what the hospital filed and warns that the figures are unaudited. The problem was already in the Medicare report.</p>
+   <div class="iLinks"><a href="#entry">Follow the $805 million ↓</a><a href="#audit">How I checked the filings ↓</a></div>
+  </div>
+  <div class="iPanel">
+   <p class="eyebrow">Net patient revenue &nbsp; / &nbsp; Years ended September 30</p>
+   <div class="iChoice" role="group" aria-label="Compare sources">
+    <button data-view="asFiled" aria-pressed="true">As filed</button>
+    <button data-view="once" aria-pressed="false">Subtract once</button>
+    <button data-view="returns" aria-pressed="false">Tax returns</button>
+   </div>
+   <div id="trend" aria-live="polite"></div>
+   <p class="iSmall">All bars use the same $1 billion scale. Subtracting the entry tests an explanation. The tax figures come straight from the two returns.</p>
+  </div>
+ </section>
+ <section class="iSection" id="entry">
+  <div>
+   <p class="eyebrow">01 &nbsp; / &nbsp; Check the starting year</p>
+   <h2>Two other lines already cover the total to within $1.</h2>
+   <p>In 2023 the hospital reported <strong>$804,838,683</strong> in total charges on Medicare worksheet C. Two lines on its revenue worksheet come to <strong>$804,838,684</strong>.</p>
+   <p>Then there’s the routine inpatient care line. It equals the entire hospital’s charges rounded to the nearest thousand dollars, including outpatient care. The full amount flows into revenue.</p>
+   <details><summary>Could these worksheets simply measure different things?</summary>
+    <p>They can. Here the outpatient amounts match exactly. Without the routine care entry, the inpatient amounts differ by $1. In 2024 the two hospital totals differ by $401 with every line included.</p>
+    <p>The hospital provided routine care. Another line appears to include that activity already. Only the underlying accounting records could establish where each dollar belongs.</p>
+   </details>
+   <details><summary>How I matched the tax returns</summary>
+    <p>Both returns list just one hospital on Schedule H. Western Regional Medical Center Inc., also known as City of Hope Phoenix, matches Medicare provider 030138 at 14200 West Celebrate Life Way, Goodyear. Both returns give Arizona license SH4529.</p>
+    <p>I used the line named Net Patient Revenue in Part VIII of the <a data-source="irs23">2023 return</a> and the <a data-source="irs24">2024 return</a>. Medicare and tax reporting can differ in scope. The returns corroborate the direction and approximate size of the change.</p>
+   </details>
+  </div>
+  <div class="iPanel">
+   <p class="eyebrow">2023 &nbsp; / &nbsp; Medicare report 818621</p>
+   <h2>What went into gross revenue?</h2>
+   <dl id="components"></dl>
+   <p class="iSmall">Worksheet G-2, column 3. I counted the routine care subtotal only once. The question is whether that amount was already included elsewhere.</p>
+   <div class="iLinks"><a href="profile.html?ccn=030138&amp;report=818621#profileDetail">2023 report →</a><a href="profile.html?ccn=030138&amp;report=798767#profileDetail">2024 report →</a></div>
+  </div>
+ </section>
+ <section class="iSection" id="audit">
+  <div>
+   <p class="eyebrow">02 &nbsp; / &nbsp; Downstream use</p>
+   <h2>Where else did the number go?</h2>
+   <p>In the <a data-source="all">Hospital Cost Tool from the National Academy for State Health Policy (NASHP)</a>, row 2384 flags patient revenue as invalid. Net income still reads <strong>$816,552,386</strong>, exactly as filed with Medicare. Subtract the apparent duplicate once and the result is <strong>$11,713,386</strong>.</p>
+   <p>That establishes a match in the published data. I found no evidence that a particular study or news story used that profit figure.</p>
+   <details><summary>Compare all three calculations</summary><div id="evidence"></div></details>
+   <p><a href="retained.html">Check all 16 records where NASHP kept income despite invalid patient revenue →</a></p>
+  </div>
+  <div class="iPanel">
+   <p class="eyebrow">Engineering &nbsp; / &nbsp; 2011–2024</p>
+   <h2>Would the pipeline catch this again?</h2>
+   <p>The old checks passed this report. I added a check for a revenue line that looks like the entire hospital’s charges, while the remaining lines also add up to that total. Both must land within $500.</p>
+   <dl id="coverage"></dl>
+   <details><summary>Check the publication matches by year</summary>
+    <p>I matched six-digit Medicare IDs and both fiscal dates. The last column requires exact agreement on patient revenue, operating expenses, net income and charges. Missing records and different editions can prevent a match.</p>
+    <div id="annual"></div>
+   </details>
+   <div class="iLinks"><a href="../docs/publication.md">Reproduce this audit →</a><a href="../warehouse/publication.sql">Read the SQL →</a><a href="../pipeline/publication.py">Inspect the checks →</a></div>
+  </div>
+ </section>
+</main><footer id="foot"></footer></body></html>

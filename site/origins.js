@@ -15,6 +15,69 @@
  const bin=x=>limits.filter(v=>x>v).length;
  const display=k=>k.replace(" County","");
  const f=ph.filing;
+ const dan=data.examples["390006"],valley=data.examples["390270"];
+ const bounds=r=>r.map(x=>x.toFixed(2)).join("–")+"%";
+ const source=data.sources.find(e=>e.id==="hsa");
+ const locator=r=>`<a href="${esc(source.url)}">CMS discharge CSV ↗</a> · Rows ${r.hsaRows.map(fmt).join("–")} (header in row 1)`;
+ const [dl,dh]=dan.ranges[0],[vl,vh]=valley.ranges[0];
+ const pointGap=(a,b)=>Math.abs(a-b).toFixed(2);
+ by("oMissingStory").textContent=`The gap fell from ${pointGap(dan.home.values[0],valley.home.values[0])} percentage points to ${pointGap(dan.methods.cases.values[0],valley.methods.cases.values[0])} when I switched from the hospital counties to published discharge counts. But CMS withheld counts for ${dan.hidden} ZIPs at Danville and ${valley.hidden} at Wyoming Valley. What if the missing stays came disproportionately from poorer areas?`;
+ by("oVerdict").innerHTML=`<strong>The widest gap I could make was ${Math.max(vh-dl,dh-vl).toFixed(2)} percentage points.</strong> Under those assumptions the large gap stays gone. I wouldn’t use the small difference to rank these communities.`;
+ by("oExtremes").innerHTML=pair("Danville",bounds(dan.ranges[0]))+pair("Wyoming Valley",bounds(valley.ranges[0]))+
+   pair("Wyoming Valley high, Danville low",pointGap(vh,dl)+" points")+
+   pair("Danville high, Wyoming Valley low",pointGap(dh,vl)+" points");
+ by("oHiddenAudit").innerHTML=[dan,valley].map(g=>`<p><strong>${esc(g.name)}</strong> · ${locator(g)}<br>${fmt(g.methods.cases.mapped)} of ${fmt(g.visible)} visible discharges mapped. ${g.hiddenMapped} of ${g.hidden} hidden ZIPs have usable county weights.</p>`).join("");
+
+ // Compare normalized shares. No matching of patients, visits or dollar amounts.
+ const counties=new Map();
+ [dan,valley].forEach((g,i)=>{
+   for(const r of g.methods.cases.distribution){
+     if(!counties.has(r.fips))counties.set(r.fips,{name:r.county+", "+r.state,shares:[0,0]});
+     counties.get(r.fips).shares[i]=r.share;
+   }
+ });
+ const ranked=[...counties.values()].sort((a,b)=>Math.max(...b.shares)-Math.max(...a.shares));
+ const overlap=sum(ranked.map(r=>Math.min(...r.shares)));
+ by("oLeadOverlap").textContent=`just ${percent(overlap)} overlap`;
+ by("oOverlap").innerHTML=`The hospitals’ county shares overlap by only <strong>${percent(overlap)}</strong> when I use published Medicare discharges I could map. Northumberland and Columbia together account for over half of Danville’s mapped stays. Most of Wyoming Valley’s come from Luzerne.`;
+ by("oCounties").innerHTML=ranked.slice(0,3).map(r=>pair(r.name,"Danville "+sh(r.shares[0])+" · Wyoming Valley "+sh(r.shares[1]))).join("");
+ by("oShared").innerHTML=ranked.map(({name,shares:[a,b]})=>pair(name,sh(a)+" / "+sh(b)+" · smaller "+sh(Math.min(a,b)))).join("");
+
+ const sample=by("oCase"),group=by("oGroup"),periods=document.querySelectorAll("[data-period]");
+ const {threshold}=data.suppression;
+ let period="all",cases=[];
+ function showCase(){
+   const r=cases.find(v=>v.ccn===sample.value);
+   if(!r){by("oCaseResult").textContent="No qualifying reports.";return}
+   const atlas=new URLSearchParams({year:r.begin.slice(0,4),state:r.state,type:r.kind,q:r.ccn});
+   by("oCaseResult").innerHTML=`<p>CCN ${r.ccn} · ${r.begin} through ${r.end} · <a href="mission.html?filing=${r.oid}#facilities">Filing</a> · <a href="index.html?${esc(atlas)}#hospitals">CMS summary report ${r.report}</a></p>
+    ${pair(r.county+" poverty",pct(r.home[0]))}
+    ${pair("Published discharges",pct(r.origin[0])+" · "+pp(r.origin[0]-r.home[0])+" points")}
+    ${pair("Independent 1–10 scenario",bounds(r.ranges[0]))}
+    <p class="small">${locator(r)} · ${fmt(r.visible)} visible discharges · ${r.hiddenMapped} of ${r.hidden} hidden ZIPs mappable. Classification uses unrounded rates.</p>`;
+ }
+ function chooseCases(){
+   cases=data.comparisons.filter(r=>{
+     if(r.reason!=="Included"||period==="calendar"&&(r.begin!=="2024-01-01"||r.end!=="2024-12-31"))return false;
+     const delta=r.origin[0]-r.home[0],[lo,hi]=r.ranges[0];
+     const retained=(delta>0?lo-r.home[0]:r.home[0]-hi)>=threshold;
+     return Math.abs(delta)>=threshold&&retained===(group.value==="retained");
+   }).sort((a,b)=>Math.abs(b.origin[0]-b.home[0])-Math.abs(a.origin[0]-a.home[0]));
+   sample.replaceChildren(...cases.map(r=>new Option(r.state+" · "+r.hospital+" · "+r.ccn,r.ccn)));
+   showCase();
+ }
+ function national(){
+   for(const button of periods)button.setAttribute("aria-pressed",String(button.dataset.period===period));
+   const s=data.suppression[period],initial=s.shifted[0],kept=s.retained[0];
+   by("oNational").innerHTML=`<div class="gCounts">
+    <div><strong>${s.n}</strong> hospitals with ${period==="all"?"usable discharge data":"exact calendar-year periods"}</div>
+    <div><strong>${initial}</strong> shift by at least one point using published discharges</div>
+    <div><strong>${kept}</strong> keep at least a one-point shift in the same direction</div></div>
+    <p>For the other ${initial-kept} of those ${initial}, the shift in area poverty could fall below one percentage point under the 1–10 scenario. I kept county rates fixed throughout. The threshold measures the size of the shift. The model below tests statistical significance separately.</p>`;
+   chooseCases();
+ }
+ for(const button of periods)button.onclick=()=>{period=button.dataset.period;national()};
+ group.onchange=chooseCases;sample.onchange=showCase;national();
  by("oReceipt").innerHTML=`<p class="eyebrow">2024 · EIN 24-0795959</p><h3>Community benefit, net of offsets</h3>
    ${pair("Reported cost",toMoney(f.cost))}${pair("Less offsetting revenue",toMoney(f.offset))}
    ${pair("Net community benefit",toMoney(f.benefit))}${pair("Financial assistance included",toMoney(f.assistance))}
@@ -60,7 +123,9 @@
    by("oCoverage").textContent=`${fmt(g.cells-g.hidden)} published ZIP counts. ${percent(m.coverage)} of their discharges map to a county with all three measures. The map shows Pennsylvania. The calculations include all mapped states.`;
    by("oReport").href="profile.html?ccn="+key+"&report="+g.report;
    by("oAll").innerHTML=dist.map(r=>pair(r.county+", "+r.state,sh(r.share)+" of discharges · "+pct(r.values[k])+" "+labels[k].toLowerCase())).join("");
-   by("oSensitivity").innerHTML=Object.entries(g.methods).map(([id,v])=>pair(methods[id],v?pct(v.values[k])+" · "+percent(v.coverage)+" mapped":"No usable counties")).join("");
+   by("oSensitivity").innerHTML=Object.entries(g.methods).map(([id,v])=>pair(methods[id],v?pct(v.values[k])+" · "+percent(v.coverage)+" mapped":"No usable counties")).join("")+
+     pair("Vary each hidden ZIP independently, 1–10",bounds(g.ranges[k]))+
+     `<p class="small">${locator(g)} · ${g.hiddenMapped} of ${g.hidden} hidden ZIPs mappable.</p>`;
    for(const el of by("geisinger").querySelectorAll("[data-fips]")){
     el.onpointerenter=el.onfocus=el.onclick=()=>hover(el.dataset.fips);
    }
@@ -92,8 +157,8 @@
  function local(){
    const v=data.comparisons.find(d=>d.ccn===chooser.value);
    by("oLocal").innerHTML=`<p>${esc(v.reason)} · ${v.begin} to ${v.end} · <a href="mission.html?filing=${v.oid}#facilities">Community benefit ${pct(v.benefit)}</a></p>
-     ${labels.map((a,k)=>pair(a,pct(v.home[k])+" → "+(v.origin?pct(v.origin[k]):"Unavailable"))).join("")}
-     <p class="small">${fmt(v.visible)} visible discharges · ${fmt(v.hidden)} hidden ZIP counts · ${v.mapped?percent(v.mapped/v.visible):"—"} mapped. This lookup always uses published discharges.</p>`;
+     ${labels.map((a,k)=>pair(a,pct(v.home[k])+" → "+(v.origin?pct(v.origin[k])+" · Scenario "+bounds(v.ranges[k]):"Unavailable"))).join("")}
+     <p class="small">${fmt(v.visible)} visible discharges · ${fmt(v.hidden)} hidden ZIP counts · ${v.mapped?percent(v.mapped/v.visible):"—"} mapped. Hospital county → published discharge estimate. Each scenario varies hidden counts independently from 1 to 10 for one indicator at a time.</p>`;
  }
  chooser.onchange=local;local();
 

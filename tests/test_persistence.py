@@ -12,6 +12,7 @@ import duckdb
 ROOT = Path(__file__).resolve().parents[1]
 
 
+@unittest.skipUnless((ROOT / "data/raw/revisions").is_dir(), "Archived reports and screening results")
 class PersistenceTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

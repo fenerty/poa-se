@@ -8,7 +8,13 @@ from pipeline import news_triage, portable
 
 ROOT = Path(__file__).resolve().parents[1]
 LOCKS = {"origins": "origins.lock", "phc4": "phc4.lock",
-         "340b": "340b.lock", "research-trace": "research-trace"}
+         "340b": "340b.lock", "research-trace": "research-trace",
+         "investigations": "investigations.lock", "labor": "labor.lock",
+         "pe-staffing": "pe-staffing.lock", "publication": "publication.lock",
+         "retained": "retained.lock", "ancillary": "ancillary.lock",
+         "payments": "payments.lock", "aspirus-proof": "aspirus-proof.lock",
+         "dsh-years": "dsh-years.lock", "rates": "rates.lock",
+         **{k:k+".lock" for k in ("dempsey","retirement","connecticut","wage","wage-case","wage-floor","wage-precedents")}}
 REVIEW = "data/monitor/"
 
 

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Did a stray digit reach Medicare’s payment system? · Present on Admission: Standard Error</title>
+<meta property="og:title" content="Did a stray digit reach Medicare’s payment system? · Present on Admission: Standard Error">
+<meta name="description" content="Austin P. Fenerty traces hospital charges into three years of Medicare rates and checks what a change would mean for hospitals across the country.">
+<meta property="og:description" content="A second opinion on U.S. healthcare data.">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="panel.css"><link rel="stylesheet" href="investigations.css">
+<script defer src="release.js"></script><script defer src="common.js"></script>
+<script defer src="ancillary-data.js"></script><script defer src="payments-data.js"></script><script defer src="payments.js"></script>
+</head><body data-page="payments"><a class="skip" href="#main">Skip to the evidence</a>
+<header id="mast"></header>
+<main class="shell investigation" id="main">
+<details class="caseContents">
+ <summary>On this page</summary>
+ <nav class="iSeries" aria-label="On this page">
+  <a href="#case">Scripps charges</a>
+  <a href="#shares">Projected changes</a>
+  <a href="#rates">Contractor rates</a>
+  <a href="#checks">Federal checks</a>
+  <a href="#history">Documented overpayments</a>
+ </nav>
+</details>
+ <section class="iLead" id="case">
+  <div>
+   <p class="eyebrow">Medicare &nbsp; / &nbsp; Hospital payment rates</p>
+   <h1>Did a stray digit reach Medicare’s payment system?</h1>
+   <p class="tByline">By <a href="https://apf.fyi/">Austin P. Fenerty</a> · December 20, 2026</p>
+   <p class="iIntro">Scripps Memorial Hospital La Jolla reported $1.33 billion in inpatient respiratory therapy charges. Remove the last 8 and a <strong>$1.19 billion discrepancy</strong> disappears to the dollar on the inpatient side.</p>
+   <p>I traced that entry through three years of Medicare calculations to the rates contractors use to price inpatient stays. Similar discrepancies at two other hospitals reached the same system.</p>
+   <p>Changing all three entries would shift about <strong>$373,000</strong> toward those hospitals over three years. The rates are public. The proposed changes are estimates. I could not verify final payments.</p>
+   <div class="iLinks"><a href="ancillary.html#charges">Compare the original charges →</a><a href="#rates">Inspect the payment files ↓</a></div>
+  </div>
+  <div class="iPanel">
+   <p class="eyebrow">Scripps &nbsp; / &nbsp; One inpatient charge line, 2021</p>
+   <div class="iDigit"><span>$1,325,479,98<mark>8</mark></span><span>→ $132,547,998</span></div>
+   <div class="iChoice" role="group" aria-label="Respiratory therapy scenario">
+    <button data-test="filed" aria-pressed="true">As filed</button><button data-test="digit" aria-pressed="false">Remove one 8</button>
+   </div>
+   <div id="walk" aria-live="polite"></div>
+   <p class="iSmall">This example holds the hospital’s costs fixed. The neighboring years show $110.4 million and $119.6 million. <a data-ref="ca21">California’s audited accounts</a> support the lower revenue figure. The ledger would tell us whether the extra 8 was a typo.</p>
+  </div>
+ </section>
+ <section class="iSection" id="shares">
+  <div>
+   <p class="eyebrow">01 &nbsp; / &nbsp; A fixed pool</p>
+   <h2>Why would a higher charge mean less money?</h2>
+   <p>Medicare helps hospitals that serve a large share of low-income patients. The usual eligibility test uses the share of certain Medicare and Medicaid inpatient days. A separate calculation determines each hospital’s share of a national fund for uncompensated care.</p>
+   <p>Hospitals report charity care and unpaid bills on Worksheet S-10. To estimate the cost of some of that care, Medicare uses hospital costs divided by charges. If the denominator grows while costs stay the same, the ratio shrinks. That can reduce the hospital’s share.</p>
+   <p>I recalculated the shares for every projected recipient. With a fixed pool, the gains come from other hospitals. In this test, 6,896 other hospital-year projections fall by at least a cent. These figures describe payments to hospitals. They say nothing about a patient’s coverage or bill.</p>
+   <details><summary>Which years and hospitals count?</summary>
+    <p>Medicare combines up to three annual shares. Both 2021 figures enter FY2025, 2026 and 2027. At Mills-Peninsula, CMS added $17,251 from an acquired provider to the 2019 amount. I kept that amount fixed. Only FY2025 matches this version of the underlying Mills report.</p>
+    <p>Two New York cases stay out. St. Francis matched the cost but lacked a projected FY2027 payment. Good Samaritan had a projected payment but a different cost figure in the source I could check.</p>
+   </details>
+   <div class="iLinks"><a href="https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-B/part-412/subpart-G/section-412.106">Eligibility and payment rules ↗</a><a data-ref="s10guide">Worksheet instructions ↗</a></div>
+  </div>
+  <div class="iPanel">
+   <p class="eyebrow">Projected change &nbsp; / &nbsp; Three California hospitals</p>
+   <div class="iChoice" role="group" aria-label="Federal payment period">
+    <button data-year="all" aria-pressed="true">All years</button><button data-year="2025" aria-pressed="false">2025</button>
+    <button data-year="2026" aria-pressed="false">2026</button><button data-year="2027" aria-pressed="false">2027</button>
+   </div>
+   <div id="pool" aria-live="polite"></div>
+   <p class="iSmall">I held eligibility fixed and rebuilt all 7,036 published projections to the cent before changing charges. The calculations round payments for each recipient, so the gains and losses can differ by pennies.</p>
+  </div>
+ </section>
+ <section class="iSection" id="rates">
+  <div>
+   <p class="eyebrow">02 &nbsp; / &nbsp; From estimate to pricing</p>
+   <h2>The rates appear in the contractors’ files.</h2>
+   <p><a data-ref="psfRule">CMS instructs its contractors</a> to load the estimated amount per discharge into field 57. I checked three <a data-ref="psfPage">Provider Specific File</a> snapshots. All seven annual rates match, including every subsequent entry for those hospitals in each year’s snapshot.</p>
+   <p>Medicare pays an interim amount on inpatient claims and reconciles it at settlement. Later hospital reports show the FY2025 amounts within $2 of the federal projections. A filed worksheet cannot establish how much cash ultimately changed hands.</p>
+   <details><summary>Why the first FY2025 estimate changed</summary>
+    <p>The accessible text tables stop at the correction notice. The Excel workbook also contains a later interim rule. It matches <a data-ref="t18">Table 18</a> and the rate files. For Scripps and Temecula the two-hospital estimate moves from $75,771.10 to $75,762.24. The three-hospital test also includes Mills and recalculates every share.</p>
+   </details>
+   <div class="iLinks"><a data-ref="dsh25">FY2025 ↗</a><a data-ref="dsh26">FY2026 ↗</a><a data-ref="dsh27">FY2027 ↗</a><a data-ref="h25">Later reports ↗</a></div>
+  </div>
+  <div class="iPanel">
+   <p class="eyebrow">Follow a hospital &nbsp; / &nbsp; Dollars per discharge</p>
+   <div class="iChoice" role="group" aria-label="Hospital pricing rates">
+    <button data-rate="050324" aria-pressed="true">Scripps</button><button data-rate="050775" aria-pressed="false">Temecula</button>
+    <button data-rate="050007" aria-pressed="false">Mills-Peninsula</button>
+   </div>
+   <div id="pricing" aria-live="polite"></div>
+  </div>
+ </section>
+ <section class="iSection" id="checks">
+  <div>
+   <p class="eyebrow">03 &nbsp; / &nbsp; Quality controls</p>
+   <h2>What did Medicare check?</h2>
+   <p>CMS audits selected reports. Its <a data-ref="fy25rule">published check</a> for this ratio replaces missing or unusually high values with state averages. Excess charges drive the ratio <strong>down</strong>. That particular upper limit would never catch this pattern.</p>
+   <p>The same Scripps and Temecula charges and costs appear in a <a data-ref="rate24">March 2023 extract</a> and later versions. Repetition shows persistence. The public evidence cannot tell us which entries an auditor examined.</p>
+   <p>For diagnosis-based hospital rates, CMS screens both extremes. All four versions of my test would remove the Scripps department. Only one removes Temecula’s broader group. I could not establish a change in those national rates.</p>
+  </div>
+  <div class="iPanel">
+   <p class="eyebrow">A check before setting rates</p>
+   <h2>Compare both years and both worksheets.</h2>
+   <p>Flag a department when charges jump tenfold. Compare the next year when it becomes available. Compare the gap with the hospital’s revenue statement and check inpatient and outpatient figures separately. Ask for a ledger reconciliation before changing a rate.</p>
+   <p>Seven of 72,558 comparable reports passed the strict single-digit screen. A digit can fit by coincidence. At Temecula two different entries would reconcile the same gap.</p>
+   <div class="iLinks"><a href="ancillary.html#national">See how I checked 72,558 reports →</a><a data-ref="rule24">Diagnosis rate rules ↗</a></div>
+  </div>
+ </section>
+ <details class="caseMore" id="historicalPayments">
+ <summary>What have auditors confirmed in earlier cases?</summary>
+<section class="iSection" id="history">
+  <div>
+   <p class="eyebrow">04 &nbsp; / &nbsp; Documented federal audits</p>
+   <h2>One claim qualified for an extra $7,765. Then the arithmetic changed.</h2>
+   <p>At Roger Williams Medical Center, a 1996 filing reported $151,957 in routine charges. The intermediary confirmed $15,452,275. The corrected ratio fell from 0.993 to 0.588. A vascular procedure that received a $7,765 outlier supplement in 1999 fell below the threshold when auditors recalculated it.</p>
+   <p><a data-ref="rwmc">Federal auditors</a> estimated $3.1 million in excess payments across 260 claims. This earlier outlier formula differs from the S-10 calculation.</p>
+  </div>
+  <div class="iPanel">
+   <p class="eyebrow">Two other decisions</p>
+   <h2>How far can one filing travel?</h2>
+   <p>At <a data-ref="nant">Nantucket Cottage Hospital</a>, wage and hour errors raised the statewide minimum wage index. Federal auditors estimated $133.6 million in excess 2015 payments to 55 other Massachusetts hospitals. Hospitals elsewhere received less.</p>
+   <p>For the <a href="https://www.hrsa.gov/opa/registration/hospital-registration-instructions">340B disproportionate share hospital category</a>, eligibility depends in part on a separate percentage on Worksheet E. Filing below the threshold can interrupt drug discounts. <a href="https://www.hrsa.gov/about/faqs/does-hrsa-accept-amended-medicare-cost-reports-can-they-be-applied-retroactively">A later amendment cannot restore them retroactively.</a> I found no link from these California figures to lost eligibility.</p>
+  </div>
+ </section>
+</details>
+ <div class="iEnd"><a href="../docs/payments.md">Reproduce the payment calculations</a></div>
+</main><footer id="foot"></footer></body></html>

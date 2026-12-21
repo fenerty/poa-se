@@ -62,17 +62,8 @@
  function preset(s,y){state.value=s;type.value="STH";year.value=y;screen.value=4;render()}
  by("dReset").onclick=()=>preset("US",years.at(-1));
  by("dMaine").onclick=()=>{preset("ME",2022);state.focus();state.closest(".desk").scrollIntoView()};
- render();
- function fit(){
-   const shared=by("exposure").value==="shared";
-   by("modelHead").textContent=shared?"Do hospitals reporting shared CEO pay have higher margins?":"Do hospitals with higher CEO pay have higher margins?";
-   const results=data.models.baseline.study.dependent.followup.filter(r=>r.x===by("exposure").value);
-   const p=v=>v.toFixed(2).replace("-","−"),pos=v=>(v+5)/21*100;
-   by("modelTake").textContent=`The estimated gap falls from ${p(results[0].beta)} to ${p(results[2].beta)} percentage points after accounting for ${shared?"pay level":"shared reporting"}, system affiliation and prior margin. The final interval includes zero.`;
-   const labels=["Adjust for beds, rural status, type and region",shared?"Add pay and system affiliation":"Add shared reporting and system affiliation","Add prior margin"];
-   by("forest").innerHTML=results.map((r,i)=>`<div class="estimate"><div>${labels[i]} <b>${p(r.beta)} <small>[${p(r.lo)}, ${p(r.hi)}]</small></b></div>
-    <div class="ci" aria-hidden="true"><i style="left:${pos(r.lo)}%;width:${pos(r.hi)-pos(r.lo)}%"></i><em style="left:${pos(r.beta)}%"></em></div></div>`).join("")+
-    '<div class="ciScale">'+[-5,0,5,10,15].map(v=>`<span style="left:${pos(v)}%">${v}</span>`).join("")+'</div>';
+ for(const [key,input] of Object.entries({state,year,type,screen})){
+   if([...input.options].some(o=>o.value===url.get(key)))input.value=url.get(key);
  }
- by("exposure").onchange=fit;fit();
+ render();
 })();

@@ -56,7 +56,7 @@ function show(id,change=true){
  const items=[...item.rows].reverse(),stats=items[0];
  const reviewBox=review?'<aside class="note"><h3>Reviewed facility identity · '+esc(review.assessed)+'</h3><p>'+esc(review.note)+'</p><a href="'+esc(review.url)+'">'+esc(review.reference)+' ↗</a> · <a href="../docs/identity-reviews.md">Part V record '+review.record+'</a></aside>':"";
  const subject=s?'<p>'+esc(s.reason)+' · '+(s.eligible?(s.prior_ok?"Meets the preceding-report check":"Preceding report needs review"):"Outside the research sample")+'</p>'+
-  '<div class="toolbar"><a href="study.html?ccn='+id+'#sample">Inspect study row →</a><a href="mission.html?filing='+s.oid+'#facilities">View Form 990 →</a></div>':"";
+  '<div class="toolbar"><a href="study.html?ccn='+id+'#sample">Check this hospital’s record in the CEO study →</a><a href="mission.html?filing='+s.oid+'#facilities">View Form 990 →</a></div>':"";
  const years=item.rows.map(r=>'<a href="#'+periodId(r)+'" title="'+esc(r.begin+" · "+r.link)+'" class="'+(r.events.length||r.link==="Transaction boundary"?"boundary":r.link!=="Same site and name"?"check":"")+'">'+r.year+'</a>').join("");
  by("historyPanel").innerHTML='<div class="banner"><p class="eyebrow">CCN '+esc(id)+' · '+item.rows.length+' report'+(item.rows.length===1?'':'s')+' · '+item.events.length+' transaction'+(item.events.length===1?'':'s')+'</p><h2>'+esc(item.name)+'</h2>'+
   (stats?'<p>Last report here · '+esc([stats.address,stats.city,stats.state,stats.zip.replace(/-$/,"")].join(" "))+'</p>':"")+subject+'</div>'+

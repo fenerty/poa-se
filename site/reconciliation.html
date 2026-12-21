@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Why do two Medicare files disagree by $34.5 million? · Present on Admission: Standard Error</title>
+<meta property="og:title" content="Medicare wage reconciliation · Present on Admission: Standard Error">
+<meta name="description" content="Austin P. Fenerty compares two editions of Medicare hospital filings with six wage releases and traces each difference to the underlying worksheet lines.">
+<meta property="og:description" content="A second opinion on U.S. healthcare data.">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="panel.css">
+<link rel="stylesheet" href="investigations.css"><link rel="stylesheet" href="reconciliation.css">
+<script defer src="release.js"></script><script defer src="common.js"></script>
+<script defer src="reconciliation-data.js"></script><script defer src="reconciliation.js"></script>
+</head><body data-page="reconciliation"><a class="skip" href="#main">Skip to the evidence</a>
+<header id="mast"></header>
+<main class="shell investigation" id="main">
+<details class="caseContents">
+ <summary>On this page</summary>
+ <nav class="iSeries" aria-label="On this page">
+  <a href="#replay">Recalculate UW wages</a>
+  <a href="#transition">Track 54 providers</a>
+  <a href="#compare">Compare hospitals</a>
+  <a href="#detail">Trace worksheet lines</a>
+  <a href="#scope">Review matching rules</a>
+ </nav>
+</details>
+ <section class="iLead">
+  <div>
+   <p class="eyebrow">Engineering Observatory &nbsp; / &nbsp; Medicare wages</p>
+   <h1>Why do two Medicare files disagree by $34.5 million?</h1>
+   <p class="tByline">By <a href="https://apf.fyi/">Austin P. Fenerty</a> · Healthcare data engineering</p>
+   <p class="iIntro">For UW Medical Center, Medicare published the same wage total six times. <strong>The cost report changed.</strong></p>
+   <p>I matched the provider number and fiscal dates in two editions of the hospital cost report archive. The earlier filing agrees with Medicare’s wage file down to the dollar. The later one is $34.5 million lower.</p>
+   <p>The difference traces to a line for physicians’ administrative work. The public records leave open why the entry disappeared and which amount was appropriate.</p>
+   <p id="nationalContext"></p>
+   <div class="iLinks"><a href="#replay">Recalculate UW wages ↓</a><a href="#compare">Check other hospitals ↓</a></div>
+  </div>
+  <div class="iPanel">
+   <p class="eyebrow">UW Medical Center &nbsp; / &nbsp; CCN 500008</p>
+   <h2>Switch the cost report</h2>
+   <p class="iSmall">July 1, 2023 – June 30, 2024 · Same fiscal year in both files</p>
+   <div class="iChoice" role="group" aria-label="Cost report archive edition" id="filingChoice">
+    <button type="button">October 2026</button><button type="button">April 2025</button>
+   </div>
+   <div id="uwResult" role="status" aria-atomic="true"></div>
+   <button class="textlink" type="button" id="uwTrace">Trace the line and hours →</button>
+  </div>
+ </section>
+ <section id="replay" class="iSection">
+  <div>
+   <p class="eyebrow">Seattle &nbsp; / &nbsp; Two hospitals</p>
+   <h2>Did Medicare use the older line?</h2>
+   <p class="iIntro">I reproduced the adjusted wage totals for both hospitals <strong>to the cent</strong> when I included line 15.</p>
+   <p>UW Medical Center and Harborview both reported home office physician administration on that line. Medicare processed their earlier reports before it issued instructions splitting the line in two.</p>
+   <p>For FY2027, <a href="#scope">Medicare kept all three lines</a> in the calculation. I repeated the calculation without the older line’s wages and hours, holding the adjustment factors fixed.</p>
+   <p id="relatedHeadline"></p>
+   <p class="iSmall">These are inputs to the wage index. The difference between the two calculations does not measure reimbursement or establish an overpayment.</p>
+  </div>
+  <div class="iPanel">
+   <p class="eyebrow">Corrected FY2027 file &nbsp; / &nbsp; Adjusted wages</p>
+   <div id="replayChoice" class="iChoice" role="group" aria-label="Hospital for wage replay">
+    <button type="button">UW Medical Center</button><button type="button">Harborview</button>
+   </div>
+   <div id="replayResult" role="status" aria-atomic="true"></div>
+   <details id="relatedCheck"><summary>Compare the related organization worksheet</summary><div id="relatedTrace"></div></details>
+   <details><summary>Check the dates and following year</summary><div id="nextYear"></div></details>
+  </div>
+ </section>
+ <section id="transition" class="iSection">
+  <div>
+   <p class="eyebrow">Reporting change &nbsp; / &nbsp; 54 providers</p>
+   <h2>What does a successful transfer look like?</h2>
+   <p class="iIntro">At the University of Virginia, $26,884,074 and 174,502 hours moved together to the new employee line. The salary and hours still add up.</p>
+   <p>I checked all 54 numeric provider records with dollars on the old line in the corrected file, including those with matching totals. The later cost reports show four outcomes.</p>
+   <div id="transferCounts"></div>
+   <p class="iSmall">At St. Cloud the dollars moved intact but hours rose by 450. At Providence Cedars-Sinai Tarzana the later filing reports $92 for 92 hours. That calls for a check against the original schedule.</p>
+  </div>
+  <div class="iPanel">
+   <label for="transferProvider">Compare a provider across the form change</label>
+   <select id="transferProvider"></select>
+   <div id="transferEvidence" role="status" aria-atomic="true"></div>
+   <p class="iSmall">Line 15 covered home office physician administration. The new lines separate employees (15.01) and contractors (15.02). An absent entry has no corresponding cell on any of the three lines.</p>
+   <div class="iLinks"><a href="https://www.cms.gov/files/document/r23p240i.pdf#page=88">Check the reporting instructions →</a></div>
+  </div>
+ </section>
+ <section id="compare" class="recSection">
+  <p class="eyebrow">Corrected FY2027 wage file &nbsp; / &nbsp; S-3 Part III, line 6</p>
+  <h2>How often does the earlier filing close the gap?</h2>
+  <p id="gapCount"></p>
+  <div class="recExamples" role="group" aria-label="Worked examples">
+   <button type="button" class="textlink" data-ccn="500008">UW · A missing line</button>
+   <button type="button" class="textlink" data-ccn="190317">Ochsner · Two equal entries</button>
+   <button type="button" class="textlink" data-ccn="390081">Delaware County · A wage revision</button>
+  </div>
+  <div class="recGrid">
+   <div>
+    <div class="iChoice" role="group" aria-label="Minimum difference" id="scopeChoice">
+     <button type="button">$1 million or more</button><button type="button">All differences</button><button type="button">Line 15 missing</button>
+    </div>
+    <label class="recSearch">Hospital or six-digit Medicare provider number
+     <input id="providerSearch" type="search" autocomplete="off" placeholder="Try Harborview or 500064" spellcheck="false">
+    </label>
+    <div id="resultCount" role="status" class="iSmall"></div>
+    <div class="recHead"><span>Provider</span><span>Lower &nbsp; / &nbsp; Higher</span><span>Wage gap</span></div>
+    <div id="ranking" role="group" aria-label="Ranked by absolute wage difference"></div>
+    <p class="iSmall">The sign shows whether the wage file is lower or higher than the matching cost report. Bar lengths use the largest gap as a common scale. Small gaps can be less than a pixel wide.</p>
+   </div>
+   <div id="selection" class="iPanel">
+    <div id="reportTrace" role="status" aria-atomic="true"></div>
+    <div class="iLinks" id="traceLinks"></div>
+   </div>
+  </div>
+ </section>
+ <section class="recSection" id="detail" aria-labelledby="detailHeading">
+  <p id="selectedProvider" class="eyebrow"></p>
+  <h2 id="detailHeading">Which worksheet lines explain the difference?</h2>
+  <div class="recGrid">
+   <div>
+    <div id="components"></div>
+    <p class="iSmall">A missing entry stays visible and contributes nothing to this sum. I reverse the sign for lines that Medicare subtracts. Part III, line 5 is already included in line 6.</p>
+   </div>
+   <div class="iPanel">
+    <p class="eyebrow">Wage history &nbsp; / &nbsp; Six releases</p>
+    <div id="wageHistory"></div>
+    <details><summary>Inspect the source rows</summary><div id="receipts"></div></details>
+   </div>
+  </div>
+  <div class="iLinks"><a href="#compare">Select another hospital ↑</a><a href="../docs/reconciliation.md">Review the calculations →</a></div>
+ </section>
+ <section id="scope" class="iSection">
+  <div>
+   <p class="eyebrow">Coverage &nbsp; / &nbsp; Exact fiscal periods</p>
+   <h2>Which filing did I use?</h2>
+   <p>I matched the corrected wage file to the October 2026 edition of the FY2023 cost report archive by provider number and both dates. For <a href="relationships.html#periods">two unmatched periods</a> I went back to the April 2025 edition.</p>
+   <p>Of 3,007 numeric wage records, 2,888 matched on wage-related costs and total wages. The ranking covers the remaining 119. Switching filings changes the comparison without changing the wage file.</p>
+   <p id="residualCheck"></p>
+   <p>These files can share an upstream source. Agreement shows where two records line up. A discrepancy alone cannot establish a reporting error or a payment effect.</p>
+   <details><summary>Compare all six releases</summary><div id="stageTotals"></div></details>
+  </div>
+  <div class="iPanel">
+   <p class="eyebrow">Check the rule &nbsp; / &nbsp; Part II, line 15</p>
+   <h2>Why keep the old line?</h2>
+   <p>Medicare kept the older home office line for physician administration alongside two more specific lines for employees and contractors for FY2027. That makes it important to check all three entries.</p>
+   <p class="iSmall">The old line is 15. Employee amounts belong on 15.01 and contracted work on 15.02. Equal amounts warrant a closer look. They cannot establish duplicate reporting on their own.</p>
+   <details><summary>How many providers used each format?</summary><div id="legacyStages"></div></details>
+   <div class="iLinks"><a href="https://www.govinfo.gov/content/pkg/FR-2026-08-04/html/2026-15833.htm">CMS final rule · 91 FR 49795–96 →</a><a href="tracker.html#reconciliation">Source editions →</a></div>
+  </div>
+ </section>
+ <p id="iVersion" class="iSmall"></p>
+</main><footer id="foot"></footer>
+</body></html>

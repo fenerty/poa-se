@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Did one hospital account for the entire recovery? · Present on Admission: Standard Error</title>
+<meta name="description" content="Austin P. Fenerty tests an AI brief’s $1.16 billion result. Without Holy Family Memorial, the other five hospitals went from a $320 million gain to a $1.06 billion loss.">
+<meta property="og:title" content="Did one hospital account for the entire recovery? · Present on Admission: Standard Error">
+<meta property="og:description" content="A second opinion on U.S. healthcare data.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="panel.css"><link rel="stylesheet" href="investigations.css">
+<script defer src="release.js"></script><script defer src="common.js"></script>
+<script defer src="investigations-data.js"></script><script defer src="investigations.js"></script>
+</head><body data-page="holy-family"><a class="skip" href="#main">Skip to investigation</a>
+<header id="mast"></header>
+<main class="shell investigation" id="main">
+<details class="caseContents">
+ <summary>On this page</summary>
+ <nav class="iSeries" aria-label="On this page">
+  <a href="#recovery">Test the recovery</a>
+  <a href="#policy">Wisconsin ranking</a>
+  <a href="#zero">Check the digit</a>
+  <a href="#national">National estimate</a>
+  <a href="#indiana">Indiana study</a>
+  <a href="#published">Other published figures</a>
+ </nav>
+</details>
+<section class="iLead" id="recovery">
+ <div>
+  <p class="eyebrow">An AI summary &nbsp; / &nbsp; Froedtert ThedaCare, Wisconsin</p>
+  <h1>Did one hospital account for the entire recovery?</h1>
+  <p class="tByline">By <a href="https://apf.fyi/">Austin P. Fenerty</a> · Healthcare data engineering</p>
+  <p class="iIntro"><a id="prismLink">Hospital Prism’s AI brief</a> called performance after the merger “exceptionally strong.” The six hospitals it cited went from $297 million to $1.16 billion in operating income. I reproduced both numbers.</p>
+  <p>Then I took out one hospital at a time, always from both years. Only removing <strong>Holy Family Memorial</strong>, a 45-bed hospital in Manitowoc, reversed the trend. The other five went from a $320 million gain to a <strong class="iLoss">$1.06 billion loss</strong>.</p>
+  <p>Holy Family alone reported $2.22 billion in patient-service income. The six reports for 2024 cover six months before the merger and six after. They can’t tell us what the merger caused.</p>
+  <div class="iLinks"><a href="#zero">Inspect the suspect digit ↓</a><a href="#policy">See the Wisconsin ranking ↓</a></div>
+ </div>
+ <div class="iPanel">
+  <p class="eyebrow">Patient services &nbsp; / &nbsp; Years ended June 30</p>
+  <h2>Does the recovery hold up?</h2>
+  <label class="iSelect">Leave one hospital out of both years<select id="omitProvider" aria-controls="recoveryResult"></select></label>
+  <p class="iSmall">Change in income from 2023 to 2024 · Center line marks zero.</p>
+  <div id="recoveryResult" aria-live="polite" aria-atomic="true"></div>
+  <details id="recoveryRecords"><summary>Check all 12 Medicare reports</summary>
+   <p>For each hospital, I subtracted operating expenses from net patient revenue. This matches the brief’s operating income figures. Each link opens the corresponding annual report.</p>
+   <div id="recoveryTable"></div>
+   <p>I matched providers and exact fiscal dates. All 12 reports cover July to June. Froedtert Hospital alone accounts for $1.10 billion of the $1.38 billion decline among the five other hospitals. The brief separately describes an 18-hospital system. This test covers only the six linked providers.</p>
+   <a href="../docs/investigations.md#a-financial-narrative-and-two-controls">Sources and arithmetic →</a>
+  </details>
+ </div>
+</section>
+<section class="iSection" id="policy">
+ <div>
+  <p class="eyebrow">A separate comparison &nbsp; / &nbsp; Net income, June 2024</p>
+  <h2>First in Wisconsin with Holy Family. Last without it.</h2>
+  <p class="iIntro">Holy Family had the highest net income in a national policy workbook. Wisconsin’s hospital survey reported a <strong>$23 million loss</strong> for the same year.</p>
+  <p>I followed the $2.22 billion profit to a published result. The <a href="https://tool.nashp.org/">National Academy for State Health Policy</a> (NASHP) shows five Froedtert hospitals earning $1.19 billion together. The other four add up to a loss.</p>
+  <p class="iSmall">These five include Holy Family and exclude Pleasant Prairie. NASHP uses net income, which includes activity beyond patient services. I ranked the 23 groups in its Wisconsin chart by that measure.</p>
+  <p><a href="#members">Check all five hospitals ↓</a> &nbsp; <a href="#national">Trace the $120 billion estimate ↓</a></p>
+ </div>
+ <div class="iPanel" id="system">
+  <p class="eyebrow">Froedtert and the Medical College of Wisconsin</p>
+  <h2>What changes in the total?</h2>
+  <div class="iChoice" role="group" aria-label="Holy Family net income">
+   <button data-mode="filed">As published</button><button data-mode="zero">Remove one zero</button><button data-mode="omit">Omit hospital</button>
+  </div>
+  <div id="iResult" aria-live="polite"></div>
+  <details><summary>See the order of all 23 Wisconsin groups</summary>
+   <p>I sorted NASHP’s Wisconsin comparison by total net income. It includes an independent hospital group. I matched the names, dollar totals and hospital counts of all 23 bars. One group with no numeric values is absent. The two scenarios change only Holy Family’s contribution.</p>
+   <div id="iPositions"></div>
+   <p>One other row matters here. Froedtert Memorial Lutheran reports a $1.014 billion loss. I leave that figure unchanged in every scenario.</p>
+  </details>
+  <p class="iSmall">I hold the other four hospitals fixed. These are sums of hospital reports. Consolidated system accounts can include other entities and adjustments.</p>
+ </div>
+</section>
+<section class="iSection" id="zero">
+ <div><p class="eyebrow">The worksheet &nbsp; / &nbsp; 520107</p>
+ <h2>Where could the zero be?</h2>
+ <p>Medicare report 839482 lists outpatient revenue on worksheet G-2, line 19, column 2. The total in column 3 repeats it. I changed the input once and carried the difference through the totals.</p>
+ <div class="iDigit"><span>$2,497,2<mark>0</mark>0,622</span> <span>→ $249,720,622</span></div>
+ <p>That brings gross revenue within <strong>$2</strong> of the separate charge total on worksheet C. The outpatient and inpatient splits still differ by about $1.62 million each. Only the underlying schedule or an amendment could establish the intended amount.</p>
+ <p>Keep all six hospitals in the <a href="#recovery">AI brief</a> and remove that zero just once. Under this scenario the 2024 result switches from a $1.16 billion gain to a <strong class="iLoss">$1.09 billion loss</strong>. The earlier omission test leaves every dollar as filed.</p>
+ <div class="iLinks"><a href="profile.html?ccn=520107&amp;report=839482#profileDetail">Inspect the Medicare report →</a></div>
+ </div>
+ <div><h3>One change, fixed deductions and costs</h3><div id="iMath"></div>
+ <p class="iSmall">WHA is the Wisconsin Hospital Association. Its survey and Medicare can cover different services. The one-zero column is a diagnostic scenario.</p>
+ <details><summary>How unusual was the $2 gap?</summary><p id="sweep"></p></details></div>
+</section>
+<details class="caseMore" id="holyResearch">
+ <summary>Did Holy Family change a national estimate or the Indiana comparison?</summary>
+<section class="iSection" id="national">
+ <div>
+  <p class="eyebrow">National estimate &nbsp; / &nbsp; FY2024</p>
+  <h2>Did Holy Family enter NASHP’s $120 billion estimate?</h2>
+  <p class="iIntro">I can trace the income to <strong>all three downloads</strong>. The published estimate is too rounded to identify which rows went into it.</p>
+  <p>The <a href="https://tool.nashp.org/">overview</a> describes roughly 74 million adjusted discharges and $120 billion in hospital net income. Summing the numeric workbook entries gives 73,220,874 and $119,470,529,885. Neither rounds to the published number at the nearest million or billion.</p>
+  <p>At the nearest $10 billion both $119.47 billion and $117.25 billion become $120 billion. NASHP hasn’t specified that rounding rule on the overview.</p>
+  <details><summary>Why the national chart doesn’t settle it</summary>
+   <p>The national adjusted-discharge tooltip displays a median of 9,609 for a view with 4,391 hospitals. Removing 77 multiple-report flags from the workbook matches that count but gives 9,650. That filter also differs from selecting a hospital’s longest filing. The national chart and overview may cover different populations.</p>
+   <p>The missing evidence is the unrounded total behind the overview, its inclusion rule and the handling of provider 520107 at row 4289.</p>
+  </details>
+ </div>
+ <div class="iPanel">
+  <p class="eyebrow">Recalculate the national benchmark</p>
+  <h2>What if income has no matching revenue?</h2>
+  <p>Holy Family is the only hospital with numeric income and invalid patient revenue. Watch what happens when both sides of the ratio must come from the same hospitals.</p>
+  <div class="iChoice" role="group" aria-label="National income and revenue selection">
+   <button data-basis="original">Sum each column</button><button data-basis="omitted">Omit Holy Family</button><button data-basis="paired">Require both</button>
+  </div>
+  <div id="nationalReplay" aria-live="polite"></div>
+  <p class="iSmall">My calculation divides total net income by total net patient revenue. NASHP’s national net margin chart displays a median, a different measure.</p>
+ </div>
+</section>
+<section class="iSection" id="indiana">
+ <div>
+  <p class="eyebrow">Following the citations &nbsp; / &nbsp; Indiana</p>
+  <h2>A national comparison that reached the news</h2>
+  <p>The <a id="efiLink">Employers’ Forum of Indiana</a> put Indiana’s net margin at 12.9% and the national margin at 9.0%. The <a id="incapLink">Indiana Capital Chronicle</a> reported the 43% relative difference. <a id="ipmLink">Indiana Public Media</a> republished the story.</p>
+  <p>I matched all 114 appendix hospitals on four dollar amounts. Summing each workbook column separately reproduces both national margins and both Indiana margins at the published precision. Omitting Holy Family gives 8.9% nationally.</p>
+  <p>That points to a possible effect on the national comparison. The Forum cites NASHP data. It doesn’t identify the national rows or cite the $120 billion figure.</p>
+ </div>
+ <div>
+  <h3>How much higher was Indiana’s net margin?</h3>
+  <div id="efiRates"></div>
+  <p class="iSmall">The published 43% follows from dividing the displayed 12.9% by 9.0%, then subtracting one. The full-precision calculation gives 42.4%. The 45% comparison uses the same display-first convention.</p>
+  <details><summary>Another clue in the expense column</summary>
+   <p>Indiana’s 114 appendix hospitals alone yield a −3.5% operating margin. The statewide workbook has one additional hospital, IU Health Arnett. Only its expenses enter these three sums. Keeping those $396,879,220 in expenses gives the printed −4.8%. The net margin stays the same.</p>
+  </details>
+  <details><summary>What did other publications use?</summary>
+   <p>The <a href="#recovery">AI brief</a> cites Medicare directly. Its six-hospital comparison is separate from the Indiana study and NASHP.</p>
+   <p>A <a id="houstonLink">Houston Chronicle opinion article</a> cites $246.8 billion in operating profit. Its figure reproduces from a different column where Holy Family has no numeric value.</p>
+   <p>A <a id="medstudyLink">Health Services Research study</a> uses the same data source for 2021–24. Its published methods do not identify Holy Family or establish that the affected income entered its estimates.</p>
+  </details>
+  <div class="iLinks"><a href="../docs/investigations.md#national-estimate-and-citations">Calculations and evidence limits →</a></div>
+ </div>
+</section>
+</details>
+<details class="caseMore" id="holyProfiles">
+ <summary>Which other publications used the figure?</summary>
+<section class="iSection" id="published">
+ <div><p class="eyebrow">Published findings</p><h2>How far did the number travel?</h2>
+ <p>Two public profiles describe a 96.5% drop in net patient revenue. I could reproduce it. Both compare the year ending June 2024 with the following year. They label the years differently.</p>
+ <div id="decline"></div>
+ <p class="iSmall">Both comparisons end at $80,913,973. Changing only the starting value changes the story. The two profiles draw on Medicare.</p></div>
+ <div class="iEvidence">
+  <h3>What the workbook kept</h3><p id="flags"></p>
+  <details id="members" open><summary>Five hospitals behind the published total</summary><div id="memberRows"></div>
+   <p class="iSmall">In the <a href="https://tool.nashp.org/">Hospital Cost Tool</a>, choose View a Single Health System, Froedtert and the Medical College of Wisconsin, Profitability, Total Net Income (Loss) ($), all beds and ownerships. Inspect 2024. The workbook uses system ID HSI00000386 and all five fiscal periods end June 30.</p></details>
+  <details><summary>Which other calculations retained the signal?</summary><p id="commercial"></p><p>The Healthcare Almanac also displays the same profit and <a href="retained.html#ranking">ranks this hospital 74th by revenue</a>. That ranking is separate from my sort of the workbook by net income.</p></details>
+  <details><summary>See the Wisconsin and US income sums</summary><div id="aggregate"></div></details>
+  <details><summary>Did Chartis count this hospital?</summary><div id="chartis"></div></details>
+ </div>
+</section>
+</details>
+<section class="iNotes" aria-label="Sources and reproduction">
+ <h2>Check the sources</h2>
+ <div id="iRefs"></div>
+ <div class="iLinks"><a href="tracker.html#investigations">Files and checksums</a><a href="../docs/investigations.md">Reproduction notes</a><a href="../pipeline/investigations.py">Calculation code</a><span id="iVersion"></span></div>
+</section>
+</main><footer id="foot"></footer></body></html>

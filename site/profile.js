@@ -33,6 +33,8 @@
  const review=window.MOC_PROOF?.inputs?.national===D.id?window.MOC_PROOF:null;
  const caseLink=r=>{
    const links=[];
+   if(r.ccn==="030138"&&["818621","798767"].includes(String(r.report)))
+     links.push(linkTo("arizona.html","Compare the $805 million entry with two tax returns →"));
    if(highlighted[r.ccn]===String(r.report)&&investigations[r.ccn])
      links.push(linkTo(investigations[r.ccn],"Read the case investigation →"));
    if(review?.review.rows.some(t=>t.report===r.report))
@@ -210,7 +212,7 @@
    const extreme=number(r.margin)&&Math.abs(r.margin)>999;
    const revised=r.revision?'<a href="#revisions">'+(r.revision.flip?"Service loss status changed":r.revision.changed?"Financial figures changed":"Compare earlier file")+' ↓</a>':"";
    const reviewed=caseLink(r);
-   const summary=n?plural(n,"rule")+" matched. "+(code==="focus"?"Inspect the matching worksheet entries.":"Check the financial context before comparing reports."):
+   const summary=String(r.report)==="818621"?"The original checks passed. A later review found a likely duplicate across worksheets.":n?plural(n,"rule")+" matched. "+(code==="focus"?"Inspect the matching worksheet entries.":"Check the financial context before comparing reports."):
      code==="limited"?"This report has limited coverage. See which checks could run.":"No selected rule flagged this report. Some checks may require other records.";
    return '<div><div class="status-row"><span id="profileStatus" class="'+code+'">'+esc(labels[code])+'</span>'+
     '<span>FY '+esc(r.year)+' · Report '+esc(r.report)+(n&&screen(r)?" · Limited coverage":"")+'</span></div>'+

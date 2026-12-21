@@ -34,6 +34,8 @@ Compare [Danville](../site/origins.html?ccn=390006#geisinger) with [Wyoming Vall
 
 Compute absolute differences before rounding. The direction changes across methods, so the tiny gap cannot reliably rank these communities. This is a descriptive comparison of two selected providers, with no assumptions about where benefit dollars went.
 
+**Different places, similar averages.** The [county comparison](../site/origins.html#oReach) sums the smaller of the two hospital shares in each county. A county missing from one distribution has zero shared weight. The result, 5.09%, is an overlap of two normalized geographic distributions. This calculation uses the visible mapped discharges only. It cannot count individual patients in common.
+
 ## Geography and checks
 
 The [lock](../config/origins.lock.json) records each URL, capture date, edition and digest. The 2024 [CMS Hospital Service Area file](https://data.cms.gov/provider-summary-by-type-of-service/medicare-inpatient-hospitals/hospital-service-area) summarizes Medicare inpatient activity. [CMS methodology](https://data.cms.gov/resources/hospital-service-area-methodology) describes fee-for-service and applicable Medicare Advantage data. It does not cover the full patient population. We preserve ZIP and provider identifiers as text. The CSV ends with a DOS end-of-file byte. Remove only that documented byte, enforce all five headers and check suppression across counts, days and charges. Of 1,156,701 provider-ZIP rows, 146,995 have disclosed counts. Hidden rows cannot be counted as zero. The smallest disclosed count is 11.
@@ -43,6 +45,36 @@ Use [2020 Census relationships](https://www.census.gov/geographies/reference-fil
 For each provider, weight each visible ZIP’s discharges by those county shares. Divide each county’s estimated count by the total mapped mass. Average [the prior study’s county indicators](community.md) with those weights. At each join reconcile input counts and ensure no weights exceed the input total. The analysis does not allocate a dollar of benefits using those weights.
 
 **Robustness.** Danville poverty is 13.24% using patient days and 13.19% using the dominant county in each ZIP. Limiting the comparison to ZIPs inside a single county retains only 49.8% of the visible discharges and gives 13.45%. Assigning one or ten hypothetical discharges to each suppressed cell gives 13.20% or 12.94%. These scenarios test omissions. They cannot recover missing volumes or give worst-case bounds. No individual is identified.
+
+## Missing counts
+
+[Try the comparison](../site/origins.html?view=hidden) · [Inspect the national cases](../site/origins.html#robustness) · [Source and checksums](../site/tracker.html#origins)
+
+I asked whether the **3.60 percentage point** county gap could reappear when the hidden counts vary by ZIP. The smallest disclosed count in the 2024 file is 11. Neither the [CMS method](https://data.cms.gov/resources/hospital-service-area-methodology) nor the [data dictionary](https://data.cms.gov/sites/default/files/2020-09/Hospital_Service%20Area%20File_Data%20Dictionary.pdf#page=1) establishes a count range for every asterisk. I chose **1 to 10 hypothetical discharges per hidden hospital–ZIP row** and allowed different counts in different rows. This is a sensitivity analysis. It does not recover hidden observations.
+
+| Medicare provider | HSA CSV rows, header = 1 | Hidden ZIPs with usable geography / all hidden | Mapped visible / all visible | Conditional area poverty range |
+| --- | --- | ---: | ---: | ---: |
+| Danville 390006 | 866,028–866,620 | 441 / 450 | 13,952 / 14,036 | 12.78–13.34% |
+| Wyoming Valley 390270 | 898,640–899,024 | 302 / 313 | 10,522 / 10,627 | 12.75–13.40% |
+
+For each ZIP let `w` be the fraction with usable county measures and `x` the weighted rate among those counties. One count `n` applies to the entire ZIP, even when it spans counties. Starting with the visible numerator and mapped denominator, add `n × w × x` and `n × w` respectively. Exclude unmappable mass and keep the visible cohort fixed. A hospital with no visible mapped discharges has no baseline and receives no scenario range.
+
+To minimize the ratio, start with one discharge per hidden ZIP and consider ZIPs from lowest to highest rate. Raise a count to ten while its rate is below the running mean. Stop as soon as the next rate cannot lower the mean. Reverse the order and comparison to maximize. At the minimum any ZIP below that mean must already be at ten, since giving it another discharge would lower the result. Every ZIP above the minimum must be at one for the converse reason. Ties leave the mean unchanged. Compute each indicator separately, since its extreme can require a different set of counts.
+
+Using unrounded endpoints, Wyoming Valley can exceed Danville by 0.62 points, or Danville can exceed Wyoming Valley by 0.59. **Either ordering is possible.** The original gap remains outside this scenario. These are conditional extremes, not confidence intervals. County estimates, the ZIP crosswalk and the population of observed ZIP rows all stay fixed. Varying those assumptions could give a different answer.
+
+### Which local shifts survive?
+
+Count hospitals whose visible origin estimate differs from the hospital county by at least one percentage point. For an increase the lowest scenario estimate must remain at least one point above the county rate. For a decrease the highest must stay at least one point below. Use unrounded rates and the original eligibility decision. The threshold describes magnitude and has no statistical significance interpretation.
+
+| Sample | Area poverty, retained / initial | Uninsured under 65 | Unemployment |
+| --- | ---: | ---: | ---: |
+| All 444 paired hospitals | 71 / 106 | 23 / 42 | 1 / 3 |
+| 219 exact calendar periods, a subset | 33 / 46 | 13 / 25 | 0 / 1 |
+
+Danville and Wyoming Valley are illustrative examples outside these 444. The original regressions, including the two uniform-count comparisons, keep their samples and estimates. The new extremes do not bound regression coefficients.
+
+The [independent audit](../tests/test_origins.py) enumerates small integer examples, tests split and unmappable ZIPs, recomputes the per-ZIP geography using DuckDB and finds both endpoints independently by solving for a zero weighted residual. It checks the original observations, the 451 exported rows and the compact homepage extract. Source rows count the header as row one. Keep provider numbers, return identifiers and county codes as text. Each `scenario_min_*` and `scenario_max_*` pair in the CSV is in percentage units.
 
 ## National comparison
 
@@ -62,4 +94,6 @@ The model selector tests days, dominant/geographically unambiguous ZIPs, two sup
 
 [Builder](../pipeline/origins.py) · [Independent tests](../tests/test_origins.py) · [Runbook](runbook.md)
 
-The public CSV reports one original hospital observation per row. Preserve identifiers as strings. The web release includes county shares for the selected examples and paired estimates. It avoids serving the national ZIP rows. [PHC4](phc4.md) and [340B](340b.md) illustrate additional boundaries. Neither enters the national regression.
+The public CSV reports one original hospital observation per row. Preserve identifiers as strings. For each national case follow the FY2024 summary using the state, hospital type (`kind`) and CCN. Verify the exact period and `report` in the expanded Atlas row. A later worksheet may use a different report number. The [site check](../tests/check-site.cjs) requires one matching eligible summary row for every one of the 106 links.
+
+The web release includes county shares for the selected examples and paired estimates. It avoids serving the national ZIP rows. [PHC4](phc4.md) and [340B](340b.md) illustrate additional boundaries. Neither enters the national regression.

@@ -1,0 +1,44 @@
+{
+  "ancillary": "7cd01484055bd1d0",
+  "editions": [
+    {
+      "publisher": "CMS",
+      "title": "FY 2024 final rule, FY 2021 hospital cost reports",
+      "locator": "March 31, 2023 • prds_hosp10_yr2021.sas7bdat • 715401 and 720931",
+      "published": null,
+      "id": "rate24",
+      "url": "https://www.cms.gov/files/zip/fy2024-ipps-fr-hcris-data-file.zip",
+      "modified": "Mon, 31 Jul 2023 19:13:29 GMT",
+      "captured_at": "2026-12-20T20:24:22.420323+00:00",
+      "path": "data/raw/rates/rate24-861107fd3e68.zip",
+      "bytes": 23359274,
+      "sha256": "861107fd3e68510f295e9c765360ea4e9ab5476447de167fdb3216a8f786fd2c"
+    },
+    {
+      "publisher": "CMS",
+      "title": "FY 2024 final rule, cost center map",
+      "locator": "Supplemental Cost Center Information Table • Inhalation Therapy and Other Services",
+      "published": null,
+      "id": "centers24",
+      "url": "https://www.cms.gov/files/zip/fy2024-ipps-fr-hcris-supplemental-data-file.zip",
+      "modified": "Mon, 31 Jul 2023 19:18:22 GMT",
+      "captured_at": "2026-12-20T20:24:22.532322+00:00",
+      "path": "data/raw/rates/centers24-9fea90142c1c.zip",
+      "bytes": 15969,
+      "sha256": "9fea90142c1c135dc1f77323fee7b2a003795cadd9a5f6841371711618837400"
+    },
+    {
+      "publisher": "CMS",
+      "title": "FY 2024 IPPS final rule",
+      "locator": "88 FR 58792 • Development of National Average CCRs",
+      "published": null,
+      "id": "rule24",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2023-08-28/html/2023-16252.htm",
+      "modified": "Tue, 04 Nov 2025 16:32:59 GMT",
+      "captured_at": "2026-12-20T20:24:22.896322+00:00",
+      "path": "data/raw/rates/rule24-79f0ec5ec840.htm",
+      "bytes": 4610128,
+      "sha256": "79f0ec5ec840a64b1f3f501214e16e5b0f427a28acc3ac1b925389c16b19bb66"
+    }
+  ]
+}

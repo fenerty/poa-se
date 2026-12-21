@@ -1,6 +1,21 @@
 {
   "checked": "2026-12-20",
   "national": "4646dd7c92d5eb2a",
+  "ranking": {
+    "summary_year": 2022,
+    "reviewed_hospitals": {
+      "1862": {"ccn": "200033", "label": "Eastern Maine"},
+      "1848": {"ccn": "200009", "label": "Maine Medical Center"},
+      "1854": {"ccn": "200039", "label": "MaineGeneral"},
+      "1839": {"ccn": "200024", "label": "Central Maine"},
+      "1873": {"ccn": "200019", "label": "Southern Maine Health Care"},
+      "1849": {"ccn": "200021", "label": "Mid Coast"},
+      "1874": {"ccn": "200020", "label": "York"},
+      "1840": {"ccn": "200034", "label": "St. Mary’s"},
+      "1864": {"ccn": "200001", "label": "St. Joseph"},
+      "1856": {"ccn": "200063", "label": "Pen Bay"}
+    }
+  },
   "targets": [
     {
       "ccn": "200033",
@@ -95,9 +110,10 @@
       "tier": "ranking",
       "publisher": "Definitive Healthcare",
       "title": "Top hospitals in Maine by net patient revenue",
-      "locator": "Figure 1 · HospitalView · data as of April 2024",
-      "finding": "The first entry matches Eastern Maine’s reported net patient revenue to the dollar. Substituting the state figure alone changes its position.",
-      "limit": "The list omits individual fiscal periods and report IDs. Holding its other entries fixed illustrates sensitivity, not a revised ranking.",
+      "published": "2024-06-10",
+      "locator": "Figure 1 · ranks 1–10 · HospitalView · data as of April 2024",
+      "finding": "All ten revenue figures match unique rows in the CMS FY2022 summary. The discharge and bed counts also agree. Substituting the state figure moves Eastern Maine to second.",
+      "limit": "The list omits fiscal periods and Medicare report IDs. The CMS matches span three periods. The publisher’s data path and any subsequent correction remain unverified.",
       "url": "https://www.definitivehc.com/resources/healthcare-insights/top-hospitals-maine-net-patient-revenue"
     },
     {

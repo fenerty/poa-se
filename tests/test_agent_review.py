@@ -38,11 +38,11 @@ class Review(TestCase):
                 review.review_packets({**assets, path:b"{}"})
 
     def test_independent_groups_and_blocked_release(self):
-        with patch.object(review, "check_group", side_effect=[ValueError(), *([{"issues":[]}] * 3)]), \
+        with patch.object(review, "check_group", side_effect=[ValueError(), *([{"issues":[]}] * (len(review.LOCKS)-1))]), \
                 patch.object(review.portable, "collect", side_effect=OSError("do not expose paths")):
             data = review.report()
         self.assertEqual(data["blocked"], ["origins", "portable"])
         self.assertEqual(data["status"], "blocked")
         self.assertFalse(data["applied"] or data["published"])
         self.assertNotIn("do not expose", json.dumps(data))
-        self.assertEqual(len(data["groups"]), 3)
+        self.assertEqual(len(data["groups"]), len(review.LOCKS)-1)

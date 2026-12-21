@@ -1,7 +1,7 @@
 """Trace specified financial records into public research files and ranking tables."""
 import argparse
 import csv
-from datetime import date
+from datetime import date, datetime
 from hashlib import sha256
 import html
 import io
@@ -90,16 +90,150 @@ def visible(meta):
     return " ".join(html.unescape(re.sub(r"<[^>]*>"," ",source(meta).decode("utf-8"))).split())
 
 
-def ranking(text, net, alternative):
-    need("Data is accurate as of April 2024" in text, "Edition changed")
-    rows = text.split("Explore dataset 1 Northern Light Eastern Maine Medical Center Bangor 1862 ",1)[1].split("Fig. 1",1)[0]
-    amounts = [int(n.replace(",","")) for n in re.findall(r"\$([\d,]+)",rows)]
-    need(len(amounts)==10 and amounts[0]==net and sorted(amounts,reverse=True)==amounts,
-         "Unexpected ranking")
-    need("2 Maine Medical Center" in rows and amounts[0]>amounts[1], "Comparator changed")
-    need(alternative not in amounts[1:], "Handle tie explicitly")
-    return dict(source="definitive",as_of="April 2024",first=net,second=amounts[1],
-                alternative=alternative,before=1,after=1+sum(a>alternative for a in amounts[1:]))
+def published_entries(text):
+    """Read only the reviewed Figure 1 layout. A changed capture needs a new review."""
+    need("Published Jun 10th, 2024" in text and "Data is accurate as of April 2024" in text,
+         "Ranking edition changed")
+    headers = re.findall(r"<thead>(.*?)</thead>", text, re.S)
+    bodies = re.findall(r"<tbody>(.*?)</tbody>", text, re.S)
+    need(len(headers)==len(bodies)==1, "Expected one ranking table")
+    def cells(row, tag):
+        fields = re.findall(r"<"+tag+r"\b[^>]*>(.*?)</"+tag+">", row, re.S)
+        return [html.unescape(re.sub(r"<[^>]*>", "", cell)).strip().lstrip("\ufeff") for cell in fields]
+    need(cells(headers[0],"th")==["Rank","ME hospital name","City","Definitive ID",
+         "Net patient revenue","# of discharges","# of staffed beds","Explore dataset"], "Ranking fields changed")
+    rows = []
+    for ix,row in enumerate(re.findall(r"<tr>(.*?)</tr>",bodies[0],re.S),1):
+        rank,name,city,publisher_id,net,discharges,beds,_ = cells(row,"td")
+        need(rank==str(ix) and name and city and publisher_id.isdecimal(), "Unexpected ranking identity")
+        need(net.startswith("$") and all(re.fullmatch(r"[1-9]\d{0,2}(,\d{3})*",s)
+             for s in (net[1:],discharges,beds)), "Unexpected ranking value")
+        rows.append(dict(rank=ix, publisher_id=publisher_id, city=city, net=int(net[1:].replace(",","")),
+                         discharges=int(discharges.replace(",","")), beds=int(beds.replace(",",""))))
+    need(len(rows)==len({r["publisher_id"] for r in rows})==10 and
+         all(a["net"]>b["net"] for a,b in zip(rows,rows[1:])), "Unexpected ranking or tied revenue")
+    return rows
+
+
+def match_ranking(rows, reviewed, csv_text, count, profiles):
+    """Find each revenue nationally before checking geography, counts or reviewed identities."""
+    need({r["publisher_id"] for r in rows}==set(reviewed), "Unreviewed publisher ID")
+    hits = {r["net"]:[] for r in rows}
+    reader = csv.DictReader(io.StringIO(csv_text,newline=""))
+    need(len(set(reader.fieldnames))==len(reader.fieldnames), "Duplicate summary header")
+    seen = set()
+    for line,r in enumerate(reader,2):
+        report = r["rpt_rec_num"]
+        need(report and report not in seen and None not in r and None not in r.values(), "Invalid summary row")
+        seen.add(report)
+        if r["Net Patient Revenue"]:
+            amount = int(r["Net Patient Revenue"])
+            if amount in hits:
+                hits[amount].append((line,r))
+    need(len(seen)==count, "CMS summary row count changed")
+    results = []
+    for row in rows:
+        matches = hits[row["net"]]
+        need(len(matches)==1, "Missing or ambiguous revenue match at rank "+str(row["rank"]))
+        line,r = matches[0]
+        review = reviewed[row["publisher_id"]]
+        ccn,report = r["Provider CCN"],r["rpt_rec_num"]
+        need(ccn==review["ccn"] and r["State Code"]=="ME" and r["City"]==row["city"].upper(),
+             "Hospital identity changed")
+        need(int(r["Total Discharges (V + XVIII + XIX + Unknown)"])==row["discharges"]
+             and int(r["Number of Beds"])==row["beds"], "Discharge or bed count mismatch")
+        begin,end = [datetime.strptime(r["Fiscal Year "+key+" Date"],"%m/%d/%Y").date().isoformat()
+                     for key in ("Begin","End")]
+        candidates = [w for w in profiles[ccn] if w["begin"]==begin and w["end"]==end]
+        need(len(candidates)==1 and candidates[0]["net"]==row["net"] and candidates[0]["beds"]==row["beds"],
+             "Missing, ambiguous or conflicting worksheet period")
+        results.append(dict(row,ccn=ccn,label=review["label"],report=report,line=line,begin=begin,end=end,
+                            worksheet_report=candidates[0]["report"]))
+    need(len(results)==len({r["ccn"] for r in results})==len({r["report"] for r in results})==10,
+         "Repeated hospital or report")
+    return results
+
+
+def state_value(lines, label, years):
+    """Require the exact hospital or measure label and read FY2022 by column name."""
+    header = " ".join(f"FY {year}" for year in years)
+    need(sum(line.endswith(header) for line in lines)==1, "Maine fiscal columns changed")
+    rows = [line[len(label)+1:].split() for line in lines if line.startswith(label+" ")]
+    need(len(rows)==1 and len(rows[0])==len(years) and
+         all(re.fullmatch(r"[1-9]\d{0,2}(,\d{3})*",v) for v in rows[0]), "Unexpected Maine row "+label)
+    return int(rows[0][years.index(2022)].replace(",",""))
+
+
+def state_pair(maine, first, second):
+    """Compare two published leads. Keep the separate one-row substitution unchanged."""
+    from pypdf import PdfReader
+
+    need((first["ccn"],second["ccn"])==("200033","200009") and
+         (first["begin"],first["end"])==(second["begin"],second["end"])==("2021-10-01","2022-09-30"),
+         "Revisit Maine leaders and FY2022 period")
+    sources = []
+    measure = "Net Patient Service Revenue"
+
+    def read(meta, report, pages, overview, locator):
+        doc = PdfReader(io.BytesIO(check((ROOT/meta["path"]).read_bytes(),meta)))
+        def lines(n):
+            return [" ".join(s.split()) for s in doc.pages[n-1].extract_text().splitlines()]
+        cover = " ".join(lines(1))
+        produced = date.fromisoformat(meta["published"]).strftime("%m/%d/%y")
+        need(f"Financial Data Report ({report})" in cover and "(Unconsolidated)" in cover
+             and cover.endswith(produced) and "unconsolidated data obtained from audited financial statements"
+             in " ".join(lines(overview)), "Maine edition or accounting scope changed")
+        source_info = {k:meta[k] for k in ("title","publisher","published","captured_at","path","bytes","sha256")}
+        sources.append(dict(source_info, report=report, pages=pages, locator=locator,
+                            url=meta["url"].split("#")[0]))
+        return [lines(page) for page in pages]
+
+    # The earlier report uses one table per hospital. Its FY2022 column is last.
+    eastern, portland = read(maine["sources"][0],"B",[87,47],5,
+        "FY2022 net patient service revenue. Eastern Maine PDF p. 87 and Maine Medical Center p. 47.")
+    need(eastern[0]=="Northern Light Eastern Maine Medical Center (continued)" and
+         portland[0]=="Maine Medical Center (continued)", "Maine hospital heading changed")
+    values = [state_value(lines,measure,range(2018,2023)) for lines in (eastern,portland)]
+
+    # The later report puts both hospitals on a single page. FY2022 is now second.
+    table, = read(maine["sources"][1],"A",[39],3,
+        "FY2022 net patient service revenue. Both hospitals in Peer Group A, PDF p. 39.")
+    need(table[0]==measure and table[3].startswith("Peer Group A Median ") and
+         table[8].startswith("Peer Group B Median "), "Maine peer table changed")
+    labels = ("NLH Eastern Maine Medical Center","MaineHealth Maine Medical Center")
+    need(values==[state_value(table[:8],label,range(2021,2026)) for label in labels] and
+         values[0]==maine["figures"]["patient"], "Maine revenue differs across reports")
+    gap = values[0]-values[1]
+    published = first["net"]-second["net"]
+    need(gap<0<published, "Revisit the two published orders")
+    return dict(year=2022, first=values[0], second=values[1], gap=gap, swing=published-gap, sources=sources)
+
+
+def ranking(cfg, article, national, profiles, maine, fiscal):
+    rows = published_entries(source(article).decode("utf-8"))
+    published = next(r for r in cfg["sources"] if r["id"]=="definitive")
+    need(published["published"]=="2024-06-10" and published["url"]==article["url"], "Ranking citation drift")
+    lock = cfg["ranking"]
+    editions = json.loads((ROOT/"config/cms.lock.json").read_bytes())["editions"]
+    summary, = [e for e in editions if e["year"]==lock["summary_year"]]
+    need(summary["path"]=="data/raw/cms/"+summary["sha256"]+".csv", "Unexpected summary path")
+    data = check((ROOT/summary["path"]).read_bytes(),summary)
+    entries = match_ranking(rows,lock["reviewed_hospitals"],data.decode(summary["encoding"]),summary["rows"],profiles)
+    first,second = entries[:2]
+    need(first["report"]==fiscal["report"] and first["net"]==fiscal["net"] and
+         (first["begin"],first["end"])==(second["begin"],second["end"])==(maine["begin"],maine["end"]),
+         "Leading periods changed")
+    worksheet, = [r for r in profiles[first["ccn"]] if r["report"]==first["report"]]
+    signal, = [s for s in worksheet["flags"] if s["id"]=="subtotal"]
+    repeated = signal["cells"][0][1]
+    alternative = maine["figures"]["patient"]
+    need(repeated==signal["cells"][1][1] and fiscal["gross"]-repeated==maine["figures"]["gross"]
+         and fiscal["net"]-repeated+1==alternative, "Maine reconciliation changed")
+    need(all(r["net"]!=alternative for r in entries), "Handle tie explicitly")
+    return dict(source="definitive",as_of="April 2024",first=first["net"],second=second["net"],
+                alternative=alternative,before=1,after=1+sum(r["net"]>alternative for r in entries[1:]),
+                repeated=repeated,reference=maine["sources"][0]["url"],entries=entries,
+                summary=summary,atlas=national["inputs"]["atlas"],state_pair=state_pair(maine,first,second))
 
 
 def directory(row, meta):
@@ -129,12 +263,18 @@ def build():
     national = json.loads((ROOT/f"data/national/{nid}/manifest.json").read_bytes())
     need(national["id"]==nid and json.loads((ROOT/"site/national-data.js").read_bytes()
          .split(b"window.MOC_NATIONAL = ",1)[1][:-2])["id"]==nid, "National release mismatch")
+    inputs = {p:sha256((ROOT/p).read_bytes()).hexdigest() for p in
+              ("pipeline/research_trace.py","config/cms.lock.json","config/eastern-maine.json")}
+    for path in ("config/cms.lock.json","config/eastern-maine.json"):
+        need(inputs[path]==national["inputs"]["files"][path],"National input drift "+path)
     rows = []
+    profiles = {}
     for item in cfg["targets"]:
         ccn = item["ccn"]
-        path = f"site/national/{nid}/{ccn[:2]}.js"
-        records = json.loads(check((ROOT/path).read_bytes(),national["files"][path]).split(b" = ",1)[1][:-2])
-        cms, = [r for r in records[ccn] if r["report"]==item["report"]]
+        if ccn not in profiles:
+            path = f"site/national/{nid}/{ccn[:2]}.js"
+            profiles.update(json.loads(check((ROOT/path).read_bytes(),national["files"][path]).split(b" = ",1)[1][:-2]))
+        cms, = [r for r in profiles[ccn] if r["report"]==item["report"]]
         current = {k:cms[k] for k in ("year","begin","end","gross","net","expenses")}
         own = [r for r in fiscal if r["pn"]==ccn]
         period = (cms["begin"],cms["end"])
@@ -152,13 +292,11 @@ def build():
         rows.append(row)
     maine = json.loads((ROOT/"config/eastern-maine.json").read_bytes())
     me, = [r for r in rows if r["report"]==maine["report"]]
-    check((ROOT/maine["sources"][0]["path"]).read_bytes(),maine["sources"][0])
-    rank = ranking(visible(files["definitive"]),me["net"],maine["figures"]["patient"])
-    rank["reference"] = maine["sources"][0]["url"]
+    rank = ranking(cfg,files["definitive"],national,profiles,maine,me)
     meta = dict(reports=len(rows),ccns=len(ccns),exact=len(rows),
                 same_id=sum(r["report"]==r["external_report"] for r in rows),
                 years=sum(len(r["annual"]) for r in rows),profiles=sum(bool(r["directory"]) for r in rows))
-    data = dict(national=nid,checked=cfg["checked"],stats=meta,rows=rows,ranking=rank,files=cfg["files"],
+    data = dict(national=nid,inputs=dict(files=inputs),checked=cfg["checked"],stats=meta,rows=rows,ranking=rank,files=cfg["files"],
                 sources=cfg["sources"],queries=cfg["queries"],config_sha256=sha256(LOCK.read_bytes()).hexdigest())
     compact = lambda obj: json.dumps(obj,allow_nan=False,separators=(",",":")).replace("<",r"\u003c")
     data["id"] = sha256(compact(data).encode()).hexdigest()[:16]

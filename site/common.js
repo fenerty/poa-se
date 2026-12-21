@@ -13,51 +13,96 @@ if(!R){
 }
 const first=R.years[0],last=R.years.at(-1);
 const page=document.body.dataset.page;
-const link=(p,name)=>'<a href="'+p+'.html" '+(p===page?'aria-current="page"':'')+'>'+name+'</a>';
+// Keep the same destinations, names and order in the header and the start page.
+{
+const routes=[
+  ["explore","Start here","Check a Maine ranking and explore the national dashboard."],
+  ["library","Case studies","See how a different choice of data changes a hospital ranking, a staffing trend or a payment estimate."],
+  ["observatory","Engineering","Follow a wage difference from Medicare records through the warehouse, code and checks."],
+  ["dashboard","National dashboard","Compare hospital finances by state and year, or look up one hospital’s reports, ownership and tax filings."],
+  ["guide","Methods","See how I defined each measure, matched records and tested the limits of the comparison."],
+  ["tracker","Sources &amp; checks","Check the original files, dates, versions and validation results behind each analysis."]
+];
+const sections={
+ finance:["Hospital finances","arizona california retained ancillary holy-family campus profitability national proof reversals"],
+ care:["Patients & staffing","community"],
+ payments:["Medicare payments","federal wage payments dempsey connecticut"],
+ engineering:["Engineering","observatory relationships reconciliation editions"],
+ tools:["National dashboard","index dashboard profile history mission"],
+ archive:["Research archive","study transitions events news staffing integrity signals"],
+ cases:["Case studies","origins trace labor retirement"]
+};
+const topic=Object.keys(sections).find(k=>sections[k][1].split(" ").includes(page));
+const parent=topic==="engineering"?"observatory":topic==="tools"?"dashboard":topic?"library":page;
+const roles={
+ origins:"Defining a community",trace:"Verifying a ranking",labor:"Checking a definition",retirement:"Estimating a payment",
+ index:"Financial atlas",profile:"Hospital profiles",history:"Ownership history",mission:"Nonprofit tax filings",
+ reconciliation:"Wage reconciliation",relationships:"Matching providers",editions:"Comparing editions"
+};
+const evidence={
+  index:"denominator",dashboard:"national",profile:"national",mission:"links",history:"links",
+  trace:"research-trace",arizona:"publication",california:"investigations","holy-family":"investigations",
+  profitability:"investigations",reversals:"proof",community:"watch",federal:"wage",
+  observatory:"medicare",editions:"persistence",study:"provider-change",transitions:"longitudinal",
+  events:"geisinger",signals:"watch"
+};
+const guide=topic?(evidence[page]||page):null;
+const tracker=({denominator:"release",links:"nonprofit","provider-change":"study"})[guide]||guide;
 by("mast").innerHTML=`<div class="shell top">
   <a class="identity" href="explore.html" aria-label="Present on Admission: Standard Error home"><img src="mark.svg" width="78" height="27" alt=""><span class="publication">Present on Admission: <em>Standard Error</em></span></a>
   <button id="menuToggle" aria-controls="mainNav" aria-expanded="false"><span>Menu</span><svg width="18" height="18" aria-hidden="true" viewBox="0 0 20 20"><path d="M2 4h16M2 10h16M2 16h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
   <nav id="mainNav" aria-label="Main">
-    ${link("explore","Overview")}${link("index","Atlas")}${link("mission","Form 990")}${link("history","Ownership")}
-    <div class="navgroup"><button data-panel="studiesNav" aria-expanded="false" aria-controls="studiesNav" class="${["origins","trace","campus","editions","news","proof","reversals","national","profile","study","transitions","signals","community","events","integrity"].includes(page)?"here":""}">Research</button>
-    <div id="studiesNav" hidden>${link("origins","Where patients live")}${link("trace","From a filing to a ranking")}${link("campus","Shared hospital financials")}${link("national","National financial integrity")}${link("events","Leadership timeline")}${link("transitions","Before and after shared reporting")}<a href="explore.html#routeTitle">All investigations →</a></div></div>
-    <div class="navgroup"><button data-panel="methodNav" aria-expanded="false" aria-controls="methodNav" class="${["guide","tracker"].includes(page)?"here":""}">Evidence</button>
-    <div id="methodNav" hidden>${link("guide","Field guide")}${link("tracker","Build tracker")}<a href="news.html#triage">Agent review</a><a href="tracker.html#longitudinal">Annual sources</a></div></div>
+    ${routes.map(([key,title,help])=>'<a href="'+key+'.html" '+(page===key?'aria-current="page"':parent===key?'aria-current="location"':'')+'>'+title+'<span>'+help+'</span></a>').join("")}
   </nav>
   <button id="hospitalFinder" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg> <span>Find hospital</span></button>
   </div>`;
-by("foot").innerHTML=`<div class="shell line"><span>Present on Admission: Standard Error &nbsp; / &nbsp; Austin Fenerty</span><span><a href="guide.html">Field guide</a> &nbsp; · &nbsp; <a href="https://github.com/fenerty/poa-se">GitHub</a> &nbsp; · &nbsp; <a href="tracker.html">Build tracker</a> &nbsp; · &nbsp; <a href="tracker.html#release">Atlas · ${R.id.slice(0,8)}</a></span></div>`;
+// A reader arriving via a shared link should be able to place the page without browser history.
+if(topic&&parent!==page){
+ const peer=roles[page];
+ const up=parent+".html"+(peer?"":"?topic="+topic);
+ const trail=document.createElement("div");
+ trail.className="shell sectionPath";
+ trail.innerHTML='<a href="'+up+'">← '+esc(sections[topic][0])+'</a>'+(peer?'<span>'+peer+'</span>':'<span>'+(topic==="archive"?"Earlier research":"Full index")+'</span>');
+ by("mast").after(trail);
+}
+by("foot").innerHTML=`
+  ${guide?`<div class="shell localAudit"><strong>Check this work</strong>
+    <a href="guide.html#${guide}">Methods <span>Definitions and assumptions</span></a>
+    <a href="tracker.html#${tracker}">Sources &amp; checks <span>Files and validation results</span></a>
+  </div>`:""}
+  <div class="shell line"><span>Present on Admission: Standard Error &nbsp; / &nbsp; <a href="https://apf.fyi/">Austin P. Fenerty</a></span>
+  <span class="footLinks"><a href="library.html?topic=all">Full index</a><a href="library.html?topic=archive">Research archive</a><a href="https://github.com/fenerty/poa-se">Source code ↗</a></span></div>`;
+}
+// Preserve links into collapsed analyses, including links copied from earlier editions.
 (()=>{
- const toggle=by("menuToggle"),main=by("mainNav"),buttons=main.querySelectorAll("[data-panel]");
- function closeNav(focus){
-   for(const b of buttons){
-    const div=by(b.dataset.panel);
-    if(!div.hidden&&focus)b.focus();
-    div.hidden=true;b.setAttribute("aria-expanded","false");
+ function reveal(){
+   const target=by(location.hash.slice(1));
+   if(!target?.closest("details.caseMore"))return;
+   let changed=false;
+   for(let el=target;el;el=el.parentElement){
+     if(el.tagName==="DETAILS"&&!el.open){el.open=true;changed=true}
    }
+   if(changed)requestAnimationFrame(()=>target.scrollIntoView({block:"start"}));
  }
+ window.addEventListener("hashchange",reveal);
+ document.addEventListener("DOMContentLoaded",reveal);
+})();
+(()=>{
+ const toggle=by("menuToggle"),main=by("mainNav");
  function mobile(open){
    toggle.setAttribute("aria-expanded",String(open));
    main.classList.toggle("expanded",open);
-   if(!open)closeNav();
  }
+ main.addEventListener("click",e=>{if(e.target.closest("a"))mobile(false)});
  toggle.onclick=()=>mobile(!main.classList.contains("expanded"));
- for(const b of buttons)b.onclick=()=>{
-    const div=by(b.dataset.panel),open=div.hidden;
-    closeNav();div.hidden=!open;b.setAttribute("aria-expanded",String(open));
- };
- document.addEventListener("click",e=>{
-   if(!e.target.closest(".navgroup"))closeNav();
-   if(!e.target.closest("#mast"))mobile(false);
- });
+ document.addEventListener("click",e=>{if(!e.target.closest("#mast"))mobile(false)});
  document.addEventListener("keydown",e=>{
    if(e.key==="Escape"){
     if(d.open){e.preventDefault();d.close();return}
-    if([...buttons].some(b=>!by(b.dataset.panel).hidden))closeNav(true);
-    else if(main.classList.contains("expanded")){mobile(false);toggle.focus()}
+    if(main.classList.contains("expanded")){mobile(false);toggle.focus()}
    }
  });
- main.addEventListener("focusout",e=>{if(e.relatedTarget&&!main.contains(e.relatedTarget))closeNav()});
+ by("mast").addEventListener("focusout",e=>{if(e.relatedTarget&&!by("mast").contains(e.relatedTarget))mobile(false)});
  document.body.insertAdjacentHTML("beforeend",`<dialog id="finder" aria-labelledby="finderTitle"><div class="finder-top"><h2 id="finderTitle">Find a hospital</h2><button id="finderClose" aria-label="Close search">✕</button></div>
  <label for="finderQ">Name, city, state or Medicare provider number</label><input id="finderQ" type="search" autocomplete="off" placeholder="Try Lancaster or 390100">
  <div class="small" id="finderState" role="status"></div><div id="finderHits"></div>
@@ -80,7 +125,7 @@ by("foot").innerHTML=`<div class="shell line"><span>Present on Admission: Standa
    }
  }
  function search(initial=""){
-   closeNav();mobile(false);
+   mobile(false);
    if(!d.open)d.showModal();
    q.value=initial;q.focus();
    if(window.MOC_PROVIDERS){draw();return}

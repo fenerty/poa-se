@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Case studies · Present on Admission: Standard Error</title>
+<meta name="description" content="Browse Austin P. Fenerty’s investigations into hospital finances, patient populations and Medicare payments. Check the data engineering behind each comparison.">
+<meta property="og:description" content="A second opinion on U.S. healthcare data.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="library.css">
+<script defer src="release.js"></script><script defer src="common.js"></script><script defer src="library.js"></script>
+</head><body data-page="library">
+<a class="skip" href="#main">Skip to investigations</a>
+<header id="mast"></header>
+<main class="shell" id="main">
+ <div class="libIntro">
+  <div><h1 id="shelfTitle">Case studies</h1>
+  <p id="shelfIntro">Four ways to check a hospital comparison. Choose a question, try the alternative and see how far the evidence goes.</p></div>
+  <div class="libSearch"><label for="libQuery">Search all work</label>
+   <input id="libQuery" type="search" autocomplete="off" placeholder="Try Maine, wage index or a hospital name">
+  </div>
+ </div>
+ <div class="libLayout">
+  <aside aria-label="Library sections">
+   <label for="libChoice">Browse by topic</label>
+   <select id="libChoice"></select>
+   <div id="libFilters">
+    <a href="library.html" data-filter="picks">Case studies</a>
+    <a href="library.html?topic=finance" data-filter="finance">Hospital finances</a>
+    <a href="library.html?topic=care" data-filter="care">Patients &amp; staffing</a>
+    <a href="library.html?topic=payments" data-filter="payments">Medicare payments</a>
+    <a href="library.html?topic=engineering" data-filter="engineering">Data engineering</a>
+    <a href="library.html?topic=tools" data-filter="tools">Hospital records</a>
+    <a href="library.html?topic=archive" data-filter="archive">Research archive</a>
+    <a href="library.html?topic=all" data-filter="all">Full index</a>
+   </div>
+  </aside>
+  <div id="libResults">
+   <div class="libTitle">
+    <h2 id="libTitle">All work</h2>
+    <span id="libCount" role="status" aria-atomic="true"></span>
+    <button type="button" class="textlink" id="libClear" hidden>Clear search</button>
+   </div>
+   <p id="libSummary"></p>
+   <p id="libEmpty" hidden>No matches. Try a shorter name, or use <button type="button" class="textlink" id="libFind">Find hospital</button> to look up financial reports by provider number.</p>
+   <section data-topic="finance" data-intro="Compare rankings, income and margins with another source or another edition." aria-label="Hospital finances">
+    <a class="libEntry" href="trace.html" data-pick data-keywords="200033 Bangor Maine Medical Center Definitive Healthcare FY2022 1.18 billion 800403 research citations">
+     <span class="libType">Verify a ranking</span>
+     <div><h3>Which hospital earned more patient revenue?</h3><p>A ranking put Eastern Maine $338 million ahead of Maine Medical Center. State accounts put it $662 million behind. Trace the repeated subtotal.</p></div>
+    </a>
+    <a class="libEntry" href="california.html" data-keywords="LAC USC Los Angeles 2018 edition reversal state">
+     <span class="libType">Matched filings</span>
+     <div><h3>One hospital flips California’s result</h3><p>Two Medicare files cover the same 248 reports. One shows a $773 million surplus on patient care, the other a $646 million loss.</p></div>
+    </a>
+    <a class="libEntry" href="arizona.html" data-keywords="Arizona Goodyear 030138 818621 revenue duplicate">
+     <span class="libType">Tax return check</span>
+     <div><h3>Did City of Hope Phoenix lose 84% of its revenue?</h3><p>An $805 million entry appears to repeat nearly every charge in the starting year. Tax returns for the same dates show 6.7% growth.</p></div>
+    </a>
+    <a class="libEntry" href="retained.html" data-keywords="Abilene Texas NASHP YieldGuard Hospital Cost Tool">
+     <span class="libType">Tax return check</span>
+     <div><h3>Hendrick’s $504 million loss and $120 million surplus</h3><p>Two years of tax returns contradict the reported losses. Inspect all 16 income records flagged for review.</p></div>
+    </a>
+    <a class="libEntry" href="ancillary.html" data-keywords="Duluth St Luke Lake View Two Harbors extra digit Wisconsin">
+     <span class="libType">Scenario</span>
+     <div><h3>Two filings behind a $1.75 billion loss at Aspirus</h3><p>The loss nearly disappears using Minnesota records. Two reasonable replacements give opposite answers about a surplus.</p></div>
+    </a>
+    <a class="libEntry" href="holy-family.html" data-keywords="Wisconsin Manitowoc NASHP Hospital Prism Froedtert ThedaCare zero post merger ranking">
+     <span class="libType">Sensitivity test</span>
+     <div><h3>Could one hospital explain the entire recovery?</h3><p>Remove Holy Family from both years of an AI summary. The other five hospitals move from a gain to a loss.</p></div>
+    </a>
+    <a class="libEntry" href="profitability.html" data-keywords="profitability 2013 research replay">
+     <span class="libType">Published study</span>
+     <div><h3>Which edition reproduces ten published profits?</h3><p>One Medicare archive matches all ten figures in Health Affairs. A later edition matches seven.</p></div>
+    </a>
+    <a class="libEntry" href="campus.html" data-keywords="Wisconsin 2021 campuses duplicate">
+     <span class="libType">Sensitivity test</span>
+     <div><h3>Two hospitals, one set of books?</h3><p>A $440 million loss appears at two Wisconsin providers. Count the shared statement once to test the state margin.</p></div>
+    </a>
+    <a class="libEntry" href="national.html" data-keywords="Bangor CMS 2022 flags financial integrity">
+     <span class="libType">Worksheet review</span>
+     <div><h3>How can 16 of 17 hospitals lose money and still show a gain?</h3><p>Follow Eastern Maine’s repeated $1.18 billion subtotal into the state result, then search the national screening results.</p></div>
+    </a>
+    <a class="libEntry" href="proof.html" data-keywords="Braxton Madonna Reeves Maine">
+     <span class="libType">Evidence review</span>
+     <div><h3>What would confirm an unusual filing?</h3><p>Check 16 reports against external records. Separate reconciling a dollar amount from establishing who reported it.</p></div>
+    </a>
+    <a class="libEntry" href="reversals.html" data-keywords="margin flags pooled state loss gain">
+     <span class="libType">Sensitivity test</span>
+     <div><h3>When does excluding a report change the sign?</h3><p>Explore 46 state, year and hospital-type comparisons. Removing a report can reverse the result even when the report is valid.</p></div>
+    </a>
+   </section>
+   <section data-topic="care" data-intro="Check who is counted, where patients live and which workers a cost actually covers." aria-label="Patients &amp; staffing">
+    <a class="libEntry" href="origins.html" data-pick data-keywords="390006 390270 Pennsylvania Danville Wyoming Valley Montour Luzerne 340B PHC4 patient origins">
+     <span class="libType">Define the population</span>
+     <div><h3>Do two Geisinger hospitals serve similar communities?</h3><p>The difference in area poverty nearly disappears when I use patient origins. Can missing ZIP counts bring it back?</p></div>
+    </a>
+    <a class="libEntry" href="labor.html" data-pick data-keywords="Pennsylvania AI Hospital Prism nurses staffing workers 390006 benefits 2022 2024">
+     <span class="libType">Check a definition</span>
+     <div><h3>Did Geisinger spend more on contract care?</h3><p>I traced a published labor figure to employee benefits. From 2022 to 2024, benefits rose 24.7% while direct care contract costs fell 76% at the same six providers.</p></div>
+    </a>
+    <a class="libEntry" href="community.html" data-keywords="community benefit Schedule H county jobs census">
+     <span class="libType">County comparison</span>
+     <div><h3>How much does the choice of county matter?</h3><p>Compare local poverty, unemployment and insurance measures with nonprofit filings. Check which hospitals share a return.</p></div>
+    </a>
+   </section>
+   <section data-topic="payments" data-intro="Follow a filing into federal rates. Check what changed, what was prevented and what is still uncertain." aria-label="Medicare payments">
+    <a class="libEntry" href="retirement.html" data-pick data-keywords="St Joseph Phoenix Arizona FY2019 wage floor pensions retirement">
+     <span class="libType">Model the impact</span>
+     <div><h3>Who stood to gain from Arizona’s wage errors?</h3><p>Auditors estimated $11.6 million in excess payments prevented. In the reconstruction, 53 other hospitals would have received 95.3% of the increase.</p></div>
+    </a>
+    <a class="libEntry" href="wage.html" data-keywords="North Carolina Wilkes Ohio FY2024 payroll rates wage index rural floor">
+     <span class="libType">Federal correction</span>
+     <div><h3>One payroll correction changed 69 wage indexes</h3><p>Follow 146,210 extra hours into the federal correction. Compare the published tables and the files used for pricing.</p></div>
+    </a>
+    <a class="libEntry" href="payments.html" data-keywords="S-10 DSH safety net CMS allocation">
+     <span class="libType">Payment scenario</span>
+     <div><h3>Did a stray digit reach Medicare’s payment files?</h3><p>Trace three suspect charges into seven contractor rates. Test how alternative amounts change shares of the uncompensated care fund.</p></div>
+    </a>
+    <a class="libEntry" href="dempsey.html" data-keywords="UConn retirement contributions wage index CT contractor adjustments">
+     <span class="libType">Open question</span>
+     <div><h3>Did John Dempsey inflate Connecticut’s wage floor?</h3><p>A $37.3 million revision changes the benchmark. The public records still leave pension eligibility unresolved.</p></div>
+    </a>
+    <a class="libEntry" href="connecticut.html" data-keywords="John Dempsey UConn text excel pension">
+     <span class="libType">Source comparison</span>
+     <div><h3>How do two downloads give different answers?</h3><p>Compare the original Connecticut wage files and see which version agrees with the federal calculation.</p></div>
+    </a>
+    <a class="libEntry" href="federal.html" data-keywords="federal payment integrity wage floor">
+     <span class="libType">Overview</span>
+     <div><h3>How can one hospital affect payments across a state?</h3><p>Compare the Arizona audit with federal corrections, open questions and payment scenarios in other states.</p></div>
+    </a>
+   </section>
+   <section data-topic="engineering" data-intro="Trace a calculation to its source records, then try the checks behind the warehouse." aria-label="Data engineering">
+    <a class="libEntry" href="observatory.html" data-keywords="Engineering Observatory Dempsey Medicare warehouse DuckDB data lineage SQL Python Parquet version history">
+     <span class="libType">Lineage explorer</span>
+     <div><h3>Follow a wage total from source file to calculation</h3><p>Choose a hospital. Inspect original rows, SQL and checks across 119 reconciled differences.</p></div>
+    </a>
+    <a class="libEntry" href="reconciliation.html" data-keywords="University of Washington Harborview Seattle 500008 500064 Ochsner 190317 El Camino 050308 119 discrepancies line 15">
+     <span class="libType">Wage reconciliation</span>
+     <div><h3>Why do two UW Medical Center wage totals differ by $34.5 million?</h3><p>One salary line and 221,660 hours disappear from a later cost report. All six Medicare wage releases retain them.</p></div>
+    </a>
+    <a class="libEntry" href="relationships.html" data-keywords="provider crosswalk CCN Sanford Canby Canton 1780781054 Delaware Alvarado">
+     <span class="libType">Identity check</span>
+     <div><h3>One provider identifier, two hospitals in different states</h3><p>A shared NPI and legal name lead to distinct Sanford locations. Follow the enrollment, addresses and tax schedules.</p></div>
+    </a>
+    <a class="libEntry" href="editions.html" data-keywords="revisions persistence archive Medicare">
+     <span class="libType">Version check</span>
+     <div><h3>Which signals survive a new release?</h3><p>Compare the same filing across archived editions before interpreting an unusual financial result.</p></div>
+    </a>
+    <a class="libEntry" href="observatory.html#join" data-keywords="Geisinger 390006 provider identifiers NPI DuckDB SQL data quality">
+     <span class="libType">Join test</span>
+     <div><h3>A join more than doubles the dollars while the count passes</h3><p>Deliberately repeat a provider join. Both queries count 6,109 reports, but the wage-related costs jump from $113.43 billion to $244.88 billion.</p></div>
+    </a>
+   </section>
+   <section data-topic="tools" data-intro="Look up a provider, explore a state or follow a tax filing across facilities." aria-label="Hospital records">
+    <a class="libEntry" href="dashboard.html" data-keywords="Maine trends national map">
+     <span class="libType">2011–2024</span>
+     <div><h3>National finance dashboard</h3><p>Compare loss rates and pooled margins by state, year and hospital type. Test exclusions without changing the original filings.</p></div>
+    </a>
+    <a class="libEntry" href="index.html" data-keywords="map state provider fiscal year">
+     <span class="libType">2011–2024</span>
+     <div><h3>Financial atlas</h3><p>Map losses on patient services or overall net income. Open the eligible reports and inspect exclusions.</p></div>
+    </a>
+    <a class="libEntry" href="profile.html" data-keywords="CCN Medicare statements worksheet">
+     <span class="libType">Provider lookup</span>
+     <div><h3>Hospital financial profiles</h3><p>Search by name or provider number to see reported values, unusual entries and filing history.</p></div>
+    </a>
+    <a class="libEntry" href="mission.html" data-keywords="IRS 340B Schedule H EIN Lancaster General tax returns charity care">
+     <span class="libType">Form 990</span>
+     <div><h3>Nonprofit tax filings</h3><p>Find the hospitals on a Form 990. Follow community benefit and compensation back to the filing organization.</p></div>
+    </a>
+    <a class="libEntry" href="history.html" data-keywords="CMS CHOW CCN Geisinger Kootenai Lancaster General mergers">
+     <span class="libType">Provider lookup</span>
+     <div><h3>Ownership history</h3><p>Follow a sale or name change. Check whether the Medicare provider number stayed the same.</p></div>
+    </a>
+   </section>
+   <section data-topic="archive" data-intro="Earlier studies, unresolved leads and exploratory methods. These remain available for review." aria-label="Research archive">
+    <a class="libEntry" href="staffing.html" data-keywords="private equity HCA 2006 acquisition cohort staffing workforce labor">
+     <span class="libType">Exploratory study</span>
+     <div><h3>Did staffing recover after private equity buyouts?</h3><p>Change the worker definition or hold the hospitals fixed. The anonymous study sample limits what can be verified.</p></div>
+    </a>
+    <a class="libEntry" href="study.html" data-keywords="leadership compensation pay causal heart failure regression research lab">
+     <span class="libType">Observational study</span>
+     <div><h3>Shared CEO reporting and hospital margins</h3><p>A 10.19-point difference shrinks to 0.01 after additional controls. Compare the same 197 hospitals.</p></div>
+    </a>
+    <a class="libEntry" href="transitions.html" data-keywords="CEO compensation pay longitudinal leadership tax returns">
+     <span class="libType">Historical study</span>
+     <div><h3>Before and after a shared pay disclosure</h3><p>Explore financial and heart failure outcomes around a change in reporting. Appointment dates require separate evidence.</p></div>
+    </a>
+    <a class="libEntry" href="events.html" data-keywords="Geisinger CEO ownership 2018">
+     <span class="libType">Timeline</span>
+     <div><h3>When did leadership change?</h3><p>Compare the date of a tax disclosure with documented executive appointments, departures and interim roles.</p></div>
+    </a>
+    <a class="libEntry" href="news.html" data-keywords="agent automation newsroom triage">
+     <span class="libType">Review pilot</span>
+     <div><h3>How should a proposed leadership update be reviewed?</h3><p>Inspect a saved news review and the evidence required to accept a match. Scheduled monitoring is inactive.</p></div>
+    </a>
+    <a class="libEntry" href="signals.html" data-keywords="California 050327 2014 shared CEO margin outlier">
+     <span class="libType">Sensitivity test</span>
+     <div><h3>Loma Linda’s $5.33 billion line</h3><p>Test how one unusual entry changes a 20-hospital comparison. Compare omitting the hospital with changing one line.</p></div>
+    </a>
+    <a class="libEntry" href="integrity.html" data-keywords="Kauai Veterans Memorial Muscogee Creek Nation AD Hospital East 121300 370057 670102">
+     <span class="libType">Case notes</span>
+     <div><h3>Three earlier state margin investigations</h3><p>Inspect a repeated amount in Hawaii, an Oklahoma transfer and a Texas hospital with conflicting measures of income.</p></div>
+    </a>
+   </section>
+  </div>
+ </div>
+ <div class="moreCases" id="moreCases">
+  <h2>Looking for a different question?</h2>
+  <a href="library.html?topic=finance">Hospital finances</a>
+  <a href="library.html?topic=care">Patients &amp; staffing</a>
+  <a href="library.html?topic=payments">Medicare payments</a>
+  <a href="library.html?topic=all">Full index →</a>
+ </div>
+</main>
+<footer id="foot"></footer>
+</body></html>

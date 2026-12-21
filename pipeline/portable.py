@@ -7,19 +7,19 @@ import zipfile
 import re
 import posixpath
 if __package__:
-    from . import capture
+    from . import capture, ledger_inputs, portfolio_inputs
 else:
-    import capture
+    import capture, ledger_inputs, portfolio_inputs
 
 ROOT=Path(__file__).resolve().parents[1]
-PAGES="origins trace campus editions news explore proof reversals national profile integrity signals community events index history mission study transitions guide tracker".split()
-ASSETS="""origins.css origins.js origins-data.js 340b-data.js phc4-data.js trace.css trace.js research-trace-data.js
+PAGES="library dashboard reconciliation relationships observatory dempsey retirement connecticut federal wage payments ancillary retained arizona staffing labor holy-family profitability california origins trace campus editions news explore proof reversals national profile integrity signals community events index history mission study transitions guide tracker".split()
+ASSETS="""home.js home-figures.js lineage.js lineage-code.js lineage.css payment-cases.css home.css library.css library.js ledger-inputs.js reference.css reference.js reconciliation-release.js reconciliation-ledger.js reconciliation-data.js reconciliation.js reconciliation.css relationships-release.js relationships-ledger.js relationships-data.js relationships-rows.js relationships.js relationships.css medicare-release.js medicare-ledger.js observatory-data.js observatory-rows.js observatory.js observatory.css dempsey-data.js dempsey.js retirement-data.js retirement.js connecticut-data.js connecticut.js wage-data.js wage.js payments-data.js payments.js ancillary-data.js ancillary.js retained-data.js retained.js publication-data.js arizona.js staffing-data.js staffing.js staffing.css labor-data.js labor.js labor.css investigations-data.js investigations.js investigations.css community-lead.css community-lead.js origins-lead.js origins.css origins.js origins-data.js 340b-data.js phc4-data.js trace.css trace.js research-trace-data.js
 campus.js campus.css campus-data.js editions.js editions.css persistence-data.js
 geisinger-data.js news.js news-data.js news.css edition-ledger.js dashboard.js portfolio.css proof-data.js proof.js reversals.js
 national-data.js national.css national.js national-ledger.js profile.css profile.js integrity.css integrity.js integrity-ledger.js integrity-data.js mark.svg favicon.svg signals.js signals.css community.js events.js watch-data.js context-data.js watch-ledger.js atlas.js common.js evidence.js explore.js history-data.js history.js mission-data.js
 mission.css mission.js monitor.js opportunities.js panel-data.js panel.css providers.js release.js
 roadmap.js sources.js states.js study-data.js study.css study.js style.css transitions.js us-map.js""".split()
-DOCS="""origins phc4 340b research-trace agent-triage campus persistence geisinger news portfolio proof proof-network proof-state proof-public
+DOCS="""project-history reconciliation relationships medicare dempsey retirement connecticut wage payments ancillary retained publication staffing labor investigations origins phc4 340b research-trace agent-triage campus persistence geisinger news portfolio proof proof-network proof-state proof-public
 national financial-monitor sensitivity revisions eastern-maine integrity ad-east muscogee kauai watch hcris_trace community leadership-events alias-audit benefit_history clinical_history delivery historical identity-reviews leadership
 mission monitor npi outcomes ownership pay pay_history provisional qies runbook study study-plan
 transition-plan transition-reviews transitions verification""".split()
@@ -30,19 +30,18 @@ HOME="""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <p><a href="site/explore.html">Open Present on Admission: Standard Error</a></p></body></html>"""
 NOTE="""Present on Admission: Standard Error
 A second opinion on U.S. healthcare data.
-By Austin Fenerty
+By Austin P. Fenerty
 
 Extract the entire archive, then open START.html in a browser.
 The site works offline. Source links to publishers require internet access.
-This review copy contains interactive displays, research notes and source metadata.
-Start in site/origins.html for Geisinger and site/trace.html to follow a reported number.
-Compare campus financials in site/campus.html. Inspect revisions in site/editions.html.
-Open site/events.html for reviewed roles and site/news.html for unverified leads.
-Open site/proof.html for the external evidence and site/reversals.html for state comparisons.
-The table of reports behind the state comparisons is in data/proof under the selected release.
+Compare the ranking with Maine’s accounts, then test an exclusion in the national dashboard.
+Open Case studies at site/library.html to choose a question or search the full index.
+Open site/observatory.html to trace a wage difference or site/dashboard.html for state comparisons.
+Choose Methods for assumptions or Sources & checks for source editions and checksums.
+Earlier leadership studies and experimental analyses remain searchable in the research archive.
+
 The raw national files and analytical warehouses stay in the full workspace.
 Case trace JSON contains selected public worksheet cells. The original archives stay in the full project.
-The main study concerns changes in reporting. It cannot establish appointment dates.
 """
 # On the compact copy the tracker retains original publication links and source hashes.
 # Never present omitted downloads as available.
@@ -127,9 +126,135 @@ def verify_additions(assets, national, proof, watch):
     pa=assignment("phc4-data.js")
     sites=assignment("340b-data.js")
     trace=assignment("research-trace-data.js")
-    for files in (origins["inputs"]["files"],sites["inputs"]["files"],pa["inputs"]):
+    for files in (origins["inputs"]["files"],sites["inputs"]["files"],pa["inputs"],trace["inputs"]["files"]):
         for path,digest in files.items():check(path,digest)
     check("config/research-trace.json",trace["config_sha256"])
+    publication=assignment("publication-data.js")
+    for path, digest in publication["files"].items():
+        check(path,digest)
+    audit_id=publication.pop("id")
+    packed=json.dumps(publication,allow_nan=False,separators=(",",":")).replace("<",r"\u003c")
+    if audit_id!=sha256(packed.encode()).hexdigest()[:16] or publication["national"]!=national["id"]:
+        raise ValueError("Changed publication audit")
+    staffing=assignment("staffing-data.js")
+    for path, digest in staffing["files"].items():
+        check(path,digest)
+    staffing_id=staffing.pop("id")
+    packed=json.dumps(staffing,allow_nan=False,separators=(",",":")).replace("<",r"\u003c")
+    if staffing_id!=sha256(packed.encode()).hexdigest()[:16]:
+        raise ValueError("Changed staffing edition")
+    labor=assignment("labor-data.js")
+    for path, digest in labor["files"].items():
+        check(path,digest)
+    labor_id=labor.pop("id")
+    packed=json.dumps(labor,allow_nan=False,separators=(",",":")).replace("<",r"\u003c")
+    if labor_id!=sha256(packed.encode()).hexdigest()[:16]:
+        raise ValueError("Changed labor edition")
+    investigations=assignment("investigations-data.js")
+    for path, digest in investigations["files"].items():
+        check(path,digest)
+    case_id=investigations.pop("id")
+    packed=json.dumps(investigations,allow_nan=False,separators=(",",":")).replace("<",r"\u003c")
+    if (case_id!=sha256(packed.encode()).hexdigest()[:16] or investigations["national"]!=national["id"]
+            or investigations["atlas"]!=assignment("release.js")["id"]):
+        raise ValueError("Changed investigation edition")
+    retained=assignment("retained-data.js")
+    for path, digest in retained["files"].items():
+        check(path,digest)
+    retained_id=retained.pop("id")
+    packed=json.dumps(retained,allow_nan=False,separators=(",",":")).replace("<",r"\u003c")
+    if (retained_id!=sha256(packed.encode()).hexdigest()[:16] or retained["publication"]!=audit_id
+            or retained["investigations"]!=case_id):
+        raise ValueError("Changed retained income audit")
+    ancillary=assignment("ancillary-data.js")
+    for path,digest in ancillary["files"].items():
+        check(path,digest)
+    ancillary_id=ancillary.pop("id")
+    packed=json.dumps(ancillary,allow_nan=False,separators=(",",":")).replace("<",r"\u003c")
+    if (ancillary_id!=sha256(packed.encode()).hexdigest()[:16] or ancillary["publication"]!=audit_id
+            or ancillary["retained"]!=retained_id):
+        raise ValueError("Changed national charge review")
+    payment=assignment("payments-data.js")
+    for path,digest in payment["files"].items():
+        check(path,digest)
+    pay_id=payment.pop("id")
+    packed=json.dumps(payment,allow_nan=False,separators=(",",":")).replace("<",r"\u003c")
+    if pay_id!=sha256(packed.encode()).hexdigest()[:16] or payment["parent"]!=ancillary_id:
+        raise ValueError("Changed payment path")
+    wage=assignment("wage-data.js")
+    for path,digest in wage["files"].items():
+        check(path,digest)
+    wage_id=wage.pop("id")
+    packed=json.dumps(wage,allow_nan=False,separators=(",",":")).replace("<",r"\u003c")
+    if wage_id!=sha256(packed.encode()).hexdigest()[:16] or wage["parent"]!=pay_id:
+        raise ValueError("Changed wage investigation")
+    ct=assignment("connecticut-data.js")
+    for path,digest in ct["files"].items():
+        check(path,digest)
+    ct_id=ct.pop("id")
+    packed=json.dumps(ct,allow_nan=False,separators=(",",":")).replace("<",r"\u003c")
+    if ct_id!=sha256(packed.encode()).hexdigest()[:16] or ct["parent"]!=wage_id:
+        raise ValueError("Changed Connecticut follow-up")
+    retirement=assignment("retirement-data.js")
+    for path,digest in retirement["files"].items():
+        check(path,digest)
+    retirement_id=retirement.pop("id")
+    packed=json.dumps(retirement,allow_nan=False,separators=(",",":")).replace("<",r"\u003c")
+    if retirement_id!=sha256(packed.encode()).hexdigest()[:16] or retirement["parent"]!=ct_id:
+        raise ValueError("Changed national retirement screen")
+    evidence=assignment("dempsey-data.js")
+    for path,digest in evidence["files"].items():
+        check(path,digest)
+    evidence_id=evidence.pop("id")
+    packed=json.dumps(evidence,allow_nan=False,separators=(",",":")).replace("<",r"\u003c")
+    if evidence_id!=sha256(packed.encode()).hexdigest()[:16] or evidence["parent"]!=retirement_id:
+        raise ValueError("Changed Dempsey record comparison")
+    warehouse=assignment("medicare-release.js")
+    manifest=warehouse["manifest"]
+    obs=assignment("observatory-data.js")
+    for record in (manifest, obs):
+        for path, expected in record["files"].items():
+            check(path, expected)
+    canonical=json.dumps(manifest, sort_keys=True, separators=(",",":"), allow_nan=False).encode()
+    obs_id=obs.pop("id")
+    compact=json.dumps(obs,allow_nan=False,separators=(",",":")).replace("<",r"\u003c").encode()
+    if not (sha256(canonical).hexdigest()[:16]==warehouse["id"]==obs["warehouse"]==
+            ct["warehouse"]==retirement["warehouse"] and obs["counts"]==manifest["counts"]
+            and obs_id==sha256(compact).hexdigest()[:16]):
+        raise ValueError("Inconsistent Medicare warehouse or Observatory")
+    rel=assignment("relationships-release.js")
+    detail=assignment("relationships-data.js")
+    for record in (rel["manifest"], detail):
+        for path, expected in record["files"].items():
+            check(path,expected)
+    canonical=json.dumps(rel["manifest"],sort_keys=True,separators=(",",":"),allow_nan=False).encode()
+    view=detail.pop("id")
+    packed=json.dumps(detail,allow_nan=False,separators=(",",":")).replace("<",r"\u003c").encode()
+    if not (sha256(canonical).hexdigest()[:16]==rel["id"]==detail["release"]
+            and sha256(packed).hexdigest()[:16]==view==rel["view"]
+            and rel["manifest"]["warehouse"]==detail["warehouse"]==warehouse["id"]
+            and rel["manifest"]["counts"]==detail["counts"] and rel["manifest"]["wage"]==detail["wage"]):
+        raise ValueError("Inconsistent provider relationships")
+    rec=assignment("reconciliation-release.js")
+    rows=assignment("reconciliation-data.js")
+    for path,expected in rec["manifest"]["files"].items():
+        check(path,expected)
+    def fingerprint(obj):
+        return sha256(json.dumps(obj,sort_keys=True,separators=(",",":"),allow_nan=False).encode()).hexdigest()[:16]
+    if not (rows.pop("id")==rec["id"]==fingerprint(rec["manifest"])
+            and rec["manifest"]["evidence"]==fingerprint(rows)
+            and rows["parent"]==rec["manifest"]["parent"]==rel["id"]
+            and rec["manifest"]["warehouse"]==warehouse["id"]
+            and rows["counts"]==rec["manifest"]["counts"]):
+        raise ValueError("Inconsistent wage reconciliation")
+    rank=trace["ranking"]
+    atlas=assignment("release.js")
+    if rank["atlas"]!=atlas["id"] or rank["summary"] not in atlas["editions"]:
+        raise ValueError("Ranking uses a different cost-report edition")
+    key=trace.pop("id")
+    compact=json.dumps(trace,allow_nan=False,separators=(",",":")).replace("<",r"\u003c")
+    if key!=sha256(compact.encode()).hexdigest()[:16]:
+        raise ValueError("Changed research trace")
     folder="data/origins/"+origins["id"]+"/"
     manifest=json.loads(assets[folder+"manifest.json"])
     if (manifest["id"]!=origins["id"] or manifest["inputs"]!=origins["inputs"]
@@ -138,6 +263,12 @@ def verify_additions(assets, national, proof, watch):
             or origins["filing"]["oid"]!=pa["filing"]["oid"] or origins["filing"]["net"]!=pa["filing"]["benefit"]):
         raise ValueError("Mismatched origins, filing or research evidence")
     check("site/origins-data.js",manifest["files"]["origins-data.js"]["sha256"])
+    check("site/origins-lead.js",manifest["files"]["origins-lead.js"]["sha256"])
+    lead=assignment("origins-lead.js")
+    if (any(lead[k]!=origins[k] for k in ("id","suppression","filing"))
+            or lead["examples"]!={k:origins["examples"][k] for k in ("390006","390270")}
+            or manifest["suppression"]!=origins["suppression"]):
+        raise ValueError("Homepage differs from selected origins release")
     check(folder+"comparisons.csv",manifest["files"]["comparisons.csv"]["sha256"])
     lock=json.loads(assets["config/news.lock.json"])
     if lock["id"]!=assignment("news-data.js")["id"]:raise ValueError("News selection")
@@ -163,19 +294,50 @@ def collect():
         raise ValueError("Inconsistent releases")
     pid=panel["id"]
     paths=["site/"+p+".html" for p in PAGES]+["site/"+p for p in ASSETS]
-    companion={"README.md","workflows/monitor.yml","requirements.txt","requirements-study.txt",
+    companion={"README.md","docs/medicare-lineage.png","workflows/monitor.yml","requirements.txt","requirements-study.txt","requirements-audit.txt","tests/check-site.cjs",
                "pipeline/pay.py","pipeline/provisional.py"}
     paths+=sorted(companion)
     paths+=["config/geisinger.json","config/news.lock.json","config/news-notes.json","data/monitor/news.json",
             "workflows/news.yml"]
     extra_csv=set()
-    paths+=["pipeline/portable.py","pipeline/capture.py"]
+    for name in ("reconciliation","wage_cells","uw_wage","wage_related"):
+        paths+=["pipeline/"+name+".py","tests/test_"+name+".py"]
+    paths+=["pipeline/portfolio_inputs.py","tests/test_portfolio_inputs.py","pipeline/ledger_inputs.py","tests/test_ledger_inputs.py"]
+    paths+=["pipeline/wage_bridge.py","pipeline/wage_transition.py"]
+    paths+=["config/provider-reviews.json","pipeline/provider_sources.py","pipeline/relationships.py",
+            "pipeline/provider_wage.py","pipeline/relationship_view.py","pipeline/qies.py","pipeline/systems.py",
+            "warehouse/relationships.sql","tests/test_relationships.py","tests/test_provider_wage.py"]
+    paths+=["pipeline/medicare.py","pipeline/medicare_identity.py","pipeline/observatory.py",
+            "pipeline/wage_inputs.py","pipeline/npi.py","pipeline/ownership.py",
+            "warehouse/medicare.sql","warehouse/wage_comparison.sql","tests/test_medicare.py",
+            "tests/test_medicare_identity.py","tests/test_wage_inputs.py"]
+    paths+=["config/dempsey.lock.json","pipeline/dempsey_records.py","pipeline/dempsey_mac.py",
+            "pipeline/dempsey_ohs.py","pipeline/dempsey_state.py","tests/test_dempsey_records.py"]
+    paths+=["config/retirement.lock.json","pipeline/retirement.py","pipeline/retirement_extract.py",
+            "pipeline/retirement_screen.py","warehouse/retirement.sql","pipeline/retirement_rates.py",
+            "pipeline/retirement_plans.py","pipeline/retirement_audits.py","tests/test_retirement.py"]
+    paths+=["config/connecticut.lock.json","pipeline/connecticut.py","pipeline/dempsey.py",
+            "pipeline/wage_replay.py","tests/test_connecticut.py"]
+    paths+=["config/"+k+".lock.json" for k in ("wage","wage-case","wage-floor","wage-precedents")]
+    for name in ("wage","wage_case","wage_floor","wage_precedents"):
+        paths+=["pipeline/"+name+".py","tests/test_"+name+".py"]
+    paths+=["config/"+k+".lock.json" for k in ("payments","rates","dsh-years","aspirus-proof")]
+    for name in ("payment_path","rates","dsh_years","aspirus_proof"):
+        paths+=["pipeline/"+name+".py","tests/test_"+name+".py"]
+    paths+=["config/ancillary.lock.json","pipeline/ancillary.py","pipeline/ancillary_extract.py",
+            "pipeline/ancillary_screen.py","warehouse/ancillary.sql","pipeline/digit_audit.py",
+            "pipeline/aspirus.py","pipeline/duluth.py","pipeline/dsh_charge.py",
+            "tests/test_ancillary.py","tests/test_digit_audit.py"]
+    paths+=["config/retained.lock.json","pipeline/retained.py","pipeline/hendrick.py","tests/test_retained.py"]
+    paths+=["pipeline/portable.py","pipeline/capture.py","config/publication.lock.json",
+            "warehouse/publication.sql","pipeline/publication.py","tests/test_publication.py"]
     folder="data/origins/"+assignment("origins-data.js")["id"]+"/"
     paths+=[folder+"manifest.json",folder+"comparisons.csv","config/origins.lock.json",
-            "config/340b.lock.json","config/phc4.lock.json","config/research-trace.json"]
+            "config/pe-staffing.lock.json","pipeline/pe_models.py","pipeline/pe_followup.py",
+            "config/labor.lock.json","config/investigations.lock.json","config/340b.lock.json","config/phc4.lock.json","config/research-trace.json"]
     extra_csv.add(folder+"comparisons.csv")
     paths+=["data/monitor/"+stem+".json" for stem in ("triage","triage-simulation","agent-suggestion","agent-receipt")]
-    for name in ("campus","persistence","geisinger","news","origins","sites340b","phc4","research_trace","news_triage","agent_review"):
+    for name in ("campus","persistence","geisinger","news","origins","sites340b","phc4","research_trace","investigations","staffing","labor","holy_family","news_triage","agent_review"):
         paths+=["pipeline/"+name+".py","tests/test_"+name+".py"]
         if name in ("campus","persistence"):
             key=assignment(name+"-data.js")["id"]
@@ -225,6 +387,8 @@ def collect():
                      lambda m:m[0] if m[2][3:].decode() in paths else
                      m[1]+b" (full project, `"+m[2][3:]+b"`)",b)
         assets[name]=b+(PORTABLE.encode() if name=="site/evidence.js" else b"")
+    ledger_inputs.verify(assets["site/ledger-inputs.js"],mission,study,panel,atlas["id"])
+    portfolio_inputs.verify(assets,assignment,national)
     validate_proof(assets,proof,national)
     verify_additions(assets,national,proof,watch)
     for name,blob in assets.items():

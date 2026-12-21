@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Could one hospital change California’s bottom line? · Present on Admission: Standard Error</title>
+<meta name="description" content="Austin P. Fenerty compares the same 248 California short-term hospital reports across two Medicare editions and isolates one change in Los Angeles.">
+<meta property="og:title" content="Could one hospital change California’s bottom line? · Present on Admission: Standard Error">
+<meta property="og:description" content="A second opinion on U.S. healthcare data.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="panel.css"><link rel="stylesheet" href="investigations.css">
+<script defer src="release.js"></script><script defer src="common.js"></script>
+<script defer src="investigations-data.js"></script><script defer src="investigations.js"></script>
+</head><body data-page="california"><a class="skip" href="#main">Skip to investigation</a>
+<header id="mast"></header>
+<main class="shell investigation" id="main">
+<section class="iLead">
+ <div>
+  <p class="eyebrow">California &nbsp; / &nbsp; Medicare file year 2018</p>
+  <h1>Could one hospital change California’s bottom line?</h1>
+  <p class="tByline">By <a href="https://apf.fyi/">Austin P. Fenerty</a> · Healthcare data engineering</p>
+  <p class="iIntro">Did California’s short-term hospitals cover patient-service costs? One Medicare file shows a <strong>$773 million surplus</strong>. Another shows a <strong>$646 million loss</strong> for the same year.</p>
+  <p>I matched 248 reports by hospital and fiscal dates. LAC+USC Medical Center accounts for the entire $1.42 billion difference. Take it out and both files agree to the dollar.</p>
+  <p><a href="#hospital">Compare the two filings ↓</a> &nbsp; <a href="#nationalCheck">Check other states ↓</a></p>
+ </div>
+ <div class="iPanel">
+  <p class="eyebrow">Pooled patient-service margin</p>
+  <h2>Same hospitals, two editions</h2>
+  <div class="iChoice" role="group" aria-label="Medicare source">
+   <button data-mode="old">CMS summary</button><button data-mode="new">Detailed worksheets</button><button data-mode="control">Without LAC+USC</button>
+  </div>
+  <div id="iResult" aria-live="polite"></div>
+  <p class="iSmall">I sum patient revenue less operating expenses and divide by summed net patient revenue. Overall net income includes other activity.</p>
+ </div>
+</section>
+<section class="iSection" id="hospital">
+ <div><p class="eyebrow">Los Angeles &nbsp; / &nbsp; July 2018 to June 2019</p>
+ <h2>One hospital, two report numbers</h2>
+ <p>YieldGuard still displays $2.92 billion in patient revenue and cites the original report. Healthcare Almanac displays $1.48 billion. The county’s financial statements agree with the second figure to the dollar.</p>
+ <div class="iLinks"><a href="profile.html?ccn=050373&amp;report=840084#profileDetail">Check report 840084 →</a><a href="tracker.html#fy2018">FY2018 summary →</a></div></div>
+ <div><h3>LAC+USC Medical Center · 050373</h3><div id="iMath"></div>
+ <details><summary>Why does the county show a different loss?</summary>
+ <p>The county adds $189,543,000 of other operating revenue. With $1,683,815,000 in expenses it reports a $10,427,000 operating loss. After nonoperating items, its loss before contributions and transfers is $389,060,000. Medicare’s overall loss is $954 larger.</p>
+ <p>Transfers and contributions bring the county’s change in net position to positive $199,426,000. Comparing the wrong subtotals would reverse the interpretation again.</p></details></div>
+</section>
+<section class="iSection" id="nationalCheck">
+ <div><p class="eyebrow">All 14 file years &nbsp; / &nbsp; 2011–2024</p>
+ <h2>How often did the answer change?</h2>
+ <p>I matched 61,603 eligible reports by file year, provider number and both fiscal dates. All matched once. Report numbers changed 3,584 times. Only 62 reports changed net patient revenue, operating expenses or their difference.</p>
+ <p>Of 1,344 state, hospital type and year groups, 48 had a change in those fields. Only this California group crossed zero.</p>
+ <p>Two critical access hospitals also crossed zero individually. Miller County in Georgia and Choctaw General in Alabama kept positive overall income in both editions.</p>
+ <p class="iSmall">This test holds the Atlas population fixed. The <a href="reversals.html">separate exclusion test</a> asks what happens when a report leaves a group.</p></div>
+ <div><label class="iSelect">Explore the 48 groups with dollar changes<select id="iGroup"></select></label>
+ <div id="groupResult" aria-live="polite"></div>
+ <details><summary>Inspect every changed report in this group</summary><div id="iRows"></div></details></div>
+</section>
+<section class="iNotes" aria-label="Sources and reproduction">
+ <h2>Check the sources</h2>
+ <div id="iRefs"></div>
+ <div class="iLinks"><a href="tracker.html#investigations">Files and checksums</a><a href="../docs/investigations.md">Reproduction notes</a><a href="../pipeline/investigations.py">Calculation code</a><span id="iVersion"></span></div>
+</section>
+</main><footer id="foot"></footer></body></html>

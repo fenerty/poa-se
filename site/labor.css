@@ -1,0 +1,57 @@
+.labor section,.labor #reuse{scroll-margin-top:86px}
+.labor .lChart{box-shadow:0 10px 36px #203d8810}
+.labor label{font-size:14px;font-weight:600;display:block}
+.labor select{display:block;max-width:100%;width:100%;color:var(--ink);padding:9px 12px;margin:8px 0 16px;border:1px solid #b3c1e1;border-radius:6px;background:var(--paper);font-size:16px}
+.labor .iScroll{overscroll-behavior-inline:contain}
+.labor .iScroll th:first-child{min-width:115px}
+.labor .iScroll td,.labor .iScroll th{padding:10px 7px}
+.labor .iScroll tbody tr:last-child>*{font-weight:400}
+.labor .iScroll small{display:block;color:var(--quiet);font-size:12px;margin-top:4px}
+.labor code{font-size:.95em;color:var(--ink)}
+.lMetric{--series:var(--accent);padding:12px 0 7px;border-top:1px solid var(--line)}
+.lContract{--series:var(--warm);margin-top:7px}
+.lMetric>div:first-child,.lShare>div:first-child{display:flex;align-items:center;justify-content:space-between;gap:4px 12px;line-height:1.25}
+.lMetric>div:first-child strong{color:var(--series);font:normal clamp(31px,2.9vw,40px)/1.2 var(--serif);letter-spacing:-.04em;white-space:nowrap}
+.lBar{display:grid;grid-template-columns:37px 1fr 77px;align-items:center;gap:6px;font-size:14px;margin:9px 0}
+.lBar b{text-align:right}.lBar span{color:var(--quiet)}
+.lBar div,.lShare>div:last-child{height:13px;background:var(--faint)}
+.lBar i,.lShare i{display:block;height:100%;background:var(--series)}
+.lShare{--series:var(--accent);margin-top:15px;font-size:15px}
+.lShare>div:last-child{margin-top:6px;height:10px}
+.lShare:nth-child(n+3){--series:#687ba3}
+.matchDots{display:grid;grid-template-columns:repeat(10,1fr);gap:7px;margin:14px 0}
+.matchDots i{border:1px solid #8493af;aspect-ratio:1;border-radius:50%;max-width:31px}
+.matchDots .hit{background:var(--accent);border-color:var(--accent)}
+.labor .equals{color:#18399c;background:#e5ecff;padding:3px;font-weight:700}
+.lScope{padding:32px 0;border-top:1px solid var(--line)}
+.lGrid,.lCases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 4%;margin:23px 0}
+.lGrid>div{border-top:2px solid var(--ink);padding-top:10px}
+.lGrid strong{display:block;font:normal 38px/1.3 var(--serif);letter-spacing:-.045em;color:var(--accent);margin-bottom:4px}
+.labor .lGrid p{font-size:15px;margin-top:9px}
+.lCases{grid-template-columns:minmax(0, .95fr) minmax(0,1.05fr);align-items:start;margin:18px 0 0}
+.lCases .iPanel p:not(.eyebrow){margin:12px 0 0}
+.labor #caseList{margin:10px 0}
+#caseList>div,#caseList button{display:grid;grid-template-columns:1fr 62px 72px;gap:5px;text-align:right;align-items:center;border:0;border-bottom:1px solid var(--line);border-radius:0;width:100%;font-size:14px;padding:12px 8px;color:var(--ink);background:transparent}
+#caseList>div{font-weight:600;color:var(--quiet);font-size:13px}
+#caseList button:hover{background:var(--faint)}
+#caseList button[aria-pressed=true]{color:white;background:var(--accent)}
+#caseList>*>:first-child{text-align:left}
+#caseList button b{font-weight:600}
+#sample select{max-width:23em}
+.labor .iPanel,.labor .lCases>div{min-width:0}
+@media(max-width:930px){
+ .lCases{grid-template-columns:100%}
+ .lGrid{grid-template-columns:100%;gap:12px}
+ .lGrid strong{font-size:30px}
+ .lScope{padding:25px 0}
+}
+@media(max-width:480px){
+ .lMetric>div:first-child b{font-size:14px}
+ .lMetric>div:first-child strong{font-size:28px}
+ .lBar{font-size:13px;grid-template-columns:32px 1fr 62px}
+ #caseList button,#caseList>div{font-size:13px;grid-template-columns:1fr 54px 58px;padding:11px 4px}
+ .labor .iPanel{padding:14px}
+ .labor .iScroll td,.labor .iScroll th{padding:8px 4px}
+ .labor .iScroll th:first-child{min-width:75px}
+ .labor .iSeries{gap:0 10px}
+}

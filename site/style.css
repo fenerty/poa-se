@@ -191,13 +191,16 @@ button,input[type=search],select{min-height:44px}
  #mast #hospitalFinder{padding:9px}
 }
 #mainNav{flex-wrap:nowrap;width:auto;gap:clamp(15px,2vw,29px);font-size:14px}
-#mainNav>a,#mainNav .navgroup>button{padding:0;height:78px;display:flex;align-items:center;gap:6px;color:#263353;background:none;border:0;border-radius:0;border-bottom:3px solid transparent;font-size:14px}
-#mainNav>a:hover,#mainNav a[aria-current],#mainNav .navgroup>button.here,#mainNav .navgroup>button[aria-expanded=true]{border-bottom-color:var(--accent);color:var(--accent)}
-#mainNav .navgroup{position:relative}
-#mainNav .navgroup>button:after{content:"";width:5px;height:5px;transform:rotate(45deg);border-bottom:1.5px solid;border-right:1.5px solid;margin:-3px 2px 0 2px}
-#mainNav .navgroup>div{max-height:calc(100vh - 100px);overflow-y:auto;position:absolute;min-width:294px;top:calc(100% - 6px);right:0;background:white;padding:8px;border:1px solid #d3daf0;border-radius:8px;box-shadow:0 12px 30px #101b3a29}
-#mainNav .navgroup a{display:block;min-height:44px;padding:13px;color:var(--accent);border:0;white-space:normal;min-width:0}
-#mainNav .navgroup a:hover,#mainNav .navgroup a[aria-current]{background:#edf1ff}
+#mainNav>a{padding:0;height:78px;display:flex;align-items:center;gap:6px;color:#263353;background:none;border:0;border-radius:0;border-bottom:3px solid transparent;font-size:14px}
+#mainNav>a:hover,#mainNav a[aria-current]{border-bottom-color:var(--accent);color:var(--accent)}
+#mainNav>a span{display:none}
+#mainNav>a{white-space:nowrap}
+@media(min-width:1001px) and (max-width:1190px){
+ #hospitalFinder span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ #hospitalFinder{min-width:44px;padding:8px}
+ #mast #mainNav{gap:clamp(12px,1.4vw,17px)}
+ #mainNav>a{font-size:13px}
+}
 #menuToggle,#hospitalFinder{color:var(--accent);border:1px solid #afbfdf;border-radius:7px;background:none}
 #hospitalFinder{display:flex;align-items:center;gap:8px;justify-content:center;white-space:nowrap}
 #menuToggle,#menuToggle svg{display:none}
@@ -222,9 +225,10 @@ button,input[type=search],select{min-height:44px}
  #hospitalFinder{order:1;min-width:44px;padding:8px}
  #mainNav{display:none;order:3;width:100%;padding:8px 0;gap:0}
  #mainNav.expanded{display:block}
- #mainNav>a,#mainNav .navgroup>button{min-height:46px;height:auto;padding:12px 6px;width:100%;font-size:16px;border-bottom:1px solid #d3daf0}
- #mainNav .navgroup>div{position:static;min-width:0;box-shadow:none;border-radius:4px}
- #mainNav .navgroup a{font-size:15px}
+ #mainNav>a{min-height:46px;height:auto;padding:12px 6px;width:100%;font-size:16px;border-bottom:1px solid #d3daf0}
+ #mainNav>a{display:block;white-space:normal;line-height:1.3;padding:11px 8px}
+ #mainNav>a span{display:block;font-size:14px;margin-top:4px;color:var(--quiet);font-weight:400;max-width:58ch}
+ #mainNav>a[aria-current]{background:var(--faint)}
 }
 @media(max-width:640px){
  #hospitalFinder span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
@@ -257,4 +261,28 @@ button,input[type=search],select{min-height:44px}
 .steps .tile h3{overflow-wrap:anywhere}
 
 #mast .identity:hover{color:var(--accent)}
+.footLinks{display:flex;gap:9px 20px;align-items:center;flex-wrap:wrap}
 #mast #mainNav a[aria-current]{color:var(--accent)}
+.sectionPath{display:flex;gap:7px 16px;align-items:center;flex-wrap:wrap;padding:15px 0;color:var(--quiet);font-size:14px;border-bottom:1px solid var(--line)}
+.sectionPath a{font-weight:600;text-decoration:none}
+.sectionPath a:hover{text-decoration:underline}
+.sectionPath span{border-left:1px solid #afbfdf;padding-left:16px}
+#foot .localAudit{display:flex;align-items:center;flex-wrap:wrap;gap:12px 30px;font-size:15px;padding:0 0 22px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.localAudit a{text-decoration:none;font-weight:600}
+.localAudit a:hover{text-decoration:underline}
+.localAudit span{display:block;font-size:14px;font-weight:400;color:var(--quiet)}
+@media(max-width:640px){
+ .sectionPath{font-size:13px;gap:6px 10px;padding:11px 0}
+ .sectionPath span{padding-left:10px}
+ #foot .localAudit{display:grid;justify-items:start}
+}
+main details.caseMore{padding:0;margin:0;font-size:16px;border-top:1px solid var(--line)}
+main details.caseMore>summary,main details.caseContents>summary{display:block;font-size:17px;font-weight:600;color:var(--accent);padding:19px 37px 19px 2px;line-height:1.4}
+main details.caseMore[open]>summary{color:var(--ink)}
+main details.caseMore[open]{padding-bottom:22px}
+main details.caseContents{border-top:none;border-bottom:1px solid var(--line);margin:0}
+main details.caseContents>summary{padding-block:12px;font-size:14px}
+main details.caseContents .iSeries{display:flex;gap:5px 20px;padding-top:0;margin:0;border:0;flex-wrap:wrap}
+
+main details.caseContents .iSeries a{color:var(--accent);padding:10px 0;min-width:0;font-size:14px}
+main details.caseContents .iSeries a:hover{text-decoration:underline}

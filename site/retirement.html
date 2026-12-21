@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Who stood to gain from one hospital’s wage errors? · Present on Admission: Standard Error</title>
+<meta property="og:title" content="Who stood to gain from one hospital’s wage errors? · Present on Admission: Standard Error">
+<meta name="description" content="Austin P. Fenerty rebuilds an Arizona Medicare estimate, checks retirement costs nationwide and models Connecticut payments.">
+<meta property="og:description" content="A second opinion on U.S. healthcare data.">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="panel.css"><link rel="stylesheet" href="investigations.css">
+<link rel="stylesheet" href="payment-cases.css">
+<script defer src="release.js"></script><script defer src="common.js"></script>
+<script defer src="retirement-data.js"></script><script defer src="retirement.js"></script>
+</head><body data-page="retirement"><a class="skip" href="#main">Skip to the evidence</a>
+<header id="mast"></header>
+<main class="shell investigation" id="main">
+ <section class="iLead" id="az">
+  <div><p class="eyebrow">Medicare wage floors &nbsp; / &nbsp; Arizona · FY2019</p>
+   <h1>Who stood to gain from one hospital’s wage errors?</h1>
+   <p class="tByline">By <a href="https://apf.fyi/">Austin P. Fenerty</a> · Healthcare data engineering · December 20, 2026</p>
+   <p class="iIntro">The hospital that made the errors stood to receive less than a nickel of every extra dollar. <strong>The other 53 hospitals stood to get the rest.</strong></p>
+   <p>Medicare adjusts hospital payments for local wages. St. Joseph’s in Phoenix helped set a statewide minimum for that adjustment. An error at one hospital could raise payments across Arizona.</p>
+   <p>Federal auditors found four errors involving pensions, wages and hours. They estimate that correcting the filing in time prevented <strong>$11.6 million</strong> in excess inpatient payments. I used the auditors’ wage indexes and public hospital volumes to estimate who stood to gain.</p>
+   <details><summary>What did the auditors find at St. Joseph’s?</summary>
+    <p>The system used pension expense from the books and assigned allowable pension costs to the wrong employees. The contractor corrected those errors along with unrelated wage and hour errors. The auditors did not price the pension errors separately.</p>
+    <a data-ref="az" data-page-no="13">Read the findings in the federal audit →</a>
+   </details>
+  </div>
+  <div class="iPanel">
+   <p class="eyebrow">Estimated increase without the correction</p>
+   <h2>Compare hospital groups</h2>
+   <div class="iChoice" id="azGroup" role="group" aria-label="Arizona hospital group"><button>All 54</button><button>St. Joseph’s</button><button>Other 53</button><button>Urban 45</button></div>
+   <div id="azImpact" aria-live="polite"></div>
+   <p class="iSmall">My reconstruction totals $11.52 million. The auditors used an earlier year for 11 hospitals, so the two calculations use different volumes. I rounded each subtotal separately, which can leave a $1 difference.</p>
+   <details id="azMethod" class="caseMore"><summary>How did I calculate St. Joseph’s share?</summary>
+    <p>I matched the hospital’s Medicare provider number across the corrected FY2019 tables. I kept the case count and mix fixed and changed only the wage index.</p>
+    <div id="azExample"></div>
+    <p>The labor portion rises with the index. The nonlabor portion stays fixed. For capital, Medicare raises each index to a power before taking the difference.</p>
+    <p>I multiplied each increase per case by the weighted cases, then added the results before rounding. The estimate includes all four findings together.</p>
+    <div class="iLinks"><a data-ref="az" data-page-no="15">Audit indexes, p. 15</a><a data-ref="az" data-page-no="23">Method, p. 23</a><a data-ref="rates">Tables 1A and 1D (ZIP)</a><a data-ref="impact">CMS Impact file (ZIP)</a></div>
+   </details>
+   <details><summary>Trace all 54 hospital inputs</summary>
+    <p>Three geographically rural hospitals and six redesignated hospitals share the rural index. The floor raised the index at 45 urban hospitals. Each row is counted once.</p>
+    <p>Use the correction notice files in both downloads. Row numbers start at one and include header rows.</p>
+    <div class="iLinks"><a href="https://www.cms.gov/medicare/medicare-fee-for-service-payment/acuteinpatientpps/downloads/fy2019-cms-1694-fr-tables-2-3-4.zip">CMS Tables 2 and 3 (ZIP)</a><a data-ref="impact">CMS Impact file (ZIP)</a></div>
+    <div id="azRows"></div>
+   </details>
+  </div>
+ </section>
+ <details class="caseMore" id="screenCheck">
+ <summary>How often do hospitals revise pension costs nationwide?</summary>
+ <section class="iSection" id="screen">
+  <div><p class="eyebrow">National screen &nbsp; / &nbsp; 50 states and DC</p>
+   <h2>Would a different pension entry change wages?</h2>
+   <p class="iIntro">In 32 of 3,360 filings, a revision moved qualified pension costs and other retirement costs in opposite directions by at least $1 million each.</p>
+   <p>We compared two releases of the same Medicare reports. Twelve of those 32 hospitals helped set FY2027 rural wage benchmarks. At 11 of the 12, both wage totals match the corrected Medicare wage file for that period.</p>
+   <p>Those totals include many other adjustments. Decatur Memorial switched $8,974,838 from qualified pensions to the 401(k) line. The benefit amount used for wages stayed exactly the same.</p>
+   <p>Auditors have seen both outcomes. They documented a <a data-ref="broward" data-page-no="14">thrift plan classification error</a> with no pension overstatement and a <a data-ref="ri" data-page-no="17">$1.90 million net pension overstatement</a> in Rhode Island where the combined errors had little rate impact.</p>
+  </div>
+  <div class="iPanel">
+   <p class="eyebrow">Choose a test &nbsp; / &nbsp; Different denominators</p>
+   <div class="iChoice" id="screenChoice" role="group" aria-label="Retirement test"><button>Same period</button><button>Next year</button><button>Three years</button></div>
+   <div id="screenResult" aria-live="polite"></div>
+   <details><summary>How the three-year test works</summary>
+    <p>Medicare generally calls for an average of three years of employer cash contributions to qualified defined benefit plans. Every year counted in the middle average also occurs in one of the neighboring averages.</p>
+    <p>With a consistent allocation and nonnegative contributions, the middle average cannot exceed the sum of its neighbors. We allow $2 for rounding. A refund, new plan, change in scope or later revision can break the assumptions. A missing line does not count as a positive entry.</p>
+    <p><a href="https://www.cms.gov/files/document/r24p240i.pdf#page=95">CMS instructions §4005.4</a> · <a href="../warehouse/retirement.sql">SQL comparisons</a></p>
+   </details>
+   <details><summary>What is a confirmed error rate?</summary><p>We cannot estimate one from these public data. In <a data-ref="nine" data-page-no="15">21 selected historical audits</a>, eight hospitals overstated pensions and a ninth overstated other postretirement costs alone. The sample was selected for review under older rules.</p></details>
+  </div>
+ </section>
+ </details>
+ <details class="caseMore" id="maineCheck">
+ <summary>Compare a pension revision in Maine with audited deposits</summary>
+ <section class="iSection" id="maine">
+  <div><p class="eyebrow">Independent check &nbsp; / &nbsp; Maine Medical Center</p>
+   <h2>One retirement line disappears. Another takes its place.</h2>
+   <p>For the year ended September 2023, the early report showed $41.72 million in nonqualified pensions. The later report left that line blank and showed $36.91 million in qualified pensions. The combined retirement amount fell while the benefit total used for wages rose $3.38 million.</p>
+   <p>The next year, $38.37 million appeared under nonqualified pensions again. The two wage totals match the <a data-ref="w28">FY2028 preliminary file</a>. That file omits the underlying retirement split.</p>
+   <p>Federal pension filings and the <a data-ref="me_audit_2024" data-page-no="39">audited statements</a> agree on employer deposits in both years. Several hospitals share the sponsor’s tax ID. An allocation schedule could show which costs belonged to this provider.</p>
+  </div>
+  <div class="iPanel"><p class="eyebrow">Compare three filings &nbsp; / &nbsp; 200009</p>
+   <div id="meChoice" class="iChoice" role="group" aria-label="Maine cost report"><button>2023 early</button><button>2023 later</button><button>2024</button></div>
+   <div id="meFiling" aria-live="polite"></div>
+   <details><summary>Check the sponsor against dated deposits</summary><div id="mePlan"></div>
+    <p>We matched <a data-ref="me_pbgc">PBGC plan 6349</a> to five years of Labor Department records and regrouped the deposits by hospital fiscal year. The disclosed employee-funded 457(b) plan cannot explain an employer pension amount. Other arrangements remain possible.</p>
+   </details>
+  </div>
+ </section>
+ </details>
+ <details class="caseMore" id="ctCheck">
+ <summary>Test how a pension adjustment could affect Connecticut payments</summary>
+ <section class="iSection" id="ct">
+  <div><p class="eyebrow">Conditional estimate &nbsp; / &nbsp; Connecticut · FY2027</p>
+   <h2>What if John Dempsey’s pension amount were lower?</h2>
+   <p class="iIntro">John Dempsey Hospital’s 2024 pension figure exceeds the two neighboring years combined. The gap disappears when I compare the three original reports.</p>
+   <p>Each figure normally averages three years of contributions. If the hospital allocates them consistently and contributions are nonnegative, the middle average cannot exceed the other two combined.</p>
+   <div id="ctPensions"></div>
+   <p>Medicare’s latest files mix two revised reports with one still at its original amount. Of the seven gaps of at least $1 million nationwide, only Dempsey’s middle year helped set a FY2027 rural benchmark. An audit supports the state payment. Its allocation across plans and years remains open.</p>
+   <div class="iLinks"><a href="dempsey.html">Compare the four hospital filings →</a><a href="connecticut.html">Trace the $37.3 million revision →</a></div>
+  </div>
+  <div class="iPanel">
+   <p class="eyebrow">Operating payment sensitivity &nbsp; / &nbsp; 26 providers</p>
+   <p>Try changing a label, lowering only the 2024 pension amount or restoring the full earlier benefit total.</p>
+   <div id="priceChoice" class="iChoice" role="group" aria-label="Connecticut assumption"><button>Relabel only</button><button>Reduce by $8.47M</button><button>Earlier filing</button></div>
+   <div id="ctExposure" aria-live="polite"></div>
+   <p class="iSmall">Illustrative standard operating payments at fixed FY2025 Medicare volume. Local wage rates and the 5% limit on annual declines still apply. Neither reduction is an audit finding. These scenarios are alternatives.</p>
+   <details><summary>Inspect the 26 payment calculations</summary>
+    <p>For each provider I took the highest of its local index, the scenario floor and the annual minimum of 1.2246. I multiplied the drop from 1.2980 by the $4,519.68 labor rate, cases and case mix from the corrected FY2027 Impact file. I summed the results before rounding.</p>
+    <p>One terminated provider has no volume record. Two campus rows add no separate volume. Three hospitals have hospital-specific rates. Actual payment elections and add-ons remain outside the model.</p>
+    <div id="ctHospitals"></div>
+   </details>
+  </div>
+ </section>
+ <section class="iSection" id="payroll">
+  <div><p class="eyebrow">Following year &nbsp; / &nbsp; June 2025</p>
+   <h2>Could a 7% contribution explain 30% of payroll?</h2>
+   <p>John Dempsey put $88,538,653 on the line labeled 401(k) employer contributions. That matches its state retirement entry to the dollar. Medicare payroll and the hospital’s <a href="https://audit.media.uconn.edu/wp-content/uploads/sites/3222/2023/05/25.12.11-Public-Session-Final-Packet-Revised-Final-Packet.pdf#page=54">audited salaries</a> differ by just $1.</p>
+   <p>Connecticut’s <a data-ref="arp">Alternate Retirement Program</a> pays 6.5% or 7% of eligible compensation. Even if every salary dollar earned the higher employer contribution, it would explain less than a quarter of the reported line.</p>
+   <p><a href="dempsey.html#state">The entire health center’s payroll</a> shows less than $28 million in positive entries for this program. The ordinary contribution formula alone cannot explain the amount. Other retirement costs, adjustments and allocations need their own support. This later filing did not set the FY2027 floor.</p>
+  </div>
+  <div class="iPanel"><p class="eyebrow">Payroll check &nbsp; / &nbsp; 070036</p>
+   <div id="payrollCheck"></div>
+   <p class="iSmall">The state describes the program as a 401(a) plan. The worksheet label alone cannot identify the plan. The broader state payment also covers retiree benefits and administration. The unexplained difference cannot be treated as a disallowance.</p>
+  </div>
+ </section>
+ </details>
+ <details class="caseMore" id="recordsCheck">
+ <summary>Inspect the Medicare filings flagged by the national pension tests</summary>
+ <section class="iNotes" id="records">
+  <p class="eyebrow">Filing lookup &nbsp; / &nbsp; Select a result to inspect the source rows</p>
+  <h2>Which numbers triggered the screen?</h2>
+  <div id="lookupChoice" class="iChoice" role="group" aria-label="Filing list"><button>Same period</button><button>Next year</button><button>Three years</button></div>
+  <label><input id="poolOnly" type="checkbox"> Limit to FY2027 rural benchmark contributors</label>
+  <p class="iSmall" id="recordCount"></p>
+  <div id="recordTable"></div>
+  <div id="filing" aria-live="polite"></div>
+  <p>Each date belongs to the hospital’s fiscal period. A benchmark match uses the revised period, the first year of a pair or the middle year of a three-year window. Row numbers start at one in the original report and numeric files. A dash means no reported cell.</p>
+  <div class="iLinks"><a href="../config/worksheet.lock.json">Annual Medicare archives</a><a href="tracker.html#connecticut">Earlier report and wage editions</a><a href="tracker.html#retirement">Audit and pension records</a></div>
+ </section>
+ <p class="iSmall" id="iVersion"></p>
+ </details>
+ <details class="caseMore" id="methods">
+  <summary>Reproduce the Arizona estimate and pension tests</summary>
+  <section class="iSection">
+   <div>
+    <h2>From one hospital to 54</h2>
+    <p>In corrected FY2019 Table 2, 54 of Arizona’s 66 providers had the rural index of 1.0528. I checked the designations against Table 3 and matched all 54 to the corrected Impact file by Medicare provider number. The three providers without volume were outside this group.</p>
+    <p>I used FY2017 Medicare cases and version 36 transfer-adjusted case mix for every hospital. The auditors used FY2016 for 11 unnamed hospitals and excluded closures. Their report supplies the alternative index of 1.0627. The original published 1.0520 belongs to a different release.</p>
+    <div id="azTotal"></div>
+    <p>Because each weighted case gets the same increase, the share of weighted cases gives each group’s share of the modeled dollars.</p>
+    <a href="#azMethod">Work through St. Joseph’s calculation ↑</a>
+   </div>
+   <div>
+    <h2>Which filings qualify?</h2>
+    <p>I matched Medicare provider numbers and both fiscal dates. I kept unique 12-month reports starting October 2018 through September 2024 in the 50 states and DC. Part IV line 24 had to be positive and balance to its detail. Part III line 5 also had to be positive.</p>
+    <p>That left 20,222 reports from 3,704 provider numbers. I compared revisions, consecutive years and three-year windows separately. The tests overlap. I treated missing retirement lines as zero only for the first two tests. The third requires three positive amounts and allows $2 for rounding.</p>
+    <p>For FY2027 benchmark contributors I matched the revised report, first year of a pair or middle year of a window. Matching total wages and benefits cannot confirm the pension split.</p>
+    <div class="iLinks"><a href="#screen">Compare the three tests ↑</a><a href="#records">Inspect source rows ↑</a><a href="../warehouse/retirement.sql">SQL comparisons</a></div>
+   </div>
+  </section>
+  <a class="iSmall" href="../docs/retirement.md">Full methods and source notes (Markdown)</a>
+ </details>
+</main><footer id="foot"></footer></body></html>

@@ -35,6 +35,7 @@ class Geisinger(unittest.TestCase):
         self.assertEqual(self.events["geisinger-moosic-2023"]["ccn"], "394059")
         self.assertEqual(self.events["geisinger-rehab-2025"]["ccn"], "393047")
 
+    @unittest.skipUnless((geo.ROOT / "data/raw/cms").is_dir(), "Requires data/raw/cms")
     def test_locators_against_raw_cms_files(self):
         locators = {(r["year"], r["record"]): r for e in self.events.values() for r in e["cms_records"]}
         for src in json.loads((geo.ROOT / "config/cms.lock.json").read_bytes())["editions"]:
