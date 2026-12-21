@@ -1,0 +1,1245 @@
+{
+  "version": 1,
+  "systems": [
+    {
+      "id": "geo",
+      "name": "Geisinger",
+      "roster": "gr",
+      "claims": {
+        "2022": 237,
+        "2024": 298
+      },
+      "mapping": [
+        {
+          "slug": "geisinger-medical-center-pa",
+          "ccn": "390006",
+          "reason": null
+        },
+        {
+          "slug": "geisinger-wyoming-valley-medical-center-pa",
+          "ccn": "390270",
+          "reason": null
+        },
+        {
+          "slug": "geisinger-community-medical-center-pa",
+          "ccn": "390001",
+          "reason": null
+        },
+        {
+          "slug": "richard-marion-pearsall-heart-hospital-pa",
+          "ccn": null,
+          "reason": "No financial history on captured profile"
+        },
+        {
+          "slug": "geisinger-lewistown-hospital-pa",
+          "ccn": "390048",
+          "reason": null
+        },
+        {
+          "slug": "geisinger-behavioral-health-center-northeast-pa",
+          "ccn": "394059",
+          "reason": null
+        },
+        {
+          "slug": "geisinger-janet-weis-childrens-hospital-pa",
+          "ccn": null,
+          "reason": "No financial history on captured profile"
+        },
+        {
+          "slug": "geisinger-shamokin-area-community-hospital-pa",
+          "ccn": null,
+          "reason": "No financial history on captured profile"
+        },
+        {
+          "slug": "geisinger-encompass-health-rehabilitation-hospital-was-geisinger-healthsouth-rehabilitation-hospital-pa",
+          "ccn": "393047",
+          "reason": null
+        },
+        {
+          "slug": "geisinger-bloomsburg-hospital-pa",
+          "ccn": "390003",
+          "reason": null
+        },
+        {
+          "slug": "geisinger-south-wilkes-barre-pa",
+          "ccn": null,
+          "reason": "No financial history on captured profile"
+        },
+        {
+          "slug": "geisinger-jersey-shore-hospital-pa",
+          "ccn": "391300",
+          "reason": null
+        },
+        {
+          "slug": "geisinger-medical-center-muncy-pa",
+          "ccn": "390337",
+          "reason": null
+        },
+        {
+          "slug": "geisinger-behavioral-health-center-danville-pa",
+          "ccn": null,
+          "reason": "No financial history on captured profile"
+        }
+      ],
+      "comment": "All 14 linked profiles checked. Eight reporting providers in 2022 and nine in 2024. Seven benefits amounts in each."
+    },
+    {
+      "id": "fro",
+      "name": "Froedtert ThedaCare",
+      "roster": null,
+      "claims": {
+        "2023": 239,
+        "2024": 242
+      },
+      "mapping": [
+        {
+          "slug": "froedtert-hospital-wi",
+          "ccn": "520177",
+          "reason": null
+        },
+        {
+          "slug": "froedtert-menomonee-falls-hospital-was-community-memorial-hospital-wi",
+          "ccn": "520103",
+          "reason": null
+        },
+        {
+          "slug": "froedtert-west-bend-hospital-was-st-josephs-hospital-wi",
+          "ccn": "520063",
+          "reason": null
+        },
+        {
+          "slug": "holy-family-memorial-medical-center-aka-hfm-medical-center-wi",
+          "ccn": "520107",
+          "reason": null
+        },
+        {
+          "slug": "froedtert-pleasant-prairie-hospital-was-st-catherines-medical-center-wi",
+          "ccn": "520021",
+          "reason": null
+        },
+        {
+          "slug": "froedtert-community-hospital-new-berlin-aka-moorland-reserve-health-center-wi",
+          "ccn": "520213",
+          "reason": null
+        }
+      ],
+      "comment": "The six profiles from the Holy Family investigation reproduce both years. Only one had a Part V dollar value in 2023. No paired trend for the six."
+    },
+    {
+      "id": "no",
+      "name": "North Oaks",
+      "roster": "no",
+      "claims": {
+        "2023": 17,
+        "2024": 22
+      },
+      "mapping": [
+        {
+          "slug": "north-oaks-medical-center-la",
+          "ccn": "190015",
+          "reason": null
+        },
+        {
+          "slug": "north-oaks-rehabilitation-hospital-la",
+          "ccn": "193044",
+          "reason": null
+        }
+      ],
+      "comment": "The medical center alone has both amounts. Its reported direct care contract spending fell while the brief described a rebound. The rehab report has neither cell."
+    },
+    {
+      "id": "hf",
+      "name": "Health First",
+      "roster": "hf",
+      "claims": {
+        "2023": 154,
+        "2024": 136
+      },
+      "mapping": [
+        {
+          "slug": "holmes-regional-medical-center-fl",
+          "ccn": "100019",
+          "reason": null
+        },
+        {
+          "slug": "viera-hospital-fl",
+          "ccn": "100315",
+          "reason": null
+        },
+        {
+          "slug": "cape-canaveral-hospital-fl",
+          "ccn": "100177",
+          "reason": null
+        },
+        {
+          "slug": "palm-bay-hospital-fl",
+          "ccn": "100316",
+          "reason": null
+        }
+      ],
+      "comment": "Four Florida providers. Both measures fell. In 2024 the benefits figure was more than 17 times their direct care contract spending."
+    },
+    {
+      "id": "uc",
+      "name": "UCHealth",
+      "roster": "ucr",
+      "claims": {
+        "2020": 322,
+        "2022": 355,
+        "2023": 400,
+        "2024": 412
+      },
+      "mapping": [
+        {
+          "slug": "uchealth-university-of-colorado-hospital-co",
+          "ccn": "060024",
+          "reason": null
+        },
+        {
+          "slug": "uchealth-memorial-hospital-central-co",
+          "ccn": "060022",
+          "reason": null
+        },
+        {
+          "slug": "uchealth-parkview-medical-center-was-parkview-medical-center-co",
+          "ccn": "060020",
+          "reason": null
+        },
+        {
+          "slug": "uchealth-poudre-valley-hospital-co",
+          "ccn": "060010",
+          "reason": null
+        },
+        {
+          "slug": "uchealth-medical-center-of-the-rockies-co",
+          "ccn": "060119",
+          "reason": null
+        },
+        {
+          "slug": "uchealth-greeley-hospital-co",
+          "ccn": "060131",
+          "reason": null
+        },
+        {
+          "slug": "uchealth-highlands-ranch-hospital-co",
+          "ccn": "060132",
+          "reason": null
+        },
+        {
+          "slug": "uchealth-memorial-hospital-north-co",
+          "ccn": null,
+          "reason": "No separate provider assigned"
+        },
+        {
+          "slug": "uchealth-longs-peak-hospital-co",
+          "ccn": "060128",
+          "reason": null
+        },
+        {
+          "slug": "ivinson-memorial-hospital-wy",
+          "ccn": "530025",
+          "reason": null
+        },
+        {
+          "slug": "uchealth-yampa-valley-medical-center-co",
+          "ccn": "060049",
+          "reason": null
+        },
+        {
+          "slug": "uchealth-estes-valley-medical-center-was-estes-park-health-co",
+          "ccn": "061312",
+          "reason": null
+        },
+        {
+          "slug": "uchealth-grandview-hospital-co",
+          "ccn": "060130",
+          "reason": null
+        },
+        {
+          "slug": "uchealth-broomfield-hospital-co",
+          "ccn": "060129",
+          "reason": null
+        },
+        {
+          "slug": "uchealth-pikes-peak-regional-hospital-co",
+          "ccn": "061326",
+          "reason": null
+        }
+      ],
+      "comment": "The $90M scenario uses 2020 and 2024. Both include short periods. Yampa Valley has two 2023 filings. Its profile selects June. Using September instead reproduces $400M. Keep that alternative separate."
+    },
+    {
+      "id": "beacon",
+      "name": "Beacon",
+      "roster": "br",
+      "claims": {
+        "2022": 123,
+        "2023": 155,
+        "2024": 121
+      },
+      "mapping": [
+        {
+          "slug": "beacon-childrens-hospital-was-memorial-childrens-hospital-of-south-bend-in",
+          "ccn": null,
+          "reason": "No separate provider assigned"
+        },
+        {
+          "slug": "memorial-hospital-of-south-bend-in",
+          "ccn": "150058",
+          "reason": null
+        },
+        {
+          "slug": "elkhart-general-hospital-in",
+          "ccn": "150018",
+          "reason": null
+        },
+        {
+          "slug": "beacon-kalamazoo-was-ascension-borgess-hospital-mi",
+          "ccn": "230117",
+          "reason": null
+        },
+        {
+          "slug": "memorial-epworth-center-and-epworth-hospital-was-madison-center-in",
+          "ccn": null,
+          "reason": "No separate provider assigned"
+        },
+        {
+          "slug": "three-rivers-health-hospital-mi",
+          "ccn": "230015",
+          "reason": null
+        },
+        {
+          "slug": "beacon-plainwell-was-ascension-borgess-pipp-hospital-mi",
+          "ccn": "232034",
+          "reason": null
+        },
+        {
+          "slug": "beacon-dowagiac-was-ascension-borgess-lee-hospital-mi",
+          "ccn": "231315",
+          "reason": null
+        },
+        {
+          "slug": "beacon-allegan-was-ascension-borgess-allegan-hospital-mi",
+          "ccn": "231328",
+          "reason": null
+        },
+        {
+          "slug": "community-hospital-of-bremen-in",
+          "ccn": "151300",
+          "reason": null
+        },
+        {
+          "slug": "beacon-granger-hospital-in",
+          "ccn": null,
+          "reason": "No separate provider assigned"
+        }
+      ],
+      "comment": "The eight-provider result includes Three Rivers and four other Michigan providers. The $1.43B revenue also matches, although the narrative says new Michigan facilities were excluded. Historical membership remains unresolved."
+    },
+    {
+      "id": "me",
+      "name": "MaineHealth",
+      "roster": "mer",
+      "claims": {
+        "2024": 329
+      },
+      "mapping": [
+        {
+          "slug": "mainehealth-maine-medical-center-portland-was-maine-medical-center-me",
+          "ccn": "200009",
+          "reason": null
+        },
+        {
+          "slug": "mainehealth-maine-medical-center-biddeford-was-southern-maine-health-care-biddeford-me",
+          "ccn": "200019",
+          "reason": null
+        },
+        {
+          "slug": "mainehealth-behavioral-health-at-spring-harbor-was-spring-harbor-hospital-me",
+          "ccn": "204005",
+          "reason": null
+        },
+        {
+          "slug": "mainehealth-mid-coast-hospital-was-mid-coast-hospital-me",
+          "ccn": "200021",
+          "reason": null
+        },
+        {
+          "slug": "new-england-rehabilitation-hospital-of-portland-me",
+          "ccn": "203025",
+          "reason": null
+        },
+        {
+          "slug": "mainehealth-pen-bay-hospital-was-pen-bay-medical-center-me",
+          "ccn": "200063",
+          "reason": null
+        },
+        {
+          "slug": "mainehealth-maine-medical-center-sanford-was-southern-maine-health-care-sanford-me",
+          "ccn": null,
+          "reason": "No separate provider assigned"
+        },
+        {
+          "slug": "mainehealth-lincoln-hospital-was-lincolnhealth-miles-campus-and-hospital-me",
+          "ccn": "201302",
+          "reason": null
+        },
+        {
+          "slug": "mainehealth-franklin-hospital-was-franklin-memorial-hospital-me",
+          "ccn": "201316",
+          "reason": null
+        },
+        {
+          "slug": "mainehealth-stephens-hospital-was-stephens-memorial-hospital-me",
+          "ccn": "201315",
+          "reason": null
+        },
+        {
+          "slug": "mainehealth-waldo-hospital-was-waldo-county-general-hospital-me",
+          "ccn": "201312",
+          "reason": null
+        },
+        {
+          "slug": "memorial-hospital-nh",
+          "ccn": "301307",
+          "reason": null
+        },
+        {
+          "slug": "st-andrews-campus-of-lincolnhealth-closed-no-longer-offers-inpatient-services-me",
+          "ccn": null,
+          "reason": "No separate provider assigned"
+        },
+        {
+          "slug": "the-barbara-bush-childrens-hospital-me",
+          "ccn": null,
+          "reason": "No separate provider assigned"
+        }
+      ],
+      "comment": "Use Franklin’s captured 201316 profile. Its predecessor 200037 had a separate short filing. Adding it changes the total to $343M. Net patient revenue is $3.72B versus $3.57B in the brief, leaving the roster uncertain. Maine Medical Center lacks a Part V value."
+    },
+    {
+      "id": "stl",
+      "name": "St. Luke’s University Health Network",
+      "roster": "stlr",
+      "claims": {
+        "2024": 328
+      },
+      "mapping": [
+        {
+          "slug": "st-lukes-university-hospital-bethlehem-pa",
+          "ccn": "390049",
+          "reason": null
+        },
+        {
+          "slug": "st-lukes-grand-view-campus-was-grand-view-hospital-pa",
+          "ccn": "390057",
+          "reason": null
+        },
+        {
+          "slug": "st-lukes-anderson-campus-pa",
+          "ccn": null,
+          "reason": "No profile history. Test 390326 separately."
+        },
+        {
+          "slug": "st-lukes-allentown-campus-pa",
+          "ccn": null,
+          "reason": "No separate provider assigned"
+        },
+        {
+          "slug": "st-lukes-monroe-campus-pa",
+          "ccn": "390330",
+          "reason": null
+        },
+        {
+          "slug": "st-lukes-upper-bucks-campus-pa",
+          "ccn": null,
+          "reason": "No separate provider assigned"
+        },
+        {
+          "slug": "st-lukes-warren-campus-was-warren-hospital-nj",
+          "ccn": "310060",
+          "reason": null
+        },
+        {
+          "slug": "st-lukes-lehighton-campus-was-gnaden-huetten-memorial-hospital-pa",
+          "ccn": null,
+          "reason": "No separate provider assigned"
+        },
+        {
+          "slug": "geisinger-st-lukes-hospital-pa",
+          "ccn": "390332",
+          "reason": null
+        },
+        {
+          "slug": "st-lukes-carbon-campus-pa",
+          "ccn": "390335",
+          "reason": null
+        },
+        {
+          "slug": "st-lukes-miners-campus-pa",
+          "ccn": "390183",
+          "reason": null
+        },
+        {
+          "slug": "st-lukes-hospital-easton-campus-was-easton-hospital-pa",
+          "ccn": "390162",
+          "reason": null
+        },
+        {
+          "slug": "st-lukes-sacred-heart-campus-was-sacred-heart-hospital-pa",
+          "ccn": null,
+          "reason": "No separate provider assigned"
+        },
+        {
+          "slug": "st-lukes-quakertown-campus-pa",
+          "ccn": "390035",
+          "reason": null
+        },
+        {
+          "slug": "st-lukes-hospital-palmerton-campus-closed-no-longer-offering-inpatient-services-pa",
+          "ccn": null,
+          "reason": "No separate provider assigned"
+        },
+        {
+          "slug": "st-lukes-childrens-hospital-bethlehem-pa",
+          "ccn": null,
+          "reason": "No separate provider assigned"
+        },
+        {
+          "slug": "st-lukes-orthopedic-hospital-pa",
+          "ccn": null,
+          "reason": "No separate provider assigned"
+        }
+      ],
+      "comment": "The Anderson page lacks a financial history. Without it, benefits reproduce $328M. Adding its 390326 filing gives $380M. The nine-provider revenue matches the $2.62B Medicare figure. Including Anderson raises it to $3.11B. The audited $3.61B has a different scope."
+    },
+    {
+      "id": "uci",
+      "name": "UCI Health",
+      "roster": "uci",
+      "claims": {
+        "2024": 294
+      },
+      "mapping": [
+        {
+          "slug": "uci-health-orange-was-uci-medical-center-ca",
+          "ccn": "050348",
+          "reason": null
+        },
+        {
+          "slug": "uci-medical-center-irvine-ca",
+          "ccn": null,
+          "reason": "No separate provider assigned"
+        },
+        {
+          "slug": "uci-health-fountain-valley-was-fountain-valley-regional-hospital-medical-center-ca",
+          "ccn": "050570",
+          "reason": null
+        },
+        {
+          "slug": "uci-health-lakewood-was-lakewood-regional-medical-center-ca",
+          "ccn": "050581",
+          "reason": null
+        },
+        {
+          "slug": "uci-health-los-alamitos-was-los-alamitos-medical-center-ca",
+          "ccn": "050551",
+          "reason": null
+        },
+        {
+          "slug": "uci-health-placentia-linda-was-placentia-linda-hospital-ca",
+          "ccn": "050589",
+          "reason": null
+        }
+      ],
+      "comment": "Unresolved. Orange alone gives $262M. Using the March reports for four acquired providers gives $320M together. The four also filed June reports. Neither scenario verifies the published roster."
+    }
+  ],
+  "editions": [
+    {
+      "url": "https://hospitalprism.com/data",
+      "modified": null,
+      "published": null,
+      "captured_at": "2026-12-20T17:40:47.338358+00:00",
+      "sha256": "6dd7564d295c83fbe7cdfb3bc3186cff82a8353beb1cb3fd58169dcf16680ca8",
+      "bytes": 356998,
+      "id": "dictionary",
+      "path": "data/raw/labor/dictionary-6dd7564d295c.html.txt",
+      "title": "HCRIS data dictionary",
+      "publisher": "Hospital Prism",
+      "locator": "hospital_financials / total_contract_labor / S-3 IV line 24",
+      "kind": "reference"
+    },
+    {
+      "url": "https://www.cms.gov/files/document/r17p240i.pdf",
+      "modified": "Wed, 28 Sep 2022 15:30:16 GMT",
+      "published": null,
+      "captured_at": "2026-12-20T17:39:57.634256+00:00",
+      "sha256": "1d46666422acaaad58c7b78ce470d2bb64ac009cf61595e5eee941474073bee9",
+      "bytes": 4301961,
+      "id": "manual22",
+      "path": "data/raw/labor/manual22-1d46666422ac.pdf",
+      "title": "Form 2552-10 instructions, r17p240i.pdf",
+      "publisher": "CMS",
+      "locator": "Section 4005.5 / PDF p. 93",
+      "kind": "reference"
+    },
+    {
+      "url": "https://www.cms.gov/files/document/r23p240i.pdf",
+      "modified": "Fri, 20 Dec 2024 14:02:58 GMT",
+      "published": null,
+      "captured_at": "2026-12-20T17:50:13.477752+00:00",
+      "sha256": "28d3ae73555b0dfeb92a22a5eb8dea4761f56c206cf578b14c8d6bbb3a8c659c",
+      "bytes": 4568630,
+      "id": "manual24",
+      "path": "data/raw/labor/manual24-28d3ae73555b.pdf",
+      "title": "Form 2552-10 instructions, r23p240i.pdf",
+      "publisher": "CMS",
+      "locator": "Section 4005.5 / PDF p. 102",
+      "kind": "reference"
+    },
+    {
+      "url": "https://www.cms.gov/files/document/r17p240f.pdf",
+      "modified": "Wed, 28 Sep 2022 15:31:28 GMT",
+      "published": null,
+      "captured_at": "2026-12-20T17:55:48.223790+00:00",
+      "sha256": "0e2deea6d3e946a49815fddcc998697bbc28c19f50eda1e8197b71673888fa5d",
+      "bytes": 2433030,
+      "id": "form",
+      "path": "data/raw/labor/form-0e2deea6d3e9.pdf",
+      "title": "Form 2552-10",
+      "publisher": "CMS",
+      "locator": "S-3 IV and V / PDF pp. 12-13",
+      "kind": "reference"
+    },
+    {
+      "url": "https://emma.msrb.org/P21808534.pdf",
+      "modified": "Thu, 29 Feb 2024 14:39:58 GMT",
+      "published": null,
+      "captured_at": "2026-12-20T17:53:20.172387+00:00",
+      "sha256": "183badc5a8dc8776fccd028d136d0cbb1e8fb90368e4c9f3dabb5f4346ce2083",
+      "bytes": 187476,
+      "id": "emma",
+      "path": "data/raw/labor/emma-183badc5a8dc.pdf",
+      "title": "Financial update, December 2023",
+      "publisher": "Geisinger",
+      "locator": "PDF p. 2 / Management on monthly contract hours and rates",
+      "kind": "reference"
+    },
+    {
+      "url": "https://s3.us-east-2.amazonaws.com/lg.colorado.gov/published_audits/2024/5050.00%20University%20of%20Colorado%20Health.pdf",
+      "modified": "Wed, 23 Oct 2024 04:00:05 GMT",
+      "published": null,
+      "captured_at": "2026-12-20T17:52:24.285693+00:00",
+      "sha256": "1c168afd6bfc13b801e1f2943c18e03c280f5220b10fb669263592c59006bb8b",
+      "bytes": 701933,
+      "id": "uco",
+      "path": "data/raw/labor/uco-1c168afd6bfc.pdf",
+      "title": "Financial statements, June 2024",
+      "publisher": "UCHealth",
+      "locator": "Management discussion / printed pp. 7-8, PDF pp. 9-10 / reviewed visually",
+      "kind": "reference"
+    },
+    {
+      "url": "https://hospitalprism.com/sitemap.xml",
+      "modified": null,
+      "published": null,
+      "captured_at": "2026-12-20T17:50:12.962751+00:00",
+      "sha256": "de0e7c3c9afa4a3f8dc72875083e99d927830653fff78b49f76521558deeff42",
+      "bytes": 1820875,
+      "id": "directory",
+      "path": "data/raw/labor/directory-de0e7c3c9afa.html.txt",
+      "title": "Public sitemap",
+      "publisher": "Hospital Prism",
+      "locator": "Unique system paths ending /intel / navigation only",
+      "kind": "reference"
+    },
+    {
+      "url": "https://hospitalprism.com/hospitals/geisinger-bloomsburg-hospital-pa",
+      "modified": null,
+      "published": null,
+      "captured_at": "2026-12-20T17:00:44.231685+00:00",
+      "sha256": "30a979e2c8fdfc1ac19971eb513961370522f55a97b477760836f59e090c1dca",
+      "bytes": 540882,
+      "id": "gp0",
+      "path": "data/raw/labor/gp0-30a979e2c8fd.html.txt",
+      "title": "Geisinger Bloomsburg Hospital Pa",
+      "publisher": "Hospital Prism",
+      "locator": "Embedded hospital financial history / year ends 2020 to 2024 / provider, dates, net revenue and total_contract_labor",
+      "kind": "profile"
+    },
+    {
+      "url": "https://hospitalprism.com/hospitals/geisinger-community-medical-center-pa",
+      "modified": null,
+      "published": null,
+      "captured_at": "2026-12-20T17:00:44.298306+00:00",
+      "sha256": "5c9aa07d6d1ae228801b27bc0709704529192f02b5b1def54a8d9bf23ce23d2c",
+      "bytes": 542674,
+      "id": "gp1",
+      "path": "data/raw/labor/gp1-5c9aa07d6d1a.html.txt",
+      "title": "Geisinger Community Medical Center Pa",
+      "publisher": "Hospital Prism",
+      "locator": "Embedded hospital financial history / year ends 2020 to 2024 / provider, dates, net revenue and total_contract_labor",
+      "kind": "profile"
+    },
+    {
+      "url": "https://hospitalprism.com/hospitals/geisinger-jersey-shore-hospital-pa",
+      "modified": null,
+      "published": null,
+      "captured_at": "2026-12-20T17:00:44.465194+00:00",
+      "sha256": "37d6072f67f56253b16f72eccbe1c729941002e6ea65b31f186c869ae94b21a4",
+      "bytes": 528156,
+      "id": "gp2",
+      "path": "data/raw/labor/gp2-37d6072f67f5.html.txt",
+      "title": "Geisinger Jersey Shore Hospital Pa",
+      "publisher": "Hospital Prism",
+      "locator": "Embedded hospital financial history / year ends 2020 to 2024 / provider, dates, net revenue and total_contract_labor",
+      "kind": "profile"
+    },
+    {
+      "url": "https://hospitalprism.com/hospitals/geisinger-lewistown-hospital-pa",
+      "modified": null,
+      "published": null,
+      "captured_at": "2026-12-20T17:00:43.650584+00:00",
+      "sha256": "0c7c57533ced6912b627099a98856ace10612994f630c944ae46a14a0a7e18a4",
+      "bytes": 496778,
+      "id": "gp3",
+      "path": "data/raw/labor/gp3-0c7c57533ced.html.txt",
+      "title": "Geisinger Lewistown Hospital Pa",
+      "publisher": "Hospital Prism",
+      "locator": "Embedded hospital financial history / year ends 2020 to 2024 / provider, dates, net revenue and total_contract_labor",
+      "kind": "profile"
+    },
+    {
+      "url": "https://hospitalprism.com/hospitals/geisinger-medical-center-pa",
+      "modified": null,
+      "published": null,
+      "captured_at": "2026-12-20T17:00:44.148428+00:00",
+      "sha256": "7cfccbcee8519c06c6d24af830a7b1a59a6dc3e87def0b914a8bebf2ec0696ba",
+      "bytes": 555356,
+      "id": "gp4",
+      "path": "data/raw/labor/gp4-7cfccbcee851.html.txt",
+      "title": "Geisinger Medical Center Pa",
+      "publisher": "Hospital Prism",
+      "locator": "Embedded hospital financial history / year ends 2020 to 2024 / provider, dates, net revenue and total_contract_labor",
+      "kind": "profile"
+    },
+    {
+      "url": "https://hospitalprism.com/hospitals/geisinger-shamokin-area-community-hospital-pa",
+      "modified": null,
+      "published": null,
+      "captured_at": "2026-12-20T17:00:44.248357+00:00",
+      "sha256": "2d784970e401ab82d8f9a03ee21d15407b4f6e0a93b7c42c13f02fee27939975",
+      "bytes": 208177,
+      "id": "gp5",
+      "path": "data/raw/labor/gp5-2d784970e401.html.txt",
+      "title": "Geisinger Shamokin Area Community Hospital Pa",
+      "publisher": "Hospital Prism",
+      "locator": "Embedded hospital financial history / year ends 2020 to 2024 / provider, dates, net revenue and total_contract_labor",
+      "kind": "profile"
+    },
+    {
+      "url": "https://hospitalprism.com/hospitals/geisinger-wyoming-valley-medical-center-pa",
+      "modified": null,
+      "published": null,
+      "captured_at": "2026-12-20T17:00:45.699808+00:00",
+      "sha256": "15ee4ef1bc4d91b16eee02d583c7e679220455bf62da42e324e65bf68bd3b629",
+      "bytes": 556651,
+      "id": "gp6",
+      "path": "data/raw/labor/gp6-15ee4ef1bc4d.html.txt",
+      "title": "Geisinger Wyoming Valley Medical Center Pa",
+      "publisher": "Hospital Prism",
+      "locator": "Embedded hospital financial history / year ends 2020 to 2024 / provider, dates, net revenue and total_contract_labor",
+      "kind": "profile"
+    },
+    {
+      "url": "https://hospitalprism.com/hospitals/geisinger-behavioral-health-center-danville-pa",
+      "modified": null,
+      "published": null,
+      "captured_at": "2026-12-20T17:03:13.271209+00:00",
+      "sha256": "68206fc0097bfa30e1edf237e03500479516240a04dcace8134ed231cd253774",
+      "bytes": 166772,
+      "id": "gp7",
+      "path": "data/raw/labor/gp7-68206fc0097b.html.txt",
+      "title": "Geisinger Behavioral Health Center Danville Pa",
+      "publisher": "Hospital Prism",
+      "locator": "Embedded hospital financial history / year ends 2020 to 2024 / provider, dates, net revenue and total_contract_labor",
+      "kind": "profile"
+    },
+    {
+      "url": "https://hospitalprism.com/hospitals/geisinger-behavioral-health-center-northeast-pa",
+      "modified": null,
+      "published": null,
+      "captured_at": "2026-12-20T17:03:13.171006+00:00",
+      "sha256": "a95ac54060b32ee70b4924faec102fc60a8f1400c4e5470a8988c23a88e4cf12",
+      "bytes": 213537,
+      "id": "gp8",
+      "path": "data/raw/labor/gp8-a95ac54060b3.html.txt",
+      "title": "Geisinger Behavioral Health Center Northeast Pa",
+      "publisher": "Hospital Prism",
+      "locator": "Embedded hospital financial history / year ends 2020 to 2024 / provider, dates, net revenue and total_contract_labor",
+      "kind": "profile"
+    },
+    {
+      "url": "https://hospitalprism.com/hospitals/geisinger-encompass-health-rehabilitation-hospital-was-geisinger-healthsouth-rehabilitation-hospital-pa",
+      "modified": null,
+      "published": null,
+      "captured_at": "2026-12-20T17:03:13.261262+00:00",
+      "sha256": "7a62ff406df4903ae0f1eb1b6dc9050e615e51eb3f9dd7beed1ee8f664b43030",
+      "bytes": 230080,
+      "id": "gp9",
+      "path": "data/raw/labor/gp9-7a62ff406df4.html.txt",
+      "title": "Geisinger Encompass Health Rehabilitation Hospital Was Geisinger Healthsouth Rehabilitation Hospital Pa",
+      "publisher": "Hospital Prism",
+      "locator": "Embedded hospital financial history / year ends 2020 to 2024 / provider, dates, net revenue and total_contract_labor",
+      "kind": "profile"
+    },
+    {
+      "url": "https://hospitalprism.com/hospitals/geisinger-janet-weis-childrens-hospital-pa",
+      "modified": null,
+      "published": null,
+      "captured_at": "2026-12-20T17:03:13.171006+00:00",
+      "sha256": "4c03e771d5decf789720f677bad3748473c57524c56e9fa2715c313a1ccbdf46",
+      "bytes": 221629,
+      "id": "gp10",
+      "path": "data/raw/labor/gp10-4c03e771d5de.html.txt",
+      "title": "Geisinger Janet Weis Childrens Hospital Pa",
+      "publisher": "Hospital Prism",
+      "locator": "Embedded hospital financial history / year ends 2020 to 2024 / provider, dates, net revenue and total_contract_labor",
+      "kind": "profile"
+    },
+    {
+      "url": "https://hospitalprism.com/hospitals/geisinger-medical-center-muncy-pa",
+      "modified": null,
+      "published": null,
+      "captured_at": "2026-12-20T17:03:12.387134+00:00",
+      "sha256": "666ba3bb26ff924575e3324b6dfa31f490d6cfd0b6d95ec223f9e519b0b9258a",
+      "bytes": 371793,
+      "id": "gp11",
+      "path": "data/raw/labor/gp11-666ba3bb26ff.html.txt",
+      "title": "Geisinger Medical Center Muncy Pa",
+      "publisher": "Hospital Prism",
+      "locator": "Embedded hospital financial history / year ends 2020 to 2024 / provider, dates, net revenue and total_contract_labor",
+      "kind": "profile"
+    },
+    {
+      "url": "https://hospitalprism.com/hospitals/geisinger-south-wilkes-barre-pa",
+      "modified": null,
+      "published": null,
+      "captured_at": "2026-12-20T17:03:13.004541+00:00",
+      "sha256": "174ad2932af7293059bd98e3c912e46ae4efad31c0a4026ea1433661bbe9c66f",
+      "bytes": 207386,
+      "id": "gp12",
+      "path": "data/raw/labor/gp12-174ad2932af7.html.txt",
+      "title": "Geisinger South Wilkes Barre Pa",
+      "publisher": "Hospital Prism",
+      "locator": "Embedded hospital financial history / year ends 2020 to 2024 / provider, dates, net revenue and total_contract_labor",
+      "kind": "profile"
+    },
+    {
+      "url": "https://hospitalprism.com/hospitals/richard-marion-pearsall-heart-hospital-pa",
+      "modified": null,
+      "published": null,
+      "captured_at": "2026-12-20T17:03:14.355523+00:00",
+      "sha256": "87b9b0bf1ae767f3c227196c151eefbba12cc99946c347f1a0fd678e73824810",
+      "bytes": 222792,
+      "id": "gp13",
+      "path": "data/raw/labor/gp13-87b9b0bf1ae7.html.txt",
+      "title": "Richard Marion Pearsall Heart Hospital Pa",
+      "publisher": "Hospital Prism",
+      "locator": "Embedded hospital financial history / year ends 2020 to 2024 / provider, dates, net revenue and total_contract_labor",
+      "kind": "profile"
+    },
+    {
+      "url": "https://hospitalprism.com/hospitals/froedtert-hospital-wi",
+      "modified": null,
+      "published": null,
+      "captured_at": "2026-12-20T16:44:33.243715+00:00",
+      "sha256": "8c159d01ea85b8a4c7ac1c733c1e2600d001b753f66e3f95bf0a456604817e0c",
+      "bytes": 542151,
+      "id": "froe",
+      "path": "data/raw/labor/froe-8c159d01ea85.html.txt",
+      "title": "Froedtert Hospital Wi",
+      "publisher": "Hospital Prism",
+      "locator": "Embedded hospital financial history / year ends 2020 to 2024 / provider, dates, net revenue and total_contract_labor",
+      "kind": "profile"
+    },
+    {
+      "url": "https://hospitalprism.com/hospitals/froedtert-menomonee-falls-hospital-was-community-memorial-hospital-wi",
+      "modified": null,
+      "published": null,
+      "captured_at": "2026-12-20T16:44:34.107107+00:00",
+      "sha256": "04d4b9f00720484343cc3c93a3d95cd0fc34314a90c2c23cbd9126335a77d2d6",
+      "bytes": 542849,
+      "id": "menomonee",
+      "path": "data/raw/labor/menomonee-04d4b9f00720.html.txt",
+      "title": "Froedtert Menomonee Falls Hospital Was Community Memorial Hospital Wi",
+      "publisher": "Hospital Prism",
+      "locator": "Embedded hospital financial history / year ends 2020 to 2024 / provider, dates, net revenue and total_contract_labor",
+      "kind": "profile"
+    },
+    {
+      "url": "https://hospitalprism.com/hospitals/froedtert-west-bend-hospital-was-st-josephs-hospital-wi",
+      "modified": null,
+      "published": null,
+      "captured_at": "2026-12-20T16:44:33.876080+00:00",
+      "sha256": "0e648f7efb7cb93d8e983c76cf9dd875d374f412cc14b9b83f37cb386436d59c",
+      "bytes": 537530,
+      "id": "west",
+      "path": "data/raw/labor/west-0e648f7efb7c.html.txt",
+      "title": "Froedtert West Bend Hospital Was St Josephs Hospital Wi",
+      "publisher": "Hospital Prism",
+      "locator": "Embedded hospital financial history / year ends 2020 to 2024 / provider, dates, net revenue and total_contract_labor",
+      "kind": "profile"
+    },
+    {
+      "url": "https://hospitalprism.com/hospitals/holy-family-memorial-medical-center-aka-hfm-medical-center-wi",
+      "modified": null,
+      "published": null,
+      "captured_at": "2026-12-20T16:44:33.792002+00:00",
+      "sha256": "f618ce9578c0b68cf09c6cd5138446b700c6e3d99c7167c49172c4b05a2d37bc",
+      "bytes": 537335,
+      "id": "holy",
+      "path": "data/raw/labor/holy-f618ce9578c0.html.txt",
+      "title": "Holy Family Memorial Medical Center Aka Hfm Medical Center Wi",
+      "publisher": "Hospital Prism",
+      "locator": "Embedded hospital financial history / year ends 2020 to 2024 / provider, dates, net revenue and total_contract_labor",
+      "kind": "profile"
+    },
+    {
+      "url": "https://hospitalprism.com/hospitals/froedtert-pleasant-prairie-hospital-was-st-catherines-medical-center-wi",
+      "modified": null,
+      "published": null,
+      "captured_at": "2026-12-20T16:44:35.164531+00:00",
+      "sha256": "0beb51500dba2b44729fc24a889248796f6566d21df7da1516e78762ca2f49d3",
+      "bytes": 543181,
+      "id": "pleasant",
+      "path": "data/raw/labor/pleasant-0beb51500dba.html.txt",
+      "title": "Froedtert Pleasant Prairie Hospital Was St Catherines Medical Center Wi",
+      "publisher": "Hospital Prism",
+      "locator": "Embedded hospital financial history / year ends 2020 to 2024 / provider, dates, net revenue and total_contract_labor",
+      "kind": "profile"
+    },
+    {
+      "url": "https://hospitalprism.com/hospitals/froedtert-community-hospital-new-berlin-aka-moorland-reserve-health-center-wi",
+      "modified": null,
+      "published": null,
+      "captured_at": "2026-12-20T16:44:35.277850+00:00",
+      "sha256": "20c85507119affc0c8d353f28e47988711c05446689a0bff6afbef9c2bc57609",
+      "bytes": 458054,
+      "id": "berlin",
+      "path": "data/raw/labor/berlin-20c85507119a.html.txt",
+      "title": "Froedtert Community Hospital New Berlin Aka Moorland Reserve Health Center Wi",
+      "publisher": "Hospital Prism",
+      "locator": "Embedded hospital financial history / year ends 2020 to 2024 / provider, dates, net revenue and total_contract_labor",
+      "kind": "profile"
+    },
+    {
+      "url": "https://hospitalprism.com/hospitals/atlanticare-regional-medical-center-atlantic-city-campus-nj",
+      "modified": null,
+      "published": null,
+      "captured_at": "2026-12-20T17:30:30.773549+00:00",
+      "sha256": "b1ddaff1dbce7823d5e8d6d8a04aeeebfad991e71dc679b9070016f0b12eb6d8",
+      "bytes": 502445,
+      "id": "city",
+      "path": "data/raw/labor/city-b1ddaff1dbce.html.txt",
+      "title": "Atlanticare Regional Medical Center Atlantic City Campus Nj",
+      "publisher": "Hospital Prism",
+      "locator": "Embedded hospital financial history / year ends 2020 to 2024 / provider, dates, net revenue and total_contract_labor",
+      "kind": "profile"
+    },
+    {
+      "url": "https://hospitalprism.com/hospitals/atlanticare-regional-medical-center-mainland-campus-nj",
+      "modified": null,
+      "published": null,
+      "captured_at": "2026-12-20T17:30:29.999752+00:00",
+      "sha256": "cc82c128a017558042543644a47da618043cc88a28e57f1563ba51cea6ec8b3e",
+      "bytes": 168890,
+      "id": "mainland",
+      "path": "data/raw/labor/mainland-cc82c128a017.html.txt",
+      "title": "Atlanticare Regional Medical Center Mainland Campus Nj",
+      "publisher": "Hospital Prism",
+      "locator": "Embedded hospital financial history / year ends 2020 to 2024 / provider, dates, net revenue and total_contract_labor",
+      "kind": "profile"
+    },
+    {
+      "url": "https://hospitalprism.com/hospitals/north-oaks-medical-center-la",
+      "modified": null,
+      "published": null,
+      "captured_at": "2026-12-20T17:54:31.535457+00:00",
+      "sha256": "c243001369df1b3d1a0b84c1f09b29f8d185820b69a3d84d40dc2ad655438932",
+      "bytes": 501587,
+      "id": "north",
+      "path": "data/raw/labor/north-c243001369df.html.txt",
+      "title": "North Oaks Medical Center La",
+      "publisher": "Hospital Prism",
+      "locator": "Embedded hospital financial history / year ends 2020 to 2024 / provider, dates, net revenue and total_contract_labor",
+      "kind": "profile"
+    },
+    {
+      "url": "https://hospitalprism.com/hospitals/uchealth-yampa-valley-medical-center-co",
+      "modified": null,
+      "published": null,
+      "captured_at": "2026-12-20T17:54:30.615002+00:00",
+      "sha256": "be8f323805639f00ad19249461ad8a0cfee6afa3876bc98686942349fe798395",
+      "bytes": 481771,
+      "id": "yampa",
+      "path": "data/raw/labor/yampa-be8f32380563.html.txt",
+      "title": "Uchealth Yampa Valley Medical Center Co",
+      "publisher": "Hospital Prism",
+      "locator": "Embedded hospital financial history / year ends 2020 to 2024 / provider, dates, net revenue and total_contract_labor",
+      "kind": "profile"
+    },
+    {
+      "url": "https://hospitalprism.com/hospitals/mainehealth-franklin-hospital-was-franklin-memorial-hospital-me",
+      "modified": null,
+      "published": null,
+      "captured_at": "2026-12-20T17:54:29.578728+00:00",
+      "sha256": "690681e82f880a20a4e2ecfe64d2ffe19362aac4b93ecf4457df51af47e6422e",
+      "bytes": 157630,
+      "id": "franklin",
+      "path": "data/raw/labor/franklin-690681e82f88.html.txt",
+      "title": "Mainehealth Franklin Hospital Was Franklin Memorial Hospital Me",
+      "publisher": "Hospital Prism",
+      "locator": "Embedded hospital financial history / year ends 2020 to 2024 / provider, dates, net revenue and total_contract_labor",
+      "kind": "profile"
+    },
+    {
+      "url": "https://hospitalprism.com/hospitals/st-lukes-anderson-campus-pa",
+      "modified": null,
+      "published": null,
+      "captured_at": "2026-12-20T17:54:30.649061+00:00",
+      "sha256": "2a04a4339157c3e3b40a769649f9e53df1d238d6951f36eefb6f82ad9e0a52e4",
+      "bytes": 167100,
+      "id": "anderson",
+      "path": "data/raw/labor/anderson-2a04a4339157.html.txt",
+      "title": "St Lukes Anderson Campus Pa",
+      "publisher": "Hospital Prism",
+      "locator": "Embedded hospital financial history / year ends 2020 to 2024 / provider, dates, net revenue and total_contract_labor",
+      "kind": "profile"
+    },
+    {
+      "url": "https://hospitalprism.com/hospitals/uci-health-fountain-valley-was-fountain-valley-regional-hospital-medical-center-ca",
+      "modified": null,
+      "published": null,
+      "captured_at": "2026-12-20T17:54:30.865105+00:00",
+      "sha256": "07f6b329f1bacde024204a8a47f1ffb3ebb3dfeee98d85446d4cd09a7af6f2ce",
+      "bytes": 556359,
+      "id": "fountain",
+      "path": "data/raw/labor/fountain-07f6b329f1ba.html.txt",
+      "title": "Uci Health Fountain Valley Was Fountain Valley Regional Hospital Medical Center Ca",
+      "publisher": "Hospital Prism",
+      "locator": "Embedded hospital financial history / year ends 2020 to 2024 / provider, dates, net revenue and total_contract_labor",
+      "kind": "profile"
+    },
+    {
+      "url": "https://hospitalprism.com/systems/geisinger-health-part-of-risant-health/intel",
+      "modified": null,
+      "published": null,
+      "captured_at": "2026-12-20T17:00:15.307973+00:00",
+      "sha256": "0d33005bdfd4d64ca4f5c9e4e734de4603213f73a4849b1a0f7f60344d915bb8",
+      "bytes": 146182,
+      "id": "geo",
+      "path": "data/raw/labor/geo-0d33005bdfd4.html.txt",
+      "title": "Geisinger / AI strategic summary",
+      "publisher": "Hospital Prism",
+      "locator": "Contract labor / fiscal years ended 2022, 2024",
+      "kind": "brief"
+    },
+    {
+      "url": "https://hospitalprism.com/systems/geisinger-health-part-of-risant-health",
+      "modified": null,
+      "published": null,
+      "captured_at": "2026-12-20T17:00:19.427896+00:00",
+      "sha256": "52dbd79b662076df82a4de1172ce6f399a155aa4f50ccf9a4131dade8e01c84e",
+      "bytes": 807751,
+      "id": "gr",
+      "path": "data/raw/labor/gr-52dbd79b6620.html.txt",
+      "title": "Geisinger / system directory",
+      "publisher": "Hospital Prism",
+      "locator": "Hospital links, in displayed order",
+      "kind": "roster"
+    },
+    {
+      "url": "https://hospitalprism.com/systems/froedtert-thedacare-health-inc/intel",
+      "modified": null,
+      "published": null,
+      "captured_at": "2026-12-20T16:44:10.604377+00:00",
+      "sha256": "25ca08600f28d2ba46439509a62eb975bd443ac2133f6c60da57470c3ba1c5f0",
+      "bytes": 125097,
+      "id": "fro",
+      "path": "data/raw/labor/fro-25ca08600f28.html.txt",
+      "title": "Froedtert ThedaCare / AI strategic summary",
+      "publisher": "Hospital Prism",
+      "locator": "Contract labor / fiscal years ended 2023, 2024",
+      "kind": "brief"
+    },
+    {
+      "url": "https://hospitalprism.com/systems/north-oaks-health-system/intel",
+      "modified": null,
+      "published": null,
+      "captured_at": "2026-12-20T17:52:24.418706+00:00",
+      "sha256": "3e83b92f0b2407ff8831ba2b001da5459ab0e01890a1b874e5dbe504ecfb1724",
+      "bytes": 110217,
+      "id": "no",
+      "path": "data/raw/labor/no-3e83b92f0b24.html.txt",
+      "title": "North Oaks / AI strategic summary",
+      "publisher": "Hospital Prism",
+      "locator": "Contract labor / fiscal years ended 2023, 2024",
+      "kind": "brief"
+    },
+    {
+      "url": "https://hospitalprism.com/systems/health-first/intel",
+      "modified": null,
+      "published": null,
+      "captured_at": "2026-12-20T17:52:24.551698+00:00",
+      "sha256": "3fd7ee2ca02235f8d2f325111f26aa4d21e52a849c7d6e3060ba1c64047227a7",
+      "bytes": 101389,
+      "id": "hf",
+      "path": "data/raw/labor/hf-3fd7ee2ca022.html.txt",
+      "title": "Health First / AI strategic summary",
+      "publisher": "Hospital Prism",
+      "locator": "Contract labor / fiscal years ended 2023, 2024",
+      "kind": "brief"
+    },
+    {
+      "url": "https://hospitalprism.com/systems/uchealth-(aka-university-of-colorado-health)/intel",
+      "modified": null,
+      "published": null,
+      "captured_at": "2026-12-20T17:52:24.422693+00:00",
+      "sha256": "0e812c3ba6f83ed9927242355ca470ccccee2eb20789475a08d6d2a5a87b4a03",
+      "bytes": 123041,
+      "id": "uc",
+      "path": "data/raw/labor/uc-0e812c3ba6f8.html.txt",
+      "title": "UCHealth / AI strategic summary",
+      "publisher": "Hospital Prism",
+      "locator": "Contract labor / fiscal years ended 2020, 2022, 2023, 2024",
+      "kind": "brief"
+    },
+    {
+      "url": "https://hospitalprism.com/systems/uchealth-(aka-university-of-colorado-health)",
+      "modified": null,
+      "published": null,
+      "captured_at": "2026-12-20T17:53:11.093788+00:00",
+      "sha256": "4b76a5f44c968d3e3329f4092c3ebcdb00353c74199a25640be5985c31ac77af",
+      "bytes": 739953,
+      "id": "ucr",
+      "path": "data/raw/labor/ucr-4b76a5f44c96.html.txt",
+      "title": "UCHealth / system directory",
+      "publisher": "Hospital Prism",
+      "locator": "Hospital links, in displayed order",
+      "kind": "roster"
+    },
+    {
+      "url": "https://hospitalprism.com/systems/beacon-health-system/intel",
+      "modified": null,
+      "published": null,
+      "captured_at": "2026-12-20T17:52:25.672694+00:00",
+      "sha256": "29dbd5fed1c5adb093331d4be0cd1396de89674ee511d313c48ffd7f59c600fe",
+      "bytes": 113685,
+      "id": "beacon",
+      "path": "data/raw/labor/beacon-29dbd5fed1c5.html.txt",
+      "title": "Beacon / AI strategic summary",
+      "publisher": "Hospital Prism",
+      "locator": "Contract labor / fiscal years ended 2022, 2023, 2024",
+      "kind": "brief"
+    },
+    {
+      "url": "https://hospitalprism.com/systems/beacon-health-system",
+      "modified": null,
+      "published": null,
+      "captured_at": "2026-12-20T17:53:11.022787+00:00",
+      "sha256": "95bf8ac4a246c11f4c71db7b3a7ca9c4ba6bd90f54070cd1f1cc16b1733a5273",
+      "bytes": 716202,
+      "id": "br",
+      "path": "data/raw/labor/br-95bf8ac4a246.html.txt",
+      "title": "Beacon / system directory",
+      "publisher": "Hospital Prism",
+      "locator": "Hospital links, in displayed order",
+      "kind": "roster"
+    },
+    {
+      "url": "https://hospitalprism.com/systems/mainehealth/intel",
+      "modified": null,
+      "published": null,
+      "captured_at": "2026-12-20T17:52:25.489696+00:00",
+      "sha256": "22a764dda246df42a6a40e85a55a83c612c215c35fcbd56c71b4110667719fed",
+      "bytes": 102515,
+      "id": "me",
+      "path": "data/raw/labor/me-22a764dda246.html.txt",
+      "title": "MaineHealth / AI strategic summary",
+      "publisher": "Hospital Prism",
+      "locator": "Contract labor / fiscal years ended 2024",
+      "kind": "brief"
+    },
+    {
+      "url": "https://hospitalprism.com/systems/mainehealth",
+      "modified": null,
+      "published": null,
+      "captured_at": "2026-12-20T17:53:11.918787+00:00",
+      "sha256": "57b1766770934a78f70ae1cfe57438f1c80f0cc92c4e66658e3f92a31ae4528e",
+      "bytes": 762640,
+      "id": "mer",
+      "path": "data/raw/labor/mer-57b176677093.html.txt",
+      "title": "MaineHealth / system directory",
+      "publisher": "Hospital Prism",
+      "locator": "Hospital links, in displayed order",
+      "kind": "roster"
+    },
+    {
+      "url": "https://hospitalprism.com/systems/st-lukes-university-health-network/intel",
+      "modified": null,
+      "published": null,
+      "captured_at": "2026-12-20T17:01:52.638062+00:00",
+      "sha256": "b932ce0fd5b0c1f917e2867ece4d91138a1eb2b3315e1a37a3ef3095cef0d478",
+      "bytes": 115646,
+      "id": "stl",
+      "path": "data/raw/labor/stl-b932ce0fd5b0.html.txt",
+      "title": "St. Luke’s University Health Network / AI strategic summary",
+      "publisher": "Hospital Prism",
+      "locator": "Contract labor / fiscal years ended 2024",
+      "kind": "brief"
+    },
+    {
+      "url": "https://hospitalprism.com/systems/st-lukes-university-health-network",
+      "modified": null,
+      "published": null,
+      "captured_at": "2026-12-20T17:53:10.560786+00:00",
+      "sha256": "5d066117d32252eec2568f48679dc69954a43924f80fe662b2dbbb170d871e40",
+      "bytes": 525928,
+      "id": "stlr",
+      "path": "data/raw/labor/stlr-5d066117d322.html.txt",
+      "title": "St. Luke’s University Health Network / system directory",
+      "publisher": "Hospital Prism",
+      "locator": "Hospital links, in displayed order",
+      "kind": "roster"
+    },
+    {
+      "url": "https://hospitalprism.com/systems/uci-health/intel",
+      "modified": null,
+      "published": null,
+      "captured_at": "2026-12-20T17:52:24.752693+00:00",
+      "sha256": "623b494f30e8d6dfefa8f1e2bae7ce6185473dbb2b7985d2c05359f385bd267a",
+      "bytes": 94991,
+      "id": "uci",
+      "path": "data/raw/labor/uci-623b494f30e8.html.txt",
+      "title": "UCI Health / AI strategic summary",
+      "publisher": "Hospital Prism",
+      "locator": "Contract labor / fiscal years ended 2024",
+      "kind": "brief"
+    },
+    {
+      "publisher": "Becker’s Hospital Review",
+      "title": "20 hospitals with highest contract labor expenses",
+      "url": "https://www.beckershospitalreview.com/finance/20-hospitals-with-highest-contract-labor-expenses/",
+      "published": "2023-01-11",
+      "captured_at": "2026-12-20T18:02:09+00:00",
+      "locator": "Facility list, ranks 1–20. Definitive Healthcare data accessed November 2022. Digest covers a manual numeric transcription and analyst provider mapping. Original HTML unavailable locally.",
+      "kind": "transcription",
+      "id": "ranking",
+      "path": "data/raw/labor/ranking-becc11a1f70a.json",
+      "bytes": 2150,
+      "sha256": "becc11a1f70ad89f29bca5d3f2df79261f6e9bf8fefdc4a64a5547337d98e627"
+    }
+  ]
+}

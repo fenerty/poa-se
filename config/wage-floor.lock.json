@@ -1,0 +1,17 @@
+{
+  "editions": [
+    {
+      "id": "floor27pdf",
+      "publisher": "CMS",
+      "title": "FY2027 IPPS final rule",
+      "locator": "91 FR 50374 • PDF p. 805, Summary of FY 2027 Budget Neutrality Factors • Rural Floor",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2026-08-04/pdf/2026-15833.pdf",
+      "path": "data/raw/wage-floor/floor27pdf-c65ac968a027.pdf",
+      "bytes": 35326930,
+      "sha256": "c65ac968a027ea91a89e37973b0a2008b7dbb1aec603ef00a25a435b563943e1",
+      "modified": "Wed, 12 Aug 2026 21:54:04 GMT",
+      "captured_at": "2026-12-20T20:49:19.892139+00:00",
+      "published": "2026-08-04"
+    }
+  ]
+}

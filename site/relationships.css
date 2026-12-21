@@ -1,0 +1,65 @@
+.relSection{border-top:1px solid var(--line);padding:32px 0;scroll-margin-top:28px}
+.relGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:16px}
+.relGrid>*{min-width:0}
+.relActions{display:flex;gap:0 18px;flex-wrap:wrap;margin-top:10px}
+.relActions button{min-height:38px;text-align:left}
+.relActions button[aria-pressed=true]{color:var(--ink);font-weight:700}
+.relControls{display:grid;grid-template-columns:1fr 1.25fr auto;align-items:end;gap:13px;margin-top:24px}
+.relControls label{display:grid;gap:5px;min-width:0}
+.relControls :is(input,select),#pairSelect{width:100%;min-width:0;text-overflow:ellipsis}
+#pairs .iPanel{min-width:0}
+#pairDiagram{margin-top:16px}
+.relRoot{padding:12px;background:var(--ink);border-radius:6px;color:white;text-align:center;font-size:14px}
+.relRoot b{font:normal 26px/1.2 var(--serif);display:block;letter-spacing:-.02em}
+.relRoot span{color:#c9d8ff;display:block;margin-top:4px;font-size:13px}
+.relBranches{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding-top:28px}
+.relBranches:before{position:absolute;left:50%;top:0;height:13px;border-left:2px solid #839ae2;content:""}
+.relBranches:after{position:absolute;left:calc(25% - 3px);right:calc(25% - 3px);top:13px;height:13px;border:2px solid #839ae2;border-bottom:none;content:""}
+.relBranches>div{padding:13px;background:var(--faint);border-radius:6px}
+.relBranches strong{display:block;font-size:15px;color:var(--accent)}
+.relBranches b,.relRecord b{display:block}
+.relBranches span,.relRecord span{display:block;font-size:14px}
+.relBranches small,.relRecord small{display:block;margin-top:5px}
+.relHero{font:normal 25px/1.2 var(--serif);letter-spacing:-.02em}
+.relNote{padding:17px clamp(15px,2vw,24px);border-left:3px solid var(--accent);background:var(--faint);margin-top:17px}
+.investigation .relNote p:not(.eyebrow){max-width:none;color:var(--ink);margin-top:5px}
+.relNote small{display:block;margin-top:3px}
+.relRecord{margin-top:14px;padding-top:13px;border-top:1px solid var(--line)}
+.relRecord h4{margin:0 0 4px;font-size:13px;color:var(--quiet)}
+.relRecord .relKey{font-size:15px;color:var(--accent);font-weight:650}
+.relRecord .relReview{color:var(--warm);font-weight:650}
+.relRecord>div+div{margin-top:14px}
+.relRecord+.relRecord{margin-top:12px}
+.relRecord details{margin-top:9px}
+.relRecord summary{font-size:14px}
+.relUrl{display:inline-block;margin-top:10px;font-size:14px}
+.relLinks{list-style:none;margin:12px 0 0;padding:0}
+.relLinks li{padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+.relLinks small{display:block}
+.relLinks .relCurrent{border-left:3px solid var(--accent);padding-left:10px;background:var(--faint)}
+.relLinks b{letter-spacing:.02em}
+#providerStatus{margin:14px 0;color:var(--quiet)}
+#providerStatus strong{color:var(--ink)}
+#wageTrace .iHero{border-top:0}
+#wageCase button[aria-pressed=true]:hover{background:var(--ink)}
+#wageTrace .iScroll table{font-size:13px}
+#wageTrace .iScroll td,#wageTrace .iScroll th{padding:8px 4px}
+#wageTrace .iScroll tr>:first-child{min-width:64px}
+@media(max-width:930px){
+ .relGrid{gap:12px}
+ .relSection{padding:25px 0}
+}
+@media(max-width:700px){
+ .relGrid{grid-template-columns:100%}
+ .relControls{grid-template-columns:1fr auto}
+ .relControls label:first-child{grid-column:1/3}
+ .relControls :is(input,select),#pairSelect{font-size:16px}
+}
+@media(max-width:490px){
+ .relBranches{gap:6px}
+ .relBranches>div{padding:10px 8px}
+ .relBranches b,.relBranches strong,.relBranches span{font-size:13px}
+ .relBranches small{font-size:12px}
+ #wageTrace .iScroll table{font-size:12px}
+ #wageTrace .iScroll td,#wageTrace .iScroll th{padding:7px 3px}
+}

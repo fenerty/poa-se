@@ -1,0 +1,82 @@
+{
+  "editions": [
+    {
+      "id": "NantWage",
+      "publisher": "HHS OIG",
+      "title": "Nantucket Cottage Hospital wage data and overpayments",
+      "locator": "A-01-15-00502 • PDF pp. 5–6, 17–19, 40 • FY2011 cost report and 2015 estimates",
+      "url": "https://oig.hhs.gov/documents/audit/5795/A-01-15-00502-Complete%20Report.pdf",
+      "path": "data/raw/wage-precedents/NantWage-8ba187e9023a.pdf",
+      "bytes": 2028333,
+      "sha256": "8ba187e9023a3414b1666a531f749884debc560caa4430d915183aba1af277c6",
+      "modified": null,
+      "captured_at": "2026-12-20T20:47:17.786214+00:00",
+      "published": "2017-03"
+    },
+    {
+      "id": "SierraWage",
+      "publisher": "HHS OIG",
+      "title": "Sierra Nevada Memorial Hospital wage data and overpayments",
+      "locator": "A-09-16-02044 • PDF pp. 10–12 • FY2014 cost report and six months of FY2017",
+      "url": "https://oig.hhs.gov/documents/audit/9468/A-09-16-02044-Complete%20Report.pdf",
+      "path": "data/raw/wage-precedents/SierraWage-e02b59f8a407.pdf",
+      "bytes": 2016951,
+      "sha256": "e02b59f8a407902e8452be0629f0be6494aa8f592331f995ab561aea44a2236d",
+      "modified": null,
+      "captured_at": "2026-12-20T20:47:18.471102+00:00",
+      "published": "2017-09"
+    },
+    {
+      "id": "BayWage",
+      "publisher": "U.S. Court of Appeals for the D.C. Circuit",
+      "title": "Baystate Franklin Medical Center v. Azar",
+      "locator": "18-5264 • pp. 5–7 and 17 • FY2017 estimates and decision",
+      "url": "https://media.cadc.uscourts.gov/opinions/docs/2020/02/18-5264-1828004.pdf",
+      "path": "data/raw/wage-precedents/BayWage-e9f5b1884bca.pdf",
+      "bytes": 251336,
+      "sha256": "e9f5b1884bca92e72f78919227d95a4408bf8b7ed1f3ac940e8081f4796a6840",
+      "modified": null,
+      "captured_at": "2026-12-20T20:47:17.294399+00:00",
+      "published": "2020-02-11"
+    },
+    {
+      "id": "BayLegal",
+      "publisher": "Hall Render",
+      "title": "Deadlines Matter in Wage Index Case",
+      "locator": "Health Law News • opening paragraphs • Massachusetts appellant estimate",
+      "url": "https://hallrender.com/2020/02/28/deadlines-matter-in-wage-index-case/",
+      "path": "data/raw/wage-precedents/BayLegal-06653e80b799.html",
+      "bytes": 100557,
+      "sha256": "06653e80b79914d9dab2733bc7c97c66a79c762e8bcc7890c1a9750e01dd2484",
+      "modified": null,
+      "captured_at": "2026-12-20T20:47:45.334496+00:00",
+      "published": "2020-02-28"
+    },
+    {
+      "id": "HendrickWage",
+      "publisher": "U.S. Court of Appeals for the Fifth Circuit",
+      "title": "Hendrick Medical Center v. Azar",
+      "locator": "19-10334 • pp. 3–4, 9 • FY2015",
+      "url": "https://www.ca5.uscourts.gov/opinions/pub/19/19-10334-CV0.pdf",
+      "path": "data/raw/wage-precedents/HendrickWage-758e01cff961.pdf",
+      "bytes": 127222,
+      "sha256": "758e01cff96135774596c1984f68fa0dccaa2fffd64aaab342c018435010b981",
+      "modified": "Tue, 25 Feb 2020 00:00:39 GMT",
+      "captured_at": "2026-12-20T20:47:18.003196+00:00",
+      "published": "2020-02-24"
+    },
+    {
+      "id": "AnsonWage",
+      "publisher": "U.S. Court of Appeals for the Fifth Circuit",
+      "title": "Anson General Hospital et al. v. Azar",
+      "locator": "19-10470 • unpublished • pp. 1, 3–4, 9 • FY2015",
+      "url": "https://www.ca5.uscourts.gov/opinions/unpub/19/19-10470.0.pdf",
+      "path": "data/raw/wage-precedents/AnsonWage-58427e5c7207.pdf",
+      "bytes": 132650,
+      "sha256": "58427e5c72079cd8ddfb2d621e11f0b5d574526d97c305675c9fd22a1df9ac9c",
+      "modified": "Tue, 25 Feb 2020 00:00:43 GMT",
+      "captured_at": "2026-12-20T20:47:17.638888+00:00",
+      "published": "2020-02-24"
+    }
+  ]
+}

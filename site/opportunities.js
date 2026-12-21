@@ -1,4 +1,17 @@
 window.OPPORTUNITIES = [
+  {
+    "id": "prism-briefs",
+    "name": "Operating margin and changes in hospital membership",
+    "publisher": "Hospital Prism",
+    "url": "https://hospitalprism.com/systems/geisinger-health-part-of-risant-health/intel",
+    "edition": "Proposed comparison of FY2021–24 operating margin claims in the Geisinger brief captured December 20, 2026",
+    "grain": "One financial claim per system, fiscal year and captured version",
+    "join": "Match each linked hospital by Medicare provider number and exact reporting dates. Reconcile income and revenue to the worksheets before dividing.",
+    "caveat": "A current roster can include later affiliates. The publisher’s original calculation may be unavailable.",
+    "question": "Which recovery claims survive a fixed hospital roster and the same test for every provider?",
+    "skill": "Test rounding, partial periods and changes in group membership",
+    "priority": "Proposed"
+  },
     {
     "id": "cms-service-area",
     "watch": true,

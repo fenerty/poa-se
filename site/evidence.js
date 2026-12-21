@@ -1,5 +1,9 @@
 "use strict";
-const mission=window.MOC_MISSION;
+const {mission,study:analysis,panel}=window.POA_LEDGER_INPUTS;
+if(mission.inputs.finance!==R.id || analysis.inputs.atlas!==R.id ||
+   analysis.inputs.mission!==mission.id || panel.inputs.study!==analysis.id){
+  throw Error("The guide and tracker need the same source editions as the atlas and study.");
+}
 const allSources=[...MOC_SOURCES,...OPPORTUNITIES];
 const catalog=allSources.filter(v=>!v.active&&!v.watch);
 const probes=new Map(allSources.map(v=>[v.id,v]));
@@ -7,6 +11,17 @@ const source=(id)=>{
   if(["origins","cms-service-area"].includes(id))return '<a href="#origins">Medicare patient origins</a>';
   if(["phc4","phc4-finance"].includes(id))return '<a href="#phc4">Pennsylvania financial reports</a>';
   if(["sites340b","hrsa-sites"].includes(id))return '<a href="#sites340b">340B registrations</a>';
+  if(id==="dempsey")return '<a href="#dempsey">Dempsey original reports and revisions</a>';
+  if(id==="retirement")return '<a href="#retirement">Retirement costs and wage floors</a>';
+  if(id==="connecticut")return '<a href="#connecticut">Connecticut and public research</a>';
+  if(id==="wage")return '<a href="#wage">Medicare wage index</a>';
+  if(id==="payments")return '<a href="#payments">Medicare pricing</a>';
+  if(id==="ancillary")return '<a href="#ancillary">National charge audit</a>';
+  if(id==="retained")return '<a href="#retained">Published hospital income</a>';
+  if(id==="publication")return '<a href="#publication">Revenue and published figures</a>';
+  if(id==="staffing")return '<a href="#staffing">Staffing after buyouts</a>';
+  if(id==="labor")return '<a href="#labor">Contract labor</a>';
+  if(id==="investigations")return '<a href="#investigations">Published findings</a>';
   if(id==="research-trace")return '<a href="#research-trace">Financial figures in published research</a>';
   if(id==="agent-triage")return '<a href="#news">News triage</a>';
   if(id==="geisinger")return '<a href="#geisinger">Geisinger leadership records</a>';
@@ -128,11 +143,13 @@ function showOriginLedger(){
      <p>${esc(member)}SHA-256 <code>${esc(entry.sha256)}</code></p>
      ${entry.member?`<p>Decoded CSV · ${fmt(entry.csv_bytes)} bytes · SHA-256 <code>${esc(entry.csv_sha256)}</code></p>`:""}</article>`;
   }
-  if(o&&o.inputs.study===window.MOC_STUDY?.id&&o.inputs.watch===window.MOC_WATCH?.id&&o.inputs.mission===mission.id){
+  if(o?.suppression&&o.inputs.study===analysis.id&&o.inputs.watch===window.MOC_WATCH?.id&&o.inputs.mission===mission.id){
     title("originRelease",o);
     const dir="../data/origins/"+o.id+"/";
     by("originManifest").href=dir+"manifest.json";
     by("originCSV").href=dir+"comparisons.csv";
+    const {all,calendar}=o.suppression;
+    by("originRanges").textContent=`Of ${all.shifted[0]} shifts in area poverty of at least one point, ${all.retained[0]} keep the threshold and direction. For the ${calendar.n} exact calendar periods, ${calendar.retained[0]} of ${calendar.shifted[0]} do. Independent checks reconstruct each ZIP’s weights and solve for both endpoints. The regression results remain separate.`;
     const stats=o.totals;
     by("originFiles").innerHTML=`<p><strong>${fmt(stats.excluded.Included)} of ${fmt(stats.baseline)} reports</strong> qualify for the paired comparison. The poverty estimate shifts at least one percentage point for ${fmt(o.shifts[0].atLeastOne)}. The national source contains ${fmt(stats.visible)} visible and ${fmt(stats.hidden)} masked hospital–ZIP rows.</p>`+
       o.sources.map(e=>receipt(e,fmt(e.rows)+" rows"+(e.catalog_modified?" · CMS catalog modified "+e.catalog_modified:""))).join("");
@@ -154,8 +171,98 @@ function showOriginLedger(){
     by("siteRegistrationFinding").textContent=s.matched_providers+" of "+s.providers+" selected Medicare provider numbers matched the HRSA register. Danville had "+danville.active_children+" participating child registrations at "+danville.addresses+" normalized address labels across "+danville.zips+" ZIP codes.";
     by("siteRegistrationFiles").innerHTML=receipt(h.source,fmt(h.source.rows)+" rows · "+h.source.sheet+" worksheet · Header on row "+h.source.header_row+". Danville parent DSH390006 on row "+danville.record+".");
   }else unavailable("sites340b");
-  if(t&&t.national===window.MOC_NATIONAL?.id&&t.files?.length===t.sources.length){
+  const pub=window.POA_PUBLICATION;
+  if(pub?.national===window.MOC_NATIONAL?.id&&pub?.annual){
+    title("publicationRelease",pub);
+    const sum=k=>pub.annual.reduce((n,r)=>n+r[k],0);
+    by("publicationFinding").textContent=fmt(sum("linked"))+" of "+fmt(sum("records"))+" Hospital Cost Tool rows linked by provider and both dates. "+fmt(sum("four_exact"))+" agree on all four dollar fields. One report matches the new test in "+fmt(pub.scan.tested)+" eligible filings. Two Form 990 returns independently check the revenue trend.";
+    by("publicationFiles").innerHTML=pub.sources.map(s=>receipt(s,s.locator)).join("")+
+     Object.entries(pub.outputs).map(([name,m])=>'<p>'+esc(name)+' · '+fmt(m.bytes)+' bytes · SHA-256 <code>'+esc(m.sha256)+'</code></p>').join("");
+  }else unavailable("publication");
+  const retained=window.POA_RETAINED;
+  if(retained?.counts&&retained.publication===pub?.id&&retained.investigations===window.MOC_INVESTIGATIONS?.id){
+    title("retainedRelease",retained);
+    const c=retained.counts;
+    by("retainedFinding").textContent=c.periods+" hospital periods across "+c.providers+" providers. "+c.exact+" match Medicare income exactly. Independent accounts challenge "+c.supported+" figures. YieldGuard publishes "+c.reused+" exact matches including "+c.both+" of the challenged figures.";
+    by("retainedFiles").innerHTML=retained.sources.map(s=>receipt(s,s.locator)).join("")+
+      "<p>Parent publication.parquet · SHA-256 <code>"+esc(retained.warehouse)+"</code></p>"+
+      "<p>Medicare reports.parquet · SHA-256 <code>"+esc(retained.projection)+"</code></p>";
+  }else unavailable("retained");
+  const chargeAudit=window.POA_ANCILLARY;
+  const payments=window.POA_PAYMENTS;
+  const wage=window.POA_WAGE;
+  if(wage?.case&&wage.parent===payments?.id){
+    title("wageRelease",wage);
+    by("wageFinding").textContent=wage.case.changes.length+" FY2024 hospital indexes changed. "+
+      wage.floor.cn.states.length+" rural benchmarks reproduced in each FY2027 edition. "+
+      fmt(wage.versions.changed)+" rates differ between the corrected text and Excel tables.";
+    by("wageFiles").innerHTML=wage.sources.map(s=>receipt(s,s.locator)).join("");
+  }else unavailable("wage");
+  const ct=window.POA_CT;
+  if(ct?.case&&ct.parent===wage?.id){
+    title("ctRelease",ct);
+    by("ctFinding").textContent=ct.case.history.length+" wage releases trace a $"+fmt(ct.case.bridge.net)+
+      " revision. The original research check covers "+fmt(ct.replay.before.rows)+" hospital-years. "+
+      fmt(ct.replay.changed["2023"])+" hourly wages change on the shared sample.";
+    by("ctFiles").innerHTML=ct.sources.map(s=>receipt(s,s.locator)).join("");
+  }else unavailable("connecticut");
+  const ret=window.POA_RETIREMENT;
+  if(ret?.screen&&ret.parent===ct?.id){
+    title("retRelease",ret);
+    by("retFinding").textContent=ret.audits.az.replay.elsewhere_pct+"% of Arizona’s modeled increase was outside the filing hospital. "+
+      fmt(ret.screen.scope.n)+" reports support the national comparisons. "+fmt(ret.screen.revisions.national.large)+
+      " revisions moved retirement categories in opposite directions by at least $1 million each.";
+    by("retFiles").innerHTML=ret.sources.map(s=>receipt(s,s.locator)).join("");
+  }else unavailable("retirement");
+  const jd=window.POA_DEMPSEY;
+  if(jd?.ohs&&jd.parent===ret?.id){
+    title("jdRelease",jd);
+    by("jdFinding").textContent=jd.ohs.reports.length+" original reports and "+jd.puf.length+" federal wage files. "+
+      "The $"+fmt(jd.ohs.latest_gap)+" flag disappears when comparing the three original reports. "+
+      "The published floor of "+jd.rates.revised.floor+" exceeds the "+jd.rates.filed.floor+" modeled from original inputs.";
+    by("jdFiles").innerHTML=jd.sources.map(s=>receipt(s,s.locator)).join("");
+  }else unavailable("dempsey");
+  if(payments?.dsh&&payments.parent===chargeAudit?.id){
+    title("paymentRelease",payments);
+    by("paymentFinding").textContent=fmt(payments.dsh.recipients)+" projections reproduced. "+payments.psf.length+
+      " annual rates match the contractor files. "+fmt(payments.aspirus.national.comparable)+" reports have both closing balances.";
+    by("paymentFiles").innerHTML=payments.sources.map(s=>receipt(s,s.locator)).join("");
+  }else unavailable("payments");
+  if(chargeAudit?.summary&&chargeAudit.retained===retained?.id&&chargeAudit.publication===pub?.id){
+    title("ancillaryRelease",chargeAudit);
+    const s=chargeAudit.summary;
+    by("ancillaryFinding").textContent=fmt(s.counts.tested.reports)+" comparable reports from "+fmt(s.reports)+
+      " filings. "+fmt(s.exposure.three)+" had all three departments at scale. The 17-hospital sum and "+fmt(chargeAudit.payment.recipients)+" correction-notice projections reconcile.";
+    by("ancillaryFiles").innerHTML=chargeAudit.sources.map(v=>receipt(v,v.locator)).join("")+
+      chargeAudit.worksheets.map(m=>"<article>CMS file year "+m.year+" · "+fmt(m.rows)+" Worksheet C cells<p>ZIP · <code>"+esc(m.archive_sha256)+"</code></p><p>Extract · <code>"+esc(m.sha256)+"</code></p></article>").join("")+
+      "<p>Local ancillary.parquet · "+fmt(chargeAudit.output.bytes)+" bytes · SHA-256 <code>"+esc(chargeAudit.output.sha256)+"</code></p>";
+  }else unavailable("ancillary");
+  const staff=window.POA_STAFFING;
+  if(staff?.study?.coverage&&staff.validation){
+    title("staffingRelease",staff);
+    const c=staff.study.coverage,v=staff.validation.comparison;
+    by("staffingFinding").textContent="16 Table 5 coefficients and t-statistics reproduced. "+c.early+" early private equity targets and "+c.late+" late. In a separate Medicare check, "+v.opposite+" of "+v.n+" provider trends moved in opposite directions. The research note uses "+(staff.sources.length-2)+" locked records and two cost report editions.";
+    by("staffingFiles").innerHTML=staff.sources.map(s=>receipt(s,s.locator+(s.text_sha256?" · Survey text "+fmt(s.text_bytes)+" bytes · SHA-256 "+s.text_sha256:""))).join("");
+  }else unavailable("staffing");
+  const labor=window.MOC_LABOR;
+  if(labor?.stats&&labor.press){
+    title("laborRelease",labor);
+    const s=labor.stats;
+    by("laborFinding").textContent=s.iv+" of "+s.values+" populated profile values equal benefits. In "+s.both+" paired records, "+s.v+" equal direct care contract costs. Among six Geisinger providers, the measures changed by +24.7% and −76.0%. The archived reports reproduce "+labor.press.mirror.counts.either+" of 20 newsroom figures on a contract line.";
+    by("laborFiles").innerHTML=labor.sources.map(m=>receipt(m,m.locator)).join("");
+  }else unavailable("labor");
+  const cases=window.MOC_INVESTIGATIONS;
+  if(cases?.atlas===R.id&&cases.national===window.MOC_NATIONAL?.id){
+    title("investigationRelease",cases);
+    const a=cases.california.counts,p=cases.family.policy;
+    by("investigationFinding").textContent=p.bars.length+" Wisconsin totals reconciled. All three downloads agree on the checked 2024 fields. "+cases.family.publications.indiana.appendix.n+" Indiana appendix records match on four dollar fields. The ten published profits matched "+cases.paper.matches.join(", ")+" times across the four editions in date order. "+fmt(a.rows)+" matched fiscal periods yielded "+a.changed+" reports with changes in patient-service dollars. One group crossed zero.";
+    by("investigationFiles").innerHTML=cases.sources.map(s=>receipt(s,s.locator)).join("");
+  }else unavailable("investigations");
+  if(t?.ranking?.atlas===R.id&&t.national===window.MOC_NATIONAL?.id&&t.files?.length===t.sources.length){
     title("traceRelease",t);
+    const rank=t.ranking;
+    by("rankingFinding").textContent=`${rank.entries.length} published rows match unique net revenues across ${fmt(rank.summary.rows)} summary reports. Discharges and bed counts also agree. ${rank.entries.filter(r=>r.report!==r.worksheet_report).length} worksheet IDs differ. The summary was modified ${rank.summary.modified}, after the ${rank.as_of} HospitalView edition. Using Maine’s accounts for both leaders changes the gap by $${fmt(rank.state_pair.swing)}. The separate one-row scenario changes only Eastern Maine’s amount.`;
+    by("pairFiles").innerHTML=rank.state_pair.sources.map(e=>receipt({...e,url:e.url+"#page="+e.pages[0]},e.locator)).join("");
     const s=t.stats;
     by("traceFinding").textContent=s.exact+" of "+s.reports+" selected reports from "+s.ccns+" provider numbers match the academic extract on fiscal period and three dollar figures. "+s.same_id+" also match by report ID. The replay reproduces "+s.years+" calendar-year results.";
     by("traceFiles").innerHTML=t.sources.map(src=>{
@@ -168,7 +275,7 @@ showOriginLedger();
 showProof();
 window.renderEditionLedger();
 by("stages").innerHTML=MILESTONES.map(m=>block(m.id,
-  '<b>'+esc(m.title)+'</b> &nbsp; <span class="tag '+(m.state==="Planned"?"pending":"")+'">'+m.state+'</span>',
+  '<b>'+esc(m.title)+'</b> &nbsp; <span class="tag '+(/proposal|parked|planned/i.test(m.state)?"pending":"")+'">'+m.state+'</span>',
   '<p>'+esc(m.now)+'</p><p><b>Demo check</b> · '+esc(m.demo)+'</p><p><b>Next</b> · '+esc(m.next)+'</p>'+m.inputs.map(source).join(" · "))).join("");
 by("ideas").innerHTML=catalog.map(i=>block(i.id,
   '<b>'+esc(i.name)+'</b><span>'+esc(i.question)+'</span><span class="tag pending">'+(i.phase?"Phase "+i.phase:i.priority)+'</span>',
@@ -179,7 +286,7 @@ function filter(){
   const key=by("q").value.toLowerCase().trim(), group=by("group").value;
   let count=0;
   for(const i of catalog){
-    const outside=!i.phase&&!["ahrq-systems","cms-chow","census-sahie"].includes(i.id);
+    const outside=!i.phase&&!["ahrq-systems","cms-chow","census-sahie","prism-briefs"].includes(i.id);
     const matches=(group==="all"||group==="planned"&&i.phase||group==="extras"&&!i.phase||group==="outside"&&outside)
       &&Object.values(i).join(" ").toLowerCase().includes(key);
     by(i.id).hidden=!matches;
@@ -192,12 +299,10 @@ filter();
 const live=mission.inputs;
 const ahrq=live.systems,stories=live.narratives;
 const releaseFolder="../data/mission/"+mission.id+"/";
-const analysis=window.MOC_STUDY;
-if(analysis.inputs.mission!==mission.id||analysis.inputs.atlas!==R.id)throw Error("Study evidence needs a rebuild");
 const studyDir="../data/studies/"+analysis.id+"/";
 const a=analysis.stats;
 by("study").innerHTML='<div class="line"><h2>Ownership and research</h2><a href="study.html">Open Research Lab ↗</a></div>'+
-  '<p>Local study '+analysis.id+' · '+analysis.built.slice(0,16).replace("T"," ")+' UTC · '+fmt(a.history.reports)+' historical observations, '+fmt(a.history.events)+' transaction records and two heart failure measures. '+Object.keys(analysis.overlaps).length+' linked listings overlap a transaction.</p>'+
+  '<p>Local study '+analysis.id+' · '+analysis.built.slice(0,16).replace("T"," ")+' UTC · '+fmt(a.history.reports)+' historical observations, '+fmt(a.history.events)+' transaction records and two heart failure measures. '+analysis.overlapCount+' linked listings overlap a transaction.</p>'+
   '<div class="tiles">'+[[a.pairs,"Verified pairs"],[a.n,"Financial observations"],[a.pay,"Positive CEO pay"],[a.shared+a.other,"Leadership observations"]].map(([v,k])=>'<div class="tile"><b>'+fmt(v)+'</b><span>'+k+'</span></div>').join("")+'</div>'+
   '<div class="toolbar"><a href="history.html">Provider history</a><a href="#cms-chow">Transactions</a><a href="#cms-hf-mortality">Mortality</a><a href="#cms-hf-readmission">Readmissions</a><a href="../docs/study-plan.md">Plan</a><a href="../docs/study.md">Results</a><a href="'+studyDir+'manifest.json">Manifest</a></div>'+
   block("study-files","Study files and verification",'<p>Five Parquet exports checked against the model. The independent audit covers all 13 planned comparisons, 44 sensitivity runs and six follow-up estimates. These findings describe associations in a selected cohort.</p>'+
@@ -230,8 +335,6 @@ by("nonprofit").innerHTML='<div class="line"><h2>Phase 2 · Hospital relationshi
   }).join("")+
   '<p class="small">The Part VII and Schedule J example and the original return use the same Lancaster XML. The combined study and Form 990 ledger covers '+new Set(allSources.filter(i=>i.active).map(i=>i.active)).size+' distinct inputs. The NPPES ZIP remains compressed. Only selected records enter the model. The FY 2024 CMS file is reused from the <a href="tracker.html#fy2024">financial atlas</a>.</p>';
 if(page==="tracker"){
-  const panel=window.MOC_PANEL;
-  if(panel.inputs.study!==analysis.id)throw Error("Annual data needs a rebuild");
   const target="../data/panels/"+panel.id+"/";
   const listed=panel.sources;
   const familyLabels={pay_history:"CEO compensation",benefit_history:"Community benefit",clinical_history:"Heart failure outcomes"};

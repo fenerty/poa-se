@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can one hospital change Medicare rates across a state? · Present on Admission: Standard Error</title>
+<meta property="og:title" content="Can one hospital change Medicare rates across a state? · Present on Admission: Standard Error">
+<meta name="description" content="Austin P. Fenerty investigates federal payment integrity through hospital wage corrections, uncompensated care rates and federal audits.">
+<meta property="og:description" content="A second opinion on U.S. healthcare data.">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="panel.css"><link rel="stylesheet" href="investigations.css">
+<script defer src="release.js"></script><script defer src="common.js"></script>
+<script defer src="retirement-data.js"></script><script defer src="wage-data.js"></script><script defer src="wage.js"></script>
+</head><body data-page="federal"><a class="skip" href="#main">Skip to the evidence</a>
+<header id="mast"></header>
+<main class="shell investigation" id="main">
+<details class="caseContents">
+ <summary>On this page</summary>
+ <nav class="iSeries" aria-label="On this page">
+  <a href="#phoenix">Arizona prevention</a>
+  <a href="#rates">Published and modeled changes</a>
+  <a href="#ctFloor">Unresolved cases</a>
+  <a href="#audits">Past overpayments</a>
+ </nav>
+</details>
+ <section class="iLead" id="phoenix">
+  <div>
+   <p class="eyebrow">Federal payment integrity &nbsp; / &nbsp; Arizona · FY2019</p>
+   <h1>Can one hospital change Medicare rates across a state?</h1>
+   <p class="tByline">By <a href="https://apf.fyi/">Austin P. Fenerty</a> · December 20, 2026</p>
+   <p class="iIntro">St. Joseph’s in Phoenix helped set Arizona’s minimum Medicare wage index. I estimate that <strong>95 cents of every extra dollar</strong> would have gone to 53 other hospitals.</p>
+   <p>Medicare uses the index to adjust the labor portion of hospital payments. A contractor corrected pension, wage and hour errors before they could raise rates. Federal auditors estimated that the corrections prevented <strong>$11.6 million</strong> in excess inpatient payments.</p>
+   <div class="iLinks"><a href="retirement.html">Compare the 54 Arizona hospitals →</a></div>
+  </div>
+  <div class="iPanel">
+   <p class="eyebrow">Modeled increase avoided &nbsp; / &nbsp; 54 hospitals</p>
+   <div id="azSplit"></div>
+   <p class="iSmall">I used the auditors’ two wage indexes and Medicare’s hospital volumes, case mix and base rates. Both estimates cover all four audit findings together.</p>
+   <div class="iLinks"><a href="../docs/retirement.md">Check the calculation →</a></div>
+  </div>
+ </section>
+ <section class="iSection" id="rates" aria-label="Published corrections and proposed changes">
+  <div>
+   <p class="eyebrow">Published correction &nbsp; / &nbsp; North Carolina · FY2024</p>
+   <h2>How far did one payroll error travel?</h2>
+   <p>In North Carolina, we can see the effect of a correction in the published rates. Medicare removed 146,210 duplicate hours at Wilkes Medical Center. <strong>69 hospital wage indexes rose</strong> across five states and DC. Only one of 3,129 payroll records changed.</p>
+   <div class="iLinks"><a href="wage.html">Compare the original and corrected indexes →</a></div>
+  </div>
+  <div>
+   <p class="eyebrow">Modeled scenario &nbsp; / &nbsp; Uncompensated care</p>
+   <h2>Could a stray digit change a hospital’s share?</h2>
+   <p>For uncompensated care, Medicare divides a fixed pool among hospitals. I traced three suspect charges into seven Medicare rates. The proposed corrections would shift about <strong>$373,000</strong> toward those hospitals over three years. The final payments remain unverified.</p>
+   <div class="iLinks"><a href="payments.html">Test the charge entries →</a></div>
+  </div>
+ </section>
+ <section class="iSection" id="ctFloor" aria-label="Open questions">
+  <div>
+   <p class="eyebrow">Open question &nbsp; / &nbsp; Connecticut · FY2027</p>
+   <h2>Was the statewide minimum too high?</h2>
+   <p>John Dempsey Hospital alone set the wage floor. All 27 Connecticut hospitals with numeric provider IDs matched it. A <a href="connecticut.html"><strong>$37.3 million revision to wage-related costs</strong></a> raised the benchmark under the final rules. The allowable pension amount remains open.</p>
+   <div class="iLinks"><a href="dempsey.html">Test Connecticut’s wage floor →</a></div>
+   <details><summary>Where else did one hospital set the floor?</summary>
+    <div id="singles"></div>
+    <p>In each state, one hospital set the highest qualifying benchmark. I found no confirmed error in these three cases.</p>
+    <div class="iLinks"><a href="wage.html#floor">Rebuild the floors →</a><a href="retirement.html#screen">Check pension revisions →</a></div>
+   </details>
+  </div>
+  <div>
+   <p class="eyebrow">Data engineering &nbsp; / &nbsp; Washington · FY2027</p>
+   <h2>Which wages did Medicare use?</h2>
+   <p>UW Medical Center’s later report dropped <strong>$34.5 million</strong> in physician wages and 221,660 hours. All six wage files kept them. I reproduced Medicare’s adjusted wages to the cent. Why the report changed remains open.</p>
+   <div class="iLinks"><a href="reconciliation.html">Switch between the two reports →</a></div>
+  </div>
+ </section>
+ <section class="iSection" id="audits">
+  <div><p class="eyebrow">Estimated overpayments &nbsp; / &nbsp; Massachusetts · 2015</p>
+   <h2>What happened when the error reached payments?</h2>
+   <p>The <a data-ref="NantWage">Inspector General’s audit</a> tied incorrect wages and hours at Nantucket Cottage Hospital to an inflated statewide floor. Auditors estimated <strong>$133.6 million in excess 2015 payments to 55 other hospitals</strong> across inpatient and outpatient care. The hospital disputed parts of the findings.</p>
+   <details><summary>Reconcile the five Massachusetts areas</summary><div id="mass"></div></details>
+  </div>
+  <div class="iPanel"><p class="eyebrow">Further evidence</p>
+   <details><summary>Other audits and disputes</summary>
+    <p><a data-ref="SierraWage">California, FY2017.</a> Auditors estimated $216,594 in excess inpatient payments to 173 other hospitals over six months. Sierra Nevada Memorial itself received no extra payment from its error.</p>
+    <p><a data-ref="BayWage">Massachusetts, FY2017.</a> A later Nantucket dispute ran the other way. Baystate estimated $115 million in losses across 39 hospitals. The court upheld the deadline. The amount remains a litigant’s estimate.</p>
+    <p><a data-ref="HendrickWage">Texas, FY2015.</a> An older version of Hendrick’s wage data lowered rates in Abilene, including at <a data-ref="AnsonWage">four other providers</a>.</p>
+   </details>
+   <details><summary>Ohio and the two versions of a correction</summary>
+    <p>Medicare corrected a hospital classification. The workbook changed while the text files kept the earlier rates.</p>
+    <p>See <a href="wage.html#formats">where the two files disagree</a> and <a href="connecticut.html#replay">whether that mattered in a published analysis</a>.</p>
+   </details>
+  </div>
+ </section>
+ <div class="iEnd"><a href="../docs/wage.md">How I checked Medicare’s wage indexes</a></div>
+ <p class="iSmall" id="iVersion"></p>
+</main><footer id="foot"></footer></body></html>

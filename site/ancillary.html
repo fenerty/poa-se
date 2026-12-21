@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Did 17 hospitals really lose $1.75 billion? · Present on Admission: Standard Error</title>
+<meta property="og:title" content="Did 17 hospitals really lose $1.75 billion? · Present on Admission: Standard Error">
+<meta name="description" content="Austin P. Fenerty checks 86,216 Medicare reports, traces a published loss to two Minnesota hospitals and tests how California charges affect Medicare’s calculations.">
+<meta property="og:description" content="A second opinion on U.S. healthcare data.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="panel.css"><link rel="stylesheet" href="investigations.css">
+<script defer src="release.js"></script><script defer src="common.js"></script>
+<script defer src="ancillary-data.js"></script><script defer src="payments-data.js"></script><script defer src="ancillary.js"></script>
+</head><body data-page="ancillary"><a class="skip" href="#main">Skip to the evidence</a>
+<header id="mast"></header>
+<main class="shell investigation" id="main">
+<details class="caseContents">
+ <summary>On this page</summary>
+ <nav class="iSeries" aria-label="On this page">
+  <a href="#aspirus">Aspirus loss</a>
+  <a href="#minnesota">Two Minnesota filings</a>
+  <a href="#fund">Balance check</a>
+  <a href="#national">National search</a>
+  <a href="#charges">Extra digits</a>
+  <a href="#payment">Medicare payments</a>
+ </nav>
+</details>
+ <section class="iLead" id="aspirus">
+  <div>
+   <p class="eyebrow">Aspirus &nbsp; / &nbsp; Michigan, Minnesota and Wisconsin</p>
+   <h1>Did 17 hospitals really lose $1.75 billion?</h1>
+   <p class="tByline">By <a href="https://apf.fyi/">Austin P. Fenerty</a> · December 20, 2026</p>
+   <p class="iIntro">I reproduced the <a data-source="mnHs">published loss</a> to the dollar. Then I checked two hospitals against Minnesota’s records. Those two filings explain <strong>almost the entire loss.</strong></p>
+   <p>The <a data-source="mnAspirus">Aspirus profile</a> adds up 17 Medicare reports. Each covers the year ended June 30, 2025. I kept those hospitals together and changed only the figures for St. Luke’s in Duluth and Lake View in Two Harbors.</p>
+   <p>Replacing just their patient revenue leaves a $19.9 million loss. Using both institutions’ full state results yields a $59.3 million surplus. The billion-dollar loss disappears either way. Two tax summaries also point to a surplus. I could not confirm the sign with amended reports or audited statements for these same 17 hospitals.</p>
+   <div class="iLinks"><a href="#minnesota">Compare both filings ↓</a><a href="#national">How I searched for missing charges ↓</a></div>
+  </div>
+  <div class="iPanel">
+   <p class="eyebrow">17 hospital reports &nbsp; / &nbsp; Fiscal 2025</p>
+   <div class="iChoice" role="group" aria-label="Compare the same 17 hospitals">
+    <button data-scenario="reported" aria-pressed="true">As filed</button>
+    <button data-scenario="replace_patient_only" aria-pressed="false">Patient revenue</button>
+    <button data-scenario="tax" aria-pressed="false">Tax summaries</button>
+    <button data-scenario="replace_both" aria-pressed="false">State results</button>
+   </div>
+   <div id="balance" aria-live="polite"></div>
+   <p class="iSmall">All four views cover the same hospitals. The sum excludes the rest of the health system. A consolidated statement answers a different question.</p>
+   <details><summary>Inspect the 17 reports</summary><div id="roster" class="iScroll"></div>
+    <p>All 17 revenues match the displayed amounts after rounding. One individual margin differs by a tenth of a point. The published group totals reconcile exactly.</p>
+   </details>
+  </div>
+ </section>
+ <section class="iSection" id="minnesota">
+  <div>
+   <p class="eyebrow">01 &nbsp; / &nbsp; Check the starting figure</p>
+   <h2>Two hospitals subtracted the right discounts from the wrong starting point.</h2>
+   <p>Minnesota and Medicare agree on every dollar of deductions. In Duluth, Minnesota starts with $1.685 billion in gross revenue. The Medicare report starts with $3.8 million. At Lake View, the Medicare starting field is blank.</p>
+   <p>At Duluth, dividing a patient-care loss by negative revenue produces a positive <a data-source="mnStats">153.8% margin</a>. The same calculation on state figures gives −11.5%.</p>
+   <details><summary>What else changes the answer?</summary>
+    <p>Both hospitals report negative other income. The amounts are within $380 and $127 of positive amounts in state accounts. Using state patient revenue and reversing those two signs gives a $59.5 million surplus. The labels differ across filings, so that remains a test.</p>
+    <p>Minnesota reports the same fiscal end dates and distinguishes institutions from hospitals. These tests use institutions. The state tables omit exact start dates. The official state operating margin includes other operating revenue. The Medicare-based patient-care margin excludes it.</p>
+   </details>
+   <div class="iLinks"><a data-source="mn25">Minnesota accounts ↗</a><a data-source="mnMargins">Official margins ↗</a></div>
+  </div>
+  <div class="iPanel">
+   <p class="eyebrow">One institution at a time &nbsp; / &nbsp; Dollars</p>
+   <div class="iChoice" role="group" aria-label="Minnesota institution">
+    <button data-facility="duluth" aria-pressed="true">St. Luke’s</button>
+    <button data-facility="lake" aria-pressed="false">Lake View</button>
+   </div>
+   <div id="comparison" aria-live="polite"></div>
+  </div>
+ </section>
+ <section class="iSection" id="fund">
+  <div>
+   <p class="eyebrow">Cross-check &nbsp; / &nbsp; Inside the same filing</p>
+   <h2>Two closing balances must agree. They differ by $1.75 billion.</h2>
+   <p>At St. Luke’s, the balance sheet shows a positive $179.6 million in the general fund. The statement of changes in that fund closes at negative $1.57 billion. <a href="https://www.cms.gov/files/document/r24p240i.pdf#page=357">Medicare requires the same amount on both worksheets.</a></p>
+   <p>Both Minnesota filings still carry the original submission status in the <a href="https://www.cms.gov/data-research/statistics-trends-and-reports/cost-reports">October 2026 release</a>. The two Form 990 summaries produce a $49.8 million group surplus. They cover tax entities, and 13 of the 17 hospitals have a balance disagreement of at least $1 million. I would leave the precise result open.</p>
+   <div class="iLinks"><a href="https://www.causeiq.com/organizations/st-lukes-hospital-of-duluth,410714079/">Duluth tax summary ↗</a><a href="https://www.causeiq.com/organizations/lake-view-memorial-hospital,410786046/">Lake View tax summary ↗</a></div>
+  </div>
+  <div class="iPanel">
+   <p class="eyebrow">General fund &nbsp; / &nbsp; June 30, 2025</p>
+   <div id="funds" class="iScroll"></div>
+   <p>Nationally, 334 of 5,799 comparable filings in the 2024 archive differ by at least $1 million. One carries a settled-with-audit status. That status cannot tell us which lines were examined.</p>
+   <details><summary>Compare the 17 closing balances</summary><div class="iScroll" id="fundList"></div><p>These are balances at a point in time. Adding the gaps to income assumes every other fund entry is complete. Lake View’s opening balance is missing.</p></details>
+  </div>
+ </section>
+ <details class="caseMore" id="nationalCharges">
+ <summary>How often did missing charges explain a discrepancy?</summary>
+<section class="iSection" id="national">
+  <div>
+   <p class="eyebrow">02 &nbsp; / &nbsp; The national search</p>
+   <h2>Could missing charges explain other hospitals’ losses?</h2>
+   <p>I found Aspirus while checking for a pattern I’d seen in Texas. In <a href="retained.html#charges">Hendrick’s 2018 report</a>, the operating room, recovery room and delivery room charges explain a $301 million gap. They match the inpatient and outpatient differences in ancillary services separately and the whole hospital’s total difference.</p>
+   <p>Of 20,300 reports with all three departments and at least $1 million in combined charges, <strong>only Hendrick matched exactly</strong>. Across all 72,558 comparable reports, no other group of up to three consecutive departments passed the same test at that scale.</p>
+   <p>The two Minnesota filings stood out for their extreme values. Neither matched the Texas pattern.</p>
+   <details><summary>What about smaller amounts and near misses?</summary>
+    <p>Another 24 exact matches fall below $1 million. A $1 tolerance adds a $1.63 million occupational therapy entry at Mercy Medical Center in Des Moines. The tested amount would still leave a loss.</p>
+    <p>Hendrick’s second year matches two departments within $1 in total. The inpatient and outpatient checks fail. Five more Texas reports look similar until the hospital totals agree within $1. The amounts can move between categories.</p>
+   </details>
+  </div>
+  <div class="iPanel">
+   <p class="eyebrow">2011–2024 CMS file years &nbsp; / &nbsp; Report counts</p>
+   <h2>Where the numbers agree</h2>
+   <dl id="screen"></dl>
+   <p class="iSmall">These checks compare worksheet C charges against G-2 revenue. The groups overlap. A match identifies a pattern worth checking. Only outside records can establish which side is reliable.</p>
+   <details><summary>Annual coverage and exclusions</summary><div id="annual" class="iScroll"></div><dl id="excluded"></dl></details>
+  </div>
+ </section>
+</details>
+ <details class="caseMore" id="extraDigits">
+ <summary>Could one extra digit explain a billion-dollar gap in California?</summary>
+<section class="iSection" id="charges">
+  <div>
+   <p class="eyebrow">03 &nbsp; / &nbsp; California</p>
+   <h2>At Scripps, one digit accounts for $1.19 billion.</h2>
+   <p>At Scripps Memorial Hospital La Jolla, inpatient respiratory therapy charges went from $110 million to $1.33 billion and back to $120 million. Remove one repeated 8 and the inpatient gap closes exactly.</p>
+   <p>California’s <a data-source="ca21">audited financial data</a> supports the lower revenue figure. Treating the discrepancy as lost revenue would inflate income by more than a billion dollars.</p>
+   <details><summary>Was it always an extra zero?</summary>
+    <p>Seven reports had a large charge discrepancy that removing one digit could reconcile within $5 on both sides and in total. The three largest are shown here. An extra digit is one possible explanation. Temecula has two different cells that would both work.</p>
+    <p>I also tested the opposite direction, where reported revenue exceeded charges. Removing one zero from a revenue line closed both sides exactly in one of 52,681 testable reports, Cleveland Emergency Hospital in Texas. Its $9.36 million discrepancy still needs independent confirmation.</p>
+   </details>
+  </div>
+  <div class="iPanel">
+   <p class="eyebrow">Largest single-digit matches &nbsp; / &nbsp; Charge worksheet</p>
+   <div class="iChoice" role="group" aria-label="Select California hospital">
+    <button data-hospital="760320" aria-pressed="true">Scripps</button>
+    <button data-hospital="832075" aria-pressed="false">Mills-Peninsula</button>
+    <button data-hospital="799640" aria-pressed="false">Temecula</button>
+   </div>
+   <div id="digits" aria-live="polite"></div>
+  </div>
+ </section>
+</details>
+ <details class="caseMore" id="chargePayments">
+ <summary>Did the California charges reach Medicare’s payment calculation?</summary>
+<section class="iSection" id="payment">
+  <div>
+   <p class="eyebrow">04 &nbsp; / &nbsp; Follow the charges into Medicare</p>
+   <h2>A charge error can change how Medicare divides a fixed pool.</h2>
+   <p>Medicare uses charges to estimate the cost of care for which hospitals receive no payment. Higher charges in the denominator lower that estimate. The amounts I calculated for Scripps and Temecula exactly match the 2021 inputs in the <a data-source="dsh25">FY2025 federal allocation file</a>.</p>
+   <p>I first reproduced every projected allocation in the FY2025 correction notice to the cent. Changing those two hospitals’ charges shifted <strong>$75,771</strong> toward them in the replay. Other hospitals’ combined share fell by almost exactly the same amount.</p>
+   <p><a href="payments.html"><strong>Follow the later revision into Medicare’s contractor files →</strong></a> With a third hospital and two more years, the modeled shift reaches $372,741.</p>
+   <details><summary>How I tested the federal calculation</summary>
+    <p>I changed just the 2021 charge totals. Using gross patient revenue or removing the suspect digits produced identical allocations after rounding. Both tests keep all other worksheet inputs and the national pool fixed.</p>
+    <p>The available Temecula report was processed after the cutoff. The same values also appear in a March 2023 federal extract. These are modeled changes to projections. Actual settlements remain unknown.</p>
+   </details>
+   <div class="iLinks"><a data-source="s10guide">Worksheet instructions ↗</a><a data-source="fy25rule">Federal rule ↗</a></div>
+  </div>
+  <div class="iPanel">
+   <p class="eyebrow">FY2025 &nbsp; / &nbsp; Earlier correction notice</p>
+   <div class="iChoice" role="group" aria-label="Federal allocation scenario">
+    <button data-pay="published" aria-pressed="true">Published</button>
+    <button data-pay="joint" aria-pressed="false">Change both charges</button>
+   </div>
+   <div id="allocation" aria-live="polite"></div>
+   <p class="iSmall">The calculation covers 2,400 projected recipients. Medicare combines three years of costs and rescales the shares. Rounding each hospital’s amount separately leaves a few cents.</p>
+  </div>
+ </section>
+</details>
+ <div class="iEnd"><a href="../docs/ancillary.md">Reproduce the national search</a><a href="../docs/payments.md">Reproduce the Medicare payment test</a></div>
+</main><footer id="foot"></footer></body></html>

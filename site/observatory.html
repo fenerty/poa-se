@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Engineering Observatory · Present on Admission: Standard Error</title>
+<meta property="og:title" content="Engineering Observatory · Present on Admission: Standard Error">
+<meta name="description" content="Austin P. Fenerty replays a Medicare data update, traces hospital reports to their worksheet rows and checks provider identities across sources.">
+<meta property="og:description" content="A second opinion on U.S. healthcare data.">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="panel.css">
+<link rel="stylesheet" href="investigations.css"><link rel="stylesheet" href="observatory.css"><link rel="stylesheet" href="lineage.css">
+<script defer src="release.js"></script><script defer src="common.js"></script>
+<script defer src="observatory-data.js"></script><script defer src="observatory-rows.js"></script><script defer src="observatory.js"></script>
+<script defer src="medicare-release.js"></script><script defer src="relationships-release.js"></script>
+<script defer src="reconciliation-release.js"></script><script defer src="reconciliation-data.js"></script>
+<script defer src="research-trace-data.js"></script>
+<script defer src="lineage-code.js"></script><script defer src="lineage.js"></script>
+</head><body data-page="observatory"><a class="skip" href="#main">Skip to the evidence</a>
+<header id="mast"></header>
+<main class="shell investigation" id="main">
+ <header class="lineHead">
+  <div>
+   <p class="eyebrow">Engineering &nbsp; / &nbsp; Medicare warehouse</p>
+   <h1>Why do two Medicare files disagree on wages?</h1>
+   <p>I built a versioned warehouse in Python, DuckDB and Parquet. Follow one hospital from the original files to a reconciled difference, then inspect the code at each step.</p>
+  </div>
+  <div id="warehouseScale" aria-label="Warehouse coverage"></div>
+ </header>
+ <details class="caseMore" id="maineMatch">
+  <summary>Following the Maine revenue story? Run the ten hospital matches.</summary>
+  <p>The ranking gives revenue and city but leaves out Medicare report numbers. Search every FY2022 summary record for the exact dollar amount first. Then check the provider, city and fiscal dates against the reviewed matches.</p>
+  <button type="button" id="matchRun">Search the Medicare records</button>
+  <div role="status" id="matchFindings"></div>
+  <div id="matchOutput"></div>
+  <p>The original Python build also checked beds and discharges. Those columns are absent from the compact extract. The Medicare snapshot is newer than the ranking, so these matches can’t establish which file the publisher used.</p>
+  <details><summary>Inspect the original Python matching code</summary><div id="matchCode"></div></details>
+  <p><a href="trace.html#pair">Back to the two Maine hospitals →</a></p>
+ </details>
+ <section id="lineage" aria-labelledby="lineTitle">
+  <div class="lineSelect">
+   <h2 id="lineTitle">Data lineage explorer</h2>
+   <label>Hospital <select id="lineHospital"></select></label>
+   <button id="lineExport" type="button">Export trace ↓</button>
+  </div>
+  <div id="lineFinding" aria-live="polite"></div>
+  <p id="lineInstruction">Select any step to see the records, code and checks behind it.</p>
+  <div class="lineFlow" role="group" aria-label="Data lineage" aria-describedby="lineInstruction">
+   <button data-node="load">Cost reports<small id="loadMetric"></small></button>
+   <button data-node="period">Match filings<small id="periodMetric"></small></button>
+   <button data-node="stages">Wage files<small id="stagesMetric"></small></button>
+   <button data-node="link">Link providers<small id="linkMetric"></small></button>
+   <button data-node="verify">Reconcile<small id="verifyMetric"></small></button>
+   <button data-node="changes">Explain gap<small id="changesMetric"></small></button>
+  </div>
+  <div class="lineInspector">
+   <div class="lineTop">
+    <h3 id="lineName"></h3>
+    <div role="group" aria-label="Inspect this step" id="lineModes">
+     <button data-mode="records">Records</button><button data-mode="code">Code</button><button data-mode="checks">Checks</button>
+    </div>
+   </div>
+   <div id="lineBody" aria-live="polite"></div>
+  </div>
+  <p class="lineNote">This explorer replays selected public records locally. The full warehouse and raw archives stay in the build environment. A gap between filings alone cannot establish a payment error.</p>
+ </section>
+ <div id="warehouseTests">
+ <h2>How the warehouse handles changes</h2>
+ <details class="caseMore" id="buildReview"><summary>What happens if a release fails or runs twice?</summary><div id="releaseTest"></div></details>
+ <details class="caseMore" id="refreshReview"><summary>Compare four ways to detect a changed filing</summary>
+ <section id="refresh" class="iSection">
+  <div>
+   <p class="eyebrow">Detect revisions</p>
+   <h2>How could an update miss $37.3 million?</h2>
+   <p>John Dempsey Hospital’s wage-related costs changed. Its filing status and receipt date stayed the same.</p>
+   <p class="iIntro">Checking just those two fields would miss <strong id="headlineCount"></strong> on this line in the FY2023 archive.</p>
+   <p id="triggerScope" class="iSmall"></p>
+   <table class="obsChecks" id="triggerComparison" aria-describedby="triggerScope">
+    <caption>How many cost changes would each rule catch?</caption>
+    <thead><tr><th scope="col">Field checked</th><th scope="col">Caught</th><th scope="col">Missed</th><th scope="col">Flagged<br>same cost</th><th scope="col">Flagged<br>missing</th></tr></thead>
+    <tbody></tbody>
+   </table>
+   <p class="iSmall" id="triggerFinding"></p>
+  </div>
+  <div class="iPanel obsReplay">
+   <p class="eyebrow">John Dempsey Hospital &nbsp; / &nbsp; Connecticut</p>
+   <h3>Choose what triggers an update</h3>
+   <p class="iSmall">Try a different field to see which checks catch Dempsey’s revision.</p>
+   <div class="iChoice" role="group" id="refreshRule" aria-label="What triggers a refresh">
+    <button type="button" data-rule="status">Status or receipt date</button>
+    <button type="button" data-rule="report">Report ID</button>
+    <button type="button" data-rule="processed">Processing date</button>
+    <button type="button" data-rule="benefits">Worksheet values</button>
+   </div>
+   <button class="textlink obsInspect" id="dempseyExample" type="button">Compare Dempsey’s two filings ↓</button>
+   <div id="refreshResult" role="status" aria-atomic="true"></div>
+   <p class="iSmall">A revision alone cannot tell us which amount was right or what Medicare paid.</p>
+  </div>
+ </section>
+ </details>
+ <details class="caseMore" id="joinReview"><summary>Check whether linking provider identifiers preserves costs</summary>
+ <section id="join" class="iSection">
+  <div>
+   <p class="eyebrow">Link provider records</p>
+   <h2>Can a join double the dollars and still pass a count check?</h2>
+   <p>Once I have the latest costs, I need to connect each report to Medicare’s enrollment records. One hospital can have several National Provider Identifiers (NPIs).</p>
+   <p id="joinStory" class="iIntro"></p>
+   <p class="iSmall">I deliberately repeated each filing for every distinct NPI. Filings without an NPI stay in the result once. The extra dollars exist only in this simulation.</p>
+  </div>
+  <div class="iPanel obsReplay">
+   <p class="eyebrow">Simulated join &nbsp; / &nbsp; October 2026 archive</p>
+   <h3>Choose what each row represents</h3>
+   <p class="iSmall">Switch to one row per NPI. Watch the dollars and the distinct report count.</p>
+   <div class="iChoice" role="group" id="joinMode" aria-label="Choose how reports and NPIs join">
+    <button type="button">One row per filing</button><button type="button">One row per NPI</button>
+   </div>
+   <button type="button" class="textlink obsInspect" id="geisingerExample">Inspect Geisinger’s enrollment records ↓</button>
+   <div id="joinResult" role="status" aria-atomic="true"></div>
+   <p class="iSmall">Each bar runs from zero to its own simulated total with repeated costs. Both use S-3 Part III, line 5.</p>
+  </div>
+ </section>
+ </details>
+ </div>
+ <section class="obsAudit" aria-labelledby="auditHeading">
+  <h2 id="auditHeading">Inside the warehouse</h2>
+  <p>I preserve the filing in each edition, store its identifiers separately and check the dollars before and after matching.</p>
+ <details id="trace" class="obsDetails">
+  <summary>Trace a hospital to its original worksheet rows and identifiers</summary>
+  <p>I use the six-character Medicare provider number (CCN) and both fiscal dates. One number can cover multiple campuses. A hospital can file more than one report in an archive year.</p>
+  <div class="obsExamples" role="group" aria-label="Identity examples">
+   <button type="button" class="textlink" id="multiExample">Find reports with several NPIs →</button>
+   <button type="button" class="textlink" id="linkedExample">Follow a shared identifier between reports →</button>
+  </div>
+  <div class="obsControls">
+   <label>Show reports<select id="providerFilter"></select></label>
+   <label>Hospital name, state or CCN<input type="search" id="providerSearch" placeholder="Try Decatur or 140135" autocomplete="off" spellcheck="false"></label>
+   <label>Provider and fiscal period<select id="providerSelect"></select></label>
+   <button type="button" id="resetTrace">Reset</button>
+  </div>
+  <div id="traceStatus" class="iSmall" role="status"></div>
+  <div id="selectedReport">
+   <div class="obsCaption"><h3 id="providerTitle"></h3><span id="providerPeriod"></span></div>
+   <div class="obsGrid">
+    <div class="iPanel">
+     <p class="eyebrow">Compare Medicare worksheets</p>
+     <div id="reportTrace"></div>
+     <details>
+      <summary>Trace each value to a file and row</summary>
+      <p>In each archive, use the report ID from the RPT file to find that report’s numeric cells in the NMRC file. Row numbers start at one. An omitted cell stays missing, even when the other edition reports zero.</p>
+      <div id="sourceRows"></div>
+     </details>
+    </div>
+    <div class="iPanel">
+     <p class="eyebrow">Cross-check the provider</p>
+     <div id="identityTrace"></div>
+    </div>
+   </div>
+  </div>
+ </details>
+ <details id="coverage" class="obsDetails">
+  <summary>Count the revisions and review unmatched records</summary>
+  <div class="obsAuditGrid">
+  <div>
+   <h3>Which revisions would the first rule miss?</h3>
+   <p id="scopeNote"></p>
+   <div id="revisionBreakdown"></div>
+   <p class="iSmall">The archive year follows the start of a reporting period. I kept short periods and all provider types. Select a change category to inspect those reports.</p>
+  </div>
+  <div class="iPanel">
+   <p class="eyebrow">Provider identity &nbsp; / &nbsp; October 2026 edition</p>
+   <h3>Which providers can I match?</h3>
+   <div id="identityCoverage"></div>
+   <p class="iSmall">These counts describe reports. The checks overlap. A disagreement flags a question about scope or timing. It does not establish a reporting error.</p>
+  </div>
+  </div>
+ </details>
+ <details id="checks" class="obsDetails">
+  <summary>Reconcile both editions and inspect the source files</summary>
+  <div class="obsAuditGrid">
+  <div>
+   <h3>Did the dollars survive the match?</h3>
+   <p>I count every report on each side, including periods that appear only once. I check each edition’s dollars before and after matching. Adding the editions together would count the same reporting periods twice.</p>
+   <div id="joinChecks"></div>
+   <p class="iSmall">The totals cover reported values on S-3 Part III, line 5. Coverage differs between editions, so subtracting these sums would mix revisions with changes in which reports and cells were available.</p>
+  </div>
+  <div class="iPanel">
+   <p class="eyebrow">Local build &nbsp; / &nbsp; Versioned Medicare warehouse</p>
+   <h3>What did this build preserve?</h3>
+   <div id="warehouseScope"></div>
+   <p class="iSmall">An edition records what was in a particular file. The two snapshots cannot tell us the exact day a revision appeared or reveal every intermediate version.</p>
+   <details id="archives"><summary>Inspect both FY2023 archive receipts</summary><div id="sourceReceipts"></div></details>
+   <div class="iLinks"><a href="../docs/medicare.md">Rebuild the warehouse from the same archives →</a></div>
+  </div>
+  </div>
+  <p class="iSmall" id="iVersion"></p>
+ </details>
+ </section>
+ <section class="obsFollow" aria-labelledby="followHeading">
+  <h2 id="followHeading">Where these checks matter</h2>
+  <div class="engineeringRoutes">
+   <a href="reconciliation.html"><b>Which filing did Medicare use? →</b>See why UW Medical Center’s wage totals differ by $34.5 million between editions.</a>
+   <a href="relationships.html"><b>Can two hospitals share an identifier? →</b>Compare enrollment records with street addresses before combining two hospitals’ results.</a>
+  </div>
+ </section>
+</main><footer id="foot"></footer>
+</body></html>

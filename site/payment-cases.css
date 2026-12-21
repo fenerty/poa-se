@@ -1,0 +1,27 @@
+/* Local changes shared by the payment and pension investigations. */
+#azMethod{margin-top:16px;scroll-margin-top:24px}
+#azMethod>summary{font-size:16px;padding:15px 35px 15px 0}
+#azExample small{display:block;font-size:14px}
+#azExample sup{line-height:0}
+#azExample dl,#ctPensions dl{margin-bottom:16px}
+#azExample dl>div:last-child,#ctPensions dl>div:last-child{font-weight:600;color:var(--accent)}
+#ctPensions .iSlope strong{color:var(--accent)}
+#ctPensions .iSlope i{background:var(--accent)}
+#ctPensions .iSlope:nth-child(2) strong{color:var(--warm)}
+#ctPensions .iSlope:nth-child(2) i{background:var(--warm)}
+.iScroll table{overflow-wrap:normal}
+.iScroll tbody tr:last-child>*{font-weight:400}
+/* Keep a single table and its column headers for assistive technology.
+   Narrow screens show the fields of each row together with their labels. */
+@media(max-width:1100px){
+ .iScroll thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ .iScroll table,.iScroll tbody{display:block}
+ .iScroll tbody tr{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:7px 12px;padding:12px 2px;border-top:1px solid var(--line)}
+ .iScroll tbody tr>*{min-width:0;text-align:left;padding:0;border:0}
+ .iScroll tbody tr>[scope=row]{font-weight:600;color:var(--ink)}
+ .iScroll [data-label]::before{content:attr(data-label) / "";display:block;color:var(--quiet);font-size:13px;font-weight:400;white-space:normal}
+ #azRows tr{grid-template-columns:1fr 1.3fr 1fr;gap:5px}
+ #ctHospitals tr>:first-child{grid-column:1/-1}
+ #ctHospitals tr>:first-child small{display:inline;margin-left:8px}
+ #ctHospitals tr>:first-child::before{display:none}
+}

@@ -110,7 +110,7 @@ function loadYear(){
   waiting=setTimeout(()=>{
     const file=document.createElement("script");
     file.src="data/"+R.id+"/"+y+".js";
-    file.onerror=()=>{if(year===y)by("found").textContent="Report file unavailable. Verify the release in Build tracker."};
+    file.onerror=()=>{if(year===y)by("found").textContent="Report file unavailable. Verify the release in Sources & checks."};
     file.onload=()=>{if(year===y)list()};
     document.head.append(file);
   },110);

@@ -1,0 +1,94 @@
+.investigation{overflow-wrap:anywhere;padding-bottom:44px;font-variant-numeric:tabular-nums}
+.iSeries,.iEnd,.iLinks,.iChoice{display:flex;flex-wrap:wrap;gap:8px 19px;align-items:center}
+.iSeries{padding-top:14px;border-bottom:1px solid var(--line);gap:0 22px}
+.iSeries a{padding:10px 0;color:var(--quiet);border-bottom:3px solid transparent;text-decoration:none;font-weight:600;font-size:14px}
+.iSeries [aria-current],.iSeries a:hover{color:var(--accent);border-color:var(--accent)}
+.iLead,.iSection{display:grid;grid-template-columns:minmax(0, .95fr) minmax(0,1.05fr);align-items:start;gap:24px clamp(24px,5vw,64px);padding:32px 0}
+.investigation h1{font-size:clamp(36px,3.85vw,54px);line-height:1.04;text-wrap:balance}
+.investigation h2{font-size:clamp(27px,2.4vw,36px);text-wrap:balance}
+.investigation p:not(.eyebrow){color:var(--quiet);margin-top:14px;max-width:73ch}
+.investigation p.iIntro{font:clamp(20px,1.7vw,24px)/1.38 var(--serif);color:var(--ink);margin-top:22px;letter-spacing:-.02em}
+.iIntro strong,.iLoss{color:var(--warm)}
+.tByline,.iLinks,.iSmall,.investigation details,.iNotes{font-size:14px}
+.iPanel{background:white;border:1px solid var(--line);padding:clamp(16px,2vw,28px);border-radius:12px}
+.iPanel h2{font-size:clamp(25px,2vw,30px)}
+.iPanel .eyebrow{font-size:11px}
+.iChoice{margin:18px 0;gap:6px}
+.iChoice button{color:var(--accent);background:var(--faint);border:1px solid transparent;border-radius:6px;font-size:14px;padding:8px 12px;min-height:40px}
+.iChoice button[aria-pressed=true]{color:white;background:var(--accent)}
+.iChoice button:hover{border-color:var(--accent)}
+.iHero{border-top:1px solid var(--line);padding:17px 0 6px}
+.iHero span,.iSlope small,.iScroll small{display:block;color:var(--quiet);font-size:13px}
+.iHero strong{display:block;font:clamp(29px,3.45vw,48px)/1.2 var(--serif);letter-spacing:-.035em;margin:.1em 0}
+.iHero strong:not(.iLoss){color:var(--accent)}
+.investigation .iHero p{margin:6px 0 0;font-size:15px;color:var(--ink)}
+.investigation dl{margin:10px 0 0;font-size:14px}
+.investigation dl>div,.iSlope>div:first-child{display:flex;align-items:baseline;justify-content:space-between;gap:4px 10px;flex-wrap:wrap}
+.investigation dl>div{border-bottom:1px solid var(--line);padding:7px 0}
+.investigation dd{margin:0;font-weight:600}
+.iSection,.iNotes,.iEnd{border-top:1px solid var(--line);scroll-margin-top:85px}
+.iLinks,.iEnd{margin-top:18px}
+.iEnd{padding-top:21px;justify-content:space-between;font-weight:600}
+.iDigit{display:flex;flex-wrap:wrap;gap:4px 15px;font:clamp(24px,2.2vw,31px) var(--serif);margin-top:16px;letter-spacing:-.02em}
+.iDigit mark{background:#ffe1d3;color:var(--warm);text-decoration:line-through}
+.iScroll{overflow:auto;margin-top:12px}
+.iScroll table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.42}
+.iScroll th,.iScroll td{font-weight:400;text-align:right;border-bottom:1px solid var(--line);padding:9px 6px;white-space:nowrap}
+.iScroll thead th{font-size:13px;color:var(--quiet);font-weight:600;white-space:normal;vertical-align:bottom;background:var(--faint)}
+.iScroll tr>:first-child{text-align:left;white-space:normal;min-width:90px}
+.iScroll tbody tr:last-child>*{font-weight:600}
+.iScroll tr:hover{background:white}
+.iScroll .iSelected>*{color:var(--accent);font-weight:700;background:var(--faint)}
+.investigation details{margin-top:16px}
+.investigation details+details{margin-top:0}
+.investigation summary{font-size:16px;font-weight:600}
+.investigation details[open]{padding-bottom:16px}
+.investigation details[open] p{margin:4px 0 8px}
+.iSlope{margin-top:18px}
+.iSlope strong{font:26px var(--serif);color:var(--warm)}
+.iRail{height:10px;background:#e1e7f7;border-radius:3px;overflow:hidden;margin:7px 0}
+.iRail i{display:block;background:var(--warm);height:100%}
+.iSlope+.iSlope i{background:var(--accent)}
+.iSlope+.iSlope strong{color:var(--accent)}
+.iNotes{padding-top:24px}
+#iRefs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 24px;margin-top:18px}
+#iRefs a{display:grid;align-content:start;gap:5px;text-decoration:none}
+#iRefs a:hover b{text-decoration:underline}
+#iRefs span,#iVersion{color:var(--quiet)}
+.iList{margin-top:12px}
+.iList button{width:100%;display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;text-align:left;padding:7px 8px;background:transparent;color:var(--ink);border:0;border-bottom:1px solid var(--line);border-radius:0;font-size:14px;font-weight:400}
+.iList button span{min-width:61px;text-align:right}
+.iList button[aria-pressed=true],.iList button:hover{background:var(--faint);color:var(--accent)}
+.iList button[aria-pressed=true]{box-shadow:inset 3px 0 var(--accent)}
+.iList .diff{color:var(--warm);font-weight:700}
+.iList .iHeader{color:var(--quiet);font-size:12px;padding:4px 8px;text-align:right}
+.iList button b{text-align:left;font-weight:600}
+.iSelect{display:grid;gap:6px;font-size:14px;color:var(--quiet);margin-top:14px}
+.iSelect select{max-width:100%;min-width:0}
+#recovery{scroll-margin-top:80px}
+#recovery .iSelect select{width:100%;font-size:16px;background-color:white}
+#recovery .iSelect{margin-top:14px}
+.iMovement{margin-top:16px}
+.iMovement>div:not(.iAxis){display:flex;align-items:baseline;justify-content:space-between;gap:1px 10px;flex-wrap:wrap;font-size:14px}
+.iMovement strong{font:clamp(22px,2vw,28px)/1.3 var(--serif);letter-spacing:-.03em}
+.iMovement strong:not(.iLoss){color:var(--accent)}
+.iMovement span{color:var(--quiet);font-size:13px}
+.iAxis{position:relative;margin:7px 0;height:12px;border-radius:2px;background:var(--faint)}
+.iAxis:after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;border-left:1px solid var(--ink)}
+.iAxis i{position:absolute;height:100%;background:var(--accent)}
+.iMovement:has(.iLoss) i{background:var(--warm)}
+@media(max-width:930px){
+ .iLead,.iSection{grid-template-columns:100%;padding:25px 0}
+ .investigation{max-width:720px}
+ #iRefs{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){
+ #iRefs{grid-template-columns:1fr}
+ .iSeries{gap:0 12px}
+ .iSeries a{font-size:12px}
+ .iChoice button{font-size:13px;padding:7px 9px;flex-grow:1}
+ .iScroll td,.iScroll th{font-size:13px}
+ .iList button{font-size:13px;gap:4px}
+ .iList button span{min-width:54px}
+ .iHero strong{font-size:clamp(27px,7.9vw,36px)}
+}

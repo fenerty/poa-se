@@ -1,46 +1,218 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Field guide · Present on Admission: Standard Error</title>
+<title>Methods · Present on Admission: Standard Error</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 <style>:is(#proof,#geisinger) .tile{display:flex;flex-direction:column}:is(#proof,#geisinger) .tile>a{margin-top:auto;padding-top:10px}</style>
 <script defer src="release.js"></script><script defer src="common.js"></script>
 <script defer src="sources.js"></script><script defer src="opportunities.js"></script>
-<script defer src="monitor.js"></script><script defer src="mission-data.js"></script>
+<script defer src="monitor.js"></script><script defer src="ledger-inputs.js"></script>
 <script defer src="watch-data.js"></script>
 <script defer src="campus-data.js"></script><script defer src="persistence-data.js"></script>
 <script defer src="geisinger-data.js"></script><script defer src="news-data.js"></script>
 <script defer src="edition-ledger.js"></script>
 <script defer src="national-data.js"></script><script defer src="proof-data.js"></script>
-<script defer src="study-data.js"></script><script defer src="panel-data.js"></script><script defer src="roadmap.js"></script><script defer src="evidence.js"></script>
+<script defer src="roadmap.js"></script><script defer src="evidence.js"></script>
+<link rel="stylesheet" href="reference.css">
+<script defer src="reference.js"></script>
 </head><body data-page="guide">
 <a class="skip" href="#main">Skip to content</a>
 <header id="mast"></header><main class="shell" id="main">
-<div class="intro"><p class="eyebrow">Field guide &nbsp; / &nbsp; Measure definitions</p><h1>How to read the evidence</h1><p>Follow a hospital from its cost report to a national study. Use the <a href="tracker.html">release tracker</a> to check the edition and the <a href="https://github.com/fenerty/poa-se">project repository</a> to inspect the code.</p></div>
-<details class="observation"><summary>Why “Present on Admission: Standard Error”?</summary>
+<div id="topics">
+ <div class="intro">
+  <h1>Methods</h1>
+  <p>See how I turned a hospital record into a finding. Each example explains the comparison, the calculation and the strongest reason to question it.</p>
+ </div>
+ <section class="referenceWalk" aria-label="Worked example">
+  <label>Choose a finding<select id="referenceChoice"></select></label>
+  <div id="referenceExample" aria-live="polite"></div>
+ </section>
+ <h2 class="referenceOther">Find another topic</h2>
+ <div id="referenceBrowse" hidden>
+  <div class="referenceSearch">
+   <label for="referenceQuery">Find a topic<input type="search" id="referenceQuery" placeholder="Try Geisinger, rankings or wage index" autocomplete="off"></label>
+  </div>
+  <div class="line referenceActions">
+   <p class="small" id="referenceStatus" role="status"></p>
+   <button class="textlink" type="button" id="referenceExpand">Show all topics</button>
+   <button class="textlink" type="button" id="referenceClear" hidden>Clear search</button>
+  </div>
+  <div id="referenceIndex"></div>
+ </div>
+ <details class="observation"><summary>Why “Present on Admission: Standard Error”?</summary>
 <p>In <a href="https://bluebutton.cms.gov/resources/variables/fiss/diag-poa-ind/">hospital coding</a>, present on admission describes whether a condition was present when the patient was admitted. We ask a similar question about the data. Was the problem already in the source, or did we introduce it in the analysis?</p>
 <p>A statistical standard error describes the uncertainty of an estimate. It cannot tell us whether the underlying records are correct. Compare <a href="trace.html#ranking">a repeated amount in Maine</a> with <a href="origins.html">the choice of geography at Geisinger</a>.</p></details>
-<div class="toolbar"><a href="#proof">Report reviews</a><a href="#national">National checks</a><a href="#integrity">Case files</a><a href="#watch">Investigations</a><a href="#longitudinal">Before and after</a><a href="#denominator">Atlas</a><a href="#links">Form 990</a><a href="#study">Research</a><a href="tracker.html">Build tracker</a></div>
-<div class="toolbar"><a href="#origins">Patient origins</a><a href="#phc4">Pennsylvania finances</a><a href="#sites340b">340B registrations</a><a href="#research-trace">Research citations</a><a href="#campus">Shared totals</a><a href="#persistence">Earlier editions</a><a href="#geisinger">Geisinger</a><a href="#news">News monitor</a></div>
-<section class="block" aria-labelledby="boundaries">
+</div>
+<div id="referenceReader" hidden>
+ <a id="referenceBack" href="#topics">← All topics</a>
+ <h1 id="referenceTitle" tabindex="-1"></h1>
+ <a id="referencePair" href="tracker.html">Sources &amp; checks →</a>
+</div>
+<div id="referenceContent">
+ <div id="referenceLead" hidden></div>
+<section class="block" id="reconciliation">
+ <p class="eyebrow">Engineering Observatory &nbsp; / &nbsp; Wage reconciliation</p>
+ <h2>Which version explains a $34.5 million difference?</h2>
+ <div class="steps">
+  <article class="tile"><h3>Change one input</h3><p>Switch between UW Medical Center’s cost reports. The fiscal dates and provider are identical. The later report drops 221,660 hours of physician administration along with the wages.</p></article>
+  <article class="tile"><h3>Follow the calculation</h3><p>Use Medicare’s FY2027 transition rule. Compare UW and Harborview with and without the old line. Both adjusted wage totals reproduce to the cent when it is included.</p></article>
+  <article class="tile"><h3>Test a different explanation</h3><p>El Camino’s filings agree. The wage file changes in January. At Ochsner St. Mary the later report shows the same amount and hours on two lines. Whether they cover distinct work remains open.</p></article>
+ </div>
+ <div class="toolbar"><a href="reconciliation.html">Switch cost reports →</a><a href="reconciliation.html#transition">Check all 54 transfers →</a><a href="reconciliation.html#compare">Inspect all 119 differences →</a><a href="tracker.html#reconciliation">Source editions →</a></div>
+</section>
+<section class="block" id="relationships">
+ <p class="eyebrow">Engineering Observatory &nbsp; / &nbsp; Provider identity</p>
+ <h2>Do these identifiers describe the same place?</h2>
+ <div class="steps">
+  <article class="tile"><h3>Compare two locations</h3><p>One Sanford NPI appears in Minnesota and South Dakota. Compare the enrollment role, directory street and state license. One group return can list both locations separately.</p></article>
+  <article class="tile"><h3>Test the dates</h3><p>Two wage rows fail an exact match against the latest archive. Both match an earlier version. At Delaware County Memorial, following six wage files explains a $381,618.52 difference.</p></article>
+  <article class="tile"><h3>Keep candidates separate</h3><p>Search the FY2023 provider numbers. The tax listings have no Medicare provider number. An address and fiscal period can suggest a connection. Check each record before using it.</p></article>
+ </div>
+ <div class="toolbar"><a href="relationships.html">Test a shared NPI →</a><a href="relationships.html#periods">Audit two wage records →</a><a href="relationships.html#search">Find a provider →</a><a href="tracker.html#relationships">Source editions →</a></div>
+</section>
+<section class="block" id="medicare">
+ <p class="eyebrow">Engineering &nbsp; / &nbsp; Medicare warehouse</p>
+ <h2>How do you know you have the right hospital report?</h2>
+ <div class="steps">
+  <article class="tile"><h3>Choose a file edition</h3><p>One Medicare archive year contains periods beginning in that fiscal year. Compare its April 2025 and October 2026 versions. Receipt date and filing status stayed the same through 220 changes of at least $1 million on one line.</p></article>
+  <article class="tile"><h3>Check the identifiers</h3><p>A CMS Certification Number (CCN) can cover multiple campuses. A National Provider Identifier (NPI) can occur under multiple CCNs. Keep the original hospital filing separate from its enrollment records. One filing at Geisinger links to 24 NPIs.</p></article>
+  <article class="tile"><h3>Keep the dates</h3><p>Match a CCN and both fiscal dates, then check the wage file and dated ownership records. A difference in dollars is a lead for review. A missing match cannot establish a closure.</p></article>
+ </div>
+ <div class="toolbar"><a href="observatory.html#lineage">Inspect the records and code →</a><a href="observatory.html#refresh">Compare four update rules →</a><a href="observatory.html#join">Test the join →</a><a href="tracker.html#medicare">Source editions →</a><a href="history.html">Ownership history →</a></div>
+</section>
+<section class="block" id="dempsey">
+ <p class="eyebrow">Local follow-up &nbsp; / &nbsp; Federal payment integrity</p>
+ <h2>Can a change in filing versions create a pension warning?</h2>
+ <div class="steps">
+  <article class="tile"><h3>First see the Arizona case</h3><p>Auditors caught a real error. Compare who filed the report with where the extra Medicare dollars would have gone.</p></article>
+  <article class="tile"><h3>Line up Connecticut’s records</h3><p>Compare four original hospital filings with their Medicare counterparts. See why the warning appears when only the two earlier years have changed.</p></article>
+  <article class="tile"><h3>Identify the missing proof</h3><p>Trace the change through seven federal wage files. Contrast state payroll with hospital contributions and check which federal reviews were performed.</p></article>
+ </div>
+ <div class="toolbar"><a href="retirement.html">Arizona →</a><a href="dempsey.html">Dempsey comparison →</a><a href="tracker.html#dempsey">Source editions →</a></div>
+</section>
+<section class="block" id="retirement">
+ <p class="eyebrow">Local follow-up &nbsp; / &nbsp; Federal payment integrity</p>
+ <h2>Who stood to gain from a hospital’s wage errors?</h2>
+ <div class="steps">
+  <article class="tile"><h3>Rebuild an audit</h3><p>Follow a Phoenix hospital’s errors into the statewide minimum. Separate its own potential increase from the amounts at 53 other hospitals.</p></article>
+  <article class="tile"><h3>Screen nationwide</h3><p>Inspect 3,360 same-period comparisons and 3,560 three-year windows with positive pension lines. Trace the original worksheet rows. Check Maine against dated plan deposits.</p></article>
+  <article class="tile"><h3>Test reimbursement</h3><p>Model a change in classification, a smaller eligible amount and an earlier filing. Apply Connecticut’s local rates and limits on annual declines to each hospital. Check the next year against audited salaries.</p></article>
+ </div>
+ <div class="toolbar"><a href="retirement.html">Arizona audit →</a><a href="retirement.html#ct">Connecticut scenarios →</a><a href="tracker.html#retirement">Source editions →</a></div>
+</section>
+<section class="block" id="connecticut">
+ <p class="eyebrow">Local follow-up &nbsp; / &nbsp; Federal payment integrity</p>
+ <h2>Was the $37.3 million increase real?</h2>
+ <div class="steps">
+  <article class="tile"><h3>Recover the early filing</h3><p>Compare two Medicare records for the same hospital and fiscal period. The state retirement amount stayed the same while the wage worksheet changed.</p></article>
+  <article class="tile"><h3>Check the audit</h3><p>Compare the inferred contribution with the university’s rounded figure and the exact amount on a second worksheet. Then test the following year.</p></article>
+  <article class="tile"><h3>Reproduce a public result</h3><p>Follow a research project to the exact text file. Change the hourly wages, reapply the filters and compare a fixed sample.</p></article>
+ </div>
+ <div class="toolbar"><a href="connecticut.html">Check the retirement costs →</a><a href="connecticut.html#replay">Test the stale file →</a><a href="tracker.html#connecticut">Input editions →</a></div>
+</section>
+<section class="block" id="wage">
+ <p class="eyebrow">Local review &nbsp; / &nbsp; Federal payment integrity</p>
+ <h2>Can one hospital change Medicare rates across a state?</h2>
+ <div class="steps">
+  <article class="tile"><h3>Find the duplicate</h3><p>Compare Wilkes payroll hours before and after the FY2024 correction. Follow 69 provider numbers and check the separate nursing rates.</p></article>
+  <article class="tile"><h3>Price the difference</h3><p>Remove Toledo from Ohio’s rural calculation. Compare the published FY2027 change with a scenario that holds national factors fixed.</p></article>
+  <article class="tile"><h3>Test the download</h3><p>Check the correction workbook against the text tables, impact model and pricing data. See where one hospital sets the floor today.</p></article>
+ </div>
+ <div class="toolbar"><a href="federal.html">Track overview →</a><a href="wage.html">Replay the correction →</a><a href="tracker.html#wage">Input editions →</a></div>
+</section>
+<section class="block" id="payments">
+ <p class="eyebrow">Local review &nbsp; / &nbsp; Medicare pricing</p>
+ <h2>Did a stray digit reach Medicare’s payment system?</h2>
+ <div class="steps">
+  <article class="tile"><h3>Follow one entry</h3><p>Remove a repeated digit at Scripps. See how a higher charge lowers the estimated cost of unpaid care.</p></article>
+  <article class="tile"><h3>Check the rates</h3><p>Compare seven annual rates in the Medicare tables and contractor files. Reprice 7,036 projections with three changes. Separate those estimates from settlement.</p></article>
+  <article class="tile"><h3>Check the controls</h3><p>Compare federal screens. Then see an outlier claim that failed the threshold when auditors checked the reported charges.</p></article>
+ </div>
+ <div class="toolbar"><a href="payments.html">Start the investigation →</a><a href="payments.html#rates">Pricing records →</a><a href="tracker.html#payments">Input editions →</a></div>
+</section>
+<section class="block" id="ancillary">
+ <p class="eyebrow">Local review &nbsp; / &nbsp; National hospital charges</p>
+ <h2>Did 17 hospitals really lose $1.75 billion?</h2>
+ <div class="steps">
+  <article class="tile"><h3>Check two institutions</h3><p>Reproduce a published Aspirus hospital total. Keep the roster fixed and compare both Minnesota reports with state accounts. Tax summaries also point toward a surplus. Test both closing balances across 5,799 reports.</p></article>
+  <article class="tile"><h3>Look for missing departments</h3><p>Compare 5,262,829 charge cells with Medicare revenue. Only Hendrick matches all three department amounts at scale. Other apparent shortfalls disappear when departments are combined.</p></article>
+  <article class="tile"><h3>Trace the payment formula</h3><p>Two California charge discrepancies reach the calculation of Medicare uncompensated care. Reproduce the 2,400 correction-notice allocations and test both charges together.</p></article>
+ </div>
+ <div class="toolbar"><a href="ancillary.html">Check the loss →</a><a href="ancillary.html#national">National search →</a><a href="ancillary.html#payment">Federal calculation →</a><a href="tracker.html#ancillary">Source editions →</a></div>
+</section>
+<section class="block" id="retained">
+ <p class="eyebrow">Local audit &nbsp; / &nbsp; Retained income</p>
+ <h2>Did Hendrick lose half a billion dollars?</h2>
+ <div class="steps">
+  <article class="tile"><h3>Trace the losses</h3><p>NASHP flags patient revenue as invalid but keeps two years of losses. YieldGuard prints both. The hospital’s tax returns show a $120 million surplus over the same two years.</p></article>
+  <article class="tile"><h3>Test three lines</h3><p>In 2018 three departments explain a $301 million gap to the dollar. Texas reports patient revenue within 0.45% of the test. The 2019 breakdown leaves questions open.</p></article>
+  <article class="tile"><h3>Check the outcome</h3><p>Seven of 16 incomes face strong contrary evidence. Five of the seven reached public tables citing NASHP. A separate test moves one Wisconsin system from first to last.</p></article>
+ </div>
+ <div class="toolbar"><a href="retained.html">Compare the accounts →</a><a href="retained.html#records">Review all 16 →</a><a href="tracker.html#retained">Source editions →</a></div>
+</section>
+<section class="block" id="publication">
+ <p class="eyebrow">Local audit &nbsp; / &nbsp; Published numbers</p>
+ <h2>Did an Arizona hospital lose 84% of patient revenue?</h2>
+ <div class="steps">
+  <article class="tile"><h3>Check the source</h3><p>One entry looks like the hospital’s entire charges. The rest of the lines reproduce those charges within $1. This was the only match in 81,551 testable reports.</p></article>
+  <article class="tile"><h3>Find a second record</h3><p>The hospital’s two tax returns cover the same dates and name a single facility. They show 6.7% growth. Removing the apparent duplicate in Medicare gives 6.4% growth.</p></article>
+  <article class="tile"><h3>Trace the reuse</h3><p>Hospital Finance Atlas displays the decline. NASHP flags revenue and retains income. Both use Medicare. Compare each claim with the tax returns before treating agreement as corroboration.</p></article>
+ </div>
+ <div class="toolbar"><a href="arizona.html">Try the comparison →</a><a href="tracker.html#publication">Check 14 years of joins →</a><a href="../docs/publication.md">Methods →</a></div>
+</section>
+<section class="block" id="staffing">
+ <p class="eyebrow">Archived research note &nbsp; / &nbsp; Private equity</p>
+ <h2>Did staffing recover after buyouts?</h2>
+ <div class="steps">
+  <article class="tile"><h3>Check the definition</h3><p>The study’s 13 worksheet lines include nursing administration. Direct nursing is generally assigned to patient care units. In 2016 RN paid hours alone exceeded the sum of available lines for 924 of 962 exact matches.</p></article>
+  <article class="tile"><h3>Follow the same hospitals</h3><p>Of 177 early targets, only 52 contribute late. One masked transaction consistent with HCA accounts for 101 of the 125 that drop out. Among the same 52, the estimated improvement is 7.2% with an interval from −4.3% to +20.1%.</p></article>
+  <article class="tile"><h3>Change the measure</h3><p>Five public transactions link 12 targets to both measures and the same peers. The two measures improve together overall but diverge when one deal is removed. This independent comparison cannot identify the study’s masked hospitals.</p></article>
+ </div>
+ <div class="toolbar"><a href="staffing.html">Inspect the definition →</a><a href="staffing.html#sample">Trace 2006 →</a><a href="staffing.html#same52">Hold 52 fixed →</a><a href="staffing.html#nurses">Compare RN hours →</a><a href="tracker.html#staffing">Sources →</a></div>
+</section>
+<section class="block" id="labor">
+ <p class="eyebrow">Two measures &nbsp; / &nbsp; Medicare worksheet S-3</p>
+ <h2>Can a correct sum answer the wrong question?</h2>
+ <div class="steps">
+  <article class="tile"><h3>Read the line label</h3><p>Part IV line 24 totals core wage-related costs, including benefits. Part V line 1 column 1 reports direct patient care contract labor across the reporting complex. The latter excludes some contracted services.</p></article>
+  <article class="tile"><h3>Fix the reporting group</h3><p>Six Geisinger providers reported both amounts for the full years ended June 2022 and 2024. Benefits rose 24.7% and direct care contract spending fell 76.0%. Missing values stay missing.</p></article>
+  <article class="tile"><h3>Fix the publication date</h3><p>The February 2023 Medicare mirror reproduces 19 of 20 hospital figures in a January 2023 ranking on either Part II line 11 or Part V. Later files reproduce eight. Neither edition is the publisher’s exact extract.</p></article>
+ </div>
+ <div class="toolbar"><a href="labor.html">Compare the six providers →</a><a href="labor.html#scope">National sensitivity →</a><a href="labor.html#reuse">Recheck the ranking →</a><a href="tracker.html#labor">Sources →</a></div>
+</section>
+<section class="block" id="investigations">
+ <p class="eyebrow">Three investigations &nbsp; / &nbsp; Published findings</p>
+ <h2>Did the number change a published conclusion?</h2>
+ <div class="pair">
+ <article class="tile"><h3>1 · An AI summary and a policy dashboard</h3><p>In <a href="holy-family.html#recovery">the six-hospital comparison</a>, leave each hospital out of both years. Only removing Holy Family turns an increase into a decline. This test preserves the original filings. The five remaining hospitals differ from the five on the policy dashboard.</p><p><a href="holy-family.html">Holy Family Memorial</a> appears in a five-hospital total. All 23 Wisconsin groups match. Try removing a zero or excluding the hospital. The screen finds a possible explanation. The original entry remains unresolved. <a href="holy-family.html#national">Test the national benchmark</a> with income and revenue from the same providers. The rounded national estimate cannot identify the included records.</p></article>
+ <article class="tile"><h3>2 · A peer-reviewed table</h3><p><a href="profitability.html">Replay the ten patient-care profits</a> from Health Affairs. July 2015 reproduces all ten. The current worksheets reproduce seven. A match to the dollar column leaves the original model and sample open.</p></article>
+ <article class="tile"><h3>3 · A statewide comparison</h3><p><a href="california.html">Hold 248 hospital periods fixed</a> and change the Medicare edition. A $773 million surplus on patient care becomes a $646 million loss. The other 247 reports agree in total without LAC+USC. Both editions cover the same year.</p></article>
+ <article class="tile"><h3>How strong is the evidence?</h3><p>A published value, a reproduced total and a hypothetical substitution answer different questions. The first two describe an observed record. The third tests its influence. <a href="tracker.html#investigations">Inspect the editions and tests →</a></p></article>
+ </div>
+</section>
+<section class="block" id="boundaryGuide" aria-labelledby="boundaries">
  <p class="eyebrow">Community benefit &nbsp; / &nbsp; Reporting boundaries</p>
  <h2 id="boundaries">Who belongs in the comparison?</h2>
  <p class="comparison">A hospital address, a patient’s home ZIP code and the address on a tax return describe different places. Follow one hospital through all three records before deciding which figures belong together.</p>
  <div class="pair">
   <article id="origins" class="tile">
    <p class="eyebrow">Medicare &nbsp; / &nbsp; Calendar 2024</p><h3>Where did patients live?</h3>
-   <p>CMS counts discharges by hospital and beneficiary ZIP. A person can have several stays. The main comparison requires at least 90% of visible discharges to map to counties with complete measures. Separate tests assign one or ten discharges to each masked cell.</p>
+   <p>CMS counts discharges by hospital and beneficiary ZIP. A person can have several stays. The main comparison requires at least 90% of visible discharges to map to counties with complete measures.</p>
    <p>To estimate how a ZIP spans counties, weight each overlapping census tract’s 2020 population by the share of its land in the ZIP Code Tabulation Area. Normalize within that area, then weight the resulting poverty estimates by visible discharges.</p>
-   <p>This approximates the places Medicare patients came from. It cannot measure an individual’s income or locate every patient who received assistance. The tax return’s community benefit share stays fixed.</p>
-   <div class="toolbar"><a href="origins.html#geisinger">Explore Geisinger →</a><a href="origins.html#model">Compare estimates</a><a href="tracker.html#origins">Sources</a></div>
+   <p>The two hospitals’ area poverty gap falls from 3.60 to 0.01 percentage points. Only 5.1% of their county weights overlap. Similar averages tell us little about who received assistance. The tax return stays fixed.</p>
+   <details><summary>What does the 0.62-point maximum mean?</summary>
+    <p>I varied each hidden ZIP separately between one and ten hypothetical discharges. The largest gap under that assumption is 0.62 points. The endpoints hold county rates and mapping fixed. They do not measure sampling uncertainty or recover individual counts.</p>
+    <p>Of 106 shifts of at least one percentage point among 444 hospitals, 71 retain the threshold and direction throughout the scenario. In the 219 calendar-year observations, 33 of 46 do. The two uniform-count regression tests remain separate.</p>
+   </details>
+   <div class="toolbar"><a href="origins.html#missing">Test hidden counts →</a><a href="origins.html#robustness">Inspect hospitals</a><a href="origins.html#geisinger">Map</a><a href="tracker.html#origins">Sources</a></div>
   </article>
   <article id="phc4" class="tile">
    <p class="eyebrow">Pennsylvania &nbsp; / &nbsp; Fiscal dates</p><h3>Which year and which revenue?</h3>
    <p>Footnote 1 in Pennsylvania’s FY2025 hospital table points to a fiscal year ending before June 30. For Endless Mountains, the audit and Form 990 establish December 31, 2024. Eight Geisinger comparisons fail the date check across two volumes.</p>
    <p>The state lists a −40.92% operating margin for Endless Mountains. Using only patient revenue and expenses from the hospital column reproduces that percentage. Including all operating revenue gives −36.05%. The match alone cannot explain the classification.</p>
    <p>Geisinger Medical Center’s 2024 Form 990 covers two facility listings. Keep its $131.6 million net community benefit once. The $10.7 million in assistance is already included.</p>
-   <div class="toolbar"><a href="origins.html#scope">Check the scope →</a><a href="../docs/phc4.md">Financial comparison</a><a href="tracker.html#phc4">Sources</a></div>
+   <div class="toolbar"><a href="origins.html#stateMargins">Compare Pennsylvania margins →</a><a href="../docs/phc4.md">Financial comparison</a><a href="tracker.html#phc4">Sources</a></div>
   </article>
   <article id="sites340b" class="tile">
    <p class="eyebrow">HRSA &nbsp; / &nbsp; December 20, 2026</p><h3>Does one registration mean one building?</h3>
@@ -49,10 +221,12 @@
    <div class="toolbar"><a href="origins.html#scope">Inspect the registrations →</a><a href="../docs/340b.md">Counting rules</a><a href="tracker.html#sites340b">Source</a></div>
   </article>
   <article id="research-trace" class="tile">
-   <p class="eyebrow">Research &nbsp; / &nbsp; Source tracing</p><h3>Did a published analysis use this number?</h3>
+   <p class="eyebrow">Maine &nbsp; / &nbsp; Source tracing</p><h3>What can a matching number establish?</h3>
+   <p>All ten hospitals in a published list match the CMS FY2022 summary on net patient revenue, discharges and beds. The amounts span three fiscal periods. The two leading reports share dates, but the CMS snapshot came later than the publication.</p>
+   <p><a href="trace.html#pair">Compare both leaders</a> with the state’s FY2022 accounts. Eastern Maine goes from $338 million ahead to $662 million behind. A separate scenario replaces only Eastern Maine’s amount, leaving it $842 million behind. The reporting boundaries and publisher’s feed remain unresolved.</p>
    <p>Eight selected Medicare reports match an academic data file on provider, fiscal dates and three dollar fields. Seven have the same report number. Follow the periods into 12 calendar-year results to see how a value can travel.</p>
    <p>A citation can identify a data source while leaving the edition, sample exclusions and final calculations unknown. A directory that repeats a value also cannot establish who relied on it.</p>
-   <div class="toolbar"><a href="trace.html?report=800403">Trace Eastern Maine →</a><a href="trace.html#ranking">Test a ranking</a><a href="tracker.html#research-trace">Sources</a></div>
+   <div class="toolbar"><a href="trace.html#ranking">Test the ranking →</a><a href="trace.html?report=800403#research">Trace Eastern Maine</a><a href="tracker.html#research-trace">Sources</a></div>
   </article>
  </div>
 </section>
@@ -147,6 +321,7 @@
  <div class="tile"><h3>3 · Skip the switch year</h3><p>Compare complete periods on either side of the calendar year. Preserve missing outcomes. Match peers on year, dates, type, location class and size.</p></div></div>
  <p>See how one observation can affect a small sample. <a href="transitions.html">Inspect all four outcomes</a> or <a href="transitions.html#filers">follow one nonprofit’s historical pay</a>. The <a href="tracker.html#longitudinal">annual ledger</a> distinguishes each edition from its capture.</p>
 </section>
+<div id="atlasEvidence">
 <div class="banner"><h2>Follow a Pennsylvania report</h2>
 <p id="demo"></p>
 <a href="index.html?year=2024&amp;state=PA&amp;q=390100#hospitals">Inspect Lancaster General ↗</a> &nbsp; · &nbsp; <a href="tracker.html#fy2024">Inspect FY 2024 ↗</a></div>
@@ -165,6 +340,7 @@
 <div class="pair"><div><h3>Captured editions</h3><p id="guideCoverage"></p><p><a href="https://data.cms.gov/provider-compliance/cost-reports/hospital-provider-cost-report">CMS cost reports</a> · <a href="https://resdac.org/articles/creation-fiscal-year-cost-report-files">Fiscal year definition</a> · <a href="tracker.html#geometry">Boundary provenance</a></p></div>
 <div><h3>Release checks</h3><p>Source checksums → typed reports → eligibility rules → state totals → independent CSV recount → DuckDB and Parquet comparison → local browser release.</p><p><a href="../warehouse/reports.sql">Financial model</a> · <a href="../pipeline/reconcile.py">Independent calculation</a></p></div></div>
 </section>
+</div>
 <section class="block" id="links">
 <p class="eyebrow">Form 990 / Tax year 2024</p><h2>One filing can describe many hospitals</h2>
 <p class="note">“No margin, no mission.” — <a href="https://trustees.aha.org/how-boards-can-encourage-philanthropy-benefit-hospitals-and-communities">Sister Irene Kraus, Daughters of Charity National Health System</a>. A surplus can sustain patient care, staff and facilities. The question is how organizations use their resources and what evidence shows a benefit for patients.</p>
@@ -180,7 +356,7 @@
 <p class="comparison"><a href="mission.html">Lancaster · Two listings, one matched CCN</a> · <a href="mission.html?filing=OID-202630299349301573">Illinois · Three exact matches</a> · <a href="mission.html?ccn=450431">Texas · One CCN, two filers</a></p>
 <div id="nonprofit"></div>
 </section>
-<section class="block">
+<section class="block" id="provider-change">
 <p class="eyebrow">From ownership to outcomes</p>
 <h2>Did the organization change?</h2>
 <div class="steps">
@@ -191,7 +367,7 @@
 <p>Two published heart failure measures overlap the study period. They describe different patient groups and include earlier care. View the <a href="study.html#results">estimates and uncertainty</a> and the <a href="../docs/outcomes.md">clinical definitions</a>.</p>
 <div id="study"></div>
 </section>
-<section class="block"><h2>Connections for further study</h2>
+<section class="block" id="future-links"><h2>Connections for further study</h2>
 <div class="steps"><div class="tile"><h3>Hospital ↔ nonprofit</h3><p>Match a dated filing ID and facility listing to a CCN, using name, address and affiliation evidence. Count dollars once per filing. Keep associations that cannot be verified separate.</p></div>
 <div class="tile"><h3>Hospital ↔ community</h3><p>Use a verified county code and geographic vintage. A county describes the context of a reporting location. Patient origins require their own evidence.</p></div>
 <div class="tile"><h3>Hospital ↔ trial</h3><p>Count the transfer at the named recipient. A trial ID can connect it to research activity across many sites. Report unmatched dollars and unmatched records separately.</p></div></div>
@@ -203,11 +379,14 @@
 </section>
 <section id="proposals" class="block catalog">
   <div class="line"><h2>Research opportunities</h2><span class="tag pending">Proposals only</span></div>
+  <p>Can <a href="#prism-briefs">a changing provider group</a> explain an apparent margin recovery? Use cases where the conclusion survives as controls. Keep small discrepancies in the calculation notes.</p>
+  <p><a href="../PLAN.md#next-investigations">Next questions</a> include varying the county estimates themselves, explaining the remaining difference at Maine Medical Center and repeating the geography comparison for 2025. These tests have yet to enter the results.</p>
   <p>Start with a question. Each entry includes the observation, how to connect it, and where that connection can fail. No proposed source contributes to the current atlas.</p>
   <div class="choices"><label>Search<input type="search" id="q" placeholder="Try wages, ownership or disaster"></label>
     <label>Focus<select id="group"><option value="all">All proposals</option><option value="planned">Core roadmap</option><option value="extras">Context &amp; identity</option><option value="outside">Outside healthcare</option></select></label></div>
   <p class="small" id="matched" role="status"></p>
   <div id="ideas"></div>
 </section>
+</div>
 </main><footer id="foot"></footer>
 </body></html>

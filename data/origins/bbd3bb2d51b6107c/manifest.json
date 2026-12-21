@@ -1,5 +1,5 @@
 {
-  "id": "d89a06a01e2cfab0",
+  "id": "bbd3bb2d51b6107c",
   "inputs": {
     "watch": "9071ddb025718a51",
     "study": "3ef3f3ddf1a2c047",
@@ -7,7 +7,7 @@
     "numpy": "2.3.5",
     "scipy": "1.16.3",
     "files": {
-      "pipeline/origins.py": "c5d045276f0c60cf4db6441e798e6cac71075417c241f4ca96dc73f476d1c520",
+      "pipeline/origins.py": "eec77dee6c1318a7dd78b53691aaaf9a6106154305d2bbda4f36652a2b4fd306",
       "pipeline/regression.py": "b1a783f3ef0750d0739223b6e629a9c583b8dd192e5fab8d7bba45624e1b5830",
       "pipeline/sensitivity.py": "fd0d30c8d20f553c32c14ccbab802ef4b32d7e28463109b17909f4062dad6464",
       "config/origins.lock.json": "a0b89f9edc8ae8b5a308a3eda4f4f81bad9d3ab2df82cf4a183101cab61e24a8",
@@ -949,14 +949,49 @@
       "down": 179
     }
   ],
+  "suppression": {
+    "minCases": 1,
+    "maxCases": 10,
+    "threshold": 1,
+    "all": {
+      "n": 444,
+      "shifted": [
+        106,
+        42,
+        3
+      ],
+      "retained": [
+        71,
+        23,
+        1
+      ]
+    },
+    "calendar": {
+      "n": 219,
+      "shifted": [
+        46,
+        25,
+        1
+      ],
+      "retained": [
+        33,
+        13,
+        0
+      ]
+    }
+  },
   "files": {
     "origins-data.js": {
-      "bytes": 277243,
-      "sha256": "5ad101a54e3510ea2ddc5da7a8a160f904588a261d9712e6f3c5d7c071a77c55"
+      "bytes": 361215,
+      "sha256": "f3bcc6b70b35b42a40b69714e706a7b584e7f4e30880858365bea99ff59827f5"
+    },
+    "origins-lead.js": {
+      "bytes": 7295,
+      "sha256": "bd79121c33842bf87269abc587118ee016e84c802730a94a6f9c44bd0e28b36a"
     },
     "comparisons.csv": {
-      "bytes": 84631,
-      "sha256": "282c4c059880d3cb41c7038b163a22c7811991c93d7cda47f49cccc39fc3cb2a"
+      "bytes": 143582,
+      "sha256": "40933283088da403bb2a3d5f106f7128d06f57e34e5ecf5119b6135e7fb46d3b"
     }
   }
 }

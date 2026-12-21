@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Does a shared NPI mean two hospital reports are duplicates? · Present on Admission: Standard Error</title>
+<meta property="og:title" content="Provider identity · Present on Admission: Standard Error">
+<meta name="description" content="Austin P. Fenerty checks shared hospital identifiers against Medicare locations, enrollment records, reporting dates and the national provider registry.">
+<meta property="og:description" content="A second opinion on U.S. healthcare data.">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="panel.css">
+<link rel="stylesheet" href="investigations.css"><link rel="stylesheet" href="relationships.css">
+<script defer src="release.js"></script><script defer src="common.js"></script>
+<script defer src="relationships-data.js"></script><script defer src="relationships-rows.js"></script><script defer src="relationships.js"></script>
+</head><body data-page="relationships"><a class="skip" href="#main">Skip to the evidence</a>
+<header id="mast"></header>
+<main class="shell investigation" id="main">
+<details class="caseContents">
+ <summary>On this page</summary>
+ <nav class="iSeries" aria-label="On this page">
+  <a href="#pairs">Shared identifiers</a>
+  <a href="#evidence">Compare addresses</a>
+  <a href="#periods">Check fiscal periods</a>
+  <a href="#search">Look up a provider</a>
+ </nav>
+</details>
+ <section class="iLead" id="pairs">
+  <div>
+   <p class="eyebrow">Engineering Observatory &nbsp; / &nbsp; Provider identity</p>
+   <h1>Does a shared NPI mean two hospital reports are duplicates?</h1>
+   <p class="tByline">By <a href="https://apf.fyi/">Austin P. Fenerty</a> · Healthcare data engineering</p>
+   <p class="iIntro">One National Provider Identifier led me to <strong>two Sanford hospitals in different states.</strong> Both enrollment records give the same legal name.</p>
+   <p id="pairScope"></p>
+   <p>I kept the filings separate. The identifiers connect the records, but they cannot tell us whether the hospitals reported overlapping costs.</p>
+   <div class="iLinks"><a href="#evidence">Compare the addresses ↓</a><a href="#search">Look up a provider ↓</a></div>
+  </div>
+  <div class="iPanel">
+   <p class="eyebrow">One NPI &nbsp; / &nbsp; Two Medicare provider numbers</p>
+   <label class="iSelect">Select a shared identifier<select id="pairSelect"></select></label>
+   <div id="pairDiagram" role="status" aria-atomic="true"></div>
+   <div class="relActions" role="group" aria-label="Examples">
+    <button class="textlink" id="sanford" type="button">Across state lines</button>
+    <button class="textlink" id="sameZip" type="button">Same ZIP</button>
+    <button class="textlink" id="aspirus" type="button">Aspirus</button>
+   </div>
+  </div>
+ </section>
+ <section id="evidence" class="relSection" aria-labelledby="comparisonHeading">
+  <p class="eyebrow">Cross-check &nbsp; / &nbsp; Facility, enrollment and registry</p>
+  <h2 id="comparisonHeading">Which address does the NPI lead to?</h2>
+  <p>Medicare’s provider directory (QIES) describes a facility. Its enrollment system (PECOS) lists practice locations and linked NPIs. The separate NPI registry (NPPES) gives a practice address for the identifier.</p>
+  <div id="pairDetails"></div>
+  <p class="iSmall">I compared the registry street, city, state and ZIP with each QIES location after standardizing address formats. The later registry gives context. It cannot establish where services occurred during a filing period.</p>
+  <div class="iLinks"><a href="#pairs">Try another pair ↑</a><a href="observatory.html#join">See how joining by identifier can multiply costs →</a></div>
+ </section>
+ <section class="iSection" id="periods">
+  <div>
+   <p class="eyebrow">Period check &nbsp; / &nbsp; Medicare wage index</p>
+   <h2>Why did two wage records fail to match?</h2>
+   <p>Once I identify the provider, I still need the same reporting period. I tested that rule by matching Medicare’s wage records to hospital cost reports.</p>
+   <div id="wageCoverage"></div>
+   <div class="iChoice" role="group" id="wageCase" aria-label="Wage file exception">
+    <button type="button">Alvarado · 050757</button><button type="button">Delaware · 390081</button>
+   </div>
+   <div id="wageWhy" role="status" aria-atomic="true"></div>
+   <p class="iSmall">A date match permits a comparison. It cannot establish payment eligibility, the cause of a revision or what a provider received.</p>
+   <p><a href="reconciliation.html#compare">See the 119 differences that remained after matching dates →</a></p>
+  </div>
+  <div class="iPanel">
+   <p class="eyebrow">Compare versions &nbsp; / &nbsp; S-3 Part III</p>
+   <div id="wageTrace"></div>
+  </div>
+ </section>
+ <section id="search" class="relSection" aria-labelledby="providerHeading">
+  <p class="eyebrow">Provider lookup &nbsp; / &nbsp; FY2023 archive</p>
+  <h2 id="providerHeading">Which number belongs to which record?</h2>
+  <p id="providerScope"></p>
+  <div class="relControls">
+   <label>Hospital, CCN, NPI, enrollment or associate ID, EIN or ZIP<input type="search" id="providerSearch" placeholder="Try 390006 or Geisinger" autocomplete="off" spellcheck="false"></label>
+   <label>Reporting provider<select id="providerSelect"></select></label>
+   <button type="button" id="resetProvider">Reset</button>
+  </div>
+  <div class="relActions" role="group" aria-label="Identifier examples">
+   <button type="button" class="textlink" data-query="390006">Geisinger’s NPIs</button>
+   <button type="button" class="textlink" data-query="39S006A">Suffixed CCN</button>
+   <button type="button" class="textlink" data-query="1780781054">Shared NPI</button>
+   <button type="button" class="textlink" data-query="6800707100">Sanford’s associate ID</button>
+  </div>
+  <div class="iSmall" id="providerStatus" role="status" aria-atomic="true"></div>
+  <div id="providerTrace"></div>
+  <details>
+   <summary>What do the dates and source rows mean?</summary>
+   <p>The cost reports come from the October 2026 edition of Medicare’s FY2023 archive. Its year follows the start of the filing period. I preserve each report ID and both dates.</p>
+   <p>The <a href="../docs/qies.md">December 2, 2024 directory</a> counts rows across the original provider responses. The <a href="../docs/npi.md">December 5, 2024 enrollment files</a> and December 14, 2026 NPI registry count data records from one, excluding headers.</p>
+   <p>System membership comes from a mirror of the 2023 AHRQ linkage. Its row numbers include the header. Tax year 2023 Schedule H lists facilities on a return without explicit CCNs. I check dates and locations and flag candidates that still need review. The filing organization’s totals stay with the return.</p>
+   <p><a href="../docs/ownership.md">Ownership events</a> cover the reporting period and subsequent dates through December 5, 2024. Missing evidence leaves a relationship open.</p>
+  </details>
+ </section>
+ <div class="iEnd"><a href="../docs/relationships.md">How I matched providers and dates</a></div>
+ <p class="iSmall" id="iVersion"></p>
+</main><footer id="foot"></footer>
+</body></html>

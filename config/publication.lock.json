@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "ccn": "030138",
+  "ein": "320197974",
+  "license": "SH4529",
+  "years": [
+    2023,
+    2024
+  ],
+  "editions": [
+    {
+      "id": "atlasAZ",
+      "url": "https://hospitalfinanceatlas.com/hospitals/az/city-of-hope-cancer-center-phoenix-030138/",
+      "final_url": "https://hospitalfinanceatlas.com/hospitals/az/city-of-hope-cancer-center-phoenix-030138/",
+      "modified": null,
+      "captured_at": "2026-12-20T19:14:16.306474+00:00",
+      "bytes": 31006,
+      "sha256": "290a1ef11fb185ffe8c2366f2c8e3524eaaf0cce09111565d59919aa260a8b90",
+      "path": "data/raw/publication/atlasAZ-290a1ef11fb1.html.txt",
+      "publisher": "Hospital Finance Atlas",
+      "title": "City of Hope Cancer Center Phoenix",
+      "locator": "2026Q4 / CCN 030138 / Key figures and Five-year trend, 2023\u201324",
+      "published": null
+    },
+    {
+      "id": "irs23",
+      "url": "https://gt990datalake-rawdata.s3.amazonaws.com/EfileData/XmlFiles/202422269349302102_public.xml",
+      "final_url": "https://gt990datalake-rawdata.s3.amazonaws.com/EfileData/XmlFiles/202422269349302102_public.xml",
+      "modified": "Sat, 21 Sep 2024 20:52:15 GMT",
+      "captured_at": "2026-12-20T19:14:16.243187+00:00",
+      "bytes": 112147,
+      "sha256": "6d268c75a6c9451586209edc024032aae236abd89f9818c5cf5c00bdeaa338a9",
+      "path": "data/raw/publication/irs23-6d268c75a6c9.xml",
+      "publisher": "IRS via GivingTuesday",
+      "title": "Western Regional Medical Center Inc. / FY ended September 2023",
+      "locator": "202422269349302102 / Part VIII, Net Patient Revenue / Schedule H Part V",
+      "published": null
+    },
+    {
+      "id": "irs24",
+      "url": "https://gt990datalake-rawdata.s3.amazonaws.com/EfileData/XmlFiles/202502309349300965_public.xml",
+      "final_url": "https://gt990datalake-rawdata.s3.amazonaws.com/EfileData/XmlFiles/202502309349300965_public.xml",
+      "modified": "Sat, 27 Sep 2025 12:56:23 GMT",
+      "captured_at": "2026-12-20T19:14:16.243187+00:00",
+      "bytes": 154936,
+      "sha256": "a02aaa9c0cf69af2b5004c78d433a4c39ce767eb3eaf7c53c5e05c5aea8ea5ac",
+      "path": "data/raw/publication/irs24-a02aaa9c0cf6.xml",
+      "publisher": "IRS via GivingTuesday",
+      "title": "Western Regional Medical Center Inc. / FY ended September 2024",
+      "locator": "202502309349300965 / Part VIII, Net Patient Revenue / Schedule H Part V",
+      "published": null
+    }
+  ]
+}

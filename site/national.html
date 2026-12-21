@@ -7,9 +7,19 @@
 </head><body data-page="national"><a class="skip" href="#main">Skip to findings</a><header id="mast"></header>
 <main class="shell" id="main">
 <div class="intro headline"><p class="eyebrow">Financial integrity &nbsp; / &nbsp; US Medicare hospital cost reports · 2011–2024</p>
-<h1>One number changed Maine’s story.</h1>
-<p>Sixteen of Maine’s 17 short-term hospitals reported losses on patient services in 2022. Add up all 17 and the state showed a surplus. The explanation starts in Bangor, on a worksheet entry labeled 27.02.</p></div>
-<div class="sectionlinks"><a href="#maine">Follow the entry</a><a href="#screen">National findings</a><a href="#revision">Track revisions</a><a href="#map">Test state results</a><a href="#studies">Check research</a><a href="profile.html">Find a hospital ↗</a></div>
+<h1>How can a state show a surplus when 16 of 17 hospitals report losses?</h1>
+<p>I traced Maine’s 2022 result for short-term hospitals to one repeated amount in Bangor. Then I checked hospital filings across the country for similar entries and tested how much they mattered.</p></div>
+<details class="caseContents">
+ <summary>On this page</summary>
+ <nav class="iSeries" aria-label="On this page">
+  <a href="#maine">Check Maine</a>
+  <a href="#screen">Search flagged reports</a>
+  <a href="#revision">Compare revisions</a>
+  <a href="#map">Test state margins</a>
+  <a href="#studies">Test study results</a>
+  <a href="#method">Review methods</a>
+ </nav>
+</details>
 <section id="maine" class="maine"><div><p class="eyebrow">Eastern Maine Medical Center &nbsp; / &nbsp; 200033</p>
 <h2>$1,179,340,387 appears twice.</h2><p>Line 18 lists this amount as inpatient revenue. Line 27.02 repeats it. Both flow into gross patient revenue. Every tested accounting equation can still balance.</p>
 <a href="profile.html?ccn=200033&report=800403">Open the hospital’s record →</a></div>
@@ -20,9 +30,9 @@
 <section class="chapter"><div class="prosePair"><div><p class="eyebrow">Independent comparison</p><h2>Check a second set of books</h2>
 <p>Maine’s Health Data Organization publishes hospital-level figures drawn from audited statements. Subtract the repeated amount once and gross revenue agrees to the dollar. Net patient revenue differs by $1 and overall income by $3.</p>
 <p>The arithmetic is unusually close. It cannot tell us how the amount got there. This illustration holds all other entries fixed. The atlas retains the filed figures.</p></div><div id="reconcile"></div></div>
-<div class="sectionlinks"><a href="trace.html#ranking">Test the published ranking →</a><a href="../docs/eastern-maine.md">Read the case notes</a><a href="https://mhdo.maine.gov/_pdf/Report_B_All_Financial_Hosp_v5.0.Rmd.pdf#page=87">Maine financial statement ↗</a><a href="index.html?state=ME&year=2022&type=STH&q=200033#hospitals">Original atlas ↗</a></div></section>
+<div class="sectionlinks"><a href="trace.html#ranking">Did this change Maine’s hospital ranking? →</a><a href="../docs/eastern-maine.md">Read the case notes</a><a href="https://mhdo.maine.gov/_pdf/Report_B_All_Financial_Hosp_v5.0.Rmd.pdf#page=87">Maine financial statement ↗</a><a href="index.html?state=ME&year=2022&type=STH&q=200033#hospitals">See this report in the financial atlas →</a></div></section>
 <section class="chapter" id="screen"><p class="eyebrow">01 &nbsp; / &nbsp; National findings</p><h2>How many more reports warrant a look?</h2>
-<div id="score"></div><div class="sectionlinks"><a href="proof.html">Review the evidence for all 16 new matches →</a><a href="reversals.html">Trace the 46 reversals →</a></div>
+<div id="score"></div><div class="sectionlinks"><a href="proof.html">Check 16 reports with repeated amounts →</a><a href="reversals.html">See which exclusions reversed 46 margins →</a></div>
 <p class="context">We expanded the search from the base line to the additional entries hospitals can add beneath it. The focused checks look for exact matches and accounting conflicts. The wider screen adds unusual patterns that can have ordinary explanations.</p>
 <div id="scopeNotes"></div><p class="small">Select a hospital to inspect its worksheet cells, fiscal dates and earlier editions. The new-to-review filter compares report IDs against the previous screen.</p>
 <div class="fieldRow"><label>Search reports<input type="search" id="query" placeholder="Name, CCN, state or report"></label><label>Which reports?<select id="tier"><option value="new">New to review</option><option value="focus" selected>Focused checks</option><option value="all">All flags</option></select></label>
@@ -44,12 +54,15 @@
 <div class="sectionlinks" id="examples"><button data-preset="ME,STH,2022">Maine</button><button data-preset="HI,CAH,2015">Hawaii</button><button data-preset="US,STH,2018">US short-term</button><button data-preset="NY,STH,2021">New York</button></div>
 <div id="mapEffect" aria-live="polite"></div>
 <p class="small">The loss rate counts hospitals equally. Pooled margin divides combined patient-service income by combined net patient revenue. Removing a report changes the denominator. Extreme values and real distress can both trigger checks. Exclusions illustrate sensitivity and can introduce selection bias.</p></section>
+<details class="caseMore" id="studyImpact">
+ <summary>Did the flagged reports change the results of my earlier studies?</summary>
 <section class="chapter" id="studies"><p class="eyebrow">04 &nbsp; / &nbsp; Research sensitivity</p>
 <h2>What holds up across the studies?</h2>
-<p class="context">The historical comparison changes direction when Loma Linda drops out. Both confidence intervals include zero. The 2024 associations between pay, shared reporting and margins remain positive. These are observational estimates.</p>
+<p class="context">I reran my earlier studies without the flagged reports. The historical comparison changes direction when <a href="signals.html">Loma Linda drops out</a>. Both confidence intervals include zero. The 2024 associations between pay, shared reporting and margins remain positive. These are observational estimates.</p>
 <div class="fieldRow researchControls"><label>Set aside<select id="subset"><option value="narrow">Focused flags</option><option value="broad" selected>All flags</option></select></label><label>How much?<select id="policy"><option value="dependent">Only affected financial inputs</option><option value="complete">Entire linked observations</option></select></label></div>
 <div id="results" aria-live="polite"></div>
-<div class="sectionlinks"><a href="../docs/sensitivity.md">Sensitivity methods ↗</a><a href="transitions.html">Leadership study</a><a href="study.html">2024 study</a><a href="community.html">County study</a></div></section>
+<details><summary>Compare with the original studies</summary><div class="sectionlinks"><a href="transitions.html">Leadership changes</a><a href="study.html">Hospital margins in 2024</a><a href="community.html">County conditions</a><a href="../docs/sensitivity.md">Exclusion methods</a></div></details></section>
+</details>
 <section class="chapter" id="method"><h2>How to audit the findings</h2><p class="context">Each report keeps its original provider number, filing dates, line references and release. A flag prompts review. Absence of a flag says only that the selected checks found nothing to report.</p>
-<div class="sectionlinks"><a href="tracker.html#national">Source editions</a><a href="profile.html">Hospital profiles</a><a href="../docs/national.md">Rules and limits</a><a href="../docs/revisions.md">Revision methods</a><a href="signals.html">Loma Linda</a><a href="integrity.html">Three more cases</a></div></section>
+<div class="sectionlinks"><a href="../docs/national.md">How I flagged reports</a><a href="../docs/revisions.md">How I compared editions</a></div></section>
 </main><footer id="foot"></footer></body></html>

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Where did the extra $37.3 million come from? · Present on Admission: Standard Error</title>
+<meta property="og:title" content="Where did the extra $37.3 million come from? · Present on Admission: Standard Error">
+<meta name="description" content="Austin P. Fenerty checks John Dempsey Hospital’s retirement costs against state funding and tests whether a stale Medicare file changed a published finding.">
+<meta property="og:description" content="A second opinion on U.S. healthcare data.">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="panel.css"><link rel="stylesheet" href="investigations.css">
+<link rel="stylesheet" href="payment-cases.css">
+<script defer src="release.js"></script><script defer src="common.js"></script>
+<script defer src="connecticut-data.js"></script><script defer src="connecticut.js"></script>
+</head><body data-page="connecticut"><a class="skip" href="#main">Skip to the evidence</a>
+<header id="mast"></header>
+<main class="shell investigation" id="main">
+<details class="caseContents">
+ <summary>On this page</summary>
+ <nav class="iSeries" aria-label="On this page">
+  <a href="#filings">Two Dempsey filings</a>
+  <a href="#audit">State funding</a>
+  <a href="#floor">Connecticut’s minimum</a>
+  <a href="#replay">Published analysis</a>
+  <a href="#timing">Ohio publication dates</a>
+ </nav>
+</details>
+ <section class="iLead" id="filings">
+  <div><p class="eyebrow">Connecticut &nbsp; / &nbsp; John Dempsey Hospital</p>
+   <h1>Where did the extra $37.3 million come from?</h1>
+  <p class="tByline">By <a href="https://apf.fyi/">Austin P. Fenerty</a> · December 20, 2026</p>
+   <p class="iIntro">One hospital’s wage-related costs jumped from $91.9 million to $129.2 million for the <strong>same fiscal year.</strong> The money was already on another worksheet.</p>
+   <p>On July 1, 2023, Connecticut began paying retirement costs directly. Both versions of John Dempsey’s Medicare report list $98,153,779 under state retirement. What changed was how much entered Medicare’s wage calculation.</p>
+   <p>Two retirement lines and three adjustments explain the entire $37,300,166 increase. The state funding checks out to the precision of the audit. The plan-by-plan calculation is still open.</p>
+   <div class="iLinks"><a href="#audit">Check the state audit ↓</a><a data-ref="ctearly">Download the earlier Medicare reports (ZIP) →</a></div>
+  </div>
+  <div class="iPanel">
+   <p class="eyebrow">One year &nbsp; / &nbsp; July 2023 through June 2024</p>
+   <div class="iChoice" id="ctFiling" role="group" aria-label="Hospital cost report">
+    <button aria-pressed="false">Earlier filing</button><button aria-pressed="true">Later filing</button>
+   </div>
+   <div id="ctLedger" aria-live="polite"></div>
+   <p class="iSmall">The two reports have the same receipt date. Neither is marked settled. A blank cell contributes zero to the earlier subtotal.</p>
+   <details><summary>Reconcile every dollar</summary><div id="ctBridge"></div><p>Worksheet S-3 Part IV lists the retirement costs. Part II determines which dollars reach Part III line 5. The state retirement line on A-8-1 provides a comparison. Adding it again would count the same funding twice.</p></details>
+  </div>
+ </section>
+ <section class="iSection" id="audit">
+  <div>
+   <p class="eyebrow">Independent check &nbsp; / &nbsp; State and university records</p>
+   <h2>Does the state payment explain the revision?</h2>
+   <p>The <a data-ref="ctstate" data-page-no="47">state audit</a> confirms when the funding change took effect. The <a data-ref="jdh25" data-page-no="92">hospital’s audited accounts</a> put the FY2024 amount at <strong>$98.2 million</strong>, including retirement, other postemployment benefits and administration.</p>
+   <p><a data-ref="rule" data-page-no="96">Medicare generally averages three years</a> of qualifying pension contributions paid by the hospital or on its behalf. If the new state contribution changed only one of those years, multiplying the pension increase by three recovers that year’s implied increase.</p>
+   <p>The numbers fit the funding change. The <a data-ref="ctosc" data-page-no="1">state’s retirement rates</a> include other benefits, and the <a data-ref="form" data-page-no="12">Medicare form</a> separates qualified pensions, 401(k) contributions and administration. The audit total cannot establish which costs belonged on each line.</p>
+   <details><summary>Why the reported $89 million loss is a different question</summary>
+    <p>The <a data-ref="jdh24" data-page-no="4">original hospital audit</a> reports an $89.4 million operating loss. Management also shows a $33.4 million surplus excluding pension and other postemployment accounting entries. Six entries on page 20 sum to $122,832,257. They reflect statewide accounting changes and allocations. Neither figure measures the state contribution used in this test.</p>
+   </details>
+  </div>
+  <div class="iPanel"><p class="eyebrow">Reverse the averaging &nbsp; / &nbsp; One-year assumption</p>
+   <div id="ctAudit"></div>
+   <p class="iSmall">Both estimates round to the audited figure. The $56,358 difference remains unexplained.</p>
+   <details><summary>Why the following year matters</summary><div id="ctNext"></div>
+    <p>In the next report the entire state retirement line matches the amount entered under 401(k) contributions. Three times the new pension line is less than the single year implied above. An unchanged three-year calculation with nonnegative contributions cannot explain both years. A change in reporting or allocation could.</p>
+    <p>The most useful records would be the hospital’s contribution worksheets by plan for FY2022–25 and the Medicare contractor’s adjustments.</p>
+   </details>
+  </div>
+ </section>
+ <section class="iSection" id="floor">
+  <div><p class="eyebrow">Statewide exposure &nbsp; / &nbsp; FY2027</p>
+   <h2>Why a single filing matters to all 27 providers</h2>
+   <p>John Dempsey was the sole hospital left in the group that set Connecticut’s Medicare wage floor. Every numeric provider record in the state matched that minimum.</p>
+   <p>The first revision was visible by <a data-ref="ctjan">January 2026</a>. Only $1,202 changed after the proposal. Dempsey’s reclassification also changed. The timing rules out attributing the entire proposal-to-final movement to this revision.</p>
+   <div class="iLinks"><a href="dempsey.html">Test the wage floor with four original filings →</a><a href="retirement.html#ct">Check which hospitals had payment protections →</a></div>
+  </div>
+  <div class="iPanel"><p class="eyebrow">Change only the benefit amount</p>
+   <div class="iChoice" role="group" id="ctRate" aria-label="Basis for the wage calculation"><button aria-pressed="false">Earlier amount</button><button aria-pressed="true">Published amount</button></div>
+   <div id="ctPrice" aria-live="polite"></div>
+   <p class="iSmall">This isolates one input using the final hours, classification, occupational mix and national factors. The lower benchmark is hypothetical. Individual payment rules and caps still apply.</p>
+   <details><summary>See all six Medicare releases</summary><div id="ctHistory"></div></details>
+  </div>
+ </section>
+ <details class="caseMore" id="ctResearch">
+ <summary>Did the national wage file revisions change a published analysis?</summary>
+<section class="iSection" id="replay">
+  <div><p class="eyebrow">A separate test &nbsp; / &nbsp; Published use of the FY2027 files</p>
+   <h2>1,302 wages changed. Did the conclusion?</h2>
+   <p class="iIntro">No. I tested the published analysis with both versions of the national wage file. Both estimates leave room for zero effect.</p>
+   <p>The public <a data-ref="prEval" data-line="331-L346">perfRDD research note</a> asked whether a Medicare boost for low-wage hospitals was associated with higher wages. Its <a data-ref="prCode" data-line="54-L69">code</a> selects the exact FY2027 text file labeled as corrected. I found no peer-reviewed article or newsroom investigation using that file.</p>
+   <p>The text file still contained <a href="wage.html#formats">2,671 outdated payment indexes</a>. The researcher used a different table in that file, which reported average hourly wages for FY2023. Among the 14,547 original observations, the largest wage revision was just over one cent an hour.</p>
+   <p>I reproduced the <a data-ref="prWage" data-line="168-L175">published linear check</a> and its sample size. I replaced the wage columns, reran the selection and tested the original sample separately. This checks one estimate in an exploratory analysis.</p>
+  </div>
+  <div class="iPanel"><p class="eyebrow">Estimated effect &nbsp; / &nbsp; Per wage index point</p>
+   <div class="iChoice" role="group" id="ctStudy" aria-label="Research replay">
+    <button aria-pressed="true">Text file</button><button aria-pressed="false">Workbook</button><button aria-pressed="false">Same sample</button>
+   </div>
+   <div id="ctEstimate" aria-live="polite"></div>
+   <p class="iSmall">One point means a 0.01 increase in the wage index. The outcome is the logarithm of hourly wages. A 95% interval spanning zero leaves the direction uncertain.</p>
+   <details><summary>Why two hospital-years entered the sample</summary>
+    <p>The workbook restores Forrest General’s FY2023 wage for provider 250078. Recalculating the statistical filters also admits provider 450097 in FY2019. Both providers had records in other years. No original rows dropped out.</p>
+    <div id="ctYears"></div>
+   </details>
+  </div>
+ </section>
+ <section class="iSection" id="timing">
+  <div><p class="eyebrow">Publication dates &nbsp; / &nbsp; Ohio</p>
+   <h2>Could an Ohio analyst have used the corrected index?</h2>
+   <p>On September 3, 2026, <a data-ref="cleveland">Brian Cotter’s Cleveland analysis</a> used 0.8812 for 20 of 21 hospitals. <a data-ref="bright">Bright Spot Insights</a> identifies the July release. CMS corrected the figures on September 29. The post predates the stale correction file.</p>
+   <p><a data-ref="clinic">Hospital Reimbursement</a> lists Cleveland Clinic at 0.8888. <a data-ref="medrates">MedicaidRate</a> cites the correction workbook and gives $6,375.87 for Youngstown-Warren. The corrected rates reproduce that amount to the cent.</p>
+  </div>
+  <div class="iPanel"><p class="eyebrow">Cleveland Clinic &nbsp; / &nbsp; Two successive estimates</p>
+   <div id="ctOhio"></div>
+   <p class="iSmall">The ratio compares index increases. A hospital’s total revenue depends on volume, patient mix and other payment rules. The post does not identify which original file format was used.</p>
+   <div class="iLinks"><a href="wage.html#ohio">Follow the Ohio correction →</a></div>
+  </div>
+ </section>
+</details>
+ <details class="caseMore" id="filingMethod">
+  <summary>Reproduce the filing comparison and research analysis</summary>
+  <section class="iSection">
+   <div>
+    <h2>How the $37.3 million reconciles</h2>
+    <p>I matched provider 070036 for July 2023 through June 2024. The reports are 793196 and 830234 in the April 2025 and October 2026 releases of the FY2023 archive.</p>
+    <p>On S-3 Part IV, the new 401(k) entry adds $9,318,715 and the pension revision adds $29,630,474. Subtract $1,649,023 in additional exclusions on Part II lines 19, 23 and 25. That leaves $37,300,166, exactly the change in Part III line 5.</p>
+    <p>The <a href="retirement.html#ct">$8.47 million pension test</a> compares three fiscal years. It asks how far the middle year exceeds the other two combined. Changing the report edition changes that comparison.</p>
+   </div>
+   <div>
+    <h2>How to check the research result</h2>
+    <p>Follow the <a href="#replay">published analysis</a> using the text file, then replace the hourly wage columns with the correction workbook. Reapply the same filters. I checked the original sample separately to distinguish changes in wages from changes in sample membership.</p>
+    <p>The analysis uses historical hourly wages. Its outcome does not measure the payment effect of Dempsey’s revision.</p>
+    <a class="iSmall" href="../docs/connecticut.md">Full methods and source notes (Markdown)</a>
+   </div>
+  </section>
+ </details>
+ <p class="iSmall" id="iVersion"></p>
+</main><footer id="foot"></footer></body></html>

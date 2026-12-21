@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Build tracker · Present on Admission: Standard Error</title>
+<title>Sources &amp; checks · Present on Admission: Standard Error</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 <style>
@@ -19,33 +19,95 @@
  #originLedger article{padding:10px 14px;background:white;border-left:3px solid var(--line);margin-top:8px}
  #originLedger article p{margin:3px 0}
  #originLedger article code{font-size:12px}
+ #relationshipSources, #medicareSources{margin:20px 0;overflow-wrap:anywhere}
+ #relationshipSources article, #medicareSources article{padding:12px 16px;background:white;border-left:3px solid var(--line);margin:10px 0}
+ #relationshipSources article p, #medicareSources article p{margin:4px 0;font-size:14px}
+ #relationshipSources code, #medicareSources code{font-size:12px}
  @media(max-width:460px){#newsMetrics,#campusMetrics,#geisingerMetrics,#persistenceMetrics{grid-template-columns:1fr}}
  @media(max-width:420px){#proofMetrics{grid-template-columns:1fr}}
 </style>
 <script defer src="release.js"></script><script defer src="common.js"></script>
 <script defer src="sources.js"></script><script defer src="opportunities.js"></script>
-<script defer src="monitor.js"></script><script defer src="mission-data.js"></script>
+<script defer src="monitor.js"></script><script defer src="ledger-inputs.js"></script>
 <script defer src="campus-data.js"></script><script defer src="persistence-data.js"></script>
 <script defer src="geisinger-data.js"></script><script defer src="news-data.js"></script>
 <script defer src="edition-ledger.js"></script>
 <script defer src="origins-data.js"></script><script defer src="phc4-data.js"></script>
-<script defer src="340b-data.js"></script><script defer src="research-trace-data.js"></script>
+<script defer src="dempsey-data.js"></script><script defer src="retirement-data.js"></script><script defer src="connecticut-data.js"></script><script defer src="wage-data.js"></script><script defer src="payments-data.js"></script><script defer src="ancillary-data.js"></script><script defer src="retained-data.js"></script><script defer src="publication-data.js"></script><script defer src="staffing-data.js"></script><script defer src="labor-data.js"></script><script defer src="investigations-data.js"></script><script defer src="340b-data.js"></script><script defer src="research-trace-data.js"></script>
 <script defer src="proof-data.js"></script>
-<script defer src="study-data.js"></script><script defer src="panel-data.js"></script><script defer src="watch-data.js"></script><script defer src="integrity-data.js"></script><script defer src="national-data.js"></script><script defer src="national-ledger.js"></script><script defer src="integrity-ledger.js"></script><script defer src="watch-ledger.js"></script><script defer src="roadmap.js"></script><script defer src="evidence.js"></script>
+<script defer src="watch-data.js"></script><script defer src="integrity-data.js"></script><script defer src="national-data.js"></script><script defer src="national-ledger.js"></script><script defer src="integrity-ledger.js"></script><script defer src="watch-ledger.js"></script><script defer src="roadmap.js"></script><script defer src="evidence.js"></script>
+<script defer src="medicare-release.js"></script><script defer src="medicare-ledger.js"></script>
+<script defer src="relationships-release.js"></script><script defer src="relationships-ledger.js"></script>
+<script defer src="reconciliation-release.js"></script><script defer src="reconciliation-ledger.js"></script>
+<link rel="stylesheet" href="reference.css">
+<script defer src="reference.js"></script>
 </head><body data-page="tracker">
 <a class="skip" href="#main">Skip to content</a>
 <header id="mast"></header><main class="shell" id="main">
-<div class="intro"><p class="eyebrow">Engineering / Release evidence</p><h1>Build tracker</h1><p>Follow a source from its publication date to the checked release. Inspect the editions behind the atlas, the <a href="#nonprofit">hospital linkage and executive compensation</a>, including the checks on each source.</p></div>
-<div class="toolbar"><a href="#proof">Report reviews</a><a href="#national">National checks</a><a href="#integrity">Case files</a><a href="#watch">Investigations</a><a href="#longitudinal">Annual backfill</a><a href="#study">Leadership study</a><a href="#nonprofit">2024 filings</a><a href="#editions">Cost reports</a><a href="#proposals">Proposals</a><a href="../docs/delivery.md">Design and delivery</a></div>
-<div class="toolbar"><a href="#origins">Patient origins</a><a href="#phc4">Pennsylvania finances</a><a href="#sites340b">340B registrations</a><a href="#research-trace">Research citations</a><a href="#campus">Shared totals</a><a href="#persistence">Earlier editions</a><a href="#geisinger">Geisinger</a><a href="#news">News monitor</a></div>
-<details class="observation"><summary>Portfolio edition · poa-se</summary><p>The <a href="https://apf.fyi/poa-se/">public dashboard</a> and the offline edition use the same selected analytical releases. See <a href="https://github.com/fenerty/poa-se">source code</a> and <a href="../docs/delivery.md#portfolio-address">delivery notes</a>. Collection workflows remain templates.</p></details>
-<details id="originLedger"><summary>Patient origins and external checks &nbsp; <span>Four local analyses · Files, dates and checksums</span></summary>
+<div id="topics">
+ <div class="intro">
+  <h1>Sources &amp; checks</h1>
+  <p>Verify a number against the files I used. Each record gives the publisher, version, exact location and checks I ran. The file fingerprint identifies my copy if a publisher replaces a download.</p>
+ </div>
+ <section class="referenceWalk" aria-label="Worked example">
+  <label>Choose a finding<select id="referenceChoice"></select></label>
+  <div id="referenceExample" aria-live="polite"></div>
+ </section>
+ <h2 class="referenceOther">Find another topic</h2>
+ <div id="referenceBrowse" hidden>
+  <div class="referenceSearch">
+   <label for="referenceQuery">Find a topic<input type="search" id="referenceQuery" placeholder="Try Washington, NPI or Form 990" autocomplete="off"></label>
+  </div>
+  <div class="line referenceActions">
+   <p class="small" id="referenceStatus" role="status"></p>
+   <button class="textlink" type="button" id="referenceExpand">Show all topics</button>
+   <button class="textlink" type="button" id="referenceClear" hidden>Clear search</button>
+  </div>
+  <div id="referenceIndex"></div>
+ </div>
+ <details class="observation"><summary>Which edition am I reviewing?</summary>
+<p>These records identify the source editions behind this copy. To verify a downloaded copy, compare the analysis files listed in its <code>checksums.json</code> with the <a href="https://apf.fyi/poa-se/checksums.json">hosted checksums</a>. The offline archive has a different start page. Scheduled monitoring remains inactive.</p>
+<p><a href="https://github.com/fenerty/poa-se/tree/gh-pages">Source code</a> · <a href="../docs/delivery.md#portfolio-address">Delivery notes</a></p></details>
+</div>
+<div id="referenceReader" hidden>
+ <a id="referenceBack" href="#topics">← All topics</a>
+ <h1 id="referenceTitle" tabindex="-1"></h1>
+ <a id="referencePair" href="guide.html">Methods →</a>
+</div>
+<div id="referenceContent">
+ <div id="referenceLead" hidden></div>
+<section class="block" id="reconciliation">
+ <p class="eyebrow" id="reconciliationVersion"></p>
+ <h2>Where did UW Medical Center’s $34.5 million wage difference come from?</h2>
+ <p id="reconciliationScope"></p>
+ <p>Compare six FY2027 wage releases and two hospital reporting archives. The Seattle calculations reproduce the adjusted wages for UW and Harborview. Whether the underlying costs qualified remains open.</p>
+ <div class="toolbar"><a href="reconciliation.html">Switch reports</a><a href="reconciliation.html#compare">Rank the gaps</a><a href="guide.html#reconciliation">Methods</a><a href="../docs/reconciliation.md">Reproduce</a><a href="reconciliation-release.js">Manifest</a><a href="reconciliation-data.js">Browser rows</a><a href="../pipeline/wage_bridge.py">Wage formula</a><a href="../pipeline/uw_wage.py">Seattle calculation</a><a href="../tests/test_reconciliation.py">Tests</a></div>
+ <details id="reconciliationSources"><summary>Inspect 15 source files and five table checksums</summary><div class="receipt"></div></details>
+</section>
+<section class="block" id="relationships">
+ <p class="eyebrow" id="relationshipVersion"></p>
+ <h2>Provider identity and wage reporting periods</h2>
+ <p id="relationshipScope"></p>
+ <p>The same enrollment can name multiple NPIs. Keep enrollment, reporting number, listed location, tax filer and system distinct. Later address records provide context. They cannot establish a provider’s historical ownership.</p>
+ <div class="toolbar"><a href="relationships.html">Compare shared NPIs</a><a href="relationships.html#periods">Trace two exceptions</a><a href="relationships.html#search">Search identifiers</a><a href="guide.html#relationships">Methods</a><a href="../docs/relationships.md">Reproduce</a><a href="relationships-release.js">Manifest</a><a href="relationships-data.js">Browser rows</a><a href="../warehouse/relationships.sql">SQL</a><a href="../config/provider-reviews.json">Location reviews</a><a href="../tests/test_relationships.py">Tests</a></div>
+ <details id="relationshipSources"><summary>Inspect provider sources and table checksums</summary><div class="receipt"></div></details>
+</section>
+<section class="block" id="medicare">
+ <p class="eyebrow" id="medicareVersion"></p>
+ <h2>Versioned Medicare warehouse</h2>
+ <p id="medicareScope"></p>
+ <p>The warehouse preserves both filing dates and archive timestamps. Only FY2023 has two snapshots here. The wage analyses replay locally. The review copy contains the source ledger and selected fields. Full archives and Parquet tables stay in the build workspace.</p>
+ <div class="toolbar"><a href="observatory.html#lineage">Trace a wage difference</a><a href="observatory.html#buildReview">Release checks</a><a href="guide.html#medicare">Methods</a><a href="medicare-release.js">Manifest</a><a href="observatory-data.js">Browser rows</a><a href="../docs/medicare.md">Replay</a><a href="../pipeline/medicare.py">Builder</a><a href="../warehouse/wage_comparison.sql">Comparison SQL</a><a href="../pipeline/medicare_identity.py">Provider checks</a><a href="../tests/test_medicare.py">Tests</a></div>
+ <details id="medicareSources"><summary>Inspect the archive and identity evidence</summary><div class="receipt"></div></details>
+</section>
+<details id="originLedger"><summary>Source files, dates and checksums</summary>
  <div class="receipt">
   <section id="origins">
    <p class="eyebrow" id="originRelease"></p><h2>Where Medicare patients live</h2>
    <p>For each hospital, use visible 2024 Medicare discharge counts by home ZIP. Estimate county shares from the population of each overlapping tract and the fraction of its land in the Census ZIP area. The main comparison requires at least 90% of visible discharges to map to counties with all three measures. Suppressed counts stay unallocated in that comparison.</p>
-   <p>These weights describe patient origins. They leave every tax return’s community benefit unchanged.</p>
-   <div class="toolbar"><a href="origins.html#geisinger">Geisinger example</a><a href="origins.html#model">Model results</a><a href="guide.html#origins">Definitions</a><a id="originManifest">Manifest</a><a id="originCSV">Comparison CSV</a><a href="origins-data.js">Browser data</a><a href="../config/origins.lock.json">Source lock</a><a href="../docs/origins.md">Methods</a></div>
+   <p>Each tax return stays fixed. The <a href="origins.html#missing">hidden-count test</a> varies each mapped hospital–ZIP count independently from one to ten hypothetical discharges. The CSV keeps CMS row ranges, counts of mappable hidden ZIPs and endpoints by indicator. Compare the <a href="origins-lead.js">two-provider homepage extract</a> with the full browser file.</p>
+   <p id="originRanges"></p>
+   <div class="toolbar"><a href="origins.html#geisinger">Geisinger example</a><a href="origins.html#model">Model results</a><a href="guide.html#origins">Definitions</a><a id="originManifest">Manifest</a><a id="originCSV">Comparison CSV</a><a href="origins-data.js">Browser data</a><a href="../config/origins.lock.json">Source lock</a><a href="../docs/origins.md">Technical notes</a></div>
    <div id="originFiles"></div>
    <p><a href="#watch">County estimates</a> · <a href="#study">Study cohort</a> · <a href="#nonprofit">Filing links</a> · <a href="../pipeline/origins.py">Builder</a> · <a href="../tests/test_origins.py">Independent checks</a></p>
   </section>
@@ -53,7 +115,7 @@
    <p class="eyebrow" id="phc4Release"></p><h2>Pennsylvania reporting periods</h2>
    <p id="phc4Finding"></p>
    <p>Each state table uses published millions and percentages. The full replay compares PDF cells with the visually checked values and verifies fiscal notes, the audit column, tax filings and CMS periods.</p>
-   <div class="toolbar"><a href="origins.html#scope">Reporting boundaries</a><a href="guide.html#phc4">Definitions</a><a href="phc4-data.js">Browser data</a><a href="../config/phc4.lock.json">Source lock</a><a href="../docs/phc4.md">Methods</a><a href="../pipeline/phc4.py">Builder</a><a href="../tests/test_phc4.py">Tests</a></div>
+   <div class="toolbar"><a href="origins.html#stateMargins">Pennsylvania margins</a><a href="guide.html#phc4">Definitions</a><a href="phc4-data.js">Browser data</a><a href="../config/phc4.lock.json">Source lock</a><a href="../docs/phc4.md">Technical notes</a><a href="../pipeline/phc4.py">Builder</a><a href="../tests/test_phc4.py">Tests</a></div>
    <div id="phc4Files"></div>
    <p><a href="#proof">Reused audit schedules and tax returns</a> · <a href="#national">CMS statement projection</a></p>
   </section>
@@ -61,14 +123,95 @@
    <p class="eyebrow" id="siteRegistrationRelease"></p><h2>340B hospital and outpatient registrations</h2>
    <p id="siteRegistrationFinding"></p>
    <p>Both parent identifiers and the Medicare provider number must agree. The source workbook includes contacts and stays outside the review package. The dated participating flag cannot establish earlier coverage.</p>
-   <div class="toolbar"><a href="origins.html#scope">Check the scope</a><a href="guide.html#sites340b">Definitions</a><a href="340b-data.js">Browser data</a><a href="../config/340b.lock.json">Source lock</a><a href="../docs/340b.md">Methods</a><a href="../pipeline/sites340b.py">Builder</a><a href="../tests/test_sites340b.py">Tests</a></div>
+   <div class="toolbar"><a href="origins.html#scope">Check the scope</a><a href="guide.html#sites340b">Definitions</a><a href="340b-data.js">Browser data</a><a href="../config/340b.lock.json">Source lock</a><a href="../docs/340b.md">Technical notes</a><a href="../pipeline/sites340b.py">Builder</a><a href="../tests/test_sites340b.py">Tests</a></div>
    <div id="siteRegistrationFiles"></div>
   </section>
+  <section id="dempsey">
+   <p class="eyebrow" id="jdRelease"></p><h2>Dempsey’s original reports and Medicare revisions</h2>
+   <p id="jdFinding"></p>
+   <p>Local only. Public filings establish the change in inputs. They omit the plan-by-year Medicare support and individual review decisions. The next scheduled FY2028 public file is January 29, 2027.</p>
+   <div class="toolbar"><a href="dempsey.html">Filing comparison</a><a href="federal.html#phoenix">Arizona feature</a><a href="guide.html#dempsey">Methods</a><a href="../docs/dempsey.md">Technical notes</a><a href="dempsey-data.js">Results</a><a href="../pipeline/dempsey_records.py">Builder</a><a href="../pipeline/dempsey_mac.py">Medicare review</a><a href="../pipeline/dempsey_ohs.py">Hospital filings</a><a href="../pipeline/dempsey_state.py">State payroll</a><a href="../tests/test_dempsey_records.py">Tests</a></div>
+   <details><summary>Additional inputs, versions and checksums</summary><div id="jdFiles"></div></details>
+  </section>
+  <section id="retirement">
+   <p class="eyebrow" id="retRelease"></p><h2>Retirement reporting and statewide wage floors</h2>
+   <p id="retFinding"></p>
+   <p>Local only. The Arizona estimate covers four findings together. The FY2027 screen identifies records worth reviewing. The Connecticut scenarios use fixed volume. Next-year payroll agrees within $1 across two sources. Keep the preliminary FY2028 totals separate from final rate evidence.</p>
+   <div class="toolbar"><a href="retirement.html">Arizona reconstruction</a><a href="retirement.html#records">Inspect filings</a><a href="guide.html#retirement">Methods</a><a href="../docs/retirement.md">Technical notes</a><a href="retirement-data.js">Results</a><a href="../pipeline/retirement.py">Builder</a><a href="../pipeline/retirement_extract.py">Extract</a><a href="../warehouse/retirement.sql">SQL</a><a href="../pipeline/retirement_screen.py">Screen</a><a href="../pipeline/retirement_audits.py">Federal audits</a><a href="../pipeline/retirement_plans.py">Plan filings</a><a href="../pipeline/retirement_rates.py">Rates</a><a href="../tests/test_retirement.py">Tests</a></div>
+   <details><summary>Additional inputs, versions and checksums</summary><div id="retFiles"></div></details>
+  </section>
+  <section id="connecticut">
+   <p class="eyebrow" id="ctRelease"></p><h2>John Dempsey and published use of the wage files</h2>
+   <p id="ctFinding"></p>
+   <p>Local only. The independent audit reports state funding to the nearest $100,000. The research comparison reproduces a public exploratory regression. Both have narrower scope than a claim audit.</p>
+   <div class="toolbar"><a href="connecticut.html">Dempsey</a><a href="connecticut.html#replay">Research comparison</a><a href="guide.html#connecticut">Methods</a><a href="../docs/connecticut.md">Technical notes</a><a href="connecticut-data.js">Results</a><a href="../pipeline/connecticut.py">Builder</a><a href="../pipeline/dempsey.py">Cost reports</a><a href="../pipeline/wage_replay.py">Statistical replay</a><a href="../tests/test_connecticut.py">Tests</a></div>
+   <details><summary>Additional inputs, versions and checksums</summary><div id="ctFiles"></div></details>
+  </section>
+  <section id="wage">
+   <p class="eyebrow" id="wageRelease"></p><h2>Federal payment integrity · Medicare wage index</h2>
+   <p id="wageFinding"></p>
+   <p>Local only. Compare original and corrected rules, settled payroll fields, pricing data and earlier audits. The dollar scenarios hold volume fixed. No claims or remittances were used.</p>
+   <div class="toolbar"><a href="federal.html">Track overview</a><a href="wage.html">Wage index</a><a href="guide.html#wage">Methods</a><a href="../docs/wage.md">Technical notes</a><a href="wage-data.js">Results</a><a href="../pipeline/wage.py">Builder</a><a href="../pipeline/wage_case.py">Wilkes</a><a href="../pipeline/wage_floor.py">Rural floors</a><a href="../pipeline/wage_precedents.py">Precedents</a><a href="../tests/test_wage.py">Tests</a></div>
+   <details><summary>Additional inputs, versions and checksums</summary><div id="wageFiles"></div></details>
+  </section>
+  <section id="payments">
+   <p class="eyebrow" id="paymentRelease"></p><h2>From the cost report to the payment file</h2>
+   <p id="paymentFinding"></p>
+   <p>Local only. The later FY2025 Excel tab supersedes the earlier correction notice for pricing. Use the 2024 archive for the Aspirus roster and the adjacent archive for the overlapping calendar years in California.</p>
+   <div class="toolbar"><a href="payments.html">Medicare rates</a><a href="ancillary.html#fund">Aspirus follow-up</a><a href="guide.html#payments">Methods</a><a href="../docs/payments.md">Technical notes</a><a href="payments-data.js">Results</a><a href="../pipeline/payment_path.py">Builder</a><a href="../pipeline/dsh_years.py">Three years</a><a href="../pipeline/rates.py">Earlier extract</a><a href="../pipeline/aspirus_proof.py">Fund balances</a><a href="../tests/test_payment_path.py">Tests</a></div>
+   <details><summary>Additional inputs, versions and checksums</summary><div id="paymentFiles"></div></details>
+  </section>
+  <section id="ancillary">
+   <p class="eyebrow" id="ancillaryRelease"></p><h2>National charge audit and published totals</h2>
+   <p id="ancillaryFinding"></p>
+   <p>Local replay. The state comparisons and projected payment scenarios leave every original report intact. The department search and the Minnesota outliers are separate checks.</p>
+   <div class="toolbar"><a href="ancillary.html">Aspirus</a><a href="ancillary.html#national">National search</a><a href="guide.html#ancillary">Methods</a><a href="../docs/ancillary.md">Technical notes</a><a href="ancillary-data.js">Results</a><a href="../pipeline/ancillary.py">Builder</a><a href="../warehouse/ancillary.sql">SQL</a><a href="../pipeline/ancillary_screen.py">Department checks</a><a href="../pipeline/dsh_charge.py">Payment replay</a><a href="../tests/test_ancillary.py">Tests</a><a href="../config/ancillary.lock.json">Editions</a><a href="../config/worksheet.lock.json">CMS archives</a></div>
+   <details><summary>Sources, file years and checksums</summary><div id="ancillaryFiles"></div></details>
+  </section>
+  <section id="retained">
+   <p class="eyebrow" id="retainedRelease"></p><h2>When income survives a revenue warning</h2>
+   <p id="retainedFinding"></p>
+   <p>Local evidence only. The public profiles establish reuse. A separate test checks the effect of the same Medicare reports on published rankings.</p>
+   <div class="toolbar"><a href="retained.html">Hendrick</a><a href="retained.html#records">16 decisions</a><a href="guide.html#retained">Methods</a><a href="../docs/retained.md">Technical notes</a><a href="retained-data.js">Row evidence</a><a href="../pipeline/retained.py">Builder</a><a href="../pipeline/hendrick.py">Charge checks</a><a href="../tests/test_retained.py">Tests</a><a href="../config/retained.lock.json">New sources</a><a href="../config/worksheet.lock.json">CMS archives</a><a href="#publication">Parent join</a></div>
+   <details><summary>Sources, locations and checksums</summary><div id="retainedFiles"></div></details>
+  </section>
+  <section id="publication">
+   <p class="eyebrow" id="publicationRelease"></p><h2>From a Medicare report to a published number</h2>
+   <p id="publicationFinding"></p>
+   <p>The new screen runs alongside the original national checks. The two Parquet tables stay in the full project. This edition includes the Arizona article and source register.</p>
+   <div class="toolbar"><a href="arizona.html">Arizona comparison</a><a href="guide.html#publication">Methods</a><a href="../docs/publication.md">Technical notes</a><a href="publication-data.js">Annual checks</a><a href="../warehouse/publication.sql">Join SQL</a><a href="../pipeline/publication.py">Builder</a><a href="../tests/test_publication.py">Checks</a><a href="../config/publication.lock.json">New editions</a><a href="#national">Parent screen</a></div>
+   <details><summary>Sources, row locations and checksums</summary><div id="publicationFiles"></div></details>
+  </section>
+  <section id="staffing">
+   <p class="eyebrow" id="staffingRelease"></p><h2>Staffing after private equity buyouts</h2>
+   <p id="staffingFinding"></p>
+   <p>Local research note. The acquisition file and three HCA proxies support a transaction-level inference. Restoring 2011–12 for that deal changes the late estimate from −6.3% to −12.9%. The same-sample occupational test remains unresolved. The original matched panel, the independent survey cohort and the later extension have different eligibility rules. Source files stay in the full workspace.</p>
+   <div class="toolbar"><a href="staffing.html">Research note</a><a href="guide.html#staffing">Methods</a><a href="../docs/staffing.md">Method and tests</a><a href="staffing-data.js">Results</a><a href="../config/pe-staffing.lock.json">Editions</a><a href="../pipeline/pe_models.py">Model</a><a href="../pipeline/pe_followup.py">2006 and the 52</a><a href="staffing.html#same52">Compare cohorts</a><a href="../pipeline/staffing.py">Survey comparison</a><a href="../tests/test_staffing.py">Checks</a></div>
+   <details><summary>Source editions and checksums</summary><div id="staffingFiles"></div></details>
+  </section>
+  <section id="labor">
+   <p class="eyebrow" id="laborRelease"></p><h2>Benefits and contract labor</h2>
+   <p id="laborFinding"></p>
+   <p>Rebuilt locally from six CMS editions, two earlier mirrors and 49 locked inputs. The article record contains a manually checked transcription and provider mapping. Its checksum applies only to that record. UCHealth management’s discussion was read directly. No hosted selection or outreach is implied.</p>
+   <div class="toolbar"><a href="labor.html">Geisinger</a><a href="labor.html#reuse">Replay the ranking</a><a href="labor.html#audit">Profile evidence</a><a href="guide.html#labor">Methods</a><a href="../docs/labor.md">Technical notes</a><a href="labor-data.js">Browser data</a><a href="../config/labor.lock.json">Source register</a><a href="../pipeline/labor.py">Builder</a><a href="../tests/test_labor.py">Tests</a></div>
+   <details><summary>Observed editions and input digests</summary><div id="laborFiles"></div></details>
+  </section>
+  <section id="investigations">
+   <p class="eyebrow" id="investigationRelease"></p><h2>Three publication checks</h2>
+   <p id="investigationFinding"></p>
+   <p><a href="holy-family.html#recovery">Test the AI summary</a> against 12 annual reports. Each of the six checks excludes one provider from both years. The one-zero scenario and NASHP’s five-hospital comparison use separate calculations.</p>
+   <p>Verified locally against archived originals. Dashboard screenshots and accessibility text are separate observations of the same view. The national NASHP calculation and the article’s exact extract remain unresolved. Browser copies omit the originals.</p>
+   <div class="toolbar"><a href="holy-family.html">Holy Family</a><a href="holy-family.html#national">National benchmark</a><a href="holy-family.html#indiana">Indiana citations</a><a href="profitability.html">Health Affairs</a><a href="california.html">California</a><a href="guide.html#investigations">Interpretation</a><a href="../docs/investigations.md">Technical notes</a><a href="investigations-data.js">Browser data</a><a href="../config/investigations.lock.json">Source register</a><a href="../pipeline/investigations.py">Builder</a><a href="../tests/test_investigations.py">Tests</a><a href="../pipeline/holy_family.py">Publication replay</a><a href="../tests/test_holy_family.py">Benchmark tests</a></div>
+   <details><summary>Observed editions and input digests</summary><div id="investigationFiles"></div></details>
+  </section>
   <section id="research-trace">
-   <p class="eyebrow" id="traceRelease"></p><h2>Following a financial figure into research</h2>
+   <p class="eyebrow" id="traceRelease"></p><h2>Checking the Maine ranking and research inputs</h2>
+   <p id="rankingFinding"></p>
+   <details><summary>State accounts for both leaders · two editions from the national source register</summary><div id="pairFiles"></div></details>
+   <p><a href="#fy2022">FY2022 summary edition</a> · <a href="../config/eastern-maine.json">State table and source hashes</a> · <a href="../docs/eastern-maine.md">G-2 worksheet rows</a></p>
    <p id="traceFinding"></p>
    <p>A matching input or a citation does not establish that a study included a particular hospital in its final analysis. Each source records its finding and limits. The two academic CSVs were retained as separate compressed ZIP members.</p>
-   <div class="toolbar"><a href="trace.html?report=800403">Eastern Maine</a><a href="trace.html?report=830141">Mercy Walworth</a><a href="trace.html#ranking">Rank comparison</a><a href="guide.html#research-trace">Definitions</a><a href="research-trace-data.js">Browser data</a><a href="../config/research-trace.json">Source register</a><a href="../docs/research-trace.md">Methods</a><a href="../pipeline/research_trace.py">Builder</a><a href="../tests/test_research_trace.py">Tests</a></div>
+   <div class="toolbar"><a href="trace.html?report=800403">Eastern Maine</a><a href="trace.html?report=830141">Mercy Walworth</a><a href="trace.html#ranking">Rank comparison</a><a href="guide.html#research-trace">Definitions</a><a href="research-trace-data.js">Browser data</a><a href="../config/research-trace.json">Source register</a><a href="../docs/research-trace.md">Technical notes</a><a href="../pipeline/research_trace.py">Builder</a><a href="../tests/test_research_trace.py">Tests</a></div>
    <div id="traceFiles"></div>
   </section>
  </div>
@@ -78,7 +221,7 @@
  <div class="line"><h2>Shared financial totals</h2><a href="guide.html#campus">How to interpret a match ↗</a></div>
  <p class="comparison" id="campusFinding"></p>
  <div id="campusMetrics" class="tiles"></div>
- <div class="toolbar"><a href="campus.html?report=830141">Review a match</a><a href="#editions">CMS summary files</a><a id="campusManifest">Manifest</a><a id="campusCSV">Comparison CSV</a><a href="campus-data.js">Browser data</a><a href="../docs/campus.md">Methods</a></div>
+ <div class="toolbar"><a href="campus.html?report=830141">Review a match</a><a href="#editions">CMS summary files</a><a id="campusManifest">Manifest</a><a id="campusCSV">Comparison CSV</a><a href="campus-data.js">Browser data</a><a href="../docs/campus.md">Technical notes</a></div>
  <details id="campusInputs"><summary>Input files and selection rules</summary>
   <div class="receipt"><p>The analysis reuses all 14 annual CMS summary files, including their gross patient revenue, total assets and discharge fields. Only distinct provider numbers with the same reporting boundaries can form a group. A separate comparison relaxes the dollar threshold by up to $10 per figure. No report is removed from the atlas.</p><div id="campusHashes"></div></div>
  </details>
@@ -88,7 +231,7 @@
  <div class="line"><h2>Signals across report editions</h2><a href="guide.html#persistence">How to read persistence ↗</a></div>
  <p class="comparison" id="persistenceFinding"></p>
  <div id="persistenceMetrics" class="tiles"></div>
- <div class="toolbar"><a href="editions.html?report=783847">Inspect Parkland</a><a id="persistenceManifest">Manifest</a><a id="persistenceCSV">Comparison CSV</a><a href="persistence-data.js">Browser data</a><a href="../docs/persistence.md">Methods</a></div>
+ <div class="toolbar"><a href="editions.html?report=783847">Inspect Parkland</a><a id="persistenceManifest">Manifest</a><a id="persistenceCSV">Comparison CSV</a><a href="persistence-data.js">Browser data</a><a href="../docs/persistence.md">Technical notes</a></div>
  <details id="persistenceInputs"><summary>Archive coverage and release checks</summary>
   <div class="receipt"><p>We pair provider numbers and exact reporting dates across the February 2023 NBER archive and October 2026 CMS edition. The older files lack the comparable cohort needed for the annual margin change rule. The FY 2022 comparison stands apart. There are no FY 2023–24 archive files.</p><div id="persistenceHashes"></div>
    <div class="toolbar"><a href="#national">National source files</a><a href="../tests/test_persistence.py">Replay checks</a></div></div>
@@ -114,7 +257,7 @@
  <p class="comparison" id="newsFinding"></p>
  <div id="newsMetrics" class="tiles"></div>
  <p class="comparison">The triage replay routes five manual annotations and one date conflict for review. A separate simulation adds one failed request. These examples do not change the live register or send a message.</p>
- <div class="toolbar"><a href="news.html">Open the inbox</a><a href="news.html#audit">Review collection</a><a href="../data/monitor/news.json">URL index and leads</a><a href="../config/news.lock.json">Source checks</a><a href="../docs/news.md">Methods</a><a href="../docs/agent-triage.md">Agent triage</a><a href="../data/monitor/triage.json">Replay</a><a href="../data/monitor/triage-simulation.json">Simulation</a></div>
+ <div class="toolbar"><a href="news.html">Open the inbox</a><a href="news.html#audit">Review collection</a><a href="../data/monitor/news.json">URL index and leads</a><a href="../config/news.lock.json">Source checks</a><a href="../docs/news.md">Technical notes</a><a href="../docs/agent-triage.md">Agent triage</a><a href="../data/monitor/triage.json">Replay</a><a href="../data/monitor/triage-simulation.json">Simulation</a></div>
  <details id="newsSources"><summary>Newsroom directories and individual notices</summary>
   <div class="receipt"><p>Response sizes and SHA-256 values describe the retrieved bytes. The local files keep structured fields and checksums. Publisher pages require internet access. A manually read page has no recorded article checksum.</p><div id="newsEntries"></div></div>
  </details>
@@ -150,13 +293,11 @@
 <section id="integrity" class="block"></section>
 <section id="watch" class="block"></section>
 <section id="longitudinal" class="block"></section>
+<div id="atlasEvidence">
 <div class="banner" id="release"><h2>Phase 1 · Financial atlas</h2><p id="summary"></p>
 <a href="index.html">Open atlas ↗</a> &nbsp; · &nbsp; <a id="bundle">Release manifest ↗</a> &nbsp; · &nbsp; <a href="../docs/runbook.md">Runbook ↗</a></div>
 <div class="tiles" id="metrics"></div>
 <div id="operations" class="observation"></div>
-<section id="study" class="block"></section>
-<section id="nonprofit" class="block"></section>
-<p><a href="#milestones">Jump to the delivery plan ↓</a> &nbsp; · &nbsp; <a href="#proposals">Explore planned data sources ↓</a></p>
 <section class="block">
   <div class="line"><h2>Source editions</h2><a href="../config/cms.lock.json">CMS source lock ↗</a></div>
   <p>Each CMS edition was located in the publisher catalog, captured, typed in DuckDB and checked against the original CSV. The public site uses selected extracts. Source checks run in the full workspace. The map geometry is a separate reference.</p>
@@ -167,17 +308,23 @@
  <div class="pair"><div class="tile" id="tests"></div><div class="tile" id="files"></div></div>
  <p class="small">First local release · <a href="../docs/verification.md">Rebuild and failure drill</a> · <a href="../tests/replay.py">Test program</a></p>
 </section>
+</div>
+<section id="study" class="block"></section>
+<section id="nonprofit" class="block"></section>
 <section id="milestones" class="block">
   <div class="line"><h2>Delivery plan</h2><a href="../PLAN.md">Read the project plan ↗</a></div>
   <div id="stages"></div>
 </section>
 <section id="proposals" class="block catalog">
   <div class="line"><h2>Research opportunities</h2><span class="tag pending">Proposals only</span></div>
+  <p>The proposed <a href="#prism-briefs">margin comparison</a> uses Geisinger as a control. The selected <a href="#labor">labor investigation</a> tests a different claim. A discrepancy that leaves the trend intact belongs in the supporting notes.</p>
+  <p><a href="../PLAN.md#next-investigations">Next checks for Geisinger and Maine</a> cover county uncertainty, Maine Medical Center’s remaining difference, historical availability and a new discharge year. The selected results still use calendar 2024 origins and the locked FY2022 Medicare summary for the ranking.</p>
   <p>Start with a question. Each entry includes the observation, how to connect it, and where that connection can fail. No proposed source contributes to the current atlas.</p>
   <div class="choices"><label>Search<input type="search" id="q" placeholder="Try wages, ownership or disaster"></label>
     <label>Focus<select id="group"><option value="all">All proposals</option><option value="planned">Core roadmap</option><option value="extras">Context &amp; identity</option><option value="outside">Outside healthcare</option></select></label></div>
   <p class="small" id="matched" role="status"></p>
   <div id="ideas"></div>
 </section>
+</div>
 </main><footer id="foot"></footer>
 </body></html>

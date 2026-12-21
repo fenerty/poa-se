@@ -1,0 +1,58 @@
+.gMotto,.gResult,.gRow,.gTicks>div{display:flex;align-items:center;justify-content:space-between;gap:4px 12px}
+.gMotto{flex-wrap:wrap;padding:14px 0;border-bottom:1px solid var(--line);font-size:14px;color:var(--quiet)}
+.gMotto span{font:italic 18px var(--serif);letter-spacing:-.02em}
+.gMotto a,.gAuthor a{font-weight:600}
+.gLead{display:grid;grid-template-columns:minmax(0,.91fr) minmax(0,1.12fr);align-items:center;gap:clamp(30px,4vw,68px);padding:clamp(32px,4vw,60px) 0}
+.gStory h1{font-size:clamp(37px,4.02vw,51px);line-height:1.06;letter-spacing:-.047em;text-wrap:balance}
+.gAuthor{color:var(--quiet);font-size:14px;margin:15px 0 20px}
+.gIntro{color:#344567;max-width:53ch;font-size:clamp(17px,1.45vw,20px);line-height:1.53}
+#gComparison{border:1px solid var(--line);background:#fff;border-radius:12px;min-width:0;padding:clamp(16px,2vw,28px) clamp(16px,2vw,28px) 0;font-variant-numeric:tabular-nums;box-shadow:0 8px 32px #203d8810;container-type:inline-size}
+.gChoice{display:flex;gap:3px;padding:4px;background:var(--faint);border-radius:8px}
+.gChoice button{flex:1;border:0;background:none;padding:8px 5px;line-height:1.25;color:var(--quiet);min-height:44px}
+.gChoice button[aria-pressed=true],.gChoice button[aria-pressed=true]:hover{background:var(--accent);color:white}
+.gChoice button[aria-pressed=true]:before{content:"✓ ";font-size:.9em}
+.gChoice button[aria-pressed=false]:hover{background:#dce5ff;color:var(--ink)}
+.gResult{margin:22px 0 14px;flex-wrap:wrap}
+.gResult h2{font-size:23px;letter-spacing:-.03em}
+#gGap{font-size:16px;color:var(--accent);font-weight:650}
+.gPlot{--label:120px;--number:103px;--space:15px}
+.gRow{font-size:15px;font-weight:600;gap:var(--space)}
+.gRow span{width:var(--label)}.gRow b{width:var(--number);text-align:right;font-size:14px}
+.gRule{flex:1;position:relative;height:46px;background:linear-gradient(to right,var(--line) 1px,transparent 1px) 0 0/20% 100%;box-shadow:inset -1px 0 var(--line)}
+.gRule:before{content:"";position:absolute;top:50%;left:0;right:0;height:1px;background:var(--line)}
+.gRule i{position:absolute;top:50%;width:13px;height:13px;border-radius:15px;background:var(--accent);transform:translate(-50%,-50%)}
+.gRow:nth-child(2) i{background:var(--warm)}
+.gRow:nth-child(2) i:not(.gRange){transform:translate(-50%,-50%) rotate(45deg);width:11px;height:11px;border-radius:2px}
+.gRule i.gRange{transform:translateY(-50%)}
+.gTicks{margin:4px calc(var(--number) + var(--space)) 0 calc(var(--label) + var(--space));color:var(--quiet);font-size:12px}
+.gTicks span{width:0;display:flex;justify-content:center;white-space:nowrap}
+#gCaption,#gProof p{font-size:14px;color:var(--quiet);margin:14px 0}
+#gCaption{min-height:4.65em}
+#gProof{border-bottom:0}
+#gProof summary{font-size:14px;color:var(--accent);font-weight:600}
+#gProof .pLinks{padding-bottom:18px}
+.gBridge{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-block:1px solid var(--line);margin:0 0 14px}
+.gBridge a{padding:21px 22px 23px 0;color:var(--ink);font:normal clamp(19px,1.8vw,24px)/1.25 var(--serif);letter-spacing:-.025em;text-decoration:none;text-wrap:balance}
+.gBridge a+a{border-left:1px solid var(--line);padding-left:30px}
+.gBridge a:hover{color:var(--accent);text-decoration:underline}
+.gBridge span{display:block;color:var(--accent);font:700 11px/1.6 "Segoe UI",sans-serif;letter-spacing:.11em;text-transform:uppercase;margin-bottom:5px}
+@media(prefers-reduced-motion:no-preference){.gRule i{transition:left .3s ease,width .25s ease}}
+@media(max-width:920px){
+ .gLead{grid-template-columns:1fr;gap:22px;padding:25px 0}
+ .gStory h1{max-width:22ch;font-size:clamp(32px,8.9vw,52px)}
+ .gIntro{max-width:68ch}.gAuthor{margin:10px 0}
+}
+@media(max-width:650px){
+ .gMotto{font-size:13px;padding:10px 0}.gMotto span{font-size:16px}
+ .gBridge{grid-template-columns:1fr}.gBridge a{padding:15px 0}.gBridge a+a{padding-left:0;border:0;border-top:1px solid var(--line)}
+ .gStory .eyebrow{font-size:11px}.gAuthor{font-size:13px}.gIntro{font-size:16px}
+ .gLead{gap:17px;padding:20px 0}
+}
+@container (max-width:470px){
+ .gRow{flex-wrap:wrap;gap:4px;font-size:14px}
+ .gRow b{width:auto}.gRule{order:3;flex:0 0 calc(100% - 22px);height:26px;margin:0 11px 8px}
+ .gTicks{margin:-6px 11px 0}.gResult{display:grid;margin:15px 0 12px}
+ .gChoice button{font-size:13px;padding:6px 3px}
+ #gCaption{min-height:0}
+}
+@container (max-width:330px){.gChoice button[aria-pressed=true]:before{content:none}}

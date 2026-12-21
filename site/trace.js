@@ -1,6 +1,10 @@
 "use strict";
 (function(){
  const d=window.MOC_TRACE,sel=by("traceReport"),stats=d.stats,rank=d.ranking;
+ if(rank.atlas!==R.id||!R.editions.some(e=>e.year===rank.summary.year&&e.sha256===rank.summary.sha256)){
+  by("main").innerHTML='<h1>Check the selected editions</h1><p>The ranking and the CMS release differ. <a href="tracker.html#research-trace">Inspect the sources →</a></p>';
+  return;
+ }
  const money=n=>new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:0}).format(n);
  const src=id=>d.sources.find(s=>s.id===id);
  const link=(id,title)=>`<a href="${esc(src(id).url)}">${esc(title)} ↗</a>`;
@@ -32,7 +36,7 @@
     <p>Each bar shows how many days of this report fall in the calendar year. Each total includes all reports that cover the year.</p>
     ${cards}
     <p class="small"><b>Same dates, different question.</b> The ${link("zenodo","medical liability panel")} includes this period at row ${fmt(r.panel_line)}. Its fields contain no patient revenue.</p></div>`;
-   by("tLink").href="trace.html?report="+r.report;
+   by("tLink").href="trace.html?report="+r.report+"#research";
  }
  sel.onchange=draw;
  for(const [name,step] of [["tPrev",-1],["tNext",1]])by(name).onclick=()=>{sel.selectedIndex=(sel.selectedIndex+step+d.rows.length)%d.rows.length;draw()};
@@ -41,23 +45,58 @@
  draw();
  by("rankSource").href=src(rank.source).url;
  by("paperLink").href=src("dallas").url;
- by("stateSource").href=rank.reference+"#page=87";
+ const pair=rank.state_pair;
+ const peer=pair.sources.find(s=>s.report==="A"),hospital=pair.sources.find(s=>s.report==="B");
+ by("statePairLink").href=peer.url+"#page="+peer.pages[0];
+ by("stateSource").href=by("stateEast").href=hospital.url+"#page="+hospital.pages[0];
+ by("statePeer").href=hospital.url+"#page="+hospital.pages[1];
+ by("pairNumbers").innerHTML='<table><thead><tr><th scope="col">Net patient revenue</th><th scope="col">Published list</th><th scope="col">Maine FY'+pair.year+'</th></tr></thead><tbody>'+
+   [["Eastern Maine",rank.first,pair.first],["Maine Medical Center",rank.second,pair.second],
+    ["Eastern Maine’s lead",rank.first-rank.second,pair.gap]].map(([name,a,b])=>
+     '<tr><th scope="row">'+name+'</th><td>'+money(a)+'</td><td>'+money(b)+'</td></tr>').join("")+
+   '</tbody></table><b>Difference between leads &nbsp; '+money(pair.swing)+'</b>';
+ by("rankCount").textContent=fmt(rank.summary.rows);
+ by("rankCSV").href=rank.summary.url;
+ const article=d.files.find(f=>f.id===rank.source);
+ by("rankCitation").textContent=`Definitive Healthcare · HospitalView as of ${rank.as_of} · Published ${src(rank.source).published} · Captured ${article.captured_at} · CMS summary modified ${rank.summary.modified}`;
+ by("rankMath").innerHTML=[
+  ["Filed net patient revenue",money(rank.first)],
+  ["Repeated subtotal","−"+money(rank.repeated)],
+  ["After one subtraction",money(rank.first-rank.repeated)],
+  ["Maine’s hospital figure",money(rank.alternative)]
+ ].map(([label,value])=>`<div><dt>${label}</dt><dd>${value}</dd></div>`).join("");
+ const fiscal=d.rows.find(r=>r.report===rank.entries[0].report);
+ by("rankEffect").innerHTML=fiscal.annual.map(a=>{
+  const delta=(fiscal.net-rank.alternative)*a.days/a.period_days;
+  return `<section><h3>Calendar ${a.year}</h3><b>${money(a.net)} → ${money(a.net-delta)}</b><br>${a.days}/${a.period_days} of the difference · ${money(delta)} lower</section>`;
+ }).join("");
+ function rankRow(r,i,open){
+  const subject=r.report===fiscal.report;
+  const original=r.worksheet_report===r.report;
+  return `<details data-ccn="${esc(r.ccn)}"${open?" open":""} class="${subject?"subject":""}">
+   <summary><span class="rankNumber">${i+1}</span><span>${esc(r.label)}</span>
+   <span aria-hidden="true" class="rankTrack"><i style="width:${100*r.value/rank.first}%"></i></span>
+   <span class="rankAmount">${money(r.value)}</span></summary>
+   <div class="rankRecord">
+    <p><b>${esc(r.city)} · Definitive ID ${esc(r.publisher_id)}</b> · Published rank ${r.rank}</p>
+    <p>Published and CMS summary values agree on <b>${money(r.net)}</b> of net patient revenue, <b>${fmt(r.discharges)}</b> discharges and <b>${fmt(r.beds)}</b> beds.</p>
+    <p>CCN ${esc(r.ccn)} · ${esc(r.begin)} to ${esc(r.end)}<br>CMS CSV row ${fmt(r.line)} · Data record ${fmt(r.line-1)} after the header</p>
+    ${original?"":"<p class='changedId'>The worksheet has a different report number. Its provider, dates, net revenue and bed count still match.</p>"}
+    <div class="source-line"><a href="index.html?state=ME&amp;year=${rank.summary.year}&amp;type=STH&amp;q=${encodeURIComponent(r.ccn)}#hospitals">Summary ${esc(r.report)} →</a>
+    <a href="profile.html?ccn=${encodeURIComponent(r.ccn)}&amp;report=${encodeURIComponent(r.worksheet_report)}#profileDetail">Worksheet ${esc(r.worksheet_report)} →</a></div>
+   </div></details>`;
+ }
  const toggle=by("tScenario");
  function compare(alt){
   toggle.setAttribute("aria-pressed",String(alt));
-  toggle.textContent=alt?"Restore published list":"Use state figure";
-  const fiscal=d.rows.find(r=>r.report==="800403");
-  const effect=fiscal.annual.map(a=>{
-   const delta=(fiscal.net-rank.alternative)*a.days/a.period_days;
-   return `<p><b>${a.year}</b> · ${money(a.net)} → ${money(a.net-delta)}<br>${a.days}/${a.period_days} of the difference · ${money(delta)} lower</p>`;
-  }).join("");
-  const numbers=[["Eastern Maine",alt?rank.alternative:rank.first],["Maine Medical Center",rank.second]];
-  by("rankBars").innerHTML=numbers.sort((a,b)=>b[1]-a[1]).map(([name,n],i)=>`<div class="line"><b>${i+1}. ${name}</b><span>${money(n)}</span></div>
-  <i aria-hidden="true" class="${n===rank.second?"other":""}" style="width:${100*n/rank.first}%"></i>`).join("")+
-    `<p id="rankConclusion">${alt?"Using the state’s fiscal 2022 amount, Eastern Maine moves to second.":"The published figure puts Eastern Maine first."}</p>`+
-    (alt?`<details id="rankYears"><summary>How one amount changes two research years</summary>
-    <p>Apply the same substitution to the calendar file, leaving adjacent reports unchanged.</p>${effect}
-    <p class="small">Illustration only. This exercise does not estimate the effect on a published study.</p></details>`:"");
+  toggle.textContent=alt?"Restore published list":"Use the state figure for Eastern Maine";
+  const open=new Set([...by("rankBars").querySelectorAll("details[open]")].map(el=>el.dataset.ccn));
+  const entries=rank.entries.map(r=>({...r,value:alt&&r.report===fiscal.report?rank.alternative:r.net}));
+  entries.sort((a,b)=>b.value-a.value);
+  by("rankBars").innerHTML=entries.map((r,i)=>rankRow(r,i,open.has(r.ccn))).join("");
+  by("rankConclusion").textContent=alt?
+    "One substitution · Eastern Maine moves to second, "+money(rank.second-rank.alternative)+" behind Maine Medical Center.":
+    "Published list · Eastern Maine leads Maine Medical Center by "+money(rank.first-rank.second)+".";
  }
  toggle.onclick=()=>compare(toggle.getAttribute("aria-pressed")!=="true");
  compare(false);
@@ -67,4 +106,14 @@
    <p class="small">${link(s.id,s.tier==="data"?"Download ZIP · 175 MB":"View source")} · ${esc(s.locator)}</p></details>`).join("");
  document.querySelector("#queryLog ol").innerHTML=d.queries.map(q=>`<li>${esc(q)}</li>`).join("");
  by("tVersion").textContent=`Checked ${d.checked} · ${d.id}`;
+ function openEvidence(){
+   const key=location.hash.slice(1);
+   if(["pair","rankMatches","worksheetCells"].includes(key))by(key).open=true;
+ }
+ window.addEventListener("hashchange",openEvidence);
+ openEvidence();
+ if(!location.hash&&sel.value===url.get("report")){
+   by("researchCheck").open=true;
+   by("research").scrollIntoView();
+ }
 })();

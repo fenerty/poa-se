@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Did Hendrick lose half a billion dollars? · Present on Admission: Standard Error</title>
+<meta property="og:title" content="Did Hendrick lose half a billion dollars? · Present on Admission: Standard Error">
+<meta property="og:description" content="A second opinion on U.S. healthcare data.">
+<meta name="description" content="Austin P. Fenerty traces 16 hospital income figures into published tables and checks one apparent $504 million loss against state records and tax returns.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="panel.css"><link rel="stylesheet" href="investigations.css">
+<script defer src="release.js"></script><script defer src="common.js"></script>
+<script defer src="retained-data.js"></script><script defer src="retained.js"></script>
+</head><body data-page="retained"><a class="skip" href="#main">Skip to the evidence</a>
+<header id="mast"></header>
+<main class="shell investigation" id="main">
+<details class="caseContents">
+ <summary>On this page</summary>
+ <nav class="iSeries" aria-label="On this page">
+  <a href="#comparison">Hendrick’s losses</a>
+  <a href="#charges">Check three departments</a>
+  <a href="#ranking">Wisconsin rankings</a>
+  <a href="#records">All 16 records</a>
+ </nav>
+</details>
+ <section class="iLead" id="comparison">
+  <div>
+   <p class="eyebrow">Hendrick Medical Center &nbsp; / &nbsp; Abilene, Texas</p>
+   <h1>Did Hendrick lose half a billion dollars?</h1>
+   <p class="tByline">By <a href="https://apf.fyi/">Austin P. Fenerty</a> · December 20, 2026</p>
+   <p class="iIntro">A <a data-source="txyield">public financial history</a> shows <strong>$504 million in losses</strong> over two years. The hospital’s tax returns show a <strong>$120 million surplus</strong> for the same dates.</p>
+   <p>Both losses appear in Medicare filings. In its <a data-source="all">Hospital Cost Tool</a>, the National Academy for State Health Policy (NASHP) flags patient revenue as invalid but keeps the income calculated from it. YieldGuard reproduces both amounts and leaves the revenue cells blank.</p>
+   <p>Tax and Medicare accounts can differ. The strongest clue is inside the hospital’s own 2018 filing.</p>
+   <div class="iLinks"><a href="#charges">Trace the $301 million gap ↓</a><a href="#records">Check all 16 records ↓</a></div>
+  </div>
+  <div class="iPanel">
+   <p class="eyebrow">Two fiscal years &nbsp; / &nbsp; Ended August 31</p>
+   <div class="iChoice" role="group" aria-label="Compare Hendrick figures">
+    <button data-view="reported" aria-pressed="true">Published losses</button>
+    <button data-view="tax" aria-pressed="false">Tax returns</button>
+    <button data-view="audit" aria-pressed="false">Audited totals</button>
+   </div>
+   <div id="hendrick" aria-live="polite"></div>
+   <p class="iSmall">Each return lists one hospital on Schedule H. Part I and the audited totals on Schedule D are two views in the same filing. Both show gains in both years.</p>
+   <div class="iLinks"><a data-source="txirs18">2018 return ↗</a><a data-source="txirs19">2019 return ↗</a></div>
+  </div>
+ </section>
+ <section class="iSection" id="charges">
+  <div>
+   <p class="eyebrow">01 &nbsp; / &nbsp; Compare two worksheets</p>
+   <h2>Operating rooms, recovery rooms and deliveries explain the entire 2018 gap.</h2>
+   <p>Hendrick lists those charges on Medicare’s worksheet C. Add up the hospital’s ancillary services and compare them with the revenue worksheet. The difference equals those three lines to the dollar. It even matches separately for inpatients and outpatients.</p>
+   <p>Add the amount to gross revenue once and hold deductions and costs fixed. The $219 million loss becomes an <strong>$81 million gain</strong>. That test puts net patient revenue within half a percent of the Texas figure.</p>
+   <details><summary>What changes in 2019?</summary>
+    <p>The first two lines match the combined ancillary gap within $1. The inpatient and outpatient differences no longer match separately. Another $6.6 million remains unexplained across the full report. The two-line test gives a $50 million gain. That supports the direction while leaving the exact mechanism open.</p>
+    <p>Charges are billed amounts. A dollar billed rarely means a dollar collected. These tests leave every deduction in place and estimate how much the apparent loss depends on the discrepancy. Neither is a restatement.</p>
+   </details>
+   <div class="iLinks"><a data-source="tx18">Texas 2018 ↗</a><a data-source="tx19">Texas 2019 ↗</a><a href="../pipeline/hendrick.py">Check the arithmetic →</a></div>
+   <p><a href="ancillary.html#national">Did any other hospital have the same three missing charges? →</a></p>
+  </div>
+  <div class="iPanel">
+   <p class="eyebrow">Medicare report 765141 &nbsp; / &nbsp; 2018</p>
+   <h2>Do the charges add up?</h2>
+   <dl id="bridge"></dl>
+   <p class="iSmall">Texas reports patient revenue in its charity care tables. The public tables identify a reporting year. Only the Medicare and tax filings here establish the precise fiscal dates.</p>
+  </div>
+ </section>
+ <details class="caseMore" id="wiRanks">
+ <summary>What happened to Wisconsin’s rankings when the same check flagged a hospital?</summary>
+<section class="iSection" id="ranking">
+  <div>
+   <p class="eyebrow">02 &nbsp; / &nbsp; Where the result changes</p>
+   <h2>One Wisconsin hospital moved an entire system into first place.</h2>
+   <p>The <a data-source="comparison">NASHP dashboard</a> puts Froedtert first among 23 Wisconsin systems in 2024 net income. I reproduced all 23 totals. Omitting Holy Family alone puts Froedtert last. Removing a likely extra zero instead gives the same result.</p>
+   <p><a data-source="ha24">Healthcare Almanac</a> ranks Holy Family 74th by revenue. Its figure of $2.33 billion also comes from the Medicare filing. The <a data-source="wha">state survey</a> shows $83 million, below every other provider in the list. This second publication ranks revenue. I found no evidence it used NASHP.</p>
+   <div class="iLinks"><a href="holy-family.html#policy">Replay the Wisconsin ranking →</a></div>
+  </div>
+  <div class="iPanel">
+   <p class="eyebrow">A separate Wisconsin provider &nbsp; / &nbsp; 520213</p>
+   <h2>Did revenue really fall 92%?</h2>
+   <p><a data-source="yield520213">YieldGuard’s Medicare summary</a> says it did at Froedtert Community Hospital from 2022 to 2025. Divide one 2022 outpatient entry by ten and the same comparison shows <strong>122% growth</strong>.</p>
+   <dl id="neighborhood"></dl>
+   <p class="iSmall">The <a data-source="wi990">parent’s tax filing</a> gives income before expenses for this specific entity. The test comes within $1,169 of that figure. The apparent $517 million profit becomes a $1.1 million loss. The exact loss remains an estimate.</p>
+  </div>
+ </section>
+</details>
+ <section class="iSection" id="records">
+  <div>
+   <p class="eyebrow">03 &nbsp; / &nbsp; The complete review</p>
+   <h2>Which figures reached readers?</h2>
+   <p>The 2011–24 workbook has 16 rows with invalid patient revenue and a dollar amount for income. I found strong evidence against seven. Ten of the 16 appear in YieldGuard tables that cite NASHP, including five of the seven.</p>
+   <p>I found no study or signed article whose central conclusion demonstrably reverses. The <a data-source="efi">Indiana report</a> comes closest. <a href="https://indianacapitalchronicle.com/2026/02/03/analysis-of-hospital-associations-woes-finds-no-uniform-narrative-of-financial-distress/">Coverage</a> put Indiana net margins 43% above the national average. Leaving out Holy Family gives about 45% under one reproducible calculation. I could not confirm whether the authors included it.</p>
+   <details><summary>Did a journal study use the Hendrick losses?</summary>
+    <p><a href="https://healthfinancejournal.com/-junland/index_php/johcf/article/view/265">Kane and colleagues</a> include Hendrick Health System. They used Medicare data for payer mix and audited statements for financial performance. Finding Hendrick in their sample does not establish use of these losses.</p>
+   </details>
+   <p class="iSmall">Select any year to inspect the original record, independent evidence and downstream matches. Fiscal years use the ending date. Negative income means a loss.</p>
+   <div class="iLinks"><a href="../docs/retained.md">Methods and search limits →</a><a href="tracker.html#retained">Source editions →</a></div>
+  </div>
+  <div class="iPanel">
+   <label for="recordChoice" class="eyebrow">Choose a hospital and year</label>
+   <select id="recordChoice" style="display:block;width:100%;max-width:100%;margin:12px 0 18px"></select>
+   <div id="record" aria-live="polite"></div>
+  </div>
+ </section>
+</main><footer id="foot"></footer></body></html>

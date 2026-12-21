@@ -121,7 +121,7 @@ function profile(f){
   const leadership=flags?more("Check for shared leadership",
     '<p>'+(flags.components?'The same name, total and five compensation components appear on '+flags.component_eins+' distinct EINs. This suggests a shared role. Each return may report the same pay.':flags.repeat?'A name recurs without a full component match. Leadership is unclassified.':'This name appears once in the 563 qualifying returns. Other organizations may still share the role.')+'</p>'+
     relatedRoles.map(([id])=>'<p><a href="?filing='+id+'#role">'+esc(directory.get(id).filer)+'</a></p>').join("")+
-    (sample?'<a href="study.html?ccn='+sample.ccn+'#sample">Study observation ↗</a>':'<a href="study.html">Research methods ↗</a>')):"";
+    (sample?'<a href="study.html?ccn='+sample.ccn+'#sample">See this filing in the CEO study →</a>':'<a href="study.html">How I compared CEO pay →</a>')):"";
   const comp='<div id="role"><div class="minor part">CEO role · Calendar 2024</div>'+(role?
     head("Reportable from filer",$(role.org))+head("Reportable from related organizations",$(role.related))+
     head("Other compensation",$(role.other))+head("Combined for this role",$(role.total))+
