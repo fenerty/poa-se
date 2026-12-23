@@ -193,6 +193,84 @@ FROM selected_case CROSS JOIN ranking_summary`;
     };
   }
 
+  // Reapply the paper's 100-stay boundary to each edition independently.
+  // The source table and partition are fixed by the reviewed releases.
+  // Never inherit the optional cost-report filter or the slider setting.
+  function annualStudy(params,key) {
+    const period=params.get("period"), year=params.get("year");
+    const fiscal=period==="FY";
+    const names=new Map([
+      ["hospital_gap","All hospitals · Equal hospital weights"],
+      ["hospital_common","Shared states · Equal hospital weights"],
+      ["hospital_mix","Same state mix · Equal hospital weights"],
+      ["stay_gap","All hospitals · Equal discharge weights"],
+      ["stay_common","Shared states · Equal discharge weights"],
+      ["stay_mix","Same state mix · Equal discharge weights"]
+    ]);
+    if (params.get("from")!=="claims" || !names.has(key) || params.get("cutoff")!=="100" ||
+        params.has("cohort") || params.has("weighting") ||
+        !["FY","CY"].includes(period) || !(fiscal ? /^201[1-7]$/ : /^(201[3-9]|202[0-4])$/).test(year)) return;
+    const table=fiscal ? "warehouse.claims_legacy_service" : "warehouse.inpatient_service";
+    const partition=fiscal ? "fiscal_year" : "year";
+    const output=[key,...[...names.keys()].filter(field=>field!==key)]
+      .map(field=>"ROUND("+field+", 2) AS "+field).join(",\n       ");
+    return {
+      name:period+year+" · "+names.get(key),table,
+      note:"Lower minus higher volume, Medicare dollars per stay. The cutoff is 100 disclosed stays. "+
+        "Shared states have both groups. The final comparison gives both groups the same state shares.",
+      sql:`WITH hospital_rows AS (
+  -- One row per reporting hospital. Keep reported zeros.
+  SELECT state, discharges, avg_medicare, discharges <= 100 AS low_volume
+  FROM ${table}
+  WHERE ${partition} = ${year} AND drg = '470' AND avg_medicare IS NOT NULL
+), by_state AS (
+  -- A hospital gets one vote in the paper, or one per stay in the alternative.
+  SELECT state, low_volume, COUNT(*) AS hospitals, SUM(discharges) AS stays,
+         SUM(avg_medicare) AS sum_means, SUM(discharges * avg_medicare) AS paid
+  FROM hospital_rows
+  GROUP BY state, low_volume
+), national AS (
+  -- Use all disclosed hospitals before checking which states have both groups.
+  SELECT low_volume, SUM(hospitals) AS hospitals, SUM(stays) AS stays,
+         SUM(sum_means) / SUM(hospitals) AS avg_hospital,
+         SUM(paid) / SUM(stays) AS avg_stay
+  FROM by_state
+  GROUP BY low_volume
+), shared AS (
+  -- Pair one lower-volume row with one higher-volume row per state.
+  SELECT l.state, l.hospitals AS low_n, h.hospitals AS high_n,
+         l.stays AS low_stays, h.stays AS high_stays,
+         l.sum_means AS low_sum, h.sum_means AS high_sum,
+         l.paid AS low_paid, h.paid AS high_paid,
+         l.sum_means / l.hospitals - h.sum_means / h.hospitals AS hospital_diff,
+         l.paid / l.stays - h.paid / h.stays AS stay_diff
+  FROM by_state l JOIN by_state h USING (state)
+  WHERE l.low_volume AND NOT h.low_volume
+), comparisons AS (
+  SELECT COUNT(*) AS common_states, COUNT_IF(stay_diff > 0) AS positive_states,
+         SUM(low_n + high_n) AS common_hospitals,
+         SUM(low_stays + high_stays) AS common_stays,
+         -- Restrict to these states, keeping each group's own distribution.
+         SUM(low_sum) / SUM(low_n) - SUM(high_sum) / SUM(high_n) AS hospital_common,
+         SUM(low_paid) / SUM(low_stays) - SUM(high_paid) / SUM(high_stays) AS stay_common,
+         -- Give both groups the same mix using each state's combined counts.
+         SUM(hospital_diff * (low_n + high_n)) / SUM(low_n + high_n) AS hospital_mix,
+         SUM(stay_diff * (low_stays + high_stays)) / SUM(low_stays + high_stays) AS stay_mix
+  FROM shared
+), results AS (
+  SELECT l.avg_hospital - h.avg_hospital AS hospital_gap,
+         l.avg_stay - h.avg_stay AS stay_gap,
+         l.hospitals + h.hospitals AS hospitals, l.stays + h.stays AS stays,
+         (SELECT COUNT(DISTINCT state) FROM by_state) AS states, c.*
+  FROM national l CROSS JOIN national h CROSS JOIN comparisons c
+  WHERE l.low_volume AND NOT h.low_volume
+)
+SELECT ${output},
+       hospitals, stays, states, common_states, common_hospitals, common_stays, positive_states
+FROM results;`
+    };
+  }
+
   // The replay starts with provider-level records, not the 16 precomputed
   // results. Keep the two published cutoffs intact and add one distinct
   // slider value to the original Gold model when a reviewer requests it.
@@ -254,7 +332,9 @@ FROM selected_case CROSS JOIN ranking_summary`;
       case "dashboard": return dashboard(params,key);
       case "decision": return scenario(params,key);
       case "coverage": return coverage(params,key);
-      case "research": return params.has("scope") ? replay(params,key) : research(params,key);
+      case "research":
+        if (params.get("scope")==="years") return annualStudy(params,key);
+        return params.has("scope") ? replay(params,key) : research(params,key);
     }
   }
   // The worker installs this exact, trusted declaration once before

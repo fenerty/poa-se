@@ -54,6 +54,13 @@ def finance(key, **extra):
 
 DETAILS = ("low_mean", "high_mean", "gap", "low_cases", "high_cases",
            "low_hospitals", "high_hospitals", "low_margin", "high_margin")
+YEAR_GAPS = ("hospital_gap", "hospital_common", "hospital_mix", "stay_gap", "stay_common", "stay_mix")
+YEAR_COUNTS = ("hospitals", "stays", "states", "common_states", "common_hospitals", "common_stays", "positive_states")
+
+
+def annual(**options):
+    return {"from": "claims", "step": "research", "scope": "years", "period": "FY",
+            "year": 2014, "cutoff": 100, "metric": "stay_mix", **options}
 
 
 def replay(**options):
@@ -123,6 +130,15 @@ def check_replay(test, db, *, offline=False):
 
 @unittest.skipUnless(NODE, "Requires Node to run the browser generator")
 class QuerySources(unittest.TestCase):
+    def test_annual_study_only_accepts_the_fixed_editions_and_comparison(self):
+        invalid = [annual(period="FY", year=n) for n in (2010, 2018, "02014", "2014 OR TRUE", "")]
+        invalid += [annual(period="CY", year=n) for n in (2012, 2025, "2014.0")]
+        invalid += [annual(period="fy"), annual(metric="gap"), annual(metric="stay_mix; SELECT 1"),
+                    annual(cohort="aligned"), annual(weighting="stay"), annual(cutoff=99),
+                    annual(cutoff="0100"), annual(scope="replay"), annual(**{"from": "financial"})]
+        self.assertEqual(generate(invalid)["routes"], [None] * len(invalid))
+        self.assertEqual(generate([annual(), annual(period="CY")], offline=True)["routes"], [None, None])
+
     def test_state_mix_requires_matching_reports_and_discharge_weights(self):
         invalid = [state_mix(cohort="all"), state_mix(weighting="hospital"),
                    state_mix(period="2014"), state_mix(scope="other"), state_mix(cutoff=24),
@@ -218,6 +234,29 @@ class DashboardValues(unittest.TestCase):
     def test_hosted_study_uses_public_parquet(self):
         check_replay(self, self.db)
         check_state_mix(self, self.db)
+
+    def test_annual_gaps_against_independent_decimal_projection(self):
+        # Check every displayed figure against the public service partitions.
+        # FY and CY 2014 share a label but never the same provider file.
+        payload = (ROOT / "site/study-years-data.js").read_text(encoding="utf-8")
+        rows = json.loads(payload.split(" = ", 1)[1].strip().removesuffix(";"))["rows"]
+        editions = {(p, y) for p, years in (("FY", range(2011, 2018)), ("CY", range(2013, 2025))) for y in years}
+        self.assertEqual({(row["period"], row["year"]) for row in rows}, editions)
+        self.assertEqual(len(rows), len(editions))
+        requests = [annual(period=r["period"], year=r["year"], metric=key) for r, key in product(rows, YEAR_GAPS)]
+        routes = generate(requests)["routes"]
+        for (row, key), route in zip(product(rows, YEAR_GAPS), routes, strict=True):
+            with self.subTest(period=row["period"], year=row["year"], key=key):
+                fiscal = row["period"] == "FY"
+                table = "warehouse.claims_legacy_service" if fiscal else "warehouse.inpatient_service"
+                partition = "fiscal_year" if fiscal else "year"
+                self.assertEqual(route["table"], table)
+                self.assertNotIn("source", route)
+                self.assertIn(f"WHERE {partition} = {row['year']} AND drg = '470'", route["sql"])
+                columns = [key, *(k for k in YEAR_GAPS if k != key), *YEAR_COUNTS]
+                result = self.db.sql(route["sql"])
+                self.assertEqual(result.columns, columns)
+                self.assertEqual(result.fetchall(), [tuple(row[c] for c in columns)])
 
     def check_metrics(self, cases):
         output = generate([params for params, _ in cases])

@@ -45,8 +45,21 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
         assert.ok(delta<=1,frame.url()+" overflows by "+delta+"px");
       }
     };
+    const yearLabelsFit = async()=>{
+      const labels=await story(".yearPlot button span").evaluateAll(nodes=>nodes.map(node=>{
+        const box=node.getBoundingClientRect();
+        const text=document.createRange();
+        text.selectNodeContents(node);
+        const lines=new Set(Array.from(text.getClientRects(),r=>Math.round(r.top)));
+        return {left:box.left,right:box.right,lines:lines.size};
+      }));
+      assert.equal(labels.length,12);
+      assert.ok(labels.every((label,i)=>label.lines===1 && (!i || label.left>=labels[i-1].right)),
+        "Calendar labels should fit side by side on one line");
+    };
     await page.goto(url);
     await page.locator("#overview").waitFor();
+    assert.equal(await page.title(),"Present on Admission: Standard Error");
     // Reusing paired.html?embed=1 from a previous edition put the old
     // datavibes pane under a newly loaded analysis heading. Each HTML
     // request in the player needs the same cache key as its controller.
@@ -294,6 +307,27 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
       assert.match(await work("#sql").inputValue(),/period = 'CY'/);
     } else await work('#workfiles[data-path="warehouse/inpatient_research.sql"]').waitFor();
     console.log("Medicare paper, weighting, sign change, slider, SQL drafts, rounding, and calendar comparison passed.");
+    // The annual series always starts at the complete FY2014 population,
+    // independently of the editable study's calendar, cutoff, and rounding.
+    await story('[data-choice="studyMode"][value="1"]').click();
+    assert.equal(await story(".yearPlot button").count(),7);
+    assert.match(await story(".yearCaption").innerText(),/2,702 hospitals/);
+    if (root || live) {
+      await matchesStudy(/1,002\.47/,"+$1,002.47");
+      await story('[data-metric="stay_common"]').click();
+      await matchesStudy(/940\.11/,"+$940.11");
+    } else await work('#workfiles[data-path="pipeline/study_years.py"]').waitFor();
+    await story('[data-choice="seriesClock"][value="1"]').click();
+    await yearLabelsFit();
+    assert.match(await story(".yearFigures").innerText(),/−\$900\.12[\s\S]*\+\$166\.89/);
+    if (root || live) await matchesStudy(/166\.89/,"+$166.89");
+    await story('[data-edition="CY2023"]').click();
+    if (root || live) await matchesStudy(/-4\.39/,"−$4.39");
+    await story('[data-choice="seriesUnit"][value="0"]').click();
+    if (root || live) await matchesStudy(/234\.5/,"+$234.50");
+    await story('[data-choice="studyMode"][value="0"]').click();
+    assert.equal(await story("#period").inputValue(),"1");
+    assert.equal(await story("#rounding").inputValue(),"1");
     await el("#chapters").selectOption("financial.dashboard");
     await chapter("dashboard");
     await result(/^1(?:\.0+)?$/);
@@ -360,6 +394,11 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
     await chapter("research");
     await story("#volumeLimit").fill("99");
     assert.match(await story("#studyInterpretation").innerText(),/11 hospitals/);
+    await fits();
+    await story('[data-choice="studyMode"][value="1"]').click();
+    await story('[data-choice="seriesClock"][value="1"]').click();
+    await story("#annualStudy details summary").last().click();
+    await yearLabelsFit();
     await fits();
     assert.equal(requests.slice(mobileStart).filter(s=>/\.parquet|\.wasm\.gz/.test(s)).length,0);
     // Include chapter links, picker jumps, and the two alternate phone routes.

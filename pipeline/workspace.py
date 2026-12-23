@@ -64,6 +64,8 @@ FILES = {
         "Build Medicare claims summaries and payment models against a specific financial release.",
     "pipeline/inpatient.py":
         "Build the multi-year inpatient tables, reconcile annual totals, and prepare the study comparison.",
+    "pipeline/study_years.py":
+        "Recalculate the DRG 470 payment gap for each fiscal and calendar year, then give both groups the same state mix.",
     "tests/test_public_warehouse.py":
         "Check the public Parquet tables, test excluded fields, and verify suppression and reconciliation.",
     "tests/test_financial_gold.py":

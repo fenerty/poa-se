@@ -75,6 +75,36 @@ const nodes = op => [op,...op.children.flatMap(nodes)];
     assert.equal(stays.inputs[0].files.length,1);
     assert.match(stays.inputs[0].files[0],/^inpatient_service-2024-/);
 
+    // The same parser must recognize the fixed year in the annual study's
+    // first CTE, even though the comparison uses its results several times.
+    const study = (period,year)=>page.evaluate(([period,year])=>warehouseMetric(new URLSearchParams({
+      from:"claims",step:"research",scope:"years",period,year,cutoff:100,metric:"stay_mix"
+    })).sql,[period,year]);
+    const national = await study("CY",2024);
+    for (const [sql,part,value] of [
+      [await study("FY",2014),/^claims_legacy_service-2014-/,1002.47],
+      [national,/^inpatient_service-2024-/,166.89],
+      [national.replace("year = 2024","year = 2023"),/^inpatient_service-2023-/,-4.39]
+    ]) {
+      const result = await profile({sql});
+      assert.equal(result.rows[0][0],value);
+      assert.equal(result.inputs.length,1);
+      assert.equal(result.inputs[0].files.length,1);
+      assert.match(result.inputs[0].files[0],part);
+    }
+
+    // Never reuse the first predicate on a second read. Check both the
+    // mounted files and their actual coverage after the reviewer edits SQL.
+    const source = "WITH a AS (SELECT year FROM warehouse.inpatient_service WHERE year = 2024)";
+    const reread = await run({sql:source+
+      " SELECT (SELECT MAX(year) FROM a), COUNT(DISTINCT year) FROM warehouse.inpatient_service"});
+    assert.deepEqual(reread.rows,[[2024,12]]);
+    assert.equal(reread.inputs[0].files.length,12);
+    const either = await run({sql:source.replace("2024","2024 OR year = 2023")+
+      " SELECT COUNT(DISTINCT year) FROM a"});
+    assert.deepEqual(either.rows,[[2]]);
+    assert.equal(either.inputs[0].files.length,12);
+
     // Reuse the real scenario model. Its trusted worksheet restriction and
     // the editor's overflow row must also apply to EXPLAIN ANALYZE.
     const sql = await page.evaluate(()=>warehouseMetric(new URLSearchParams(

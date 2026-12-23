@@ -45,6 +45,71 @@ main {align-content:start}
 /* The cutoff and its graph share an axis. The track's usable width
    excludes half a thumb at either end, including on a touch screen. */
 .research {--axis:48px;--thumb:20px}
+.studyViews .tabs {display:flex;background:none;border-bottom:1px solid var(--rule);border-radius:0;padding:0;margin:0 0 13px;gap:20px}
+.studyViews .tabs button {flex:none;border-radius:0;min-height:36px;padding:3px 0 8px;font-size:.91rem}
+.studyViews .tabs [aria-pressed=true] {background:none;box-shadow:inset 0 -2px var(--blue)}
+.yearControls {display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:space-between;margin:12px 0}
+.yearControls .tabs {display:flex;margin:0;gap:1px}
+.yearControls .tabs button {font-size:.84rem;min-height:35px;padding:5px 8px}
+.yearCard {padding:15px 18px;border:1px solid var(--rule);border-radius:12px;background:var(--surface)}
+.yearCaption,.yearKey,.yearFigures {display:flex;align-items:baseline;justify-content:space-between;gap:4px 10px}
+.yearCaption {flex-wrap:wrap}
+.yearCaption b {font-size:1.12rem}
+.yearDef,.yearCaption span,.yearKey,.yearFigures span {color:var(--quiet);font-size:.84rem}
+.yearDef {border-top:1px solid var(--rule);margin:7px 0;padding-top:9px}
+.yearFigures b {display:block;font-size:clamp(1rem,3.6vw,1.5rem);letter-spacing:-.025em}
+.yearFigures div:last-child b {color:var(--blue)}
+.yearFigures .metric {white-space:nowrap}
+.yearKey {margin:14px 0 12px;justify-content:flex-end;gap:16px;font-size:.8rem}
+.yearKey span::before {content:"";display:inline-block;width:22px;margin-right:6px;vertical-align:middle;border-top:2px dashed}
+.yearKey span:last-child::before {border-top:3px solid var(--blue)}
+/* Both lines share one zero and scale. Center each point over the middle
+   of its button, so narrow touchscreen targets extend up the whole chart. */
+.yearPlot {position:relative;margin:12px 0 37px 54px;height:clamp(110px,16vh,178px);display:flex;
+  border-block:1px solid var(--rule);isolation:isolate;container-type:inline-size}
+.yearAxis {position:absolute;inset:-.55em 100% -.55em auto;padding-right:6px;display:flex;
+  flex-direction:column;justify-content:space-between;font-size:.76rem;color:var(--quiet);text-align:right;white-space:nowrap}
+.yearPlot svg {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.yearPlot path {fill:none;stroke:var(--blue);vector-effect:non-scaling-stroke;stroke-width:2.5;stroke-linejoin:round}
+.yearPlot .yearZero {stroke:var(--quiet);stroke-width:1}
+.yearPlot path.observed {stroke:var(--quiet);stroke-dasharray:4 3;stroke-width:1.7}
+.yearPlot button {background:none;border:0;position:relative;padding:0;flex:1;height:100%;color:var(--quiet);border-radius:0}
+.yearPlot button[aria-pressed=true],.yearPlot button:hover {background:var(--wash);color:var(--blue)}
+.yearPlot button span,.yearPlot button i {position:absolute;left:50%;transform:translate(-50%,-50%);z-index:2}
+.yearPlot button span {top:calc(100% + 14px);font-size:.77rem;padding:4px 1px;white-space:nowrap}
+.yearPlot button span small {display:inline;font:inherit;color:inherit;margin:0}
+.selectedEdition {background:var(--wash);color:var(--blue)}
+/* Use the chart's own width, including when the SQL pane is expanded. */
+@container (max-width:410px) {
+  .yearPlot button span small {display:none}
+  .yearPlot button span::before {content:"’"}
+}
+@container (max-width:245px) {
+  .yearPlot button span::before {content:none}
+  .yearPlot button span {font-size:.64rem;padding-inline:0}
+}
+.yearPlot button[aria-pressed=true] span {text-decoration:underline;text-underline-offset:3px;font-weight:700}
+.yearPlot i {width:7px;height:7px;border:1.5px solid var(--quiet);background:var(--surface);border-radius:50%}
+.yearPlot i.balanced {background:var(--blue);border:1px solid var(--surface);width:9px;height:9px}
+.yearPlot button[aria-pressed=true] i.balanced {box-shadow:0 0 0 2px var(--blue);border-width:2px;width:12px;height:12px}
+.yearNote,.yearFinding {line-height:1.43}
+.yearCard .caption {margin-top:7px}
+.yearFinding {margin:15px 0}
+@media(max-width:560px) {
+  .yearControls .tabs {flex:1 0 100%}
+  .yearControls .tabs button {min-height:36px}
+  .yearCard {padding:11px}
+  .yearDef,.yearCaption span,.yearKey,.yearFigures span {font-size:.77rem}
+  .yearFigures {align-items:end;gap:2px}
+  .yearFigures b {font-size:clamp(.79rem,3.65vw,1.12rem)}
+  .yearPlot {margin-left:46px}
+  .yearAxis,.yearPlot button span {font-size:.69rem}
+  .yearKey {gap:10px}
+  .yearKey span::before {width:14px}
+  .yearNote,.yearFinding {font-size:.92rem}
+  #annualStudy .studyTable {font-size:.76rem}
+  #annualStudy .studyTable td,#annualStudy .studyTable th {white-space:normal;font-size:inherit;padding-inline:1px}
+}
 .research .intro {max-width:79ch;font-size:clamp(15px,1.6vw,18px);line-height:1.42;margin-top:10px}
 .studyActions,.studyEstimate,.volumeLabel,.gapRow {
   display:flex;justify-content:space-between;align-items:center;gap:8px

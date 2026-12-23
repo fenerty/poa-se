@@ -125,10 +125,21 @@ function plan(sql) {
 }
 
 // Prune only a proven equality on a single table's actual partition key.
-// Never guess from query text, a join, OR, or a nested query. More complex
-// predicates intentionally load every part for DuckDB to filter itself.
+// More complex predicates load every part for DuckDB to filter itself.
 function partsFor(t,root,count) {
-  if (!t.partition || count!==1 || root.type!=="SELECT_NODE" || root.from_table?.type!=="BASE_TABLE" ||
+  if (!t.partition || count!==1 || root.type!=="SELECT_NODE") return t.files;
+  if (root.cte_map) {
+    // In the annual study the first CTE is the only warehouse read. Later
+    // CTEs can reuse those filtered rows. The count above covers the entire
+    // tree, so a second read anywhere disables pruning, even after an edit.
+    // Only trust the predicate directly on the schema-qualified source.
+    const first=root.cte_map.map?.[0]?.value?.query?.node;
+    if (!["claims_legacy_service","inpatient_service"].includes(t.name) ||
+        first?.type!=="SELECT_NODE" || first.from_table?.schema_name?.toLowerCase()!=="warehouse")
+      return t.files;
+    root=first;
+  }
+  if (root.from_table?.type!=="BASE_TABLE" ||
       root.from_table.table_name.toLowerCase()!==t.name || root.cte_map || root.from_table.column_name_alias?.length ||
       root.sample || root.from_table.sample)
     return t.files;

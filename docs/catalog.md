@@ -111,6 +111,8 @@ ORDER BY year
 
 ## How does the study replay check a slider value?
 
+The [Across years view](../site/paired.html?demo=years&v=years1) holds the study cutoff at 100 and starts with the full reporting population. Its [Python calculation](../pipeline/study_years.py) reads each of 19 verified service partitions separately. For each edition, datavibes can reproduce six gaps by combining two weighting methods with three geographic comparisons. The hosted SQL first filters the selected fiscal or calendar year in a single source query. DuckDB-Wasm downloads one service partition for that comparison. Edits with a second table read or an ambiguous year filter fall back to loading all relevant partitions. The ZIP opens the Python calculation and carries the chart data.
+
 In the [Medicare replay](../site/paired.html?demo=medicare), the chart uses sums by hospital volume to update while you drag. Once you pause or release the slider, DuckDB-Wasm reads the Silver hospital rows from `warehouse.inpatient_study` and applies the [Gold model](../warehouse/inpatient_research.sql). The query adds the selected integer cutoff to the two published boundaries. The result starts with the figure you selected, followed by the means, gap, hospital counts, stay counts, and available margins. Pick **Reset to paper** to recover the original comparison.
 
 Each edition stays separate. The browser compares the selected figure with the unedited SQL result. An edited query stays in the menu as a draft. Intermediate slider positions drop out of the menu. See [the assumptions and their limits](claims-research.md).
@@ -139,7 +141,7 @@ I vibe coded datavibes so you could try a [Databricks SQL editor](https://docs.d
 | The live catalog groups tables by release. Use `warehouse.financial_ranking` online or `gold.financial_ranking` in the offline ZIP. | [Catalog Explorer](https://docs.databricks.com/aws/en/catalog-explorer/) can expose tables registered in Unity Catalog with a three-part name such as `poa_se.gold.financial_ranking`. |
 | **Columns**, **Sample data**, and **Lineage** show types, row definitions, and reviewed table relationships. Links include checks and cohort restrictions. | An enterprise team could publish Delta tables and use platform lineage, ownership, and access controls. Here the relationships are curated from the build code. |
 | [The editor](../site/catalog.js) runs DuckDB-Wasm against Parquet on the live site or SQLite against the portable snapshot. | The [Databricks SQL editor](https://docs.databricks.com/aws/en/sql/user/sql-editor/) can run queries on a SQL warehouse. A production deployment would need compute, identity, and governance. |
-| [Project files](../site/catalog.html?panel=files) includes 26 verified files, with line numbers, search, downloads, and source hashes. | A [workspace browser](https://docs.databricks.com/aws/en/workspace/workspace-browser) lets teams navigate shared code. The public reader here is read-only. |
+| [Project files](../site/catalog.html?panel=files) includes 27 verified files, with line numbers, search, downloads, and source hashes. | A [workspace browser](https://docs.databricks.com/aws/en/workspace/workspace-browser) lets teams navigate shared code. The public reader here is read-only. |
 
 ## Query every table locally
 
