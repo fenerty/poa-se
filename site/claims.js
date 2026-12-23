@@ -327,6 +327,7 @@
   const millions = n=>Math.abs(n)<50000 ? dollars(n) : (n<0?"−$":"$")+(Math.abs(n)/1e6).toFixed(1)+" million";
   const cents = n=>(n<0?"−$":"$")+Math.abs(studyReplay.rounded(n,100))
     .toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+  const signedGap = n=>(n>0?"+":"")+cents(n);
   const isOriginal = ()=>Object.entries(studyReplay.paper).every(([key,value])=>state[key]===value);
   // The offline catalog has hospital rows for FY2014 only. Never let a
   // calendar-year estimate launch the superficially similar fiscal query.
@@ -355,12 +356,14 @@
     const total=r.low_hospitals+r.high_hospitals;
     const coverage=fmt(total)+" hospitals · "+fmt(r.low_cases+r.high_cases)+" disclosed stays · "+
       studyReplay.period(state)+"2014 · "+(state.weighting?"Equal weight per stay":"Equal weight per hospital");
-    const reversal = r.gap<0;
     let point;
     if (state.subset) {
-      point = "Matching cost report dates leaves "+fmt(total)+" of "+fmt(state.period ? 2703 : 2702)+
-        " hospitals. "+(reversal ? "Here, the busier group received more per stay. That reverses the national comparison in this smaller sample." :
-        "This smaller group can tell a different story. It can’t stand in for the whole country.");
+      const all=studyReplay.current({...state,subset:0});
+      point = "Matching cost report dates leaves "+fmt(total)+" of "+fmt(all.low_hospitals+all.high_hospitals)+
+        " hospitals. At this cutoff, the gap per stay is <b>"+signedGap(r.gap)+"</b> here and <b>"+
+        signedGap(all.gap)+"</b> across all hospitals. "+
+        (r.gap<0 ? "Here, Medicare paid more per stay at the busier hospitals." :
+          "Matching dates helps compare finances, but it changes which hospitals count.");
     } else if (state.period) {
       point = "Calendar 2014 starts three months later. Some hospitals move across the cutoff. The two files overlap, so I keep their stays separate.";
     } else if (state.cutoff!==100) {
@@ -375,6 +378,40 @@
       point = "A hospital with 20 stays counts just as much as one with 500. Try “Each discharge” to see what that means for a Medicare budget.";
     }
     return '<p class="caption studyScope">'+coverage+'</p><p class="studyTake">'+point+'</p>';
+  }
+
+  // Separate three decisions. Which stays changed sides? Which states are
+  // still represented on both sides? How much weight does each state get?
+  // The two state figures link to the exact comparison run by datavibes.
+  function studySelection(r) {
+    const mix=studyReplay.stateMix(state);
+    if (!mix) return "";
+    const gapRow=(title,key)=>'<div><span>'+title+'</span><b>'+
+      studyMetric(mix,key,signedGap(mix[key]))+'</b></div>';
+    const shift=state.cutoff!==100 ? studyReplay.bands(state) : null;
+    const showBands=shift && shift[1].hospitals>0;
+    const example=!state.period && state.cutoff===225;
+    const common=mix.low_cases+mix.high_cases;
+    const direction=mix.common_gap*mix.same_mix<0;
+    return '<section class="mixCheck" aria-label="How the comparison changes">'+
+      (example ? '<p><b>Why 225?</b> I picked it after seeing the reversal. No matched hospital had exactly 225 stays. The gap is negative at 166–172 and 206–250. Across all 2,702 hospitals it stays positive at every cutoff tested.</p>' : "")+
+      (showBands ? '<h2>Who changed groups?</h2><p>Moving from 100 to '+r.cutoff+' shifts '+fmt(shift[1].hospitals)+
+        ' hospitals and '+fmt(shift[1].stays)+' stays into the '+(r.cutoff>100?'lower':'higher')+'-volume group.</p>'+
+        '<table class="studyTable"><thead><tr><th scope="col">Hospital volume</th><th scope="col">Stays</th><th scope="col">Paid per stay</th></tr></thead><tbody>'+
+        shift.map((g,i)=>'<tr'+(i===1?' class="moved"':'')+'><th scope="row">'+g.label+
+          '</th><td>'+fmt(g.stays)+'</td><td>'+cents(g.mean)+'</td></tr>').join("")+'</tbody></table>'+
+        (example ? '<p>Medicare paid less per stay in the middle group than in either neighboring group. Moving those stays pulls the lower group’s mean down and pushes the higher group’s mean up.</p>' : "") : "")+
+      '<h2>What if both groups had the same state mix?</h2>'+
+      '<p>Only '+mix.common_states+' states have hospitals on both sides of this cutoff. Keep the same '+fmt(common)+
+      ' stays in those states for both calculations.</p>'+
+      '<div class="mixGaps"><span class="caption">Lower minus higher volume · Medicare per stay</span>'+
+      gapRow("Actual state mix","common_gap")+gapRow("Same state mix","same_mix")+'</div>'+
+      '<p>'+(direction ? "The gap changes direction. " : "The gap keeps its direction. ")+
+      'Medicare paid more per stay at lower-volume hospitals in '+mix.positive_states+' of the '+mix.common_states+' states.</p>'+
+      (example ? '<p>Take Massachusetts. Among these 29 states, it accounts for 7.9% of stays in the lower group and 15.5% in the higher group. Its payments run above both group averages.</p>' : "")+
+      note("I gave each state the same weight in both groups, using its share of their combined stays. Differences in patients, hospitals, and local payment rates can still matter.")+
+      (example ? '<a class="details-link" href="../docs/claims-research.md#can-the-direction-change">Check all 226 cutoffs and the exclusion rules</a>' : "")+
+      '</section>';
   }
 
   function studyGroups(r) {
@@ -396,6 +433,7 @@
     const r=studyReplay.current(state);
     document.getElementById("studyResult").innerHTML=studyResult(r);
     document.getElementById("studyInterpretation").innerHTML=studyInterpretation(r);
+    document.getElementById("studySelection").innerHTML=studySelection(r);
     document.getElementById("studyGroups").innerHTML=studyGroups(r);
     document.getElementById("limitValue").textContent=r.cutoff+" stays";
     document.getElementById("volumeLimit").setAttribute("aria-valuetext",r.cutoff+" stays or fewer");
@@ -422,18 +460,22 @@
         '" aria-valuetext="'+state.cutoff+' stays or fewer" id="volumeLimit">'+
         '<div aria-hidden="true"><span>25</span><span>100 · Paper</span><span>250</span></div></div>'+
       '<div id="studyInterpretation">'+studyInterpretation(r)+'</div></section>'+
+      '<div id="studySelection">'+studySelection(r)+'</div>'+
       '<details id="study-options"><summary>Test the cutoff, dates, financial match, and rounding</summary>'+
         '<div class="studySettings"><label>Published cutoff<select id="cutoff">'+preset.map(([key,text])=>
           '<option value="'+key+'"'+(key===label?" selected":"")+(key==="custom"?" disabled":"")+'>'+text+'</option>').join("")+'</select></label>'+
         select("period","Source edition",[[0,"Federal FY2014"],[1,"Calendar 2014"]])+
         select("subset","Financial match",[[0,"All disclosed hospitals"],[1,"Exact report dates only"]])+
         select("rounding","Round the gap",[[0,"Before multiplying"],[1,"Keep full precision"]])+'</div>'+
-        '<p class="space">Can the gap change direction? Try weighting stays equally at hospitals with matching fiscal dates. Then move the cutoff. This deliberately narrows the sample.</p>'+
-        '<button id="studyStress">Try the 428-hospital comparison</button></details>'+
+        '<h2>What does the financial match leave out?</h2>'+
+        '<p>Only 428 hospitals have an eligible cost report covering the same fiscal year. That matters for a margin comparison. The Medicare payment question can use all 2,702.</p>'+
+        '<p>Start at the paper’s cutoff of 100. I chose 225 after seeing the gap reverse. Try it to see how the mix of hospitals can change an answer. Both examples give each FY2014 stay equal weight.</p>'+
+        '<div class="studyPresets"><button id="studyMatched">428 hospitals at 100</button>'+
+        '<button id="studyStress">Explore 225 stays</button></div></details>'+
       '<div id="studyGroups">'+studyGroups(r)+'</div>'+
       detail("How did I reproduce the paper?",
         '<p><b>1. Find the same stays.</b> I kept MS-DRG 470 in the federal FY2014 file, from October 2013 through September 2014. The 2,702 hospitals and 458,259 disclosed stays match the authors’ counts. CMS omits groups with ten or fewer stays.</p>'+
-        '<p><b>2. Rebuild Table 2.</b> The lower group includes 100 stays. Its 1,263 hospitals averaged $13,289 per stay. The other 1,439 averaged $12,131. Each hospital got one vote.</p>'+
+        '<p><b>2. Rebuild Table 2.</b> The authors chose 100 using their plot of payment against hospital volume. The lower group includes 100 stays. Its 1,263 hospitals averaged $13,289 per stay. The other 1,439 averaged $12,131. Each hospital got one vote.</p>'+
         '<p><b>3. Check the arithmetic.</b> The rounded $1,158 difference times 60,895 stays gives $70,516,410. Those stays are 13.29% of the total, although the paper reports 12%. The dollar calculation uses the count.</p>'+
         '<p>The payment comparison is reproducible. I can’t infer what Medicare would actually save or reproduce the study’s clinical outcomes from these summaries.</p>'+
         '<div class="usage"><a href="https://www.nickfrischmd.com/pdf/improving-value-in-total-hip-and-knee-arthroplasty.pdf#page=4" target="_blank" rel="noopener">Read Table 2 ↗</a>'+
@@ -589,12 +631,12 @@
     control.focus({preventScroll:true});
   });
   document.addEventListener("click",event=>{
-    const preset = event.target.closest("#paperReset,#studyStress");
+    const preset = event.target.closest("#paperReset,#studyMatched,#studyStress");
     if (preset) {
       Object.assign(state,studyReplay.paper);
-      if (preset.id==="studyStress") Object.assign(state,{weighting:1,subset:1,cutoff:225});
+      if (preset.id!=="paperReset") Object.assign(state,{weighting:1,subset:1,cutoff:preset.id==="studyStress"?225:100});
       render();
-      const focus = preset.id==="studyStress" ? "volumeLimit" : "paperReset";
+      const focus = preset.id!=="paperReset" ? "volumeLimit" : "paperReset";
       document.getElementById(focus).focus({preventScroll:true});
       document.getElementById("studyResult").scrollIntoView({block:"nearest"});
       return;

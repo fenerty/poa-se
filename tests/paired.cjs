@@ -47,6 +47,14 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
     };
     await page.goto(url);
     await page.locator("#overview").waitFor();
+    // Reusing paired.html?embed=1 from a previous edition put the old
+    // datavibes pane under a newly loaded analysis heading. Each HTML
+    // request in the player needs the same cache key as its controller.
+    const revision=await page.locator('script[src^="financial.js"]').evaluate(script=>
+      new URL(script.src).searchParams.get("v"));
+    assert.ok(revision);
+    const checkRevision=href=>assert.equal(new URL(href).searchParams.get("v"),revision,href);
+    checkRevision(await page.locator("#presentation").getAttribute("src"));
     assert.equal(await page.locator("header .byline").getAttribute("href"),"https://apf.fyi/");
     assert.match(await page.locator("#overview").innerText(),/vibe coded/);
     assert.match(await page.locator("#overview").innerText(),/present on admission/);
@@ -59,13 +67,18 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
       links.length>0 && links.every(link=>link.target==="_blank" && link.relList.contains("noopener"))));
     await fits();
     await work('#metricCheck[data-state="match"]').filter({hasText:"+1.00%"}).waitFor();
-    const catalog = await el("#catalogFrame").boundingBox(), analysis = await el("#reading").boundingBox();
-    assert.ok(analysis.x<catalog.x && catalog.width>analysis.width);
-    const question=await page.locator("#overview h1").boundingBox();
-    const logo=await page.locator(".stackIntro h2").boundingBox();
-    assert.ok(question.x<logo.x && logo.x>catalog.x);
-    assert.equal(await page.locator("header a.byline").getAttribute("href"),"https://apf.fyi/");
-    assert.equal(await el(".titlebar h1").count(),0);
+    for (const [width,height] of [[1920,1050],[1440,900]]) {
+      await page.setViewportSize({width,height});
+      const catalog = await el("#catalogFrame").boundingBox(), analysis = await el("#reading").boundingBox();
+      const question=await page.locator("#overview h1").boundingBox();
+      const logo=await page.locator(".stackIntro h2").boundingBox();
+      assert.ok(analysis.x+analysis.width<=catalog.x && catalog.width>analysis.width);
+      assert.ok(question.x+question.width/2<catalog.x && logo.x>=catalog.x);
+    }
+    assert.deepEqual(await page.locator("#homeModes button").evaluateAll(buttons=>buttons.map(b=>b.dataset.layout)),
+      ["story","both","sql"]);
+    assert.doesNotMatch(await el(".titlebar").innerText(),/Dashboard/);
+    assert.equal(await el(".titlebar [data-topic]").count(),3);
     const initialNav = await el("#next").boundingBox();
     await shot("pair-desktop");
     if (root || live) {
@@ -237,10 +250,22 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
     await story('[data-choice="weighting"][value="1"]').click();
     await matchesStudy(/57,180,405/,"$57.2 million");
     await story("#study-options summary").click();
+    await story("#studyMatched").click();
+    await matchesStudy(/4,597,658/,"$4.6 million");
+    assert.equal(await story("#volumeLimit").inputValue(),"100");
+    assert.match(await story("#studySelection").innerText(),/\+\$610\.14/);
     await story("#studyStress").click();
     await matchesStudy(/3,234,892/,"−$3.2 million");
     assert.equal(await story("#volumeLimit").inputValue(),"225");
     assert.match(await story("#studyInterpretation").innerText(),/428 of 2,702/);
+    assert.match(await story("#studySelection").innerText(),/after seeing the reversal/);
+    assert.match(await story(".moved").innerText(),/101–225[\s\S]*18,580[\s\S]*11,922\.93/);
+    await story('[data-metric="common_gap"]').click();
+    await matchesStudy(/86\.67/,"−$86.67");
+    await story('[data-metric="same_mix"]').click();
+    await matchesStudy(/108\.07/,"+$108.07");
+    assert.equal(await work("#results tbody tr td").first().innerText(),"108.07");
+    await fits();
     await story('[data-metric="low_mean"]').click();
     await matchesStudy(/12,179/,"$12,179.08");
     await story("#volumeLimit").fill("164");
@@ -296,6 +321,7 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
     await page.click(".pairedRoute");
     player=page;
     await chapter("dashboard");
+    checkRevision(page.url());
     await el("#next").filter({hasText:"View SQL"}).waitFor();
     assert.equal(await el("#catalogFrame").isVisible(),false);
     assert.equal(requests.slice(boundary).filter(s=>s.includes(".parquet")).length,0);
@@ -325,6 +351,7 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
     await page.goto(url);
     await page.click("#tryMaine");
     await chapter("decision");
+    checkRevision(page.url());
     await treatment(0).click();
     assert.equal(await story(".race").evaluate(el=>el.getAnimations({subtree:true}).length),0);
     await story("details summary").first().click();
@@ -335,6 +362,11 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
     assert.match(await story("#studyInterpretation").innerText(),/11 hospitals/);
     await fits();
     assert.equal(requests.slice(mobileStart).filter(s=>/\.parquet|\.wasm\.gz/.test(s)).length,0);
+    // Include chapter links, picker jumps, and the two alternate phone routes.
+    for (const href of requests) {
+      const {pathname,searchParams}=new URL(href);
+      if (pathname.endsWith("/paired.html") || searchParams.get("paired")==="1") checkRevision(href);
+    }
     assert.deepEqual(errors,[]);
     console.log("Alternate order, backtracking, and layout controls passed on six widths.");
   } finally {await browser.close();}

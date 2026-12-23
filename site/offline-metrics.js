@@ -156,10 +156,14 @@ function offlineStudyReplay(params,key) {
   ]);
   const cohort = params.get("cohort"), weighting = params.get("weighting");
   const cutoff = Number(params.get("cutoff"));
-  if (params.get("from")!=="claims" || params.get("scope")!=="replay" || !measures.has(key) ||
+  if (params.get("from")!=="claims" || params.get("scope")!=="replay" ||
       params.get("period")!=="FY" || !["hospital","stay"].includes(weighting) ||
       !["all","aligned"].includes(cohort) || !Number.isInteger(cutoff) ||
       cutoff<25 || cutoff>250 || String(cutoff)!==params.get("cutoff")) return;
+  if (!measures.has(key)) {
+    if (cohort==="aligned" && weighting==="stay") return stateMixQuery(true,"FY",cutoff,key);
+    return;
+  }
   const [name,line] = measures.get(key);
   const matched = cohort==="aligned";
   const mean = weighting==="stay" ? "SUM(discharges * avg_medicare) / SUM(discharges)" : "AVG(avg_medicare)";

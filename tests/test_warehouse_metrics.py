@@ -25,6 +25,7 @@ global.window = global;
 require("./site/workspace-files.js");
 require("./site/financial-release.js");
 const fs = require("node:fs");
+require("node:vm").runInThisContext(fs.readFileSync("site/state-mix.js","utf8"));
 require("node:vm").runInThisContext(fs.readFileSync("site/warehouse-metrics.js","utf8"));
 require("node:vm").runInThisContext(fs.readFileSync("site/offline-metrics.js","utf8"));
 const requests = JSON.parse(fs.readFileSync(0,"utf8"));
@@ -61,6 +62,39 @@ def replay(**options):
             **options}
 
 
+def state_mix(**options):
+    return replay(**{"metric": "same_mix", "cohort": "aligned", "weighting": "stay", **options})
+
+
+def check_state_mix(test, db, *, offline=False):
+    """Compare both SQL dialects with sums grouped by state in decimal dollars.
+
+    In each edition the eligible states can change with the cutoff. Check
+    both denominators, including the hospital stays lost to that restriction.
+    """
+    expected = {
+        ("FY", 25): (772.97, 1700.34, 18, 722, 61178, 15),
+        ("FY", 100): (516.46, 610.14, 31, 8960, 68234, 24),
+        ("FY", 225): (-86.67, 108.07, 29, 26045, 51273, 19),
+        ("FY", 250): (-182.81, -18.00, 29, 29798, 47520, 19),
+        ("CY", 100): (954.64, 744.35, 40, 23163, 157801, 32),
+        ("CY", 225): (506.29, 489.13, 39, 72445, 107710, 27),
+    }
+    columns = ["common_gap", "same_mix", "common_states", "low_cases", "high_cases", "positive_states"]
+    requests = [state_mix(period=p, cutoff=n, metric=m)
+                for (p, n), m in product(expected, columns[:2]) if not offline or p == "FY"]
+    routes = generate(requests, offline=offline)["routes"]
+    for params, route in zip(requests, routes, strict=True):
+        with test.subTest(**params):
+            values = dict(zip(columns, expected[params["period"], params["cutoff"]], strict=True))
+            key = params["metric"]
+            order = [key] + [k for k in columns if k != key]
+            test.assertNotIn("source", route)  # This extension has no original study expression.
+            query = db.execute(route["sql"])
+            test.assertEqual([col[0] for col in query.description], order)
+            test.assertEqual(query.fetchall(), [tuple(values[k] for k in order)])
+
+
 def check_replay(test, db, *, offline=False):
     """Compare queries over individual hospitals with the slider's aggregate data."""
     payload = (ROOT / study_replay.OUTPUT).read_bytes()
@@ -89,6 +123,15 @@ def check_replay(test, db, *, offline=False):
 
 @unittest.skipUnless(NODE, "Requires Node to run the browser generator")
 class QuerySources(unittest.TestCase):
+    def test_state_mix_requires_matching_reports_and_discharge_weights(self):
+        invalid = [state_mix(cohort="all"), state_mix(weighting="hospital"),
+                   state_mix(period="2014"), state_mix(scope="other"), state_mix(cutoff=24),
+                   state_mix(cutoff="025"), state_mix(cutoff=251), state_mix(metric="same_mix; SELECT 1"),
+                   state_mix(**{"from": "financial"})]
+        self.assertEqual(generate(invalid)["routes"], [None] * len(invalid))
+        invalid.append(state_mix(period="CY"))
+        self.assertEqual(generate(invalid, offline=True)["routes"], [None] * len(invalid))
+
     def test_replay_limits_and_model_bodies(self):
         invalid = [replay(cutoff=n) for n in (24, 251, "025", "1e2", "99 OR TRUE", 99.5, "")]
         invalid.extend([replay(scope="other"), replay(period="2014"), replay(weighting="provider"),
@@ -120,6 +163,7 @@ class QuerySources(unittest.TestCase):
             db.executemany("INSERT INTO silver.inpatient_study VALUES (?,?,?,?,?,?,?,?,?,?)", study["rows"])
             db.execute("PRAGMA query_only=ON")
             check_replay(self, db, offline=True)
+            check_state_mix(self, db, offline=True)
 
     def test_invalid_links_cannot_supply_sql_or_change_scope(self):
         requests = [
@@ -173,6 +217,7 @@ class DashboardValues(unittest.TestCase):
 
     def test_hosted_study_uses_public_parquet(self):
         check_replay(self, self.db)
+        check_state_mix(self, self.db)
 
     def check_metrics(self, cases):
         output = generate([params for params, _ in cases])

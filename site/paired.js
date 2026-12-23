@@ -5,6 +5,18 @@
   "use strict";
   const get = id => document.getElementById(id);
   const left = get("storyFrame"), right = get("catalogFrame");
+  // Each document has its own HTTP cache entry. Carry the controller's
+  // revision through every pane and return link, even on a direct visit
+  // to paired.html. Keep the warehouse manifest and Parquet URLs stable.
+  const uiRevision = new URL(document.currentScript.src).searchParams.get("v");
+  function presentationURL(path) {
+    const url = new URL(path,document.baseURI);
+    url.searchParams.set("v",uiRevision);
+    return url.href;
+  }
+  for (const link of document.querySelectorAll("header a[href^='financial.html']")) {
+    link.href = presentationURL(link.href);
+  }
   const narrow = matchMedia("(max-width:1099px)");
   const offline = location.protocol==="file:";
   const embedded = window!==parent && new URLSearchParams(location.search).get("embed")==="1";
@@ -103,7 +115,7 @@
     previousEvidence=false;
     showIntro(false);
     if (family===slide.family) send(left,{type:"poa:chapter",step});
-    else left.src = (family==="financial" ? "financial.html?paired=1" : "claims.html?from=further&paired=1")+"#"+step;
+    else left.src = presentationURL((family==="financial" ? "financial.html?paired=1" : "claims.html?from=further&paired=1")+"#"+step);
   }
   picker.onchange=jump;
   for (const tab of topics) tab.onclick=()=>{
@@ -160,11 +172,11 @@
     }
     if (source!==left.contentWindow) return;
     if (data.type==="poa:home") {
-      if (!embedded) return location.assign("financial.html#start");
+      if (!embedded) return location.assign(presentationURL("financial.html#start"));
       if (narrow.matches) return notify({type:"poa:exit"});
       showIntro(true);
       choose("both");
-      left.src="financial.html?paired=1#dashboard";
+      left.src=presentationURL("financial.html?paired=1#dashboard");
       return;
     }
     if (typeof data.route!=="string" || data.route.length>2048) return;
@@ -197,8 +209,8 @@
   refresh();
   // Install the listeners first, so cached pages cannot miss their handshake.
   const demo=new URLSearchParams(location.search).get("demo");
-  left.src=demo==="medicare" ? "claims.html?paired=1#research" :
-    "financial.html?paired=1#"+(demo==="maine" ? "decision" : "dashboard");
-  right.src="catalog.html?paired=1&panel=columns";
+  left.src=presentationURL(demo==="medicare" ? "claims.html?paired=1#research" :
+    "financial.html?paired=1#"+(demo==="maine" ? "decision" : "dashboard"));
+  right.src=presentationURL("catalog.html?paired=1&panel=columns");
   notify({type:"poa:player-ready"});
 })();

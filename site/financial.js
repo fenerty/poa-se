@@ -8,6 +8,14 @@
   "use strict";
   const main = document.querySelector("#story");
   const nav = document.querySelector("#steps");
+  // A fresh masthead can otherwise embed yesterday's layout from the
+  // browser cache. Read the UI revision once, while this script executes.
+  const uiRevision = new URL(document.currentScript.src).searchParams.get("v");
+  function presentationURL(path) {
+    const url = new URL(path,document.baseURI);
+    url.searchParams.set("v",uiRevision);
+    return url.href;
+  }
   if (!window.POA_FINANCE) {
     main.textContent = "The financial release is missing. Open a complete review edition.";
     return;
@@ -157,6 +165,9 @@
     const params = new URLSearchParams(location.search);
     const compact = window!==parent || params.get("view")==="compact" || params.has("preview");
     const launchpad = main.querySelector(".launchpad");
+    for (const link of main.querySelectorAll("a[href^='paired.html']")) {
+      link.href = presentationURL(link.href);
+    }
     let release, touched=false;
     const markUsed = ()=>{ touched=true; };
     const activate = ()=>{
@@ -187,7 +198,7 @@
       function receive({source,origin,data}) {
         if (source!==frame.contentWindow || origin!==(local ? "null" : location.origin) || !data) return;
         if (data.type==="poa:player-ready") { ready=true; state(); }
-        if (data.type==="poa:exit") location.assign(new URL("financial.html?view=compact#start",document.baseURI));
+        if (data.type==="poa:exit") location.assign(presentationURL("financial.html?view=compact#start"));
         if (data.type==="poa:intro") introduce(data.visible===true);
         if (data.type==="poa:mode") {
           for (const b of buttons) b.setAttribute("aria-pressed",String(b.dataset.layout===data.mode));
@@ -208,7 +219,7 @@
         event.preventDefault();
         send({type:"poa:simulate"});
       };
-      frame.src = "paired.html?embed=1";
+      frame.src = presentationURL("paired.html?embed=1");
       main.append(frame);
       release = ()=>{
         theme.disconnect();

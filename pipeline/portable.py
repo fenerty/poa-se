@@ -407,7 +407,7 @@ def collect():
             "docs/claims-research.md","tests/test_inpatient.py","tests/test_claims_legacy.py",
             "dbt/README.md","dbt/models/maine_revenue.sql","dbt/tests/maine_worksheet.sql",*dbt_config]
     paths+=[path for path,_ in inpatient_receipt.shards(history["manifest"])]
-    paths+=[study_replay.OUTPUT,"site/study-replay.js","pipeline/study_replay.py","tests/test_study_replay.py"]
+    paths+=[study_replay.OUTPUT,"site/study-replay.js","site/state-mix.js","pipeline/study_replay.py","tests/test_study_replay.py"]
     paths+=["site/claims.html","site/claims.js","site/claims.css","site/claims-release.js",
             "docs/claims.md","docs/claims-methods.md","config/claims-provider.lock.json",
             "config/claims-service.lock.json","pipeline/claims.py","pipeline/claims_view.py",

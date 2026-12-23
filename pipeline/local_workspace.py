@@ -279,7 +279,7 @@ class Handler(BaseHTTPRequestHandler):
         if name == "site/catalog.html":
             # This session uses DuckDB. Leave the public data projection,
             # in-browser SQLite runtime, and its Web Worker off the wire.
-            data = re.sub(rb'<script defer src="(?:catalog-data|vendor/sql-wasm-inline|catalog-engine|offline-metrics)'
+            data = re.sub(rb'<script defer src="(?:catalog-data|vendor/sql-wasm-inline|catalog-engine|state-mix|offline-metrics)'
                           rb'\.js(?:\?[^"]*)?"></script>', b"", data)
             data = data.replace(b"<head>", b'<head>\n  <script defer src="local-meta.js"></script>', 1)
         self.send(200, data, MIME[file.suffix])
