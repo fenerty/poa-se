@@ -1,0 +1,439 @@
+{
+  "editions": [
+    {
+      "url": "https://www.cms.gov/research-statistics-data-and-systems/statistics-trends-and-reports/medicare-provider-charge-data/downloads/inpatient_data_2011_csv.zip",
+      "publisher": "CMS",
+      "captured_at": "2026-12-23T02:42:03+00:00",
+      "last_modified": "Fri, 13 Sep 2019 07:40:31 GMT",
+      "bytes": 8333842,
+      "sha256": "922b8ab7c3a839ad61fe2ff34b1dc258fdaf1405d8d76b7e2d710beddba06d24",
+      "id": "legacy-service-2011",
+      "title": "CMS Medicare inpatient service file, FY2011",
+      "fiscal_year": 2011,
+      "kind": "service",
+      "members": [
+        "Medicare_Hospital_Inpatient_PUF_Methodology_2014-05-30.pdf",
+        "Medicare_Provider_Charge_Inpatient_DRG100_FY2011.csv"
+      ],
+      "path": "data/raw/claims-legacy/inpatient_data_2011_csv-922b8ab7c3a8.zip",
+      "member": "Medicare_Provider_Charge_Inpatient_DRG100_FY2011.csv",
+      "member_sha256": "8a600b163e4019dd03d051c8bd661f5a384130c4b59e569e0add4143037dcf24",
+      "locator": "Medicare_Provider_Charge_Inpatient_DRG100_FY2011.csv, rows 2 through 163066 including header as row 1.",
+      "rows": 163065,
+      "trailing_empty": 0,
+      "controls": {
+        "drgs": 100,
+        "discharges": 6975318,
+        "min_discharges": 11,
+        "charge_weighted": "245977912911.3449570",
+        "total_weighted": "66689523870.0062500",
+        "medicare_weighted": "57954451003.0428820",
+        "providers": 3337
+      }
+    },
+    {
+      "url": "https://www.cms.gov/research-statistics-data-and-systems/statistics-trends-and-reports/medicare-provider-charge-data/downloads/inpatient_summary_2011_csv.zip",
+      "publisher": "CMS",
+      "captured_at": "2026-12-23T02:42:02+00:00",
+      "last_modified": null,
+      "bytes": 132576,
+      "sha256": "cf76980cfbc934ca240241d454c47d2115a356270b12460ad05dfe39559b334c",
+      "id": "legacy-summary-2011",
+      "title": "CMS Medicare inpatient summary file, FY2011",
+      "fiscal_year": 2011,
+      "kind": "summary",
+      "members": [
+        "Medicare_Charge_Inpatient_DRG100_DRG_Summary_by_DRG_FY2011.csv",
+        "Medicare_Charge_Inpatient_DRG100_DRG_Summary_by_DRGState_FY2011.csv"
+      ],
+      "path": "data/raw/claims-legacy/inpatient_summary_2011_csv-cf76980cfbc9.zip",
+      "member": "Medicare_Charge_Inpatient_DRG100_DRG_Summary_by_DRG_FY2011.csv",
+      "member_sha256": "c1413175d3f0b3cadcc6fbb3c502e435578796ac0df1cc535dda28ac28a9af1a",
+      "locator": "Medicare_Charge_Inpatient_DRG100_DRG_Summary_by_DRG_FY2011.csv, rows 2 through 101 including header as row 1.",
+      "rows": 100,
+      "trailing_empty": 0,
+      "controls": {
+        "drgs": 100,
+        "discharges": 7553111,
+        "min_discharges": 25082,
+        "charge_weighted": "265773490704.4837200",
+        "total_weighted": "72453919842.8746180",
+        "medicare_weighted": "63037343132.2584370"
+      }
+    },
+    {
+      "url": "https://www.cms.gov/research-statistics-data-and-systems/statistics-trends-and-reports/medicare-provider-charge-data/downloads/inpatient_data_2012_csv.zip",
+      "publisher": "CMS",
+      "captured_at": "2026-12-23T02:42:03+00:00",
+      "last_modified": null,
+      "bytes": 8088408,
+      "sha256": "c496c96993385fd0e39d5d22b89e90a59b690ad830ebb128714fee163ff0dfd2",
+      "id": "legacy-service-2012",
+      "title": "CMS Medicare inpatient service file, FY2012",
+      "fiscal_year": 2012,
+      "kind": "service",
+      "members": [
+        "Medicare_Hospital_Inpatient_PUF_Methodology_2014-05-30.pdf",
+        "Medicare_Provider_Charge_Inpatient_DRG100_FY2012.csv"
+      ],
+      "path": "data/raw/claims-legacy/inpatient_data_2012_csv-c496c9699338.zip",
+      "member": "Medicare_Provider_Charge_Inpatient_DRG100_FY2012.csv",
+      "member_sha256": "40459b231db1633130389921d9e24b7b0db3c3e92501617f70f16b039f0561d4",
+      "locator": "Medicare_Provider_Charge_Inpatient_DRG100_FY2012.csv, rows 2 through 157748 including header as row 1.",
+      "rows": 157747,
+      "trailing_empty": 0,
+      "controls": {
+        "drgs": 100,
+        "discharges": 6662965,
+        "min_discharges": 11,
+        "charge_weighted": "249685907688.2647200",
+        "total_weighted": "65924164170.1182460",
+        "medicare_weighted": "57228793714.0731190",
+        "providers": 3317
+      }
+    },
+    {
+      "url": "https://www.cms.gov/research-statistics-data-and-systems/statistics-trends-and-reports/medicare-provider-charge-data/downloads/inpatient_summary_2012_csv.zip",
+      "publisher": "CMS",
+      "captured_at": "2026-12-23T02:42:02+00:00",
+      "last_modified": null,
+      "bytes": 132466,
+      "sha256": "0c6ce33f34804e261a51236bd5b35969930ab9cf36b5e99ca7e47545b69b344d",
+      "id": "legacy-summary-2012",
+      "title": "CMS Medicare inpatient summary file, FY2012",
+      "fiscal_year": 2012,
+      "kind": "summary",
+      "members": [
+        "Medicare_Charge_Inpatient_DRG100_DRG_Summary_by_DRG_FY2012.csv",
+        "Medicare_Charge_Inpatient_DRG100_DRG_Summary_by_DRGState_FY2012.csv"
+      ],
+      "path": "data/raw/claims-legacy/inpatient_summary_2012_csv-0c6ce33f3480.zip",
+      "member": "Medicare_Charge_Inpatient_DRG100_DRG_Summary_by_DRG_FY2012.csv",
+      "member_sha256": "8adf36725b19cefdd486677228dc0cf90d6764f0a4a4fe08fb33a75961b2e141",
+      "locator": "Medicare_Charge_Inpatient_DRG100_DRG_Summary_by_DRG_FY2012.csv, rows 2 through 101 including header as row 1.",
+      "rows": 100,
+      "trailing_empty": 0,
+      "controls": {
+        "drgs": 100,
+        "discharges": 7243227,
+        "min_discharges": 23445,
+        "charge_weighted": "270846682751.7050600",
+        "total_weighted": "71896983978.7135730",
+        "medicare_weighted": "62497030267.5649440"
+      }
+    },
+    {
+      "url": "https://www.cms.gov/research-statistics-data-and-systems/statistics-trends-and-reports/medicare-provider-charge-data/downloads/inpatient_data_2013_csv.zip",
+      "publisher": "CMS",
+      "captured_at": "2026-12-23T02:42:03+00:00",
+      "last_modified": "Fri, 13 Sep 2019 15:54:40 GMT",
+      "bytes": 7781183,
+      "sha256": "5ec2b46d5804a37ec51457a50f5384f0616a225b289b2f5c720c33d55ff18cb0",
+      "id": "legacy-service-2013",
+      "title": "CMS Medicare inpatient service file, FY2013",
+      "fiscal_year": 2013,
+      "kind": "service",
+      "members": [
+        "Medicare_Provider_Charge_Inpatient_DRG100_FY2013.csv"
+      ],
+      "path": "data/raw/claims-legacy/inpatient_data_2013_csv-5ec2b46d5804.zip",
+      "member": "Medicare_Provider_Charge_Inpatient_DRG100_FY2013.csv",
+      "member_sha256": "19bb6e85e60b5b09d773f44c38640871e91f5ee97411bc4f564e70297c4b2a1e",
+      "locator": "Medicare_Provider_Charge_Inpatient_DRG100_FY2013.csv, rows 2 through 153601 including header as row 1.",
+      "rows": 153600,
+      "trailing_empty": 4147,
+      "controls": {
+        "drgs": 100,
+        "discharges": 6517112,
+        "min_discharges": 11,
+        "charge_weighted": "261586286243.4777230",
+        "total_weighted": "67759869370.1107710",
+        "medicare_weighted": "56958450990.0063090",
+        "providers": 3289
+      }
+    },
+    {
+      "url": "https://www.cms.gov/research-statistics-data-and-systems/statistics-trends-and-reports/medicare-provider-charge-data/downloads/inpatient_summary_2013_csv.zip",
+      "publisher": "CMS",
+      "captured_at": "2026-12-23T02:42:03+00:00",
+      "last_modified": "Fri, 13 Sep 2019 15:44:37 GMT",
+      "bytes": 132960,
+      "sha256": "010213091d266b1e1ec6f0cbf7c6d26daa70cc5697778b97e793b5518aa37401",
+      "id": "legacy-summary-2013",
+      "title": "CMS Medicare inpatient summary file, FY2013",
+      "fiscal_year": 2013,
+      "kind": "summary",
+      "members": [
+        "Medicare_Charge_Inpatient_DRG100_DRG_Summary_by_DRG_FY2013.csv",
+        "Medicare_Charge_Inpatient_DRG100_DRG_Summary_by_DRGState_FY2013.csv"
+      ],
+      "path": "data/raw/claims-legacy/inpatient_summary_2013_csv-010213091d26.zip",
+      "member": "Medicare_Charge_Inpatient_DRG100_DRG_Summary_by_DRG_FY2013.csv",
+      "member_sha256": "fa7622bcfe78a5e0a347b37d6ce6508bfc4d97bf48c8f2e434bf8358d7105a53",
+      "locator": "Medicare_Charge_Inpatient_DRG100_DRG_Summary_by_DRG_FY2013.csv, rows 2 through 101 including header as row 1.",
+      "rows": 100,
+      "trailing_empty": 0,
+      "controls": {
+        "drgs": 100,
+        "discharges": 7096745,
+        "min_discharges": 23272,
+        "charge_weighted": "284265199376.3524300",
+        "total_weighted": "73994348454.1890900",
+        "medicare_weighted": "62337445662.5088660"
+      }
+    },
+    {
+      "url": "https://www.cms.gov/research-statistics-data-and-systems/statistics-trends-and-reports/medicare-provider-charge-data/downloads/inpatient_data_2014_csv.zip",
+      "publisher": "CMS",
+      "captured_at": "2026-12-23T02:42:04+00:00",
+      "last_modified": null,
+      "bytes": 10254263,
+      "sha256": "aaa322cab1aae7bb3ec26167825942ed2a0959c702acb8837789f62c804f3609",
+      "id": "legacy-service-2014",
+      "title": "CMS Medicare inpatient service file, FY2014",
+      "fiscal_year": 2014,
+      "kind": "service",
+      "members": [
+        "Medicare_Provider_Charge_Inpatient_DRGALL_FY2014.csv"
+      ],
+      "path": "data/raw/claims-legacy/inpatient_data_2014_csv-aaa322cab1aa.zip",
+      "member": "Medicare_Provider_Charge_Inpatient_DRGALL_FY2014.csv",
+      "member_sha256": "cbf7ab766305c33b2b05d634fd835ce5d39582b975e9fdd0fdbf71735d9fdd50",
+      "locator": "Medicare_Provider_Charge_Inpatient_DRGALL_FY2014.csv, rows 2 through 202657 including header as row 1.",
+      "rows": 202656,
+      "trailing_empty": 0,
+      "controls": {
+        "drgs": 564,
+        "discharges": 7297885,
+        "min_discharges": 11,
+        "charge_weighted": "356912488032.4022570",
+        "total_weighted": "90834586996.9312040",
+        "medicare_weighted": "76761613041.0151010",
+        "providers": 3276
+      }
+    },
+    {
+      "url": "https://www.cms.gov/research-statistics-data-and-systems/statistics-trends-and-reports/medicare-provider-charge-data/downloads/inpatient_summary_2014_csv.zip",
+      "publisher": "CMS",
+      "captured_at": "2026-12-23T02:42:04+00:00",
+      "last_modified": "Fri, 13 Sep 2019 15:44:40 GMT",
+      "bytes": 675857,
+      "sha256": "9f06898a365441f037020383c3c399984cd5fc61c24ab3d8301686ba38d61abc",
+      "id": "legacy-summary-2014",
+      "title": "CMS Medicare inpatient summary file, FY2014",
+      "fiscal_year": 2014,
+      "kind": "summary",
+      "members": [
+        "Medicare_Charge_Inpatient_DRGALL_DRG_Summary_by_DRG_FY2014.csv",
+        "Medicare_Charge_Inpatient_DRGALL_DRG_Summary_by_DRGState_FY2014.csv"
+      ],
+      "path": "data/raw/claims-legacy/inpatient_summary_2014_csv-9f06898a3654.zip",
+      "member": "Medicare_Charge_Inpatient_DRGALL_DRG_Summary_by_DRG_FY2014.csv",
+      "member_sha256": "6ca91428a27a035eb5fa3a2c8d75136517e8a41548b27fc66b6f0a084481d04d",
+      "locator": "Medicare_Charge_Inpatient_DRGALL_DRG_Summary_by_DRG_FY2014.csv, rows 2 through 743 including header as row 1.",
+      "rows": 742,
+      "trailing_empty": 0,
+      "controls": {
+        "drgs": 742,
+        "discharges": 9658498,
+        "min_discharges": 16,
+        "charge_weighted": "487420229584.0076600",
+        "total_weighted": "123951145946.5227990",
+        "medicare_weighted": "105248876847.9112980"
+      }
+    },
+    {
+      "url": "https://www.cms.gov/research-statistics-data-and-systems/statistics-trends-and-reports/medicare-provider-charge-data/downloads/inpatient_data_2015_csv.zip",
+      "publisher": "CMS",
+      "captured_at": "2026-12-23T02:42:04+00:00",
+      "last_modified": "Fri, 13 Sep 2019 15:56:47 GMT",
+      "bytes": 9585250,
+      "sha256": "724fb8050c2fe4ec48d6b17180c496666917168f759e1c099e688d67477c3cb6",
+      "id": "legacy-service-2015",
+      "title": "CMS Medicare inpatient service file, FY2015",
+      "fiscal_year": 2015,
+      "kind": "service",
+      "members": [
+        "Medicare_Provider_Charge_Inpatient_DRGALL_FY2015.csv"
+      ],
+      "path": "data/raw/claims-legacy/inpatient_data_2015_csv-724fb8050c2f.zip",
+      "member": "Medicare_Provider_Charge_Inpatient_DRGALL_FY2015.csv",
+      "member_sha256": "0c53357e68443860d90f71d77916148b11dd34a3084aba390cb83ea261897cd9",
+      "locator": "Medicare_Provider_Charge_Inpatient_DRGALL_FY2015.csv, rows 2 through 201877 including header as row 1.",
+      "rows": 201876,
+      "trailing_empty": 0,
+      "controls": {
+        "drgs": 563,
+        "discharges": 7433268,
+        "min_discharges": 11,
+        "charge_weighted": "379483326432.9200000",
+        "total_weighted": "92819287589.5600000",
+        "medicare_weighted": "78179954887.4900000",
+        "providers": 3231
+      }
+    },
+    {
+      "url": "https://www.cms.gov/research-statistics-data-and-systems/statistics-trends-and-reports/medicare-provider-charge-data/downloads/inpatient_summary_2015_csv.zip",
+      "publisher": "CMS",
+      "captured_at": "2026-12-23T02:42:04+00:00",
+      "last_modified": "Fri, 13 Sep 2019 15:44:42 GMT",
+      "bytes": 550166,
+      "sha256": "8a69dab544d7a021585c09ecab88c288435a1b58cc801528552c8b66ee7e8a33",
+      "id": "legacy-summary-2015",
+      "title": "CMS Medicare inpatient summary file, FY2015",
+      "fiscal_year": 2015,
+      "kind": "summary",
+      "members": [
+        "Medicare_Charge_Inpatient_DRGALL_DRG_by_State_FY2015.csv",
+        "Medicare_Charge_Inpatient_DRGALL_DRG_National_FY2015.csv"
+      ],
+      "path": "data/raw/claims-legacy/inpatient_summary_2015_csv-8a69dab544d7.zip",
+      "member": "Medicare_Charge_Inpatient_DRGALL_DRG_National_FY2015.csv",
+      "member_sha256": "5259d3061e390cb792f0b2576c00965e384ace2ea077fb145f21f87ed6d6d55e",
+      "locator": "Medicare_Charge_Inpatient_DRGALL_DRG_National_FY2015.csv, rows 2 through 744 including header as row 1.",
+      "rows": 743,
+      "trailing_empty": 0,
+      "controls": {
+        "drgs": 743,
+        "discharges": 9743275,
+        "min_discharges": 16,
+        "charge_weighted": "513650958548.5000000",
+        "total_weighted": "125503541788.9600000",
+        "medicare_weighted": "106134686227.3800000"
+      }
+    },
+    {
+      "url": "https://www.cms.gov/research-statistics-data-and-systems/statistics-trends-and-reports/medicare-provider-charge-data/downloads/inpatient_data_2016_csv.zip",
+      "publisher": "CMS",
+      "captured_at": "2026-12-23T02:42:05+00:00",
+      "last_modified": null,
+      "bytes": 9800943,
+      "sha256": "a914879405afb51b3f921e3b17f317ec9a8ecd15ec1b4c0fee1c8a65d76d816c",
+      "id": "legacy-service-2016",
+      "title": "CMS Medicare inpatient service file, FY2016",
+      "fiscal_year": 2016,
+      "kind": "service",
+      "members": [
+        "Medicare_Provider_Charge_Inpatient_DRGALL_FY2016.csv"
+      ],
+      "path": "data/raw/claims-legacy/inpatient_data_2016_csv-a914879405af.zip",
+      "member": "Medicare_Provider_Charge_Inpatient_DRGALL_FY2016.csv",
+      "member_sha256": "d3522d07290ee1b0c7691772b5e78c9e4a46cb703ea01ea346caacd74a94cdc9",
+      "locator": "Medicare_Provider_Charge_Inpatient_DRGALL_FY2016.csv, rows 2 through 197284 including header as row 1.",
+      "rows": 197283,
+      "trailing_empty": 0,
+      "controls": {
+        "drgs": 573,
+        "discharges": 7284061,
+        "min_discharges": 11,
+        "charge_weighted": "397843170881.0200000",
+        "total_weighted": "94902175059.9300000",
+        "medicare_weighted": "80051257877.3700000",
+        "providers": 3208
+      }
+    },
+    {
+      "url": "https://www.cms.gov/research-statistics-data-and-systems/statistics-trends-and-reports/medicare-provider-charge-data/downloads/inpatient_summary_2016_csv.zip",
+      "publisher": "CMS",
+      "captured_at": "2026-12-23T02:42:05+00:00",
+      "last_modified": null,
+      "bytes": 617855,
+      "sha256": "da62d69614f4ee48798c2951bd5a54b90737dcc5bd4b2af02ec783d9c06fdb68",
+      "id": "legacy-summary-2016",
+      "title": "CMS Medicare inpatient summary file, FY2016",
+      "fiscal_year": 2016,
+      "kind": "summary",
+      "members": [
+        "Medicare_Charge_Inpatient_DRGALL_DRG_by_State_FY2016.csv",
+        "Medicare_Charge_Inpatient_DRGALL_DRG_National_FY2016.csv"
+      ],
+      "path": "data/raw/claims-legacy/inpatient_summary_2016_csv-da62d69614f4.zip",
+      "member": "Medicare_Charge_Inpatient_DRGALL_DRG_National_FY2016.csv",
+      "member_sha256": "af5a1484cfa9e65b0cdcf4bbea53ca8940947ccba8f1bcb36ce5c183b7135a3f",
+      "locator": "Medicare_Charge_Inpatient_DRGALL_DRG_National_FY2016.csv, rows 2 through 750 including header as row 1.",
+      "rows": 749,
+      "trailing_empty": 0,
+      "controls": {
+        "drgs": 749,
+        "discharges": 9626238,
+        "min_discharges": 31,
+        "charge_weighted": "539346532166.0917800",
+        "total_weighted": "128778650483.7978770",
+        "medicare_weighted": "109066002253.4687730"
+      }
+    },
+    {
+      "url": "https://www.cms.gov/research-statistics-data-and-systems/statistics-trends-and-reports/medicare-provider-charge-data/downloads/inpatient_data_2017_csv.zip",
+      "publisher": "CMS",
+      "captured_at": "2026-12-23T02:42:05+00:00",
+      "last_modified": null,
+      "bytes": 5748489,
+      "sha256": "da8dd48ebd3fd2e47c8a5d1a3afec0e976832d45ea39292dde9afb00682d5690",
+      "id": "legacy-service-2017",
+      "title": "CMS Medicare inpatient service file, FY2017",
+      "fiscal_year": 2017,
+      "kind": "service",
+      "members": [
+        "MEDICARE_PROVIDER_CHARGE_INPATIENT_DRGALL_FY2017.CSV"
+      ],
+      "path": "data/raw/claims-legacy/inpatient_data_2017_csv-da8dd48ebd3f.zip",
+      "member": "MEDICARE_PROVIDER_CHARGE_INPATIENT_DRGALL_FY2017.CSV",
+      "member_sha256": "6db51e35e0b038764dac298cdabf41d7559e055c6740d4279bc5f752c67ddb24",
+      "locator": "MEDICARE_PROVIDER_CHARGE_INPATIENT_DRGALL_FY2017.CSV, rows 2 through 196326 including header as row 1.",
+      "rows": 196325,
+      "trailing_empty": 0,
+      "controls": {
+        "drgs": 563,
+        "discharges": 7382688,
+        "min_discharges": 11,
+        "charge_weighted": "422690500182.6586130",
+        "total_weighted": "97831407051.7808870",
+        "medicare_weighted": "82167894430.3892414",
+        "providers": 3182
+      }
+    },
+    {
+      "url": "https://www.cms.gov/research-statistics-data-and-systems/statistics-trends-and-reports/medicare-provider-charge-data/downloads/inpatient_summary_2017_csv.zip",
+      "publisher": "CMS",
+      "captured_at": "2026-12-23T02:42:05+00:00",
+      "last_modified": null,
+      "bytes": 676469,
+      "sha256": "0c9862372cc7a9130b3a78c979e814155248586e7951fe2643afc7246677d437",
+      "id": "legacy-summary-2017",
+      "title": "CMS Medicare inpatient summary file, FY2017",
+      "fiscal_year": 2017,
+      "kind": "summary",
+      "members": [
+        "MEDICARE_CHARGE_INPATIENT_DRGALL_DRG_BY STATE_FY2017.CSV",
+        "MEDICARE_CHARGE_INPATIENT_DRGALL_DRG_NATIONAL_FY2017.CSV"
+      ],
+      "path": "data/raw/claims-legacy/inpatient_summary_2017_csv-0c9862372cc7.zip",
+      "member": "MEDICARE_CHARGE_INPATIENT_DRGALL_DRG_NATIONAL_FY2017.CSV",
+      "member_sha256": "d186ece20581e6071efb9ec7734aaada462f6eb4b6fdb6aee055172aa1c5b3c4",
+      "locator": "MEDICARE_CHARGE_INPATIENT_DRGALL_DRG_NATIONAL_FY2017.CSV, rows 2 through 749 including header as row 1.",
+      "rows": 748,
+      "trailing_empty": 0,
+      "controls": {
+        "drgs": 748,
+        "discharges": 9669964,
+        "min_discharges": 20,
+        "charge_weighted": "568409533768.2630900",
+        "total_weighted": "131551239501.6584590",
+        "medicare_weighted": "110930326130.6210400"
+      }
+    },
+    {
+      "url": "https://www.cms.gov/research-statistics-data-and-systems/statistics-trends-and-reports/medicare-provider-charge-data/downloads/inpatient_methodology.pdf",
+      "publisher": "CMS",
+      "captured_at": "2026-12-23T02:42:05+00:00",
+      "last_modified": "Thu, 03 Dec 2020 18:45:46 GMT",
+      "bytes": 356553,
+      "sha256": "c1d8824de2f82c3b593224bbe4e7be43dfce64e9961a1c4eaf50cef4c9d03839",
+      "id": "legacy-methodology",
+      "title": "CMS Medicare inpatient public use file methodology, FY2011-2018",
+      "locator": "Pages 3-6. Fiscal year, coverage, top 100 groups, suppression, and separate summaries.",
+      "path": "data/raw/claims-legacy/inpatient_methodology-c1d8824de2f8.pdf"
+    }
+  ],
+  "scope": "Original Medicare fee-for-service short-term inpatient prospective payment discharges, October through September. FY2011–2013 cover the top 100 MS-DRGs. FY2014–2017 cover all eligible groups. CMS excludes aggregates of ten or fewer stays. National summaries use their own denominator."
+}

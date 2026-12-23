@@ -58,7 +58,7 @@ All names below have the prefix `financial_`. Use [the builder](../pipeline/fina
 | `exhibit` | Reviewed Exhibit 3 position | Ten provider mappings with the published figure, DOI and page. |
 | `research_editions` | Selected FY2013 archive | Four receipts with source identifiers, original member names, modification and capture dates. |
 | `research_reports` | Study edition and report | 40 filing headers, matched periods, beds and source locators. |
-| `dashboard` | File year, hospital type and state or US | 1,372 groups. Includes losses, income, revenue, expenses and exact-link coverage. Never aggregate national and state rows together. |
+| `dashboard` | File year, hospital type, and state or US | 1,372 groups. Includes losses, income, revenue, expenses, and exact-link coverage. Never aggregate national and state rows together. |
 | `comparisons` | File year, type and state with the Atlas population held fixed | 1,344 groups, 48 with changed patient-service fields and one margin sign reversal. |
 | `ranking` | Published Maine rank | Ten observations with CMS matches. Only the top two have state account values. |
 | `maine` | One explicit treatment of Eastern Maine | Three scenarios below. |

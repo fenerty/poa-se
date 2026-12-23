@@ -1,7 +1,7 @@
 /* Present on Admission: Standard Error — one guided path over a release.
  *
  * This file formats the signed-off export. DuckDB owns cohort definitions,
- * source joins, scenario membership and research calculations. Amounts stay
+ * source joins, scenario membership, and research calculations. Amounts stay
  * in whole dollars until formatting. No original files are fetched here.
  */
 (() => {
@@ -21,7 +21,7 @@
   const selection = {...first, report:bangor.report_id, source:0, scenario:1, layer:0, edition:3, row:1};
   const chapters = ["start","dashboard","ranking","filing","decision","lineage","further"];
   const labels = ["See it at work","Check the ranking","Inspect the filing","Test the dashboard",
-                  "Trace the numbers","Explore other cases","Explore Medicare claims"];
+                  "Trace the numbers","Continue","Explore Medicare claims"];
   const treatments = ["as_filed","count_once","omit_report"];
   const kinds = {STH:"Short-term", CAH:"Critical access"};
   const whole = n => n.toLocaleString("en-US");
@@ -44,6 +44,10 @@
     .replace("Mainegeneral","MaineGeneral");
   const number = n => '<strong class="major">'+n+'</strong>';
   const caption = s => '<p class="caption space">'+s+'</p>';
+  // Overlap short alternatives so the tallest one sets the height. Only the
+  // active text is visible or available to assistive technology.
+  const note = (i,options) => '<p class="caption space switch-note">'+options.map((text,j)=>
+    '<span aria-hidden="'+(i!==j)+'">'+esc(text)+'</span>').join("")+'</p>';
   const heading = (label,title) => '<p class="eyebrow">'+label+'</p><h1>'+title+'</h1>';
   const line = (key,value) => '<div class="spread"><span>'+key+'</span><b>'+value+'</b></div>';
   const detail = (label,content) => '<details><summary>'+label+'</summary>'+content+'</details>';
@@ -59,9 +63,9 @@
     ).join("")+'</select></label>';
   }
   function metrics(row) {
-    const values = [["Net patient revenue",compact(row.revenue)],["Operating expense",compact(row.expense)],
+    const values = [["Net patient revenue",compact(row.revenue)],["Operating expenses",compact(row.expense)],
       ["Service income",compact(row.service_income,true),color(row.service_income)],
-      ["Pooled margin",pct(row.pooled_margin),color(row.pooled_margin)]];
+      ["Combined margin",pct(row.pooled_margin),color(row.pooled_margin)]];
     return '<div class="kpis" aria-live="polite">'+values.map(([k,v,c])=>
       '<div><span class="caption">'+k+'</span><b class="'+(c||"")+'">'+v+'</b></div>'
     ).join("")+'</div>';
@@ -95,21 +99,21 @@
     const d = dashboard.find(r=>r.file_year===year && r.kind===kind && r.region===region);
     const local = region==="ME" && year===2022 && kind==="STH";
     let html = heading("Executive dashboard  /  Patient services",local ?
-      "16 of 17 lost money on care. Why is the total positive?" : "Did patient revenue cover operating expenses?");
+      "16 of 17 lost money on care. Why a surplus?" : "Did patient revenue cover operating expenses?");
     html += '<div class="controls block">'+picker("region","Region",regions.map(s=>[s,s==="US"?"United States":s]))+
       picker("year","CMS file year",years.map(y=>[y,y]))+picker("kind","Hospital type",Object.entries(kinds))+
       (local?'':'<button id="reset">Return to Maine</button>')+'</div>';
-    if (!d) return html+'<p class="well block" role="status">No eligible reports in this group. A missing result cannot be interpreted as zero.</p>';
+    if (!d) return html+'<p class="well block" role="status">No reports qualify for this selection. Try another year, region, or hospital type.</p>';
     html += metrics(d);
     if (local) {
       const r = maine.find(row=>row.report_id===report);
-      html += '<div class="split"><div><h2>Who drives service income?</h2><div class="space">'+
-        picker("report","Select a report",maine.map(a=>[a.report_id,name(a)]))+'</div><div class="block">'+
-        bar("Selected report",r.service_income)+bar("Other 16 combined",d.service_income-r.service_income)+'</div></div>'+
+      html += '<div class="split"><div><h2>Which hospital tips the balance?</h2><div class="space">'+
+        picker("report","Compare one hospital with the rest",maine.map(a=>[a.report_id,name(a)]))+'</div><div class="space">'+
+        bar("Selected hospital",r.service_income)+bar("Other 16 combined",d.service_income-r.service_income)+'</div></div>'+
         '<div class="well" aria-live="polite"><h2>'+esc(name(r))+'</h2>'+caption(r.starts+" – "+r.ends+" · Report "+r.report_id)+
-        '<div class="ledger space">'+line("Net patient revenue",money(r.revenue))+line("Operating expense",money(r.expense))+
+        '<div class="ledger space">'+line("Net patient revenue",money(r.revenue))+line("Operating expenses",money(r.expense))+
         line("Service income",money(r.service_income))+'</div><a href="#lineage">Trace this report</a></div></div>';
-      html += caption("Eastern Maine alone reports a surplus. Its revenue also puts it first in a published ranking.");
+      html += caption("Eastern Maine’s reported surplus covers all 16 losses with "+compact(d.service_income)+" to spare.");
     } else {
       const history = dashboard.filter(r=>r.region===region && r.kind===kind).sort((a,b)=>b.file_year-a.file_year);
       html += '<div class="split"><div>'+number(whole(d.service_losses)+" of "+whole(d.reports))+
@@ -118,55 +122,77 @@
         detail("Compare available file years",'<table><thead><tr><th>Year</th><th>Reports</th><th>Losses</th><th>Margin</th></tr></thead><tbody>'+
         history.map(h=>'<tr><td>'+h.file_year+'</td><td>'+h.reports+'</td><td>'+h.service_losses+'</td><td>'+pct(h.pooled_margin)+'</td></tr>').join("")+'</tbody></table>');
     }
-    return html+detail("Check coverage and weighting",'<p>'+whole(d.same_id)+' of '+whole(d.reports)+
-      ' reports have exact worksheet matches. '+whole(d.different_id)+' have a different report ID for the period. All eligible summaries contribute. Fiscal dates vary.</p>'+
-      caption("The pooled margin divides total service income by total net patient revenue. A large hospital carries more weight. Only the guided Maine cohort includes individual records here."));
+    const count = whole(d.reports);
+    const coverage = d.different_id ?
+      'I can trace '+whole(d.same_id)+' of the '+count+' summaries to their worksheets. For the other '+
+      (d.different_id===1?'one':whole(d.different_id))+
+      ', the hospital and dates match, but the report number differs. I keep the summary figures and leave out the uncertain worksheet links.' :
+      'I can trace each summary to its worksheet using the hospital, dates, and report number.';
+    const perHundred = '$'+(Math.abs(d.pooled_margin)*100).toFixed(2);
+    return html+detail("How did I calculate the margin?",
+      '<p><b>For every $100 in net patient revenue,</b> the hospitals '+(d.pooled_margin<0?
+      'fell '+perHundred+' short of covering operating expenses.':'had '+perHundred+' left after operating expenses.')+'</p>'+
+      '<p>I divide total service income by total net patient revenue. Hospitals with more revenue have more influence. All '+count+' summaries count, even if their fiscal years end on different dates.</p>'+
+      '<p>'+coverage+'</p>');
   }
 
   function compare() {
     const [east,portland] = ranking;
     const field = selection.source ? "state_revenue" : "published_revenue";
     const lead = east[field] - portland[field];
-    return heading("Investigation  /  Net patient revenue","Which Maine hospital really came first?")+
-      '<p class="intro">The lead swings by nearly $1 billion when I check the published ranking against state accounts.</p>'+
+    return heading("Maine  /  Net patient revenue","Which hospital came first?")+
+      '<p class="intro">Switch sources and the two leaders trade places. The lead swings by nearly $1&nbsp;billion.</p>'+
       tabs("source",["Published ranking","State accounts"],"Revenue source")+
       '<div class="split block"><div>'+bar("Eastern Maine · Bangor",east[field],false,"blue")+
       bar("Maine Medical · Portland",portland[field],false,"positive")+
-      caption(selection.source?"Maine Health Data Organization · FY2022":"Definitive Healthcare · June 2024 · Figure 1")+
-      '</div><div class="well" aria-live="polite"><h2>'+(lead>0?"Eastern Maine":"Maine Medical")+' leads by</h2>'+
+      note(selection.source,["Definitive Healthcare · June 2024 · Figure 1","Maine Health Data Organization · FY2022"])+
+      '</div><div class="well" aria-live="polite"><h2>'+(lead>0?"Bangor":"Portland")+' leads by</h2>'+
       '<p class="major '+(lead>0?'blue':'positive')+'">$'+Math.round(Math.abs(lead)/1e6)+' million</p>'+
-      caption(selection.source?"Why is Bangor’s published figure more than twice the state amount?":"All ten published values appear in a later CMS extract. Do the top two hold up?")+'</div></div>'+
-      caption("This compares the two leaders among ten published entries. The ranking omits fiscal dates. Its exact source edition remains unknown.")+
-      detail("Reconcile the change in the lead",'<div class="ledger">'+line("Bangor difference",money(east.published_revenue-east.state_revenue))+
-        line("Portland difference",money(portland.published_revenue-portland.state_revenue))+line("Change in lead",money(gold.lead_swing))+
-        '</div><p>This measures disagreement between sources. It cannot establish a loss of funds.</p><a href="trace.html">Inspect all ten matches</a>');
+      note(selection.source,["Does the lead hold up in the state’s hospital accounts?",
+        "Why does the ranking show more than twice as much revenue for Bangor?"])+'</div></div>'+
+      caption("I matched all ten published amounts to CMS’s 2022 file. The ranking omits fiscal dates, so I can’t confirm which records the publisher used.")+
+      detail("How did the lead change?",'<p>For the two leaders, the ranking exceeds the state’s figures by different amounts.</p>'+
+        '<div class="ledger">'+line("Bangor",money(east.published_revenue-east.state_revenue))+
+        line("Portland",money(portland.published_revenue-portland.state_revenue))+line("Change in the lead",money(gold.lead_swing))+
+        '</div>'+caption('The gap measures disagreement between sources. It says nothing about money lost. '+
+        '<a href="trace.html#rankMatches">Archive · All ten matches</a>'));
   }
 
   function filing() {
     const once = bangor.revenue - baseline.repeated;
-    return heading("Eastern Maine Medical Center  /  Report "+bangor.report_id,"The same $1.18 billion appears twice.")+
-      '<p class="intro">Both entries flow into inpatient revenue. What happens if we count the amount once and keep the deductions fixed?</p>'+
+    const portland = ranking[1];
+    const difference = ((portland.published_revenue-portland.state_revenue)/1e6).toFixed(1);
+    return heading("Eastern Maine Medical Center  /  Bangor · Report "+bangor.report_id,"The same $1.18 billion appears twice.")+
+      '<p class="intro">Bangor’s report adds both entries to inpatient revenue. I counted the amount once and left all deductions unchanged.</p>'+
       '<div class="split block"><div><h2>Worksheet G-2 · Column 1</h2><div class="ledger space">'+
       cells.map((c,i)=>line("Line "+(i?"27.02":"18")+" · Row "+whole(c.source_row),money(c.amount))).join("")+
       '</div>'+caption(esc(cells[0].member)+" · "+bangor.starts+" – "+bangor.ends)+'</div>'+
       '<div class="well"><h2>Net patient revenue</h2><div class="ledger space">'+line("As filed",money(bangor.revenue))+
       line("Count once",money(once))+line("State accounts",money(ranking[0].state_revenue))+
-      '</div><b class="positive">Within $1 of the state figure.</b></div></div>'+
-      '<p class="block"><b>I’d hold the ranking.</b> The state accounts support counting the amount once. Portland’s separate $179.5 million difference remains unresolved.</p>'+
-      code("cells")+caption('<a href="../docs/eastern-maine.md">Read the independent checks</a> · The original filing stays intact.');
+      '</div><b class="positive">Counting once comes within $1 of the state figure.</b></div></div>'+
+      '<p class="block"><b>I wouldn’t rely on this ranking yet.</b> Counting once puts Portland ahead. The ranking also gives Portland $'+
+      difference+' million more revenue than the state does. I still can’t explain that gap.</p>'+
+      detail("Run the same check in dbt",
+        '<p>The numbers add up. My dbt test verifies that both entries feed the inpatient total. For all 15 matching reports, gross revenue minus deductions equals net revenue.</p>'+
+        '<p>That arithmetic still works if a hospital counts an amount twice. I needed the state accounts to check whether the amount belonged there twice.</p>'+
+        caption('<a href="../dbt/tests/maine_worksheet.sql">Read the dbt test</a> · <a href="../dbt/README.md">Run it with DuckDB</a>'))+
+      detail("How close are the other figures?",
+        '<p>Counting once also matches Maine’s gross patient revenue exactly and comes within $3 of its overall deficit for Eastern Maine. I can’t tell why the amount appeared twice. The original filing stays unchanged.</p>'+
+        caption('<a href="../docs/eastern-maine.md">Compare the filing, state accounts, and tax return</a>'))+
+      code("cells");
   }
 
   function decision() {
     const mode = selection.scenario;
     const r = scenarios.find(s=>s.scenario===treatments[mode]);
-    const notes = ["Both entries contribute. One report offsets the losses on the other 16.",
-      "Keep all 17 reports. Subtract one repeated amount from Bangor’s revenue and keep expenses fixed.",
-      "Remove the entire Bangor report, including its expenses. The population changes."];
+    const notes = ["Bangor counts both entries. Its reported surplus covers the other 16 hospitals’ losses.",
+      "Keep all 17 hospitals. Subtract one copy of Bangor’s $1.18 billion and leave expenses unchanged.",
+      "Remove Bangor’s revenue and expenses. Only the other 16 hospitals remain."];
     return heading("Back to the dashboard  /  Maine · 2022","Would you still report a surplus?")+
-      tabs("scenario",["As filed","Count once","Omit report"],"Scenario")+caption(notes[mode])+metrics(r)+
-      '<div class="split"><div>'+number(r.service_losses+" of "+r.reports)+'<h2>report a loss on patient services.</h2></div>'+
-      '<div class="well"><h2>As filed · '+pct(baseline.pooled_margin)+'</h2><p class="space">I’d flag the surplus for review before using it in a budget or benchmark.</p>'+
-      caption("Both alternatives are sensitivity tests. Neither changes the source filing.")+'</div></div>'+code("margin");
+      tabs("scenario",["As filed","Count once","Omit report"],"Scenario")+note(mode,notes)+metrics(r)+
+      '<div class="split"><div>'+number(r.service_losses+" of "+r.reports)+'<h2>hospitals show a loss on patient care.</h2></div>'+
+      '<div class="well"><h2>As filed · '+pct(baseline.pooled_margin)+'</h2><p class="space">Both tests turn the surplus into a loss. I’d verify Bangor’s figures before using this margin in a budget.</p>'+
+      caption("These are what-if calculations. The original reports stay unchanged.")+'</div></div>'+code("margin");
   }
 
   // The trace is deliberately keyed by report, never hospital name. A different
@@ -178,28 +204,28 @@
     const zip = manifest.sources.find(s=>s.id===r.candidate_edition);
     const inRanking = ranking.find(h=>h.atlas_id===r.report_id);
     const linked = r.decision==="exact";
-    const reuse = r===bangor ? detail("Which outputs use this filing?",
+    const reuse = r===bangor ? detail("Where else does this filing appear?",
       '<div class="ledger">'+view.uses.map(u=>line(esc(u.family)+" · "+esc(u.edition),
         esc(u.product)+" / "+esc(u.output_key))).join("")+'</div>'+
-      caption("These are dependencies. Summing across them would count the same hospital more than once.")) : "";
+      caption("These results reuse the same filing. Adding them together would count the hospital more than once.")) : "";
     const location = linked ?
       '<p class="space">'+esc(r.rpt_member)+' · Row '+whole(r.rpt_row)+'</p>'+
       caption(esc(g3.member)+" · G-3 line 3, column 1 · Row "+whole(g3.source_row)+" · "+money(g3.amount)) :
-      '<p class="space">Statement '+esc(r.candidate_id)+' covers the same dates with another ID. I keep the summary in the denominator and withhold the worksheet link.</p>';
+      '<p class="space">Report '+esc(r.candidate_id)+' covers the same dates but has a different number. I count the summary in the totals and withhold the worksheet link.</p>';
     const layers = [
       ["Preserve the original files",
-        "The summary contains "+money(r.revenue)+" in net patient revenue. Its source is row "+whole(r.csv_row)+
-        " including the header. I keep the downloaded CSV and the Medicare ZIP as separate editions.",
-        "Land each original in object storage. Record its digest, capture date and file path in a Bronze Delta table.",
+        "I found "+money(r.revenue)+" on row "+whole(r.csv_row)+
+        " of the summary file, counting the header. I keep both the original CSV and the ZIP of Medicare worksheets.",
+        "Keep the original downloads in object storage. Record each file’s checksum, capture date, and path in a Bronze Delta table.",
         detail("Inspect both source receipts",[csv,zip].map(s=>'<p class="space"><b>'+esc(s.id)+'</b> · '+whole(s.bytes)+' bytes</p>'+
           '<p>Captured '+esc(s.captured_at)+'</p><code>SHA-256 '+esc(s.sha256)+'</code><p>'+esc(s.url)+'</p>').join(""))],
       [linked?"An exact filing match":"Same dates, different filing",
-        "Match file year, six-character provider number, both fiscal dates and report ID. Verify the original report header, then compare dollar totals before and after joining.",
-        "Use typed Delta tables at report and worksheet-cell grain. Quarantine ambiguous candidates. Fail the job if a join multiplies revenue.",location],
-      ["Pool revenue once",
-        "This summary contributes "+money(r.service_income)+" of service income to Maine and the U.S. short-term cohort."+
-        (inRanking?" The published ranking also shows its revenue at position "+inRanking.rank+".":" It is outside the published top ten."),
-        "Serve financial views with Databricks SQL. Use Unity Catalog for table and column lineage. Keep explicit file and row locators for the individual values.",
+        "I match the file year, provider number, fiscal dates, and report number. Then I verify the report header and check that the join preserves total revenue.",
+        "Store reports and worksheet cells in separate Delta tables. Set aside uncertain matches and stop the job if the join changes total revenue.",location],
+      ["Count each report once",
+        "This hospital contributes "+money(r.service_income)+" in service income to the Maine total and to the national total for short-term hospitals."+
+        (inRanking?" It ranked #"+inRanking.rank+" by revenue on the published list.":" It fell outside the published top ten."),
+        "Publish the measures with Databricks SQL. Use Unity Catalog to trace tables and columns. Keep file names and row numbers for each amount.",
         caption("A separate research measure adds government appropriations to service income. The dashboard keeps them separate.")]
     ];
     const [title,description,cloud,extra] = layers[selection.layer];
@@ -207,30 +233,49 @@
     const trace = stages.map(([label,verb],i)=>
       '<button data-set="layer" value="'+i+'" aria-pressed="'+(i===selection.layer)+'">'+
       (i===2?"":'<b aria-hidden="true">→</b>')+label+'<span>'+verb+'</span></button>').join("");
-    return heading("Medallion architecture  /  Data lineage","Follow a number through the warehouse.")+
-      '<div class="controls block">'+picker("report","Maine · 2022 summary",maine.map(a=>[a.report_id,name(a)]))+
+    return heading("Data lineage  /  Maine · 2022","Follow a number through the warehouse.")+
+      '<div class="controls block">'+picker("report","Hospital",maine.map(a=>[a.report_id,name(a)]))+
       '<div><b>'+money(r.revenue)+' net patient revenue</b>'+
       caption("CCN "+r.ccn+" · Report "+r.report_id+" · "+r.starts+" – "+r.ends)+'</div></div>'+
       '<div class="layers" role="group" aria-label="Medallion layer">'+trace+'</div>'+
       '<div class="split block" aria-live="polite"><div><p class="eyebrow">Local  /  Python · DuckDB · Parquet</p><h2>'+title+'</h2>'+
       '<p class="space">'+description+'</p>'+extra+'</div><div class="well"><p class="eyebrow">Databricks  /  Proposed design</p>'+
-      '<p>'+cloud+'</p>'+caption("Lakeflow Jobs could orchestrate the same checks before publishing a new version.")+'</div></div>'+
-      detail("Check match coverage and parent releases",'<div class="ledger">'+
-        line("Exact IDs",whole(silver.pairing.same_id))+line("Different IDs for the period",whole(silver.pairing.different_id))+
+      '<p>'+cloud+'</p>'+caption("Lakeflow Jobs could run these checks before each release.")+'</div></div>'+
+      detail("How many reports match nationwide?",'<div class="ledger">'+
+        line("Same report number",whole(silver.pairing.same_id))+line("Same dates, different number",whole(silver.pairing.different_id))+
         line("Summary only",silver.pairing.atlas_only)+line("Statement only",silver.pairing.statement_only)+
         Object.entries(manifest.parents).map(([k,v])=>line(esc(k),'<code>'+esc(v)+'</code>')).join("")+'</div>'+
-        caption("The 17 eligible Maine reports include 15 exact links. Both other summaries still count."))+
-      reuse+code("margin")+caption('<a href="../docs/financial.md">Engineering notes and rebuild instructions</a> · <a href="../warehouse/financial_gold.sql">Gold transformations</a> · <a href="guide.html#milestones">Methods</a> · <a href="tracker.html#milestones">Source checks</a>');
+        caption("These counts cover all CMS files from 2011 through 2024. The codes identify the three source releases."))+
+      reuse+code("margin")+
+      detail("Rebuild the warehouse and review source checks",
+        '<a href="../docs/financial.md">Engineering notes</a> · <a href="../warehouse/financial_gold.sql">Gold SQL</a>'+
+        caption('Archive · <a href="guide.html#milestones">Methods</a> · <a href="tracker.html#milestones">Source checks</a>'));
   }
 
   function further() {
+    return heading("Next  /  Medicare claims","Do the same hospitals get paid differently?")+
+      '<p class="intro">Next I’ll compare Medicare payments in Bangor and Portland. You can give both hospitals the same mix of cases and see how much of the gap remains.</p>'+
+      '<div class="block"><h2>More investigations</h2><div class="space">'+
+      '<a class="route" href="#research">Why did three published profit figures stop matching?</a>'+
+      '<a class="route" href="#california">How did one filing turn California’s surplus into a loss?</a>'+
+      '<a class="route" href="claims.html?from=cases#research">How does a $70.5 million estimate become $57.2 million?</a></div></div>'+
+      detail("Archive and source notes",'<p>These links open the earlier site.</p>'+
+        caption('<a href="library.html">Study archive</a> · <a href="tracker.html#milestones">Source checks</a>'));
+  }
+
+  function california() {
     const ca = view.reversal;
-    return heading("Beyond Maine","What else changes when the source changes?")+
-      '<p class="intro">The same warehouse lets me check research against past editions and compare the same hospital periods across two extracts.</p>'+
-      '<div class="block"><a class="route" href="#research">Why did three published figures stop matching?</a>'+
-      '<a class="route" href="california.html">'+ca.reports+' California reports, two snapshots. How did a '+pct(ca.atlas_margin)+
-      ' margin become '+pct(ca.statement_margin)+'?</a></div>'+
-      caption('<a href="#dashboard">Explore the dashboard</a> · <a href="library.html">All studies</a> · <a href="tracker.html#milestones">Sources and checks</a>');
+    const result = (label,source) => '<div class="well"><h2>'+label+'</h2>'+
+      '<p class="major '+color(ca[source+"_margin"])+'">'+pct(ca[source+"_margin"])+'</p>'+
+      '<div class="ledger">'+line("Net patient revenue",compact(ca[source+"_revenue"]))+
+      line("Service income",compact(ca[source+"_service_income"],true))+'</div></div>';
+    return heading("California  /  CMS file year "+ca.file_year,"One filing changes a surplus into a loss.")+
+      '<p class="intro">I compared '+ca.reports+' short-term hospital reports in two Medicare files, keeping the hospitals and dates the same. Only one hospital’s patient care figures changed.</p>'+
+      '<div class="split block">'+result("Summary file","atlas")+result("Worksheet file","statement")+'</div>'+
+      '<p class="block">The difference comes from one Los Angeles hospital. I’d check which version a comparison uses before relying on the statewide margin.</p>'+
+      detail("How many reports changed?",'<p>Report numbers differed for '+ca.different_id+' periods. Net patient revenue or operating expenses differed for just one.</p>'+
+        caption('Only one of '+whole(gold.state_groups)+' groups by state, hospital type, and year crossed zero. '+
+        '<a href="california.html">Archive · Inspect the Los Angeles filing</a>'));
   }
 
   function research() {
@@ -256,28 +301,32 @@
         caption(esc(edition.nmrc_member)+" · G-3 line 3 at row "+whole(row.net_row)+", line 4 at row "+whole(row.expenses_row)+
         (row.appropriations_row!==null?", line 23 at row "+whole(row.appropriations_row):", no line 23 value"))+
         caption("These records establish one column. The authors’ exact download and full sample remain unconfirmed.")+
-        '<a href="profitability.html">Full replication notes</a>')+
+        '<a href="profitability.html">Archive · Full replication notes</a>')+
       detail("Inspect the first hospital across editions",'<pre><code>'+esc(sql.exhibit)+'</code></pre>');
   }
 
   // Hash routes support the browser's Back button and direct chapter links
   // under both file and HTTPS URLs. Controls change only the current chapter.
-  const views = {dashboard:executive, ranking:compare, filing, decision, lineage, further, research};
+  const views = {dashboard:executive, ranking:compare, filing, decision, lineage, further, research, california};
   function render(changedPage=false) {
     const hash = location.hash.slice(1);
     const page = Object.hasOwn(views,hash) ? hash : "start";
     const i = chapters.indexOf(page);
+    const opened = new Set(changedPage ? [] : Array.from(main.querySelectorAll("details[open] summary"),s=>s.textContent));
     main.className = page;
     if (!i) start();
     else main.innerHTML = "<section>"+views[page]()+"</section>";
+    main.querySelectorAll("details summary").forEach(s=>{
+      if (opened.has(s.textContent)) s.parentElement.open=true;
+    });
     document.querySelector("#progress").style.width = (i<0 ? 100 : (i+1)*100/chapters.length)+"%";
 
     const back = i>0 ? '<a href="#'+chapters[i-1]+'">← Back</a>' : "";
     const compareNext = page==="ranking" && selection.source===0;
-    const next = i<0 ? "#further" : chapters[i+1] ? "#"+chapters[i+1] : "claims.html";
+    const next = i<0 ? "#further" : chapters[i+1] ? "#"+chapters[i+1] : "claims.html?from=further";
     const forward = compareNext ? '<button class="next" data-set="source" value="1">Compare sources</button>' :
-      '<a class="next" href="'+next+'">'+(i<0?"More cases":labels[i])+'</a>';
-    nav.innerHTML = back+'<span class="caption">'+(i<0 ? "Research replication" :
+      '<a class="next" href="'+next+'">'+(i<0?"Back to the briefing":labels[i])+'</a>';
+    nav.innerHTML = back+'<span class="caption">'+(i<0 ? (page==="research"?"Research replication":"California comparison") :
       "0"+(i+1)+" / 0"+chapters.length)+'</span>'+forward;
     if (changedPage) {
       const headline = main.querySelector("h1");

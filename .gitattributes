@@ -4,9 +4,12 @@
 *.ipynb -diff
 # Preserve the CSV writer's CRLF terminators in the content-addressed release.
 data/origins/*/comparisons.csv whitespace=cr-at-eol
-# These two pinned locks also use CRLF. Rewriting them invalidates the release hashes.
+# These pinned locks also use CRLF. Rewriting them invalidates the release hashes.
 config/aspirus-proof.lock.json whitespace=cr-at-eol
 config/dsh-years.lock.json whitespace=cr-at-eol
+config/claims-legacy.lock.json whitespace=cr-at-eol
+site/inpatient/** -diff
+site/inpatient-release.js -diff
 site/*-data.js -diff
 site/data/** -diff
 site/national/** -diff

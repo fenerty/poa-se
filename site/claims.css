@@ -4,7 +4,7 @@ select,input {max-width:100%}
 input {border:1px solid #bdcbe0; min-height:43px; padding:9px 12px; border-radius:7px;
        color:var(--ink); background:white; font:1rem "Segoe UI",sans-serif; width:100%}
 label input {display:block; margin-top:4px}
-.lookup {display:grid; grid-template-columns:5fr 4fr 7fr; gap:12px}
+.lookup {display:grid; grid-template-columns:2fr 5fr 4fr 6fr; gap:12px}
 .lookup select {width:100%}
 main section {overflow-wrap:anywhere}
 .meter {height:18px; border-radius:4px; background:var(--wash); margin:8px 0 18px; overflow:hidden}
@@ -17,8 +17,21 @@ main section {overflow-wrap:anywhere}
 .usage a {font-size:.9rem}
 code {word-break:break-word}
 .details-link {padding-block:10px; display:inline-block}
+/* Prevent the selected control from jumping when the explanation wraps. */
+main {align-content:start}
+.mix .explain {min-height:55px}
+.mix .split,.hospital .split,.research .split {align-items:start}
+.mix .well {min-height:235px}
+@media(max-width:940px){
+  .lookup {grid-template-columns:1fr 1fr}
+}
 @media(max-width:760px){
   .lookup {grid-template-columns:1fr}
+  .mix .explain {min-height:80px}
+  .mix .well {min-height:210px}
+  .research .major {font-size:clamp(27px,8vw,36px)}
+  .coverage table {font-size:.8rem}
+  .coverage td,.coverage th {padding:7px 2px}
   .tabs {display:grid; grid-template-columns:1fr 1fr}
   .tabs button {padding:8px 4px; min-height:44px}
   h2 {font-size:1rem}

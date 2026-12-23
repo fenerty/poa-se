@@ -51,10 +51,16 @@ const shots=process.env.MOC_SCREENSHOTS;
     await page.waitForSelector("#story.dashboard");
     await next();
     assert.match(await value("#story"),/338 million/);
+    const toggleY=async()=>page.locator('[data-set=source][value="0"]').evaluate(n=>n.getBoundingClientRect().top+scrollY);
+    const before=await toggleY();
     await next();
     assert.match(await value("#story"),/662 million/);
+    assert.ok(Math.abs((await toggleY())-before)<1, "Source switch moved");
     await next();
     assert.match(await value("#story"),/7,399,694/);
+    await page.getByText("Run the same check in dbt").click();
+    assert.match(await value("#story"),/15 matching reports/);
+    await noOverflow();
     await next();
     assert.match(await value("#story"),/−19\.83%/);
     await choice("scenario",2);
@@ -69,6 +75,10 @@ const shots=process.env.MOC_SCREENSHOTS;
       await noOverflow();
     }
     await next();
+    await page.click('a[href="#california"]');
+    await page.waitForSelector("#story.california");
+    await noOverflow();
+    await page.click("#steps .next");
     await page.click('a[href="#research"]');
     for (const [i,n] of [10,9,7,7].entries()) {
       await choice("edition",i);
@@ -102,6 +112,12 @@ const shots=process.env.MOC_SCREENSHOTS;
     };
     await open("claims.html");
     await shot("claims-"+width);
+    assert.equal(await page.locator("#steps a").first().getAttribute("href"),"financial.html");
+    await page.selectOption("#year","2015");
+    await page.locator("#story .eyebrow").filter({hasText:"2015"}).waitFor();
+    await inspect(/181[\s\S]*182/);
+    await page.selectOption("#year","2024");
+    await page.locator("#story .eyebrow").filter({hasText:"2024"}).waitFor();
     assert.match(await value("#story"),/6,904,504[\s\S]*4,952,481[\s\S]*1,952,023/);
     await inspect(/539[\s\S]*540[\s\S]*40,627/);
     assert.match(await value("#story pre"),/FROM claims_finance/);
@@ -126,6 +142,21 @@ const shots=process.env.MOC_SCREENSHOTS;
     await noOverflow();
     await next("hospital");
     await page.locator("#find").waitFor();
+    // Load each reviewed historical roster over file://. Check a missing
+    // payment stays blank and never masquerades as a real zero.
+    if (width===1376) {
+      for(let year=2013;year<=2024;year++){
+        await page.selectOption("#year",String(year));
+        await page.locator("#facts h2").first().filter({hasText:"Jan–Dec "+year}).waitFor();
+        if(year===2013){
+          await page.selectOption("#ccn","190199");
+          assert.match(await value("#facts"),/Medicare per discharge\s+Unavailable/);
+          await page.click('[data-hospital="200033"]');
+        }
+        const expected=await page.evaluate(y=>window.POA_INPATIENT.view.years.find(r=>r.year===y).providers,year);
+        assert.equal(await page.locator("#ccn option").count(),expected);
+      }
+    }
     await page.fill("#find","no such hospital here");
     assert.equal(await page.locator("#ccn option").count(),0);
     assert.match(await value("#facts"),/No matching hospitals/);
@@ -176,9 +207,24 @@ const shots=process.env.MOC_SCREENSHOTS;
     await inspect(/FROM claims_payment[\s\S]*SHA-256/);
     await next("lineage");
     await shot("claims-lineage-"+width);
-    assert.match(await value("#story"),/145,879[\s\S]*86,212[\s\S]*Row 810[\s\S]*539 stays[\s\S]*540 stays/);
+    assert.match(await value("#story"),/2,131,132[\s\S]*86,212[\s\S]*Row 810[\s\S]*539 stays[\s\S]*540 stays/);
     await inspect(/Unity Catalog[\s\S]*Financial parent [a-f0-9]{16}/);
-    assert.equal(await page.locator("#story details .ledger code").count(),20);
+    await page.click('#steps .next[href="#research"]');
+    await page.locator("#story.research").waitFor();
+    assert.equal(await value(".major"),"$70.5 million");
+    await choose("weighting",1);
+    assert.equal(await value(".major"),"$57.2 million");
+    await shot("claims-research-"+width);
+    await page.click("#study-options summary");
+    await page.selectOption("#subset","1");
+    assert.match(await value("#story"),/428 hospitals[\s\S]*All-payer patient service margin/);
+    await page.selectOption("#period","1");
+    await page.selectOption("#cutoff","1");
+    await noOverflow();
+    await page.click("#steps a:first-child");
+    await page.locator("#story.lineage").waitFor();
+    await inspect(/Unity Catalog/);
+    assert.equal(await page.locator("#story details .ledger code").count(),31);
     await page.click('[data-hospital="110209"]');
     await page.locator("#facts").waitFor();
     assert.equal(await page.inputValue("#ccn"),"110209");

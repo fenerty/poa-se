@@ -4,7 +4,7 @@
 
 **A second opinion on U.S. healthcare data.**
 
-[Austin P. Fenerty](https://apf.fyi/) · Healthcare data engineering · Python, DuckDB, SQL and Parquet
+[Austin P. Fenerty](https://apf.fyi/) · Healthcare data engineering · Python, DuckDB, SQL, and Parquet
 
 [Start the briefing](site/financial.html) · [Follow the Medicare payments](site/claims.html) · [Hosted portfolio](https://apf.fyi/poa-se/)
 
@@ -13,6 +13,10 @@
 I built a warehouse that lets you question a hospital ranking, test the effect on a statewide margin and trace the result to the original filing. Then follow the same two Maine hospitals into Medicare’s inpatient claims data and see how much the mix of services changes a payment comparison.
 
 The selected local [financial release](docs/financial.md) `594e952b3ec457b4` and [claims release](docs/claims.md) `ea7a36c7fa228737` share one set of provider and period checks. The warehouse runs locally. The [Databricks design](docs/financial.md#the-medallion-architecture) describes how the same controls could run in an enterprise stack.
+
+## What changes when each stay gets equal weight?
+
+[Recreate a $70.5 million study estimate](site/claims.html#research), then use discharge weights on the same hospitals. The hypothetical falls to $57.2 million. The [inpatient history](docs/inpatient-history.md) adds separate FY2011–17 and CY2013–24 series, 38,594 provider-years, and a financial match by exact dates. Read the [study shortlist](docs/claims-research.md) or [run the Maine check with dbt](dbt/README.md).
 
 ## Which Maine hospital earned more patient revenue?
 
@@ -41,9 +45,9 @@ At the University of Washington, a later cost report omitted **$34,505,484 and 2
 | Engineering question | Decision | Implementation and tests |
 | --- | --- | --- |
 | What if a build fails halfway through? | Validate a candidate before switching the selected release. Reuse an identical build. | [Release selection](pipeline/medicare.py#L260) · [Failure tests](tests/test_medicare.py) |
-| Can a shared identifier merge two hospitals? | Keep facility, enrollment and filing identifiers separate. One NPI led to Sanford hospitals in two states. | [Provider matching](warehouse/relationships.sql) · [Identity tests](tests/test_relationships.py) |
+| Can a shared identifier merge two hospitals? | Keep facility, enrollment, and filing identifiers separate. One NPI led to Sanford hospitals in two states. | [Provider matching](warehouse/relationships.sql) · [Identity tests](tests/test_relationships.py) |
 | Would a refresh miss a revision? | Compare four update rules on 6,079 paired filings. Status and receipt date missed 459 cost changes. | [Comparison SQL](warehouse/wage_comparison.sql) · [Try the rules](https://apf.fyi/poa-se/site/observatory.html#refresh) |
-| Does each difference add up? | Check wages and wage-related costs separately, preserve missing cells and reconcile signed changes in cents. | [Calculation](pipeline/wage_bridge.py#L119) · [Reconciliation tests](tests/test_reconciliation.py) |
+| Does each difference add up? | Check wages and wage-related costs separately, preserve missing cells, and reconcile signed changes in cents. | [Calculation](pipeline/wage_bridge.py#L119) · [Reconciliation tests](tests/test_reconciliation.py) |
 
 ## Try another question
 
@@ -54,7 +58,7 @@ At the University of Washington, a later cost report omitted **$34,505,484 and 2
 
 For local review, open `site/financial.html` in a browser and continue to `site/claims.html`. The [earlier overview](site/explore.html) remains available. The interactive portfolio runs offline. Publisher links require internet access.
 
-**Start with Python 3.12.** These checks use only the standard library. They verify the dashboard figures, detect mismatched releases and compare the code in the explorer with the selected source files.
+**Start with Python 3.12.** These checks use only the standard library. They verify the dashboard figures, detect mismatched releases, and compare the code in the explorer with the selected source files.
 
 ```sh
 python -B -m pipeline.portfolio_inputs --verify
@@ -79,12 +83,12 @@ For the offline browser suite, use Node.js with Playwright and Chromium installe
 node tests/browser.cjs
 ```
 
-The [runbook](docs/runbook.md#test-a-source-checkout) covers setup, full-source checks and release verification. [Medicare rebuild instructions](docs/medicare.md#reproduce-locally) list the inputs for the warehouse.
+The [runbook](docs/runbook.md#test-a-source-checkout) covers setup, full-source checks, and release verification. [Medicare rebuild instructions](docs/medicare.md#reproduce-locally) list the inputs for the warehouse.
 
 </details>
 
 ## What’s in the repository
 
-`main` contains the source, tests, source inventories and selected public extracts. [GitHub Pages](https://github.com/fenerty/poa-se/tree/gh-pages) serves a smaller release. Original downloads, private working files and analytical databases stay outside the repository. The historical path `data/raw/cases/trace.json` holds a [generated worksheet extract](pipeline/case_trace.py) for four providers. The monitoring templates are inactive.
+`main` contains the source, tests, source inventories, and selected public extracts. [GitHub Pages](https://github.com/fenerty/poa-se/tree/gh-pages) serves a smaller release. Original downloads, private working files, and analytical databases stay outside the repository. The historical path `data/raw/cases/trace.json` holds a [generated worksheet extract](pipeline/case_trace.py) for four providers. The monitoring templates are inactive.
 
 [Methods](https://apf.fyi/poa-se/site/guide.html) · [Sources & checks](https://apf.fyi/poa-se/site/tracker.html) · [Release manifest](https://apf.fyi/poa-se/checksums.json) · [Map source](config/geography.lock.json) and [license](site/states.js)

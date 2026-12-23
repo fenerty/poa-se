@@ -1,0 +1,11 @@
+name: poa_se
+version: '1.0'
+config-version: 2
+profile: poa_se
+flags:
+  send_anonymous_usage_stats: false
+
+# This check describes one reviewed edition. A new release requires a fresh
+# review of the expected population, worksheet links, and dollar totals.
+vars:
+  financial_release: '594e952b3ec457b4'

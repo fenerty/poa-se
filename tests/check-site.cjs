@@ -16,7 +16,7 @@ assert.equal(ledgerParents.study.inputs.mission,ledgerParents.mission.id);
 assert.equal(ledgerParents.panel.inputs.study,ledgerParents.study.id);
 const libraryHTML=read("site/library.html").toString();
 const libraryPages=new Set(Array.from(libraryHTML.matchAll(/class="libEntry" href="([a-z-]+\.html)/g),m=>m[1]));
-assert.equal((libraryHTML.match(/class="libEntry" href="claims\.html"/g)||[]).length,1);
+assert.equal((libraryHTML.match(/class="libEntry" href="claims\.html\?from=library"/g)||[]).length,1);
 for(const file of fs.readdirSync(path.resolve(root,"site")).filter(n=>n.endsWith(".html"))){
   if(!["explore.html","library.html","tracker.html","guide.html"].includes(file)){
     assert.ok(libraryPages.has(file),file+" is missing from the library");

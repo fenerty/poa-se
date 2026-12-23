@@ -25,7 +25,7 @@ Restricting the sample to 84 shared groups leaves 2,593 of 3,886 stays in Bangor
 
 ## Follow a hospital to its cost report
 
-The [join](../warehouse/claims_bridge.sql) adds utilization fields to 86,212 financial filings across 2011–24 using the original source digest, row, report, provider and dates. The overlap table carries identifiers and dates only. Never sum dollars through this many-to-many relationship.
+The [join](../warehouse/claims_bridge.sql) adds utilization fields to 86,212 financial filings across 2011–24 using the original source digest, row, report, provider, and dates. The overlap table carries identifiers and dates only. Never sum dollars through this many-to-many relationship.
 
 For the hospital comparison, each 2024 provider can receive one eligible short-term financial record with the same CCN and state. Exactly 1,207 have matching calendar dates, 1,667 have an offset period and 170 lack a qualifying match. Of the 1,207 with matching dates, 1,124 have more discharges in the inpatient claims file than in the Title XVIII field, 54 have fewer and 29 match. Filter the explorer to inspect each set. Review scope and reporting rules before interpreting any discrepancy. Both Maine reports above start October 1, 2023 and end September 30, 2024. Dividing one series by the other would mix periods.
 
@@ -72,10 +72,10 @@ with duckdb.connect() as db:
 
 ### Medallion architecture
 
-- **Bronze** retains source files and versioned receipts. The [provider](../config/claims-provider.lock.json) and [service](../config/claims-service.lock.json) locks identify distinct CMS products. The manifest pins the source hashes, financial parent, code and software versions.
+- **Bronze** retains source files and versioned receipts. The [provider](../config/claims-provider.lock.json) and [service](../config/claims-service.lock.json) locks identify distinct CMS products. The manifest pins the source hashes, financial parent, code, and software versions.
 - **Silver** preserves dates and text identifiers, including leading zeros. The warehouse stores separate [service](../warehouse/claims_service.sql), [patient origin](../warehouse/claims_origins.sql), [utilization](../warehouse/claims_bridge.sql) and [payment rule](../warehouse/claims_payment.sql) records. Missing or suppressed observations stay distinguishable from observed zeroes.
 - **Gold** exposes `claims_finance`, `claims_common`, `claims_mix`, `claims_origins_summary`, `claims_payment`, `claims_volume_check` and `claims_scenarios` for different questions. [Inspect all 20 products](../site/claims.html#lineage). The [projection](../pipeline/claims_view.py) executes the SQL shown in the briefing.
 
 Each build compares sorted Parquet exports with their inputs in both directions, including row multiplicity. It rechecks the source versions before atomically replacing the single local selector. Verification rebuilds independently and compares bytes. If a check fails, retain the last verified release, inspect the changed receipt or source row and rerun without editing the generated JavaScript.
 
-For expansion, add another year of **both** inpatient products, keep annual group definitions, record provider changes and retest suppression before interpreting trends. A publication replication should pin the cited edition, population, exclusions, weighting and expected result before testing alternatives. The [financial lineage walkthrough](../site/financial.html#lineage) shows how the local controls could transfer to an enterprise stack.
+[Inpatient history](inpatient-history.md) extends these tables to all twelve common calendar editions. The [study replay](claims-research.md) uses the separate fiscal archive. Review provider and diagnosis changes before interpreting trends. A publication replication should pin the cited edition, population, exclusions, weighting, and expected result before testing alternatives. The [financial lineage walkthrough](../site/financial.html#lineage) shows how the local controls could transfer to an enterprise stack.

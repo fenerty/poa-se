@@ -7,9 +7,9 @@ import zipfile
 import re
 import posixpath
 if __package__:
-    from . import capture, claims_receipt, financial_receipt, ledger_inputs, portfolio_inputs
+    from . import capture, claims_receipt, financial_receipt, inpatient_receipt, ledger_inputs, portfolio_inputs
 else:
-    import capture, claims_receipt, financial_receipt, ledger_inputs, portfolio_inputs
+    import capture, claims_receipt, financial_receipt, inpatient_receipt, ledger_inputs, portfolio_inputs
 
 ROOT=Path(__file__).resolve().parents[1]
 PAGES="library dashboard reconciliation relationships observatory dempsey retirement connecticut federal wage payments ancillary retained arizona staffing labor holy-family profitability california origins trace campus editions news explore proof reversals national profile integrity signals community events index history mission study transitions guide tracker".split()
@@ -374,6 +374,17 @@ def collect():
     paths+=["warehouse/financial_"+part+".sql" for part in ("coverage","silver","gold","research","views")]
     # Ship only the small verified briefing, SQL and receipts. Neither the
     # original CMS extracts nor local Parquet releases travel with the site.
+    # Only reviewed display projections and the two offline dbt configuration
+    # files travel. Original CSVs, archives, and warehouse tables stay local.
+    history=inpatient_receipt.decode((ROOT/"site/inpatient-release.js").read_bytes())
+    dbt_config=("dbt/dbt_project.yml","dbt/profiles.yml")
+    paths+=["site/inpatient-release.js","config/inpatient-history.lock.json","config/claims-legacy.lock.json",
+            "pipeline/inpatient.py","pipeline/inpatient_capture.py","pipeline/inpatient_receipt.py",
+            "pipeline/claims_legacy.py","warehouse/inpatient_history.sql","warehouse/inpatient_research.sql",
+            "warehouse/claims_legacy.sql","docs/inpatient-history.md","docs/claims-legacy.md",
+            "docs/claims-research.md","tests/test_inpatient.py","tests/test_claims_legacy.py",
+            "dbt/README.md","dbt/models/maine_revenue.sql","dbt/tests/maine_worksheet.sql",*dbt_config]
+    paths+=[path for path,_ in inpatient_receipt.shards(history["manifest"])]
     paths+=["site/claims.html","site/claims.js","site/claims.css","site/claims-release.js",
             "docs/claims.md","docs/claims-methods.md","config/claims-provider.lock.json",
             "config/claims-service.lock.json","pipeline/claims.py","pipeline/claims_view.py",
@@ -393,7 +404,7 @@ def collect():
     assets={"START.html":HOME.encode(),"index.html":HOME.encode(),"READ ME.txt":NOTE.encode()}
     for name in paths:
         p=ROOT/name
-        allowed=p.suffix in (".svg",".js",".html",".json",".md",".css",".py",".sql") or name==base+"drivers.csv" or name in extra_csv or name=="workflows/news.yml" or name in companion
+        allowed=p.suffix in (".svg",".js",".html",".json",".md",".css",".py",".sql") or name==base+"drivers.csv" or name in extra_csv or name=="workflows/news.yml" or name in dbt_config or name in companion
         if p.resolve()!=p.absolute() or p.is_symlink() or not allowed:
             raise ValueError("Unexpected review artifact "+name)
         b=p.read_bytes()
@@ -409,7 +420,8 @@ def collect():
     portfolio_inputs.verify(assets,assignment,national)
     parent=financial_receipt.verify_portable(assets, dict(atlas=atlas["id"], national=national["id"],
                                                           medicare=assignment("medicare-release.js")["id"]))
-    claims_receipt.verify_portable(assets, parent)
+    claims_parent=claims_receipt.verify_portable(assets, parent)
+    inpatient_receipt.verify_portable(assets, claims_parent)
     validate_proof(assets,proof,national)
     verify_additions(assets,national,proof,watch)
     for name,blob in assets.items():
