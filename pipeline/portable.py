@@ -368,6 +368,7 @@ def collect():
     paths+=["site/data/"+atlas["id"]+"/"+x for x in ["manifest.json","release.js"]+[str(y)+".js" for y in atlas["years"]]]
     paths+=["site/panel/"+pid+"/"+name+".js" for name in ["issuers",*"0123456789abcdef"]]
     paths+=["docs/"+d+".md" for d in DOCS]+["PLAN.md","data/monitor/latest.json"]
+    paths+=["site/paired.html","site/paired.css","site/paired.js","site/paired-story.js","site/paired-evidence.js"]
     paths+=["site/financial.html","site/financial.js","site/financial.css","site/financial-release.js",
             "docs/financial.md","tests/test_warehouse_readiness.py"]
     # The landing page uses ten ranking records from the briefing. Only the

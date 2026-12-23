@@ -2,7 +2,15 @@
 
 Austin P. Fenerty · Present on Admission: Standard Error
 
-[Open datavibes](../site/catalog.html) from either briefing. The first query orders the two leaders by net patient revenue in Maine’s accounts. Change the last line to `ORDER BY published_usd DESC`, then run it again. The hospitals trade places. The comparison alone cannot establish what caused the gap.
+On the [homepage](../site/financial.html), choose **Use state figures** to reverse the published order of the two Maine leaders. The chart and the SQL use the same revenue field. **Open workspace** takes that query into datavibes. [Opening datavibes directly](../site/catalog.html) shows both amounts in state order. Change the last line to `ORDER BY published_usd DESC` and run it again. The comparison alone cannot establish what caused the gap.
+
+## Follow the briefing and the code together
+
+Open the [paired presentation](../site/paired.html). At 1,100 CSS pixels or wider, the briefing and editor share the screen. Expand either pane and restore both without reloading. On smaller screens, **Both** alternates between each chapter and its evidence. **Briefing** and **datavibes** each keep one view visible as you advance. On a phone, the POA mark returns home.
+
+Select an underlined figure to change the query. Follow **Compare sources** to see the ranking reorder, then open the dbt test from the worksheet chapter. The Medicare explorer uses the selected provider number and calendar year. The lineage example uses the provider and year printed beside its source row. An empty hospital search shows the join definition. Some chapters, such as the reimbursement model, open the relevant source lines instead of running a separate calculation.
+
+The panes exchange checked selection fields. SQL, search text, and results stay in their own document. Within the paired view, revisiting a calculation restores that query’s draft. Edits require **Run**. The separate homepage and workspace can pass one edited ranking query through same-tab session storage. The receiving page consumes it once. Only a temporary token goes in the URL. A copied link opens the original preset, and a browser that blocks storage offers manual copying.
 
 Use the search bar or **Ctrl+K** (**⌘K** on a Mac) to find a table, column, or project file. **New query** opens a blank draft on desktop. Choose a saved draft from the query menu while the tab stays open. The moon and sun control follows your device until you choose a theme. The browser saves that choice when local storage is available.
 

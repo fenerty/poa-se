@@ -325,3 +325,30 @@ dialog form button {float:right; font-size:20px; padding:1px 10px}
   .publicMode .resultsbar span {overflow-wrap:anywhere}
   .publicMode #tree {max-height:44vh}
 }
+
+/* The paired shell supplies the project title, return path, and theme.
+   Keep the SQL controls and their focus order identical in both widths. */
+.pairedCatalog :is(#return,.poa,.theme-toggle,footer) {display:none}
+.pairedCatalog header {height:45px}
+.pairedCatalog .brand {font-size:22px; letter-spacing:-1px}
+.pairedCatalog .brand img {width:26px; height:26px}
+.pairedCatalog .workbench {min-height:calc(100dvh - 53px)}
+#expandCatalog {background:transparent; border:0; padding:6px; color:var(--ink)}
+#expandCatalog:hover {background:var(--wash)}
+#expandCatalog svg {height:20px; width:20px}
+@media(max-width:800px) {
+  .pairedCatalog {padding:0 7px 7px}
+  .pairedCatalog .workbench nav {padding-bottom:5px}
+  .pairedCatalog #editor,.pairedCatalog #inspect {padding:9px 12px 12px}
+  .pairedCatalog .codebox {height:clamp(154px,26dvh,310px)}
+  .pairedCatalog .compute,.pairedCatalog #context {margin:7px 0}
+  .pairedCatalog .resultsbar {margin-top:7px; padding:6px 0; min-height:40px}
+  .pairedCatalog #sourceRoute {margin-bottom:4px}
+}
+@media(min-width:481px) and (max-width:650px) {
+  .pairedCatalog .workbench nav {display:flex}
+  .pairedCatalog .workspaceViews button {padding-inline:4px}
+  .pairedCatalog .tools {flex-wrap:nowrap}
+  .pairedCatalog #examples {flex:1; font-size:14px}
+  .pairedCatalog #path {width:auto; flex:1}
+}

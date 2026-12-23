@@ -6,17 +6,19 @@
 
 [Austin P. Fenerty](https://apf.fyi/) · Healthcare data engineering · Python, DuckDB, SQL, and Parquet
 
-[Start the briefing](site/financial.html) · [Follow the Medicare payments](site/claims.html) · [Query the warehouse](https://apf.fyi/poa-se/site/catalog.html?mode=warehouse) · [Hosted portfolio](https://apf.fyi/poa-se/)
+[Start the briefing](site/financial.html#dashboard) · [Open datavibes](https://apf.fyi/poa-se/site/catalog.html) · [See both together](https://apf.fyi/poa-se/site/paired.html) · [Follow the Medicare payments](site/claims.html) · [Hosted portfolio](https://apf.fyi/poa-se/)
 
 ## Can we trust the healthcare numbers behind a decision?
 
-I built a warehouse that lets you question a hospital ranking, test the effect on a statewide margin and trace the result to the original filing. Then follow the same two Maine hospitals into Medicare’s inpatient claims data and see how much the mix of services changes a payment comparison.
+I built a warehouse that lets you question a hospital ranking, test the effect on a statewide margin, and trace the result to the original filing. Then follow the same two Maine hospitals into Medicare’s inpatient claims data and see how much the mix of services changes a payment comparison.
 
 The selected local [financial release](docs/financial.md) `594e952b3ec457b4` and [claims release](docs/claims.md) `ea7a36c7fa228737` share one set of provider and period checks. The warehouse runs locally. The [Databricks design](docs/financial.md#the-medallion-architecture) describes how the same controls could run in an enterprise stack.
 
 ## Can you reproduce the result?
 
-Try a live query on the landing page, or open [datavibes](https://apf.fyi/poa-se/site/catalog.html). Its catalog groups the 44 tables by release or [medallion layer](https://apf.fyi/poa-se/site/catalog.html?group=medallion&panel=lineage). DuckDB-Wasm reads the [public fields](docs/public-fields.md) from Parquet as needed. The 9,909,766 stored rows overlap across analyses.
+On the [homepage](https://apf.fyi/poa-se/), switch the source for the Maine ranking and watch the SQL change. Open both views to see the dashboard beside datavibes, or follow each chapter with its SQL or source on a phone. Expand either view without losing your place.
+
+The catalog groups the 44 tables by release or [medallion layer](https://apf.fyi/poa-se/site/catalog.html?group=medallion&panel=lineage). DuckDB-Wasm reads the [public fields](docs/public-fields.md) from Parquet as needed. The 9,909,766 stored rows overlap across analyses.
 
 Select **Combined margin** on the [executive dashboard](site/financial.html#dashboard) to run the original model SQL in DuckDB with your filters. Switch between **SQL editor** and [Project files](site/catalog.html?panel=files) to compare your query with the SQL, dbt tests, and Python code. The [workspace guide](docs/catalog.md) explains which calculations started in Python and how the offline edition works.
 

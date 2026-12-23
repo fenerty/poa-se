@@ -24,11 +24,39 @@
   const local = location.hostname === "127.0.0.1" && !!window.POA_LOCAL;
   const warehouse = !local && !!document.querySelector('meta[name="poa-warehouse"]');
   const duck = local || warehouse;
+  // The private loopback server cannot be embedded. A copied iframe URL
+  // still opens the complete, independent editor in a normal browser tab.
+  const paired = !local && window.parent!==window && params.get("paired")==="1";
+  // Chromium reports a file document's location as file:// but labels its
+  // postMessage origin "null". Check the exact parent window in both cases.
+  const fileMode = location.protocol==="file:";
+  const parentOrigin = fileMode ? "*" : location.origin;
+  if (paired) {
+    document.body.classList.add("pairedCatalog");
+    for (const link of document.querySelectorAll(".brand,.destinations a")) link.target = "_top";
+    const expand = button("",()=>parent.postMessage({type:"poa:expand"},parentOrigin));
+    expand.id = "expandCatalog";
+    expand.innerHTML = '<svg viewBox="0 0 20 20" aria-hidden="true"><path/></svg>';
+    document.querySelector(".utilities").append(expand);
+    showExpanded(false);
+  }
+  function showExpanded(expanded) {
+    const expand = $("expandCatalog");
+    expand.title = expanded ? "Restore split view" : "Expand datavibes";
+    expand.setAttribute("aria-label",expand.title);
+    expand.querySelector("path").setAttribute("d",expanded ?
+      "M3 7h4V3m6 0v4h4M3 13h4v4m6 0v-4h4" : "M3 7V3h4m6 0h4v4M3 13v4h4m6 0h4v-4");
+  }
   const size = n => n<1e6 ? Math.ceil(n/1000)+" KB" : (n/1e6).toFixed(1)+" MB";
   $("about").onclick = () => $("helpTitle").closest("dialog").showModal();
 
   // Allow only known destinations, even in a link shared outside the site.
   const from = params.get("from");
+  // Only the direct route from the landing preview can supply a draft.
+  // A metric, Project files, or any other shortcut keeps its own selection.
+  const preview = !local && from==="financial" && params.get("step")==="start" &&
+    !params.has("metric") && !params.has("panel") && !params.has("example") &&
+    rankingPreview.receive(params);
   const chapters = from === "claims" ? ["coverage","mix","hospital","payment","lineage","research"] :
     ["start","dashboard","ranking","filing","decision","lineage","further","research","california"];
   if (from === "financial" || from === "claims") {
@@ -42,7 +70,7 @@
     const token = params.get("resume");
     if (token && /^[a-z0-9.]{1,96}$/i.test(token)) dest.searchParams.set("resume", token);
     back.href = dest.href;
-    back.textContent = from === "claims" ? "← Medicare" : "← Briefing";
+    back.textContent = from === "claims" ? "← Medicare" : step==="start" ? "← Home" : "← Briefing";
   } else if (from === "national") {
     const selection = new URLSearchParams({state:params.get("region"),year:params.get("year"),
       type:params.get("kind"),screen:params.get("screen")});
@@ -110,13 +138,16 @@
   // Each starter answers one question, leaves the population visible in SQL,
   // and can also be used as the starting point for a completely new query.
   const examples = duck ? new Map() : offlineExamples(year);
+  function resolveMetric(route) {
+    return !warehouse ? metricQuery(route,tables) :
+      route.get("from")==="national" ? nationalMetric(route) : warehouseMetric(route);
+  }
   let metric, routeError;
   // Only reviewed route keys can select a model. A failed edition or
   // invalid selection must never silently run the unrelated Maine example.
   if (params.has("metric") && !local) {
     try {
-      metric = !warehouse ? metricQuery(params,tables) :
-        from==="national" ? await nationalMetric(params) : warehouseMetric(params);
+      metric = await resolveMetric(params);
       if (!metric) routeError = "This metric or filter is unavailable in this edition. Return to the dashboard to choose another.";
     } catch (error) {
       routeError = "Could not verify this calculation. "+error.message;
@@ -153,7 +184,7 @@ ORDER BY file_year DESC;`});
     if (warehouse) {
       examples.set("diagnoses",{name:"What drives Medicare volume in Maine?",table:"warehouse.inpatient_service",
         note:"Disclosed stays by diagnosis group. Change ME or the calendar year. A single year loads one Parquet file.",
-        sql:`SELECT drg, drg_desc AS diagnosis, sum(discharges) AS stays,
+        forYear:year=>`SELECT drg, drg_desc AS diagnosis, sum(discharges) AS stays,
        round(sum(avg_medicare * discharges)
              / sum(discharges), 2) AS paid_per_stay_usd
 FROM warehouse.inpatient_service
@@ -192,21 +223,34 @@ WHERE period = 'FY' AND cohort = 'all' AND cutoff = 100
 ORDER BY weighting;`});
       examples.set("bridge",{name:"Which stays line up with cost reports?",table:"warehouse.inpatient_finance",
         note:"Compare every provider with the subset that has an eligible report for exactly the same dates.",
-        sql:`SELECT year, count(*) AS providers,
+        forYear:year=>`SELECT year, count(*) AS providers,
        count_if(fiscal_status = 'aligned') AS matched,
        sum(discharges) FILTER (WHERE fiscal_status = 'aligned') AS matched_stays
 FROM warehouse.inpatient_finance
 WHERE year = ${year}
 GROUP BY year;`});
+      for (const ex of examples.values()) if (ex.forYear) ex.sql = ex.forYear(year);
     }
   }
+  const starterKeys = new Set(examples.keys());
   if (metric) examples.set("dashboard",metric);
+  if (preview) examples.set("preview",{
+    name:preview.state ? "Maine · State accounts" : "Maine · Published ranking",
+    table:rankingPreview.table,sql:rankingPreview.preset(preview.state),
+    note:"The same two hospitals as the homepage. Choose “Who ranks first in Maine?” to compare both sources."
+  });
   for (const [key, ex] of examples) $("examples").add(new Option(ex.name, key));
 
   // Keep the open query independent from the table under inspection. A user
   // can look up join keys, then come back to the same editor and result.
   let selected, active, latest;
   const saved = new Map();
+  if (preview) {
+    if (preview.draft) saved.set("preview",preview.sql);
+    // Preserve only the preview's own draft, even after a reviewer has
+    // opened a different example or run a new query in this tab.
+    rankingPreview.connect(back,preview.state,()=>active==="preview" ? editor.value : saved.get("preview"));
+  }
   const tabs = document.querySelectorAll("[data-panel]");
   // The three public folders organize releases. Every public table still
   // uses the warehouse schema, so the breadcrumb is the actual SQL name.
@@ -555,7 +599,7 @@ GROUP BY year;`});
 
   // The console never needs a server. Stop cancels even a recursive CTE by
   // discarding this worker. A subsequent Run rebuilds the clean snapshot.
-  let worker, busy = false, timer, submitted;
+  let worker, busy = false, timer, submitted, waitingEvidence;
   function clearResult(message) {
     latest = null;
     $("metrics").textContent = message;
@@ -568,6 +612,12 @@ GROUP BY year;`});
     $("run").textContent = value ? "Stop" : "Run";
     $("run").classList.toggle("stop", value);
     for (const id of ["reset","examples","queryTable","newQuery"]) $(id).disabled = value;
+    // Coalesce clicks while the engine starts or a preset is running. Let
+    // the existing worker finish once, then use its verified data buffers.
+    if (!busy && waitingEvidence) {
+      queueMicrotask(waitingEvidence);
+      waitingEvidence = null;
+    }
   }
   function stop(message) {
     clearTimeout(timer);
@@ -615,8 +665,9 @@ GROUP BY year;`});
     timer = setTimeout(() => stop("Stopped after "+seconds+" seconds · Narrow your query"),seconds*1000);
     // Only this verified, unchanged filing model fixes the 2022 edition in
     // its first CTE. A visitor edit restores ordinary DuckDB scan planning.
-    const maineEdition = warehouse && metric?.table==="warehouse.financial_maine" &&
-      submitted===metric.sql && active==="dashboard";
+    const model = examples.get(active);
+    const maineEdition = warehouse && model.table==="warehouse.financial_maine" &&
+      !!model.source && submitted===model.sql;
     worker.postMessage({sql:submitted, maineEdition});
   }
   function execute() {
@@ -758,8 +809,12 @@ GROUP BY year;`});
   const aliases = new Map([["volume","totals"],["rebuild","study"],["finance","hospitals"]]);
   const initial = warehouse ? aliases.get(requested) || requested : requested;
   const panel = params.get("panel");
-  const inspectOnly = warehouse && ["columns","lineage","sample","files","dbt"].includes(panel);
-  openQuery(metric ? "dashboard" : examples.has(initial) ? initial : examples.keys().next().value,false,!inspectOnly && !routeError);
+  const inspectOnly = (warehouse || paired) && ["columns","lineage","sample","files","dbt"].includes(panel);
+  const firstQuery = preview ? "preview" : metric ? "dashboard" : examples.has(initial) ? initial : examples.keys().next().value;
+  openQuery(firstQuery,false,!inspectOnly && !routeError && !preview?.draft);
+  if (preview?.draft) $("context").textContent = preview.missing
+    ? "Draft unavailable. Paste your SQL here, or select Reset to load the ranking."
+    : "Draft from the homepage. Check the SQL and select Run to see results.";
   if (routeError) {
     editor.value = "";
     paint();
@@ -768,4 +823,123 @@ GROUP BY year;`});
   }
   if (panel === "dbt") showPanel("files","dbt/tests/maine_worksheet.sql",1);
   else if (["columns","lineage","sample","files"].includes(panel)) showPanel(panel);
+
+  if (!paired) return;
+  // The parent sends ordinary briefing selection keys, never SQL. A file
+  // target must also belong to this release's verified source bundle.
+  const fields = new Set(("from step example panel group mode year kind region report scenario scope metric "+
+    "period cutoff cohort weighting origin resume screen file line source ccn").split(" "));
+  const panels = new Set(["editor","columns","lineage","sample","files","dbt"]);
+  // The live Gold row retains offset reports with their actual dates.
+  // The ZIP carries only aligned financials, so keep all provider rows
+  // with a LEFT JOIN. Do not compare periods or infer missing counts.
+  function providerQuery(year,ccn) {
+    if (!Number.isInteger(year) || year<2013 || year>2024 || !/^[0-9A-Z]{6}$/.test(ccn)) return;
+    const table = warehouse ? "warehouse.inpatient_finance" : "silver.inpatient_provider";
+    const fields = warehouse ? "report_id, starts, ends, title_xviii, net_patient_revenue" :
+      "p.report_id, r.starts, r.ends, r.title_xviii, r.revenue";
+    const join = warehouse ? "" : "\nLEFT JOIN silver.aligned_reports r USING (year, ccn, report_id)";
+    return {
+      name:"Medicare · "+ccn+" · "+year,table,
+      note:warehouse ? "Check the fiscal dates before comparing discharges. The two sources use different definitions." :
+        "The offline edition shows cost reports only when the dates match exactly.",
+      sql:`SELECT p.year, p.ccn, p.discharges, p.visible_cases, p.detail_status,
+       p.source_row, p.medicare, p.fiscal_status,
+       ${fields}
+FROM ${table} p${join}
+WHERE p.year = ${year} AND p.ccn = '${ccn}';`
+    };
+  }
+  async function evidence(raw) {
+    if (typeof raw!=="string" || raw.length>2048 || !/^[a-z]+=/.test(raw)) return;
+    const route = new URLSearchParams(raw);
+    for (const [key,value] of route) {
+      if (!fields.has(key) || route.getAll(key).length!==1 || !/^[a-zA-Z0-9._/-]+$/.test(value)) return;
+    }
+    const panel = route.get("panel") || "editor";
+    const file = route.get("file");
+    const line = Number(route.get("line"));
+    const group = route.get("group");
+    const source = route.get("source");
+    const sourcePage = route.get("from");
+    if (!panels.has(panel) || (group && !["medallion","release"].includes(group))) return;
+    if (sourcePage && !["financial","claims","national","guide","tracker","library"].includes(sourcePage)) return;
+    if (file) {
+      const item = window.POA_WORKSPACE.find(item=>item.path===file);
+      if (panel!=="files" || !item) return;
+      if (route.has("line") && (!Number.isInteger(line) || line<1 || line>item.text.trimEnd().split("\n").length)) return;
+    } else if (route.has("line")) return;
+    const requested = route.get("example");
+    const key = warehouse ? aliases.get(requested) || requested : requested;
+    if (key && !starterKeys.has(key)) return;
+    if (source && (key!=="maine" || !["state","published"].includes(source))) return;
+    let query;
+    if (route.has("ccn")) {
+      if (sourcePage!=="claims" || !["hospital","lineage"].includes(route.get("step")) ||
+          key || route.has("metric") || panel!=="editor") return;
+      query = providerQuery(Number(route.get("year")),route.get("ccn"));
+      if (!query) return;
+    } else if (route.has("metric")) {
+      query = await resolveMetric(route);
+      if (!query) return;
+    } else if (key) {
+      query = examples.get(key);
+      if (route.has("year")) {
+        const yr = Number(route.get("year"));
+        if (!Number.isInteger(yr) || yr<2013 || yr>2024) return;
+        if (!warehouse) query = offlineExamples(yr).get(key);
+        else if (query.forYear) query = {...query,sql:query.forYear(yr)};
+      }
+      if (source==="published") query = {...query,name:"Maine · Published order",
+        note:"The published revenue puts Eastern Maine first. Order by state_usd to compare the state accounts.",
+        sql:query.sql.replace("ORDER BY state_usd DESC","ORDER BY published_usd DESC")};
+    } else if (!route.has("panel")) return;
+    return {query,panel,file,line,group};
+  }
+
+  // Distinct filters may select the same measure. Use the verified model
+  // text to give each query its own draft, independent of a card's label.
+  const evidenceKeys = new Map(Array.from(examples,([id,ex])=>[ex.sql,id]));
+  function showEvidence(selection) {
+    document.querySelector("dialog[open]")?.close();
+    window.scrollTo(0,0);
+    if (!selection) {
+      showPanel("editor");
+      fail("This selection is unavailable in this release. The editor retains your previous query.");
+      return;
+    }
+    const {query,panel,file,line,group} = selection;
+    if (group && duck) regroup(group==="medallion");
+    if (query) {
+      let id = evidenceKeys.get(query.sql);
+      if (!id) {
+        id = "evidence-"+evidenceKeys.size;
+        evidenceKeys.set(query.sql,id);
+        examples.set(id,query);
+        $("examples").add(new Option(query.name,id));
+      }
+      openQuery(id,false,panel==="editor");
+      if (panel==="editor" && editor.value!==query.sql)
+        $("context").textContent = "Draft restored. Run your edits or select Reset to run the original calculation.";
+    }
+    if (panel==="dbt") showPanel("files","dbt/tests/maine_worksheet.sql",1);
+    else if (panel!=="editor" || !query) showPanel(panel,file,line);
+  }
+  let sequence = 0;
+  window.addEventListener("message",async event=>{
+    if (event.source!==parent || event.origin!==(fileMode ? "null" : location.origin)) return;
+    const data = event.data;
+    if (data?.type==="poa:theme" && ["dark","light"].includes(data.theme))
+      document.documentElement.dataset.theme = data.theme;
+    if (data?.type==="poa:expanded" && typeof data.expanded==="boolean") showExpanded(data.expanded);
+    if (data?.type!=="poa:evidence") return;
+    const current = ++sequence;
+    let selection;
+    try { selection = await evidence(data.route); } catch { selection = null; }
+    const open = ()=>{ if (current===sequence) showEvidence(selection); };
+    if (current!==sequence) return;
+    if (busy) waitingEvidence = open;
+    else open();
+  });
+  parent.postMessage({type:"poa:catalog-ready"},parentOrigin);
 })();
