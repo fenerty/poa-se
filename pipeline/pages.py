@@ -22,7 +22,7 @@ ENGINE = "site/duckdb/"
 META = b'<meta name="poa-warehouse" content="warehouse/manifest.json">'
 RUNTIME = frozenset(duckdb_wasm.PINS)
 SNAPSHOT = [b"catalog-data.js", b"vendor/sql-wasm-inline.js", b"catalog-engine.js", b"offline-metrics.js"]
-CLIENT = b'<script defer src="warehouse-client.js?v=workspace3"></script>'
+CLIENT = b'<script defer src="warehouse-client.js?v=stage1"></script>'
 
 
 def hosted_catalog(template):

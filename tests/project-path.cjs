@@ -31,6 +31,16 @@ const byline="Austin P. Fenerty";
    }
    return r.fulfill({path:target});
   });
+  // Check both live panes at the project root and the direct site URL.
+  // A visible frame alone does not prove its nested relative paths work.
+  async function pairedHome(){
+   const pair=p.frameLocator("#story.start iframe#presentation");
+   const story=pair.frameLocator("#storyFrame"),catalog=pair.frameLocator("#catalogFrame");
+   await story.locator('#story.dashboard .kpis [data-metric="pooled_margin"]').filter({hasText:/\+1\.00%/}).waitFor();
+   await catalog.locator("#results tbody tr").first().filter({hasText:/^1(?:\.0+)?$/}).waitFor();
+   assert.match(await catalog.locator("#sql").inputValue(),/pooled_margin|margin_pct/);
+   assert.equal(await p.locator("#steps").isVisible(),false);
+  }
   // Pages can embed the introductory document with a base element or
   // redirect to it. In either case, navigation must stay under /poa-se/.
   await p.goto(base);
@@ -40,9 +50,15 @@ const byline="Austin P. Fenerty";
   assert.match(await p.locator(".brand small").innerText(),/A second opinion on\s+U\.S\. healthcare data\./);
   assert.equal(await p.locator(".byline").innerText(),byline);
   assert.match(await p.locator("#story").innerText(),/warehouse/i);
+  await pairedHome();
+  await p.goto(base+"site/financial.html?view=compact#start");
   assert.equal(await p.locator("#steps").isVisible(),false);
+  assert.equal(await p.locator(".primaryRoute").getAttribute("href"),"#dashboard");
+  const launch = new URL(await p.locator(".openRoute").getAttribute("href"),p.url());
+  assert.equal(launch.pathname,"/poa-se/site/catalog.html");
+  assert.equal(launch.searchParams.get("preview"),"published");
   await p.click(".primaryRoute");
-  await p.waitForURL(base+"site/financial.html#dashboard");
+  await p.waitForURL(base+"site/financial.html?view=compact#dashboard");
   await p.locator("#story.dashboard").waitFor();
   assert.equal(await p.locator("#steps .caption").innerText(),"01 / 06");
   assert.equal(await p.locator("#steps a:first-child").getAttribute("href"),"#start");
@@ -73,7 +89,7 @@ const byline="Austin P. Fenerty";
   for(const width of [1366,390,320]){
    await p.setViewportSize({width,height:850});
    const checkWidth=async()=>assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),p.url()+" "+width);
-   await p.goto(base+"site/financial.html");
+   await p.goto(base+"site/financial.html"+(width>=1100?"?view=compact#start":""));
    await p.click('#story a[href="claims.html?from=start"]');
    await p.click("#steps a:first-child");
    await p.waitForURL(base+"site/financial.html#start");
@@ -605,13 +621,7 @@ const byline="Austin P. Fenerty";
     assert.equal(await p.locator("#steps .next").getAttribute("href"),"#mix");
     assert.match(await p.locator("#story").innerText(),/1,952,023/);
    } else if(guided){
-    // The two routes share the opening question. Only the guided
-    // presentation uses the fixed navigation and numbered chapters.
-    assert.equal(await p.locator("#steps").isVisible(),false);
-    assert.equal(await p.locator(".primaryRoute").getAttribute("href"),"#dashboard");
-    const launch = new URL(await p.locator(".openRoute").getAttribute("href"),p.url());
-    assert.equal(launch.pathname,"/poa-se/site/catalog.html");
-    assert.equal(launch.searchParams.get("preview"),"published");
+    await pairedHome();
     await p.goto(base+"site/financial.html#further");
     await p.locator('#story a[href="library.html"]').waitFor({state:"attached"});
     await p.goto(base+"site/financial.html#lineage");

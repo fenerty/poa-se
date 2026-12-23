@@ -31,7 +31,15 @@ with TemporaryDirectory() as folder:
   const reader = createInterface({input:app.stdout});
   const exit = once(app,"exit");
   try {
-    const [url] = await Promise.race([once(reader,"line"),exit.then(()=>{throw new Error("Local session failed to start");})]);
+    // Slow local builds can write progress lines before the session starts.
+    // Navigate only to this fixture's loopback catalog, never to a log line.
+    const address = new Promise((ready,reject)=>{
+      reader.on("line",line=>{
+        if (/^http:\/\/127\.0\.0\.1:\d+\/[\w-]+\/site\/catalog\.html$/.test(line)) ready(line);
+      });
+      reader.once("close",()=>reject(new Error("Local session failed to start")));
+    });
+    const url = await address;
     browser=await chromium.launch({headless:true,executablePath:process.env.MOC_BROWSER || undefined});
     const page=await browser.newPage({viewport:{width:1350,height:840}});
     const errors=[];

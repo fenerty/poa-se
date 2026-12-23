@@ -83,7 +83,7 @@ function mountRanking(ranking) {
   function syncPreview() {
     const custom = box.value!==preset();
     get("previewTitle").textContent = custom ? "Query result" : "Who ranks first in Maine?";
-    get("quickHelp").textContent = "Edit the SQL here or take it into datavibes.";
+    get("quickHelp").textContent = warehouse ? "DuckDB runs your SQL in this browser." : "Edit the SQL here or take it into datavibes.";
     swap.textContent = state ? "Use published figures" : "Use state figures";
     rankingPreview.connect(link,state,()=>box.value,()=>{
       box.focus();

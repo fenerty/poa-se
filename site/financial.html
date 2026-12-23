@@ -3,19 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Financial warehouse · Present on Admission: Standard Error</title>
+  <title>datavibes · Present on Admission: Standard Error</title>
   <meta name="description" content="Austin P. Fenerty uses public hospital records to test a revenue ranking, check Maine’s reported surplus, and reproduce a published study.">
   <link rel="icon" href="favicon.svg">
   <script src="theme.js?v=vibes1"></script>
-  <link rel="stylesheet" href="financial.css?v=routes1">
+  <link rel="stylesheet" href="financial.css?v=stage1">
   <link rel="stylesheet" href="theme.css?v=vibes1">
   <!-- One verified projection serves all chapters, even when opened offline. -->
   <script defer src="financial-release.js"></script>
   <script defer src="catalog-engine.js?v=workspace1"></script>
-  <script defer src="launchpad.js?v=routes1"></script>
-  <script defer src="financial.js?v=routes1"></script>
+  <script defer src="launchpad.js?v=stage1"></script>
+  <script defer src="financial.js?v=stage1"></script>
   <script defer src="paired-evidence.js?v=routes1"></script>
-  <script defer src="paired-story.js?v=routes1"></script>
+  <script defer src="paired-story.js?v=stage1"></script>
 </head>
 <body class="financial">
   <header>
@@ -23,8 +23,17 @@
       <img src="mark.svg" width="75" height="27" alt="">
       <span>Present on Admission: Standard Error<small>A second opinion on U.S. healthcare data.</small></span>
     </a>
+    <div id="homeModes" role="group" aria-label="Presentation view">
+      <button data-layout="sql" aria-pressed="false">datavibes</button>
+      <button data-layout="both" aria-pressed="true">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1.5" y="3" width="17" height="14" rx="2"/><path d="M10 3v14"/></svg>
+        Side by side
+      </button>
+      <button data-layout="story" aria-pressed="false">Dashboard</button>
+    </div>
     <div class="tools">
       <span class="byline">Austin P. Fenerty</span>
+      <button id="toggleIntro" aria-expanded="true" aria-controls="overview">Hide intro</button>
       <a class="catalog" data-catalog href="catalog.html" aria-label="Open the SQL workspace">SQL <span class="workspaceLabel">workspace</span><span aria-hidden="true">↗</span></a>
       <button type="button" class="theme-toggle" aria-label="Toggle dark mode" aria-pressed="false"></button>
     </div>
@@ -34,16 +43,21 @@
     <p>Loading the verified financial release…</p>
     <noscript>Enable JavaScript for this offline walkthrough or read the <a href="../docs/financial.md">engineering notes</a>.</noscript>
   </main>
-  <nav id="steps" aria-label="Briefing"></nav>
+  <nav id="steps" aria-label="Dashboard"></nav>
   <footer>Austin P. Fenerty <span id="version"></span></footer>
   <!-- The routes describe independent sources and separate products. A shared
        warehouse does not imply a direct join between every pair of tables. -->
   <template id="intro">
-    <section class="split">
+    <section class="split" id="overview">
+      <aside class="stackIntro">
+        <h2><img src="datavibes.svg?v=routes1" width="43" height="43" alt="">datavibes</h2>
+        <p id="stackSummary">I vibe coded a lightweight simulation of Databricks SQL. <span>The public site runs DuckDB in your browser. This offline edition uses SQLite.</span></p>
+        <button id="compareStack">Compare the open-source stack <span aria-hidden="true">→</span></button>
+      </aside>
       <div>
         <p class="eyebrow">A public healthcare data warehouse</p>
-        <h1>Can we <em>trust</em> the numbers behind a healthcare decision?</h1>
-        <p class="intro">I built a warehouse that connects public hospital filings, state accounts, and Medicare claims summaries.</p>
+        <h1>Can we <em>trust</em> the numbers?</h1>
+        <p class="intro">When an error arrives in the source file, it’s <em>present on admission</em>. I cross-check hospital records to catch it. <em>Standard Error</em> nods to my background in analytics, actuarial science, and health informatics.</p>
         <p id="scale"></p>
       </div>
       <figure aria-label="Hospital data flows into a shared warehouse and out to three analyses">
@@ -86,44 +100,44 @@
       <div class="routes">
         <div class="entryPath">
           <div>
-            <p class="routeKind">Analysis</p>
-            <h2 id="briefingName">The Briefing</h2>
-          </div>
-          <a class="primaryRoute" href="#dashboard" aria-describedby="briefingNote">Start briefing <span aria-hidden="true">→</span></a>
-          <p id="briefingNote">Why do Bangor’s revenue figures differ by $1.18 billion?</p>
-        </div>
-        <div class="entryPath">
-          <div>
             <p class="routeKind">Engineering</p>
             <h2 class="workspaceBrand"><img src="datavibes.svg?v=routes1" width="29" height="29" alt="">datavibes</h2>
           </div>
           <a class="openRoute" href="catalog.html?from=financial&amp;step=start&amp;mode=warehouse" aria-describedby="workspaceNote">Open workspace <span aria-hidden="true">→</span></a>
-          <p id="workspaceNote">Run the SQL behind Maine’s hospital ranking.</p>
+          <p id="workspaceNote">I vibe coded this take on Databricks SQL.</p>
+        </div>
+        <div class="entryPath">
+          <div>
+            <p class="routeKind">Analysis</p>
+            <h2 id="briefingName">Dashboard</h2>
+          </div>
+          <a class="primaryRoute" href="#dashboard" aria-describedby="briefingNote">Open dashboard <span aria-hidden="true">→</span></a>
+          <p id="briefingNote">Why do Bangor’s revenue figures differ by $1.18 billion?</p>
         </div>
       </div>
       <a class="pairedRoute" href="paired.html">
         <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="1.5" y="3" width="17" height="14" rx="2"/><path d="M10 3v14"/></svg>
-        <span class="widePair">View both side by side</span><span class="smallPair">Alternate briefing and SQL</span>
+        <span class="widePair">View both side by side</span><span class="smallPair">Alternate dashboard and SQL</span>
       </a>
       <div class="quickPanels">
-        <section class="quickResults" aria-labelledby="previewTitle">
-          <div class="quickTitle"><h3 id="previewTitle">Who ranks first in Maine?</h3>
-            <button id="quickSwitch">Use state figures</button></div>
-          <div id="quickOutput" aria-live="polite"></div>
-        </section>
         <section class="quickQuery" aria-label="datavibes SQL preview">
           <div class="quickTitle"><label for="quickSql">SQL behind the ranking</label>
             <button id="quickRun" title="Ctrl or Command + Enter"><span aria-hidden="true">▶</span> Run</button></div>
           <textarea id="quickSql" aria-describedby="quickHelp" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" maxlength="16000"></textarea>
           <p id="quickHelp">Edit the SQL here or take it into datavibes.</p>
         </section>
+        <section class="quickResults" aria-labelledby="previewTitle">
+          <div class="quickTitle"><h3 id="previewTitle">Who ranks first in Maine?</h3>
+            <button id="quickSwitch">Use state figures</button></div>
+          <div id="quickOutput" aria-live="polite"></div>
+        </section>
       </div>
       <div class="workspaceStrip">
-        <a href="claims.html?from=start">Medicare claims and payments <span aria-hidden="true">→</span></a>
         <div>
           <a href="catalog.html?from=financial&amp;step=start&amp;panel=columns&amp;mode=warehouse">Browse tables</a>
           <a href="catalog.html?from=financial&amp;step=start&amp;panel=files">Project files</a>
         </div>
+        <a href="claims.html?from=start">Medicare claims and payments <span aria-hidden="true">→</span></a>
       </div>
     </section>
   </template>

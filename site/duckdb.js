@@ -223,7 +223,13 @@ async function execute(input, maineEdition) {
       if (typeof v==="string" && (length+=v.length)>2_000_000) throw Error("Select fewer or shorter values.");
       return v;
     }));
-    postMessage({fields,rows,more:result.numRows>200,ms:Math.round(performance.now()-start),loaded});
+    // Report the exact Parquet files mounted for this query after pruning.
+    // Include reused buffers even when loaded is zero. DuckDB may skip row
+    // groups or entire inputs, so this list cannot measure rows scanned.
+    const inputs = [...reads].map(([table,parts])=>({
+      table:table.name, files:parts.map(file=>file.name)
+    }));
+    postMessage({fields,rows,more:result.numRows>200,ms:Math.round(performance.now()-start),loaded,inputs});
   } finally {
     for (const t of reads.keys()) placeholder(t);
   }

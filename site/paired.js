@@ -7,10 +7,20 @@
   const left = get("storyFrame"), right = get("catalogFrame");
   const narrow = matchMedia("(max-width:1099px)");
   const offline = location.protocol==="file:";
+  const embedded = window!==parent && new URLSearchParams(location.search).get("embed")==="1";
   const send = (frame,message)=>frame.contentWindow.postMessage(message,offline ? "*" : location.origin);
+  const notify = data=>{ if (embedded) parent.postMessage(data,offline ? "*" : location.origin); };
+  let expected, intro=true, stackPending=false;
   let mode = "both", phase = "story", slide, route, sent, loaded = false;
   let previousEvidence = false;
   const modes = document.querySelectorAll("[data-mode]");
+  const picker = get("chapters");
+  const first = ()=>embedded && !narrow.matches && slide?.family==="financial" && slide.step==="dashboard";
+  const showIntro = visible=>notify({type:"poa:intro",visible});
+  if (embedded) {
+    document.body.classList.add("embedded");
+    document.querySelector(".home").target="_top";
+  }
   function syncTheme() {
     const message = {type:"poa:theme",theme:document.documentElement.dataset.theme};
     send(left,message);
@@ -21,11 +31,12 @@
   function refresh() {
     const visible = alternate() ? phase : mode;
     document.body.dataset.mode = mode;
+    notify({type:"poa:mode",mode});
     get("reading").hidden = visible==="sql";
     right.hidden = visible==="story";
     for (const tab of modes) tab.setAttribute("aria-pressed",String(tab.dataset.mode===mode));
     get("bothLabel").textContent = narrow.matches ? "Both" : "Side by side";
-    const label = mode==="story" ? "Restore both views" : "Expand briefing";
+    const label = mode==="story" ? "Restore both views" : "Expand dashboard";
     get("expandStory").title = label;
     get("expandStory").setAttribute("aria-label",label);
     if (loaded) send(right,{type:"poa:expanded",expanded:mode==="sql"});
@@ -34,20 +45,25 @@
     // for the SQL step. A change to the presentation view alone is free.
     if (loaded && !right.hidden && route && route!==sent) {
       sent = route;
-      send(right,{type:"poa:evidence",route});
+      send(right,{type:"poa:evidence",route,expected});
     }
     const params = new URLSearchParams(route);
     const files = ["files","dbt"].includes(params.get("panel"));
     const evidence = files ? "Source" : "SQL";
     const part = slide.family==="claims" ? "Medicare" : "Finance";
+    picker.value = slide.family+"."+slide.step;
+    picker.disabled = false;
     get("part").textContent = slide.family==="claims" ? "Medicare claims" : "Hospital finance";
-    get("status").textContent = alternate() ? (phase==="story" ? "Briefing" : evidence)+" · "+slide.number :
+    get("status").textContent = alternate() ? (phase==="story" ? "Dashboard" : evidence)+" · "+slide.number :
       mode==="sql" ? part+" · "+slide.number : slide.number;
     get("next").textContent = (alternate() && phase==="story" ? (files ? "View source" : "View SQL") : slide.next)+" →";
-    get("back").textContent = alternate() && phase==="sql" ? "← Briefing" : "← Back";
-    get("back").disabled = get("next").disabled = false;
+    get("back").textContent = first() && !intro ? "← Intro" :
+      alternate() && phase==="sql" ? "← Dashboard" : "← Back";
+    get("back").disabled = first() && intro;
+    get("next").disabled = false;
   }
   function choose(value) {
+    if (value!=="both") showIntro(false);
     if (value==="both" && mode!=="both") phase=mode;
     mode=value;
     refresh();
@@ -56,6 +72,8 @@
   get("expandStory").onclick = ()=>choose(mode==="story" ? "both" : "story");
   narrow.addEventListener("change",refresh);
   function move(direction) {
+    if (first() && direction==="back") return showIntro(true);
+    showIntro(false);
     if (alternate()) {
       if (direction==="next" && phase==="story") {
         // View SQL explicitly asks for this slide again. The reader may
@@ -71,30 +89,69 @@
   }
   get("next").onclick = ()=>move("next");
   get("back").onclick = ()=>move("back");
+  // Use the existing hash renderer within each story to preserve its filters.
+  // Cross-briefing jumps replace only the story, never the SQL session.
+  function jump() {
+    if (!slide || !picker.selectedOptions.length) return;
+    const [family,step] = picker.value.split(".");
+    previousEvidence=false;
+    showIntro(false);
+    if (family===slide.family) send(left,{type:"poa:chapter",step});
+    else left.src = (family==="financial" ? "financial.html?paired=1" : "claims.html?from=further&paired=1")+"#"+step;
+  }
+  picker.onchange=jump;
+
+  function stackGuide() {
+    if (!loaded) { stackPending=true; return; }
+    stackPending=false;
+    if (mode==="story") choose("both");
+    if (alternate()) { phase="sql"; refresh(); }
+    send(right,{type:"poa:stack"});
+  }
 
   // Limit messages to these two specific windows, including the ZIP's
   // opaque file origins. No frame may supply a navigation destination.
   window.addEventListener("message",({source,origin,data})=>{
     if (origin!==(offline ? "null" : location.origin) || !data) return;
+    if (embedded && source===parent) {
+      if (data.type==="poa:home-state" && ["dark","light"].includes(data.theme)) {
+        intro=data.intro===true;
+        document.documentElement.dataset.theme=data.theme;
+        refresh();
+      }
+      if (data.type==="poa:layout" && ["story","both","sql"].includes(data.mode)) choose(data.mode);
+      if (data.type==="poa:stack") stackGuide();
+      return;
+    }
     if (source===right.contentWindow) {
       if (data.type==="poa:catalog-ready") {
         loaded=true;
         sent=null;
         syncTheme();
         refresh();
+        if (stackPending) stackGuide();
       }
       if (data.type==="poa:expand") choose(mode==="sql" ? "both" : "sql");
       return;
     }
     if (source!==left.contentWindow) return;
-    if (data.type==="poa:home") return location.assign("financial.html#start");
+    if (data.type==="poa:home") {
+      if (!embedded) return location.assign("financial.html#start");
+      if (narrow.matches) return notify({type:"poa:exit"});
+      showIntro(true);
+      choose("both");
+      left.src="financial.html?paired=1#dashboard";
+      return;
+    }
     if (typeof data.route!=="string" || data.route.length>2048) return;
     if (data.type==="poa:slide") {
       const changed = !slide || slide.family!==data.family || slide.step!==data.step;
+      if (slide && changed && data.step!=="dashboard") showIntro(false);
       if (changed || previousEvidence || slide.route!==data.route) {
         phase=previousEvidence ? "sql" : "story";
         previousEvidence=false;
         route=data.route;
+        expected=data.expected;
       }
       slide=data;
       syncTheme();
@@ -103,6 +160,7 @@
       // same SQL was previously selected and the file browser is open.
       sent=null;
       route=data.route;
+      expected=data.expected;
       phase="sql";
       if (mode==="story") mode="both";
     } else return;
@@ -112,4 +170,5 @@
   // Install the listeners first, so cached pages cannot miss their handshake.
   left.src="financial.html?paired=1#dashboard";
   right.src="catalog.html?paired=1&panel=columns";
+  notify({type:"poa:player-ready"});
 })();

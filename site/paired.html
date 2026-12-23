@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>The Briefing and datavibes · Present on Admission: Standard Error</title>
+  <title>datavibes and the dashboard · Present on Admission: Standard Error</title>
   <meta name="description" content="Follow Austin P. Fenerty’s Maine investigation alongside its warehouse queries and source files.">
   <link rel="icon" href="favicon.svg">
   <script src="theme.js?v=vibes1"></script>
-  <link rel="stylesheet" href="paired.css?v=routes1">
+  <link rel="stylesheet" href="paired.css?v=stage1">
   <link rel="stylesheet" href="theme.css?v=vibes1">
-  <script defer src="paired.js?v=routes1"></script>
+  <script defer src="paired.js?v=stage1"></script>
 </head>
 <body>
   <header>
@@ -18,37 +18,61 @@
       <span>Present on Admission: Standard Error</span>
     </a>
     <div class="modes" role="group" aria-label="Presentation view">
-      <button data-mode="story" aria-pressed="false">Briefing</button>
+      <button data-mode="sql" aria-pressed="false">datavibes</button>
       <button data-mode="both" aria-pressed="true">
         <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1.5" y="3" width="17" height="14" rx="2"/><path d="M10 3v14"/></svg>
         <span id="bothLabel">Side by side</span>
       </button>
-      <button data-mode="sql" aria-pressed="false">datavibes</button>
+      <button data-mode="story" aria-pressed="false">Dashboard</button>
     </div>
     <div class="utilities">
-      <a href="financial.html#start">Exit</a>
+      <a href="financial.html?view=compact#start" target="_top">Exit</a>
       <button type="button" class="theme-toggle" aria-label="Toggle dark mode" aria-pressed="false"></button>
     </div>
   </header>
   <main>
+    <iframe id="catalogFrame" title="datavibes · SQL and project files"></iframe>
     <section id="reading" aria-label="Analysis">
       <div class="titlebar">
-        <h1>The Briefing</h1>
+        <h1>Dashboard</h1>
         <span id="part"></span>
-        <button id="expandStory" aria-label="Expand briefing" title="Expand briefing">
+        <button id="expandStory" aria-label="Expand dashboard" title="Expand dashboard">
           <svg viewBox="0 0 20 20" aria-hidden="true">
             <path class="expand" d="M12 3h5v5m0-5-5 5m-9 4v5h5m-5 0 5-5"/>
             <path class="restore" d="M17 8h-5V3m0 5 5-5m-9 14v-5H3m5 0-5 5"/>
           </svg>
         </button>
       </div>
-      <iframe id="storyFrame" title="The Briefing · Hospital analysis"></iframe>
+      <iframe id="storyFrame" title="Dashboard · Hospital analysis"></iframe>
     </section>
-    <iframe id="catalogFrame" title="datavibes · SQL and project files"></iframe>
   </main>
   <nav aria-label="Paired presentation">
     <button id="back" disabled>← Back</button>
-    <span id="status" role="status">Opening the briefing…</span>
+    <div class="location">
+      <span id="status" role="status">Opening the dashboard…</span>
+      <select id="chapters" aria-label="Jump to a chapter" disabled>
+        <optgroup label="Hospital finance">
+          <option value="financial.dashboard">Executive dashboard</option>
+          <option value="financial.ranking">Maine ranking</option>
+          <option value="financial.filing">The $1.18 billion entry</option>
+          <option value="financial.decision">Test the margin</option>
+          <option value="financial.lineage">Financial lineage</option>
+          <option value="financial.further">More investigations</option>
+        </optgroup>
+        <optgroup label="Medicare claims">
+          <option value="claims.coverage">Inpatient volume</option>
+          <option value="claims.mix">Compare case mix</option>
+          <option value="claims.hospital">Hospital explorer</option>
+          <option value="claims.payment">Model reimbursement</option>
+          <option value="claims.lineage">Claims lineage</option>
+        </optgroup>
+        <optgroup label="Investigations">
+          <option value="claims.research">Joint replacement study</option>
+          <option value="financial.research">Replicate profit figures</option>
+          <option value="financial.california">California surplus</option>
+        </optgroup>
+      </select>
+    </div>
     <button id="next" disabled>Next →</button>
   </nav>
   <noscript><a href="financial.html">Return to the warehouse</a></noscript>

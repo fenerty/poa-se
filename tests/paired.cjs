@@ -29,11 +29,12 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
     const shot = async name=>{
       if (process.env.MOC_SCREENSHOTS) await page.screenshot({path:resolve(process.env.MOC_SCREENSHOTS,name+".png")});
     };
-    const el = selector=>page.locator(selector);
-    const story = selector=>page.frameLocator("#storyFrame").locator(selector);
-    const work = selector=>page.frameLocator("#catalogFrame").locator(selector);
+    let player=page.frameLocator("#presentation");
+    const el = selector=>player.locator(selector);
+    const story = selector=>player.frameLocator("#storyFrame").locator(selector);
+    const work = selector=>player.frameLocator("#catalogFrame").locator(selector);
     const chapter = step=>story("#story."+step).waitFor();
-    const next = async step=>{ await page.click("#next"); if (step) await chapter(step); };
+    const next = async step=>{ await el("#next").click(); if (step) await chapter(step); };
     const result = async text=>{
       await work("#results tbody tr").first().filter({hasText:text}).waitFor();
       await work("#run:not(.stop):enabled").waitFor();
@@ -45,7 +46,9 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
       }
     };
     await page.goto(url);
-    await page.click(".pairedRoute");
+    await page.locator("#overview").waitFor();
+    assert.match(await page.locator("#overview").innerText(),/vibe coded/);
+    assert.match(await page.locator("#overview").innerText(),/present on admission/);
     await chapter("dashboard");
     await shot("pair-initial");
     await result(/^1(?:\.0+)?$/);
@@ -53,21 +56,49 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
     assert.ok(await work("dialog a[href]").evaluateAll(links=>
       links.length>0 && links.every(link=>link.target==="_blank" && link.relList.contains("noopener"))));
     await fits();
+    await work('#metricCheck[data-state="match"]').filter({hasText:"+1.00%"}).waitFor();
+    const catalog = await el("#catalogFrame").boundingBox(), analysis = await el("#reading").boundingBox();
+    assert.ok(catalog.x<analysis.x && catalog.width>analysis.width);
+    const initialNav = await el("#next").boundingBox();
     await shot("pair-desktop");
+    if (root || live) {
+      await work("#queryDetails").click();
+      const inputText=await work("#inputFiles").textContent();
+      assert.match(inputText,/financial_reports/);
+      assert.match(inputText,/financial_pairs/);
+      assert.match(inputText,/86,212/);
+      assert.doesNotMatch(inputText,/financial_dashboard/);
+      await work("#inputFiles summary").first().click();
+      await shot("pair-query");
+      await work('#queryGuide button').click();
+    } else assert.equal(await work("#queryDetails").isVisible(),false);
+    await page.click("#compareStack");
+    await work("#stackGuide[open]").waitFor();
+    assert.match(await work("#stackGuide").innerText(),/Unity Catalog/);
+    await work('#stackGuide form button').click();
+    await page.click("#toggleIntro");
+    await page.locator("#overview").waitFor({state:"hidden"});
+    assert.ok(Math.abs((await el("#next").boundingBox()).y-initialNav.y)<1);
+    await page.click("#toggleIntro");
     const original = await work("#sql").inputValue();
     assert.match(original,/pooled_margin|margin_pct/);
     await story('.kpis [data-metric="revenue"]').click();
     await result(/6,783,996,949/);
     await story('.metric[aria-current][data-metric="revenue"]').waitFor();
     const draft="SELECT 99 AS untouched";
+    await work('#metricCheck[data-state="match"]').filter({hasText:"$6.784B"}).waitFor();
     await work("#sql").fill(draft);
+    assert.equal(await work("#metricCheck").getAttribute("data-state"),null);
+    assert.equal(await work("#queryDetails").isVisible(),false);
     await work("#expandCatalog").click();
     await el("#reading").waitFor({state:"hidden"});
+    await page.locator('#homeModes [data-layout="sql"][aria-pressed="true"]').waitFor();
+    await page.locator('#overview').waitFor({state:"hidden"});
     await work("#expandCatalog").click();
     await chapter("dashboard");
-    await page.click("#expandStory");
+    await el("#expandStory").click();
     await el("#catalogFrame").waitFor({state:"hidden"});
-    await page.click("#expandStory");
+    await el("#expandStory").click();
     assert.equal(await work("#sql").inputValue(),draft);
     await page.click(".theme-toggle");
     await work('html[data-theme="dark"]').waitFor();
@@ -77,7 +108,7 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
     await shot("pair-ranking");
     await next();
     await result(/Maine Medical Center/);
-    await page.click("#back");
+    await el("#back").click();
     await chapter("dashboard");
     await result(/^1(?:\.0+)?$/);
     await story('.kpis [data-metric="revenue"]').click();
@@ -100,7 +131,7 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
       await story('a[href="#'+step+'"]').click();
       await chapter(step);
       await work('#workfiles[data-path="warehouse/'+file+'.sql"]').waitFor();
-      await page.click("#back");
+      await el("#back").click();
       await chapter("further");
     }
     await next("coverage");
@@ -122,12 +153,22 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
     await result(new RegExp(provider));
     await next("research");
     await result(/70,5/);
+    await el("#chapters").selectOption("financial.dashboard");
+    await chapter("dashboard");
+    await result(/^1(?:\.0+)?$/);
+    await page.click('[data-layout="story"]');
+    await el("#catalogFrame").waitFor({state:"hidden"});
+    await page.click('[data-layout="both"]');
+    await el("#catalogFrame").waitFor();
     console.log("Desktop pairing, drafts, expansion, source changes, dbt, and Medicare transition passed.");
 
     // New mobile visits should reach the story without an engine download.
     await page.setViewportSize({width:390,height:844});
     const boundary=requests.length;
-    await page.goto(new URL("paired.html",root||live ? url+"site/" : url).href);
+    await page.goto(url);
+    assert.equal(await page.locator("#presentation").count(),0);
+    await page.click(".pairedRoute");
+    player=page;
     await chapter("dashboard");
     await el("#next").filter({hasText:"View SQL"}).waitFor();
     assert.equal(await el("#catalogFrame").isVisible(),false);
@@ -137,9 +178,9 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
     await result(/^1(?:\.0+)?$/);
     await shot("pair-phone-sql");
     await next("ranking");
-    await page.click("#back");
+    await el("#back").click();
     await el("#catalogFrame").waitFor();
-    await page.click("#back");
+    await el("#back").click();
     await chapter("dashboard");
     for (const width of [320,390,768,1099,1100,1280]) {
       await page.setViewportSize({width,height:760});

@@ -48,7 +48,33 @@
       "M3 7h4V3m6 0v4h4M3 13h4v4m6 0v-4h4" : "M3 7V3h4m6 0h4v4M3 13v4h4m6 0h4v-4");
   }
   const size = n => n<1e6 ? Math.ceil(n/1000)+" KB" : (n/1e6).toFixed(1)+" MB";
-  $("about").onclick = () => $("helpTitle").closest("dialog").showModal();
+
+  // The embedded and standalone editors use one native, keyboard-accessible
+  // dialog. Only this session's engine and scope vary across the three builds.
+  function openStackGuide() {
+    const guide = $("stackGuide");
+    $("finder").close();
+    $("queryGuide").close();
+    if (!guide.open) guide.showModal();
+    guide.scrollTop = 0;
+  }
+  window.openStackGuide = openStackGuide;
+  $("about").onclick = openStackGuide;
+  if (warehouse) {
+    $("stackSession").textContent = "Public site · DuckDB-Wasm queries 44 read-only tables in your browser.";
+    $("stackScope").textContent = "Browse Silver and Gold tables by release or medallion layer. Bronze source files stay local. Filtering warehouse.inpatient_service by year = 2024 loads one year. Joins may load all years.";
+    const notices = make("a","Software licenses");
+    notices.href = "duckdb/licenses.txt";
+    $("stackNotes").append(notices);
+  } else if (local) {
+    $("stackSession").textContent = "Local session · DuckDB queries a private, read-only copy of 44 tables on this computer.";
+    $("stackScope").textContent = "Use the warehouse schema for the complete financial, claims, and inpatient releases. Stopping the local server removes the temporary database.";
+  }
+  // Documentation must never replace the editor inside the paired frame.
+  if (paired) for (const link of document.querySelectorAll("dialog a[href]")) {
+    link.target = "_blank";
+    link.rel = "noopener";
+  }
 
   // Allow only known destinations, even in a link shared outside the site.
   const from = params.get("from");
@@ -70,7 +96,7 @@
     const token = params.get("resume");
     if (token && /^[a-z0-9.]{1,96}$/i.test(token)) dest.searchParams.set("resume", token);
     back.href = dest.href;
-    back.textContent = from === "claims" ? "← Medicare" : step==="start" ? "← Home" : "← Briefing";
+    back.textContent = from === "claims" ? "← Medicare" : step==="start" ? "← Home" : "← Dashboard";
   } else if (from === "national") {
     const selection = new URLSearchParams({state:params.get("region"),year:params.get("year"),
       type:params.get("kind"),screen:params.get("screen")});
@@ -93,33 +119,14 @@
     document.body.classList.add("publicMode");
     document.querySelector("footer span").textContent = "Public records · Reviewed fields · Read-only";
     $("engine").textContent = "DuckDB-Wasm · SELECT or WITH · 200 rows shown";
-    const help = $("helpTitle").closest("dialog");
-    help.querySelectorAll("p").forEach(p=>p.remove());
-    help.querySelector("a").before(
-      make("p","Explore all 44 tables from three releases. The financial, claims, and inpatient tables overlap. A discharge counts a stay, and one patient can have several stays."),
-      make("p","Choose Medallion to browse by processing stage. Bronze keeps the source files locally. Silver aligns records, and Gold calculates measures. The catalog uses the same warehouse schema in both views."),
-      make("p","Search by table or column, inspect the sample, then choose Query table. Use names like warehouse.inpatient_service. The catalog, samples, and lineage open without downloading the full tables."),
-      make("p","DuckDB runs on your device. The first query loads the engine. Referenced Parquet files load on demand. A simple year = 2024 filter on inpatient_service reads one year. Joins and more complex filters may read all years."),
-      make("p","Results show up to 200 rows. Use SQL editor and Project files to move between a query and its source. Your draft and results stay in this tab. The original SQL runs as read-only SELECT statements."),
-      make("p","Free text, street addresses, and the original legacy ZIP field are excluded. Suppressed measures remain missing. A gap between sources cannot reveal a suppressed value.")
-    );
-    const notices = make("a","Software licenses");
-    notices.href = "duckdb/licenses.txt";
-    help.append(" · ",notices);
   } else catalog = local ? window.POA_LOCAL : window.POA_CATALOG;
-  // Opening documentation inside the paired frame would replace the
-  // running editor and disconnect it from the presentation controls.
-  if (paired) for (const link of document.querySelectorAll("dialog a[href]")) {
-    link.target = "_blank";
-    link.rel = "noopener";
-  }
   if (!duck) $("engine").textContent = "SQLite · Offline · 200 rows shown";
   if (local) {
     document.body.classList.add("privateMode");
     document.querySelector("h1").textContent = "Local warehouse";
     document.querySelector("footer span").textContent = "DuckDB · Full local snapshot · Read-only";
     $("engine").textContent = "DuckDB · One SELECT or WITH query";
-    back.textContent = "← Public briefing";
+    back.textContent = "← Public dashboard";
     for (const link of [back,document.querySelector(".brand"),document.querySelector(".poa")]) {
       link.href = "https://apf.fyi/poa-se/";
       link.referrerPolicy = "no-referrer";
@@ -128,9 +135,6 @@
       link.href = new URL(link.getAttribute("href"),"https://apf.fyi/poa-se/site/");
       link.referrerPolicy = "no-referrer";
     }
-    const help = $("helpTitle").closest("dialog");
-    help.querySelectorAll("p").forEach(p => p.remove());
-    help.querySelector("a").before(make("p","All 44 tables from the selected financial, claims, and inpatient releases are available in a private DuckDB session. Use the warehouse schema. Queries run on this computer. Stopping the local server closes the session and removes the temporary database."));
   }
   if (!catalog?.tables?.length) {
     $("connection").textContent = "Missing snapshot";
@@ -423,6 +427,17 @@ GROUP BY year;`});
     section.append(note);
   }
   for (const tab of tabs) tab.onclick = () => showPanel(tab.dataset.panel);
+  // Both shortcuts inspect the current workbench without running a query.
+  $("stackLineage").onclick = () => {
+    $("stackGuide").close();
+    $("layerBadge").click();
+    $("inspect").querySelector("h2").focus();
+  };
+  $("stackDbt").onclick = () => {
+    $("stackGuide").close();
+    showPanel("files","dbt/tests/maine_worksheet.sql",1);
+    document.querySelector('[data-panel="files"]').focus();
+  };
   $("release").textContent = "Snapshot " + catalog.release;
   // Drafts have their own entry. Opening a fresh editor never overwrites
   // another draft, reruns visitor SQL, or changes the warehouse.
@@ -524,7 +539,8 @@ GROUP BY year;`});
   editor.oninput = () => {
     paint();
     $("paint").classList.remove("showCalculation");
-    if (!busy) clearResult("Edited · Run to refresh");
+    if (busy) updateMetricCheck();
+    else clearResult("Edited · Run to refresh");
     $("context").textContent = editor.value === examples.get(active).sql ? examples.get(active).note :
       "Custom query · Check the dates, units, and scope of each table before combining rows.";
   };
@@ -606,8 +622,35 @@ GROUP BY year;`});
   // The console never needs a server. Stop cancels even a recursive CTE by
   // discarding this worker. A subsequent Run rebuilds the clean snapshot.
   let worker, busy = false, timer, submitted, waitingEvidence;
+  // The briefing supplies its displayed figure independently of this SQL.
+  // Check the returned scalar only for that exact, unedited model. Equality
+  // means the two outputs agree, not that the source filing was correct.
+  let comparison;
+  function updateMetricCheck() {
+    const badge = $("metricCheck");
+    badge.hidden = true;
+    badge.textContent = "";
+    delete badge.dataset.state;
+    if (!comparison || comparison.id!==active) return;
+    const {field,value,label} = comparison;
+    if (editor.value!==examples.get(active).sql) {
+      badge.textContent = "Edited · Comparison paused";
+    } else if (latest && submitted===editor.value) {
+      const actual = latest.rows[0]?.[0];
+      if (latest.more || latest.rows.length!==1 || latest.fields[0]!==field || !Number.isFinite(actual)) {
+        badge.textContent = "No comparable result";
+      } else {
+        const same = actual===value;
+        badge.dataset.state = same ? "match" : "difference";
+        badge.textContent = (same ? "Matches " : "Differs from ")+label;
+      }
+    }
+    badge.hidden = !badge.textContent;
+  }
   function clearResult(message) {
     latest = null;
+    $("queryDetails").hidden=true;
+    updateMetricCheck();
     $("metrics").textContent = message;
     $("results").replaceChildren();
     $("resultTools").hidden = true;
@@ -638,15 +681,53 @@ GROUP BY year;`});
     clearResult("Query error");
     $("results").append(make("p", message, "warning"));
   }
+
+  // Show the files the worker actually mounted, including any it reused.
+  // A file's row count describes the input available to DuckDB. A filter
+  // or optimizer shortcut can make the number of rows read much smaller.
+  function queryDetails(data) {
+    if (!warehouse || !Array.isArray(data.inputs)) return;
+    const count = data.inputs.reduce((n,input)=>n+input.files.length,0);
+    const button = $("queryDetails");
+    button.hidden=false;
+    button.textContent = (count ? count+" Parquet file"+(count===1 ? "" : "s") : "No files")+" · "+data.ms+" ms ↗";
+    button.title = "Query details · See which tables and files DuckDB used";
+  }
+  $("queryDetails").onclick = ()=>{
+    if (!latest?.inputs) return;
+    const {inputs,rows,more,loaded,ms}=latest;
+    const pane = $("inputFiles");
+    pane.replaceChildren();
+    $("runSummary").textContent = "DuckDB-Wasm · "+ms+" ms · "+
+      (more ? "First 200 rows shown" : rows.length+(rows.length===1?" row":" rows")+" returned")+
+      " · "+(loaded ? size(loaded)+" newly loaded" : inputs.length ? "Reused files in memory" : "No Parquet input");
+    for (const input of inputs) {
+      const table = tables.get("warehouse."+input.table);
+      const parts=table.files.filter(f=>input.files.includes(f.name));
+      const block=make("details");
+      const label=make("summary",input.table);
+      label.append(make("small",fmt(parts.reduce((n,f)=>n+f.rows,0))+" rows in "+
+        parts.length+(parts.length===1?" file":" files")));
+      block.append(label,make("p",table.description));
+      for (const f of parts) block.append(make("code",f.name+" · "+size(f.bytes)));
+      pane.append(block);
+    }
+    $("runNote").textContent = inputs.length ?
+      "Expand a table to see its verified files. Counts describe the contents of each file. DuckDB can skip rows when it applies filters." :
+      "This query needed no Parquet files. Try a warehouse table to inspect its inputs.";
+    $("queryGuide").showModal();
+    $("queryGuide").scrollTop=0;
+  };
   function receive({data}) {
     if (this !== worker) return;
     if (data.progress) {
       $("metrics").textContent = data.progress;
+      if (warehouse) $("connection").textContent=data.progress;
       return;
     }
     clearTimeout(timer);
     if (data.ready) {
-      $("connection").textContent = warehouse ? "DuckDB · In browser" : "Read-only · In browser";
+      $("connection").textContent = warehouse ? "DuckDB-Wasm · In browser" : "Read-only · In browser";
       $("connection").className = "ready";
       return send();
     }
@@ -655,9 +736,12 @@ GROUP BY year;`});
       return fail(data.error);
     }
     setBusy(false);
+    if (warehouse) $("connection").textContent="DuckDB-Wasm · In browser";
     if (submitted !== editor.value) return clearResult("Edited · Run to refresh");
     if (data.error) return fail(data.error);
     latest = data;
+    queryDetails(data);
+    updateMetricCheck();
     const n = data.rows.length;
     $("metrics").textContent = (data.more ? "First 200 rows" : n + (n === 1 ? " row" : " rows")) + " · " + data.ms + " ms"+
       (warehouse ? data.loaded ? " · "+size(data.loaded)+" loaded" : " · No new files" : "");
@@ -818,6 +902,7 @@ GROUP BY year;`});
   const inspectOnly = (warehouse || paired) && ["columns","lineage","sample","files","dbt"].includes(panel);
   const firstQuery = preview ? "preview" : metric ? "dashboard" : examples.has(initial) ? initial : examples.keys().next().value;
   openQuery(firstQuery,false,!inspectOnly && !routeError && !preview?.draft);
+  $("stackLineage").disabled = $("stackDbt").disabled = false;
   if (preview?.draft) $("context").textContent = preview.missing
     ? "Draft unavailable. Paste your SQL here, or select Reset to load the ranking."
     : "Draft from the homepage. Check the SQL and select Run to see results.";
@@ -856,7 +941,7 @@ FROM ${table} p${join}
 WHERE p.year = ${year} AND p.ccn = '${ccn}';`
     };
   }
-  async function evidence(raw) {
+  async function evidence(raw,expected) {
     if (typeof raw!=="string" || raw.length>2048 || !/^[a-z]+=/.test(raw)) return;
     const route = new URLSearchParams(raw);
     for (const [key,value] of route) {
@@ -879,7 +964,7 @@ WHERE p.year = ${year} AND p.ccn = '${ccn}';`
     const key = warehouse ? aliases.get(requested) || requested : requested;
     if (key && !starterKeys.has(key)) return;
     if (source && (key!=="maine" || !["state","published"].includes(source))) return;
-    let query;
+    let query,check;
     if (route.has("ccn")) {
       if (sourcePage!=="claims" || !["hospital","lineage"].includes(route.get("step")) ||
           key || route.has("metric") || panel!=="editor") return;
@@ -888,6 +973,16 @@ WHERE p.year = ${year} AND p.ccn = '${ccn}';`
     } else if (route.has("metric")) {
       query = await resolveMetric(route);
       if (!query) return;
+      if (sourcePage==="financial" && ["dashboard","decision"].includes(route.get("step")) &&
+          panel==="editor" && Number.isFinite(expected?.value) &&
+          typeof expected.label==="string" && expected.label.trim() && expected.label.length<=40) {
+        const key = route.get("metric");
+        // SQL returns margins in percentage points. The loss query returns
+        // a second field for the cohort size, but only the count is checked.
+        const field = key==="pooled_margin" ? "margin_pct" : key;
+        const label = key==="service_losses" ? fmt(expected.value)+(expected.value===1 ? " loss" : " losses") : expected.label;
+        check = {field,value:expected.value,label};
+      }
     } else if (key) {
       query = examples.get(key);
       if (route.has("year")) {
@@ -900,14 +995,13 @@ WHERE p.year = ${year} AND p.ccn = '${ccn}';`
         note:"The published revenue puts Eastern Maine first. Order by state_usd to compare the state accounts.",
         sql:query.sql.replace("ORDER BY state_usd DESC","ORDER BY published_usd DESC")};
     } else if (!route.has("panel")) return;
-    return {query,panel,file,line,group};
+    return {query,panel,file,line,group,check};
   }
 
   // Distinct filters may select the same measure. Use the verified model
   // text to give each query its own draft, independent of a card's label.
   const evidenceKeys = new Map(Array.from(examples,([id,ex])=>[ex.sql,id]));
   function showEvidence(selection) {
-    document.querySelector("dialog[open]")?.close();
     window.scrollTo(0,0);
     if (!selection) {
       showPanel("editor");
@@ -924,6 +1018,7 @@ WHERE p.year = ${year} AND p.ccn = '${ccn}';`
         examples.set(id,query);
         $("examples").add(new Option(query.name,id));
       }
+      if (selection.check) comparison = {...selection.check,id};
       openQuery(id,false,panel==="editor");
       if (panel==="editor" && editor.value!==query.sql)
         $("context").textContent = "Draft restored. Run your edits or select Reset to run the original calculation.";
@@ -938,10 +1033,16 @@ WHERE p.year = ${year} AND p.ccn = '${ccn}';`
     if (data?.type==="poa:theme" && ["dark","light"].includes(data.theme))
       document.documentElement.dataset.theme = data.theme;
     if (data?.type==="poa:expanded" && typeof data.expanded==="boolean") showExpanded(data.expanded);
+    if (data?.type==="poa:stack") return openStackGuide();
     if (data?.type!=="poa:evidence") return;
+    // Close only a dialog that predates navigation. A delayed model fetch
+    // must leave a guide opened while that query was loading on screen.
+    document.querySelector("dialog[open]")?.close();
+    comparison = null;
+    updateMetricCheck();
     const current = ++sequence;
     let selection;
-    try { selection = await evidence(data.route); } catch { selection = null; }
+    try { selection = await evidence(data.route,data.expected); } catch { selection = null; }
     const open = ()=>{ if (current===sequence) showEvidence(selection); };
     if (current!==sequence) return;
     if (busy) waitingEvidence = open;

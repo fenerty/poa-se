@@ -27,6 +27,20 @@ const shots=process.env.MOC_SCREENSHOTS;
   for(const width of [1376,390,320]){
     await page.setViewportSize({width,height:960});
     await open("financial.html");
+    if(width>=1100){
+      // A desktop ZIP must start with the actual dashboard and working
+      // editor, including when all external requests are blocked.
+      const pair=page.frameLocator("#story.start iframe#presentation");
+      const story=pair.frameLocator("#storyFrame"),catalog=pair.frameLocator("#catalogFrame");
+      await story.locator('#story.dashboard .kpis [data-metric="pooled_margin"]').filter({hasText:/\+1\.00%/}).waitFor({timeout:15000});
+      await catalog.locator("#results tbody tr").first().filter({hasText:/^1(?:\.0+)?$/}).waitFor({timeout:15000});
+      assert.match(await catalog.locator("#sql").inputValue(),/pooled_margin|margin_pct/);
+      await noOverflow();
+      await shot("finance-paired-"+width);
+      await open("financial.html?view=compact#start");
+    }
+    await page.locator("#story.start .primaryRoute").waitFor();
+    assert.equal(await page.locator("#presentation:visible").count(),0);
     const next=async()=>{
       const href=await page.getAttribute("#steps .next","href");
       await page.click("#steps .next");

@@ -57,6 +57,20 @@
         if (step==="decision") route.set("scenario",treatments[selection.scenario]);
         if (link.dataset.scope) route.set("scope",link.dataset.scope);
         if (link.dataset.year) route.set("year",link.dataset.year);
+        // The briefing's independent, signed-off projection is the reference
+        // value. Keep exact dollars and counts out of the URL. The SQL
+        // projection returns margins in percentage points to two decimals.
+        const key = link.dataset.metric;
+        let row = step==="decision" ? scenarios.find(s=>s.scenario===treatments[selection.scenario]) :
+          dashboard.find(d=>d.file_year===Number(route.get("year")) &&
+            d.region===selection.region && d.kind===selection.kind);
+        const selected = maine.find(r=>r.report_id===selection.report);
+        if (link.dataset.scope==="selected") row=selected;
+        let expected = row?.[key];
+        if (link.dataset.scope==="others") expected-=selected?.[key];
+        if (Number.isFinite(expected)) {
+          link.dataset.expected = key==="pooled_margin" ? (100*expected).toFixed(2) : String(expected);
+        }
       }
       link.href="catalog.html?"+route;
     }
@@ -124,6 +138,83 @@
       '" style="width:'+width+'%;left:'+left+'%"></i></div>';
   }
 
+  // The paired player owns the two working documents, their scroll positions,
+  // and the query worker. Resizing or hiding this introduction must never
+  // replace the player. Keep the compact launchpad for phones and for
+  // same-tab ranking drafts returning from the standalone workspace.
+  function mountHome() {
+    const screen = matchMedia("(min-width:1100px)");
+    const params = new URLSearchParams(location.search);
+    const compact = window!==parent || params.get("view")==="compact" || params.has("preview");
+    const launchpad = main.querySelector(".launchpad");
+    let release, touched=false;
+    const markUsed = ()=>{ touched=true; };
+    const activate = ()=>{
+      if (compact || touched || !screen.matches) return;
+      screen.removeEventListener("change",activate);
+      release?.();
+      launchpad.remove();
+      document.body.classList.add("presenting");
+      const frame = document.createElement("iframe");
+      frame.id = "presentation";
+      frame.title = "datavibes and the dashboard";
+      const local = location.protocol==="file:";
+      const send = data=>frame.contentWindow?.postMessage(data,local ? "*" : location.origin);
+      const toggle = document.getElementById("toggleIntro");
+      const brand = document.querySelector("header .brand");
+      const overview = main.querySelector("#overview");
+      const buttons = document.querySelectorAll("#homeModes [data-layout]");
+      const state = ()=>send({type:"poa:home-state",intro:!overview.hidden,theme:document.documentElement.dataset.theme});
+      const theme = new MutationObserver(state);
+      theme.observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+      function introduce(visible) {
+        overview.hidden = !visible;
+        toggle.setAttribute("aria-expanded",String(visible));
+        toggle.textContent = visible ? "Hide intro" : "Show intro";
+        state();
+      }
+      function receive({source,origin,data}) {
+        if (source!==frame.contentWindow || origin!==(local ? "null" : location.origin) || !data) return;
+        if (data.type==="poa:player-ready") state();
+        if (data.type==="poa:exit") location.assign(new URL("financial.html?view=compact#start",document.baseURI));
+        if (data.type==="poa:intro") introduce(data.visible===true);
+        if (data.type==="poa:mode") {
+          for (const b of buttons) b.setAttribute("aria-pressed",String(b.dataset.layout===data.mode));
+        }
+      }
+      window.addEventListener("message",receive);
+      brand.onclick = e=>{ e.preventDefault(); introduce(true); };
+      toggle.onclick = ()=>introduce(overview.hidden);
+      for (const b of buttons) b.onclick = ()=>send({type:"poa:layout",mode:b.dataset.layout});
+      if (document.querySelector('meta[name="poa-warehouse"]')) {
+        main.querySelector("#stackSummary span").textContent =
+          "DuckDB runs real SQL in your browser, joining hospital records from Parquet files on demand.";
+      }
+      main.querySelector("#compareStack").onclick = ()=>send({type:"poa:stack"});
+      frame.src = "paired.html?embed=1";
+      main.append(frame);
+      release = ()=>{
+        theme.disconnect();
+        window.removeEventListener("message",receive);
+        document.body.classList.remove("presenting");
+        toggle.onclick = brand.onclick = null;
+        for (const b of buttons) b.onclick = null;
+        frame.remove();
+      };
+    };
+    if (!compact && screen.matches) activate();
+    else {
+      release=mountRanking(ranking);
+      // Keep any edited preview in place when rotating a tablet.
+      if (!compact) {
+        launchpad.addEventListener("input",markUsed);
+        launchpad.addEventListener("click",markUsed);
+        screen.addEventListener("change",activate);
+      }
+    }
+    return ()=>{ screen.removeEventListener("change",activate); release?.(); };
+  }
+
   function start() {
     main.replaceChildren(document.querySelector("#intro").content.cloneNode(true));
     // Pages serves the briefing at the project root with a base pointing
@@ -134,7 +225,7 @@
       });
     }
     main.querySelector("#scale").innerHTML = '<b>'+whole(silver.reports)+'</b> CMS summary reports · 2011–24';
-    closePreview = mountRanking(ranking);
+    closePreview = mountHome();
   }
 
   function executive() {
@@ -142,7 +233,7 @@
     const d = dashboard.find(r=>r.file_year===year && r.kind===kind && r.region===region);
     const local = region==="ME" && year===2022 && kind==="STH";
     let html = heading("Executive dashboard  /  Patient services",local ?
-      "16 of 17 lost money on care. Why a surplus?" : "Did patient revenue cover operating expenses?");
+      "16 of 17 hospitals lost money on care. Why a surplus?" : "Did patient revenue cover operating expenses?");
     html += '<div class="controls block">'+picker("region","Region",controls.region.map(s=>[s,s==="US"?"United States":s]))+
       picker("year","CMS file year",controls.year.map(y=>[y,y]))+picker("kind","Hospital type",Object.entries(kinds))+
       (local?'':'<button id="reset">Return to Maine</button>')+'</div>';
@@ -382,7 +473,7 @@
     const compareNext = page==="ranking" && selection.source===0;
     const next = i<0 ? "#further" : chapters[i+1] ? "#"+chapters[i+1] : "claims.html?from=further";
     const forward = compareNext ? '<button class="next" data-set="source" value="1">Compare sources</button>' :
-      '<a class="next" href="'+next+'">'+(i<0?"Back to the briefing":labels[i])+'</a>';
+      '<a class="next" href="'+next+'">'+(i<0?"More investigations":labels[i])+'</a>';
     nav.innerHTML = i===0 ? "" : back+'<span class="caption">'+(i<0 ? (page==="research"?"Research replication":"California comparison") :
       "0"+i+" / 0"+total)+'</span>'+forward;
     if (changedPage) {

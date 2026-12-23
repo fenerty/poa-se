@@ -7,7 +7,7 @@
   <title>datavibes · Catalog &amp; SQL · Present on Admission: Standard Error</title>
   <script src="theme.js?v=vibes1"></script>
   <link rel="icon" href="datavibes.svg?v=routes1">
-  <link rel="stylesheet" href="catalog.css?v=routes1">
+  <link rel="stylesheet" href="catalog.css?v=stage1">
   <link rel="stylesheet" href="workspace.css?v=vibes1">
   <link rel="stylesheet" href="theme.css?v=vibes1">
   <!-- The optional loopback server substitutes its own metadata for the
@@ -19,8 +19,8 @@
   <script defer src="workspace.js?v=workspace3"></script>
   <script defer src="offline-metrics.js?v=workspace3"></script>
   <script defer src="medallion.js?v=vibes1"></script>
-  <script defer src="launchpad.js?v=routes1"></script>
-  <script defer src="catalog.js?v=routes2"></script>
+  <script defer src="launchpad.js?v=stage1"></script>
+  <script defer src="catalog.js?v=stage1"></script>
 </head>
 <body>
   <header>
@@ -33,7 +33,7 @@
     </button>
     <div class="utilities">
       <a id="return" href="financial.html">← Warehouse</a>
-      <button type="button" id="about" title="How it works" aria-label="How it works" aria-haspopup="dialog">
+      <button type="button" id="about" title="How it works · Compare with Databricks" aria-label="How it works · Compare with Databricks" aria-haspopup="dialog" aria-controls="stackGuide">
         <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M7.8 7.8a2.2 2.2 0 1 1 3.5 1.7c-1.1.8-1.3 1-1.3 2.1m0 2.3v.1"/></svg>
       </button>
       <button type="button" class="theme-toggle" aria-label="Toggle dark mode" aria-pressed="false"></button>
@@ -111,7 +111,9 @@
           </div>
           <div class="compute">
             <button class="primary" id="run" aria-keyshortcuts="Control+Enter Meta+Enter" title="Ctrl or Command + Enter" disabled>Run</button>
+            <span id="metricCheck" role="status" hidden></span>
             <span id="connection" role="status">Opening catalog…</span>
+            <button id="queryDetails" aria-label="Query details" aria-haspopup="dialog" hidden></button>
           </div>
           <div class="codebox">
             <pre id="lines" aria-hidden="true"></pre>
@@ -141,19 +143,68 @@
   <dialog id="finder" aria-label="Search this workspace">
     <form method="dialog"><button aria-label="Close search">×</button></form>
     <label for="lookup">Search tables and project files</label>
-    <input type="search" id="lookup" autocomplete="off" placeholder="Table, column, or file name" autofocus>
+    <input type="search" id="lookup" autocomplete="off" placeholder="Table, column, or file name">
     <div id="matches"></div>
   </dialog>
-  <dialog aria-labelledby="helpTitle">
-    <form method="dialog"><button aria-label="Close">×</button></form>
-    <h2 id="helpTitle">What am I querying?</h2>
-    <p>These are selected rows and columns from the same warehouse that powers the briefings. The claims tables contain hospital summaries. A stay is a discharge, and one person can have more than one stay.</p>
-    <p><b>Project files</b> opens the source behind the warehouse. Read the dbt models and tests, examine the published SQL, or trace the Python build. The editor preserves your query while you browse.</p>
-    <p><b>Browse the medallion architecture.</b> Bronze preserves source values, Silver aligns identifiers and dates, and Gold holds analysis results. Choose a table to inspect its columns, sample rows, and lineage. Choose <b>Query table</b> to start editing.</p>
-    <p><b>Run real SQL.</b> The catalog is called <code>poa_se</code>. Use the two-part name shown above the editor. Only the first 200 rows are shown. Edits last until you leave this page. Query text stays on your device.</p>
-    <p><b>Enterprise comparison.</b> This interface follows the browsing and query workflow of Databricks Catalog Explorer. Your browser runs the SQL. Unity Catalog permissions, automatic lineage capture, and Databricks compute would run in an enterprise deployment.</p>
-    <aside class="credit"><b>Why datavibes?</b> I vibe coded this workspace as a nod to Databricks. The warehouse runs on DuckDB. This is an independent project by Austin P. Fenerty.</aside>
-    <a href="../docs/catalog.md">Read the build and validation notes</a> · <a href="vendor/dm-sans-license.md">Font license</a>
+  <dialog id="queryGuide" aria-labelledby="queryTitle">
+    <form method="dialog"><button aria-label="Close query details">×</button></form>
+    <h2 id="queryTitle">What ran in this tab?</h2>
+    <p id="runSummary"></p>
+    <div id="inputFiles"></div>
+    <p id="runNote"></p>
+    <p class="queryFoot">DuckDB-Wasm executes the SQL on your device. The site serves the files. Your query stays in the browser.</p>
+  </dialog>
+  <dialog id="stackGuide" aria-labelledby="helpTitle" aria-describedby="stackSession">
+    <form method="dialog">
+      <img src="datavibes.svg?v=routes1" width="29" height="29" alt="">
+      <h2 id="helpTitle">How would this run on Databricks?</h2>
+      <button aria-label="Close guide">×</button>
+    </form>
+    <div class="guideBody">
+      <p id="stackSession">Offline ZIP · SQLite runs 11 read-only views in your browser.</p>
+      <h3>Medallion architecture</h3>
+      <ol class="stackLayers" aria-label="From source filings to the Maine ranking">
+        <li class="bronze"><strong>Bronze</strong>Original filings</li>
+        <li class="silver"><strong>Silver</strong>Matched reports</li>
+        <li class="gold"><strong>Gold</strong>Maine ranking</li>
+      </ol>
+      <table class="stackMap" aria-label="Current open-source warehouse and proposed Databricks design">
+        <thead>
+          <tr><th scope="col">Open source <span>In use</span></th><th scope="col">Databricks <span>Proposed</span></th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>I archive the filings locally. <strong>DuckDB</strong> aligns IDs and dates, then exports <strong>Parquet</strong> tables.</td>
+            <td>Keep filings in object storage and publish versioned <strong>Delta Lake</strong> tables.</td>
+          </tr>
+          <tr>
+            <td><strong>Python</strong> checks each release. A separate <strong>dbt</strong> test reconciles Maine’s worksheet totals.</td>
+            <td>Use <strong>Lakeflow Jobs</strong> to run the build and dbt checks before publishing.</td>
+          </tr>
+          <tr>
+            <td><strong>DuckDB-Wasm</strong> reads public Parquet files on demand in the browser. The offline ZIP uses <strong>SQLite</strong>.</td>
+            <td>Run queries and dashboards on a shared <strong>Databricks SQL warehouse</strong>.</td>
+          </tr>
+          <tr>
+            <td><strong>Lineage</strong> shows links I reviewed. I screen fields before export because anyone can download the public files.</td>
+            <td>Use <strong>Unity Catalog</strong> to grant access and capture table and column lineage. Keep worksheet references for row-level checks.</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="stackActions">
+        <button type="button" id="stackLineage" disabled>Explore table lineage</button>
+        <button type="button" id="stackDbt" disabled>View Maine’s dbt test</button>
+      </div>
+      <details>
+        <summary>What can I query here?</summary>
+        <p id="stackScope">This snapshot includes selected rows and columns. Its Bronze view keeps worksheet values and source coordinates.</p>
+        <p>Choose a table, inspect its sample, and select <b>Query table</b>. Run one read-only <code>SELECT</code> or <code>WITH</code> statement. The grid shows up to 200 rows. SQL stays on your device.</p>
+        <p>Open <b>Project files</b> to read the source. Return to <b>SQL editor</b> for your draft and results. Closing the workspace clears your edits.</p>
+        <p>The Medicare tables count discharges. One patient can have several stays. Suppressed values remain missing.</p>
+      </details>
+      <p class="credit">I vibe coded datavibes as a nod to Databricks. This is an independent project by Austin P. Fenerty.</p>
+      <div id="stackNotes"><a href="../docs/catalog.md">Build and validation notes</a><a href="vendor/dm-sans-license.md">Font license</a></div>
+    </div>
   </dialog>
 </body>
 </html>

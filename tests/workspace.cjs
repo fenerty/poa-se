@@ -45,12 +45,14 @@ const viewport = width => ({width, height:width === 320 ? 568 : 850});
       await page.click("#return");
       await el("#story." + step).waitFor();
       assert.equal(new URL(page.url()).hash, "#" + step);
+      if (step==="start") await el("#story.start #quickSql").waitFor();
       await fits();
     };
 
     // The landing-page query should execute edited SQL even when
     // the full catalog has never been requested. Reverse the ranking, then
     // supply a query whose shape differs from either of the two presets.
+    await page.setViewportSize(viewport(1024));
     await page.goto(url("financial.html#start"));
     await el("#story.start #quickSql").waitFor();
     const firstLeader = async (first, second) => page.waitForFunction(([first, second]) => {
@@ -323,7 +325,7 @@ const viewport = width => ({width, height:width === 320 ? 568 : 850});
     // click under the visitor's pointer, even after a long label change.
     async function navigation(width) {
       await page.setViewportSize(viewport(width));
-      await page.goto(url("financial.html#start"));
+      await page.goto(url("financial.html?view=compact#start"));
       await el("#story.start .primaryRoute").waitFor();
       assert.equal(await el("#steps").isVisible(),false);
       await fits();
@@ -332,7 +334,7 @@ const viewport = width => ({width, height:width === 320 ? 568 : 850});
       await page.evaluate(()=>document.fonts.ready);
       const [briefing,workspace] = await Promise.all(
         [".primaryRoute",".openRoute"].map(selector=>el(selector).boundingBox()));
-      assert.ok(briefing && workspace && briefing.height>=44 && briefing.x<workspace.x);
+      assert.ok(briefing && workspace && briefing.height>=44 && workspace.x<briefing.x);
       for (const side of ["width","height","y"]) {
         assert.ok(Math.abs(briefing[side]-workspace[side])<=1,"Unequal landing buttons at "+width+"px: "+side);
       }
@@ -377,6 +379,7 @@ const viewport = width => ({width, height:width === 320 ? 568 : 850});
     }
     // Direct shortcuts must land on the requested panel, without a
     // detour through the default ranking query or the older archive.
+    await page.setViewportSize(viewport(1024));
     await page.goto(url("financial.html#start"));
     await page.click('.workspaceStrip a[href*="panel=files"]');
     await el("#workfiles #ws-code").waitFor();
@@ -386,6 +389,7 @@ const viewport = width => ({width, height:width === 320 ? 568 : 850});
     await el("#inspect table").waitFor();
     await fits();
     await returned("start");
+    await page.setViewportSize(viewport(1366));
     await page.goto(url("financial.html#filing"));
     await page.getByText("Run the same check in dbt", {exact:true}).click();
     await page.click('[data-panel="dbt"]');

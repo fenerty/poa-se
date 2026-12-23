@@ -1,22 +1,26 @@
-# Can you reproduce the Maine ranking with SQL?
+# Can you reproduce a dashboard figure with SQL?
 
 Austin P. Fenerty · Present on Admission: Standard Error
 
-On the [homepage](../site/financial.html), choose **Use state figures** to reverse the published order of the two Maine leaders. The chart and the SQL use the same revenue field. **Open workspace** takes that query into datavibes. [Opening datavibes directly](../site/catalog.html) shows both amounts in state order. Change the last line to `ORDER BY published_usd DESC` and run it again. The comparison alone cannot establish what caused the gap.
+The [homepage](../site/financial.html) opens datavibes on the left and the Dashboard on the right at 1,100 CSS pixels or wider. Select **Combined margin** to see the calculation for the current filters. Use **Hide intro** to give both panes more space. Expand either pane, then choose **Side by side** to restore both without reloading.
 
-## Follow the briefing and the code together
+## Follow the Dashboard and the code together
 
-Open the [paired presentation](../site/paired.html). At 1,100 CSS pixels or wider, the briefing and editor share the screen. Expand either pane and restore both without reloading. On smaller screens, **Both** alternates between each chapter and its evidence. **Briefing** and **datavibes** each keep one view visible as you advance. On a phone, the POA mark returns home.
+Use the chapter picker to jump to the Maine ranking, a Medicare comparison, or a research replication. On smaller screens, open the [paired presentation](../site/paired.html) and choose **Both** to alternate each chapter with its evidence. Choose **datavibes** or **Dashboard** to keep one view visible as you advance.
+
+The [compact homepage](../site/financial.html?view=compact#start) opens by default on smaller screens. Choose **Use state figures** to reverse the published order of the two Maine leaders. **Open workspace** takes that query into datavibes. [Opening datavibes directly](../site/catalog.html) shows both amounts in state order. Change the last line to `ORDER BY published_usd DESC` and run it again. The comparison alone cannot establish what caused the gap.
 
 Select an underlined figure to change the query. Follow **Compare sources** to see the ranking reorder, then open the dbt test from the worksheet chapter. The Medicare explorer uses the selected provider number and calendar year. The lineage example uses the provider and year printed beside its source row. An empty hospital search shows the join definition. Some chapters, such as the reimbursement model, open the relevant source lines instead of running a separate calculation.
 
-The panes exchange checked selection fields. SQL, search text, and results stay in their own document. Within the paired view, revisiting a calculation restores that query’s draft. Edits require **Run**. The separate homepage and workspace can pass one edited ranking query through same-tab session storage. The receiving page consumes it once. Only a temporary token goes in the URL. A copied link opens the original preset, and a browser that blocks storage offers manual copying.
+The panes exchange checked selection fields and the financial figure to compare. SQL, search text, and result rows stay in their own document. Within the paired view, revisiting a calculation restores that query’s draft. Edits require **Run**. The compact homepage and workspace can pass one edited ranking query through same-tab session storage. The receiving page consumes it once. Only a temporary token goes in the URL. A copied link opens the original preset, and a browser that blocks storage offers manual copying.
 
 Use the search bar or **Ctrl+K** (**⌘K** on a Mac) to find a table, column, or project file. **New query** opens a blank draft on desktop. Choose a saved draft from the query menu while the tab stays open. The moon and sun control follows your device until you choose a theme. The browser saves that choice when local storage is available.
 
 ## Follow a number
 
-On the [executive dashboard](../site/financial.html#dashboard), select **Combined margin**. The live SQL editor highlights the expression and runs the warehouse model with your region, CMS file year, and hospital type. Open **Project files** to see the line in the original source. Switch back to **SQL editor** to edit the query. The draft and result stay in the tab. Currency comes back in dollars and margin as a percentage.
+In the [paired presentation](../site/paired.html), select a financial dashboard value. The SQL editor highlights the expression and runs the model with your region, CMS file year, and hospital type. **Matches** compares the unedited query’s numeric result with the release. Dollar amounts and counts must agree exactly. Margin percentages must agree to two decimal places. For hospitals reporting losses, the check covers the loss count. Editing the query pauses the comparison.
+
+A match confirms consistency with the dashboard. An error in the source filing can reach both results. Open **Project files** to inspect the original expression. Switch back to **SQL editor** to keep working with your draft and result.
 
 The browser uses the original `SELECT` statements as read-only common table expressions and loads the model’s `gold_margin` macro. The final `SELECT` applies the dashboard filters and display units. In the Maine comparison, it also reproduces the chart’s JavaScript subtraction for the other hospitals.
 
@@ -31,7 +35,9 @@ On the [national dashboard](../site/dashboard.html), the four headline figures u
 
 Open the [hosted warehouse](https://apf.fyi/poa-se/site/catalog.html?mode=warehouse). Select **What drives Medicare volume in Maine?** and change the state or year. Try **Can we link stays to the same fiscal year?** to join hospital payments and cost reports with the original provider and date restrictions. The [field review](public-fields.md) lists each exclusion, the three releases, and the coverage limits. The 44 tables represent 9,909,766 rows at different levels of aggregation. Never add those counts to estimate unique people or stays.
 
-The catalog and five-row previews open from a 99 KB manifest. The first query starts DuckDB-Wasm in a dedicated browser worker. The compressed core, bindings, and two signed extensions together occupy 12.9 MB before any additional HTTP compression. Data transfers depend on the SQL. The ranking needs 3,235 bytes of Parquet. The following 2024 query reads one 3.58 MB file and returns 4,952,481 disclosed stays.
+The catalog and five-row previews open from a 99 KB manifest. On Pages, the wide homepage starts DuckDB-Wasm in a dedicated browser worker and joins `warehouse.financial_reports` with `warehouse.financial_pairs` for the opening margin. These Parquet files total about 8.4 MB. The compressed engine, bindings, and two signed extensions add 12.9 MB before additional HTTP compression. The compact homepage defers those downloads. Its ranking query needs just 3,235 bytes of Parquet.
+
+Select the file count and elapsed time to open **Query details**. Expand a table to see which Parquet files the worker mounted for the query, including files already in memory. The row count comes from file metadata. DuckDB may skip row groups or entire files, so this count cannot tell you how many records it scanned. The following 2024 query uses one 3.58 MB file and returns 4,952,481 disclosed stays.
 
 ```sql
 SELECT sum(discharges) AS disclosed_stays
@@ -82,6 +88,8 @@ ORDER BY year
 ```
 
 ## How would this work on Databricks?
+
+Choose **Compare the open-source stack** in the desktop introduction or **How it works** in datavibes. The guide compares the open-source implementation with a proposed Databricks design. From there, open table lineage or Maine’s dbt test.
 
 In [datavibes](../site/catalog.html?group=medallion&panel=lineage), select **Medallion** in the catalog or click a layer badge beside a table name. The [medallion architecture](financial.md#the-medallion-architecture) describes the work performed on a record. Switch to **Release** to see which product published it. Both views preserve the SQL name and the current draft.
 
@@ -135,6 +143,6 @@ For the offline ZIP, run `python -B -m pipeline.catalog --verify` to compare eve
 
 Run `python -B -m pipeline.workspace --verify` to compare every displayed source file to its original bytes. After a source change, rebuild with `python -B -m pipeline.workspace`. The portable builder repeats the comparison against its allowlist. Run `node tests/catalog.cjs` and `node tests/workspace.cjs` in the source checkout with Playwright available. Set `MOC_SITE` to a staged site directory to test the offline copy. Check the packaged [entry point](../site/catalog.html) and match the [hosted checksums](https://apf.fyi/poa-se/checksums.json) separately after publication.
 
-The offline opening editor uses ten existing ranking rows and a 981 KB inline SQLite engine. The national catalog and file browser load on their own page. Including the shared runtime, that page requires about 22.2 MB before compression, or 6.6 MB with local gzip. No remote runtime, credentials, or application server are required. The bundled [sql.js](https://github.com/sql-js/sql.js) 1.17.0 inline WebAssembly build and [MIT license](https://github.com/fenerty/poa-se/blob/main/site/vendor/sql-js-license.md) are unmodified files from the [npm package](https://registry.npmjs.org/sql.js/-/sql.js-1.17.0.tgz). The portable builder pins their SHA-256 hashes.
+The offline compact preview uses ten existing ranking rows and a 981 KB inline SQLite engine. The full offline catalog and file browser require about 22.2 MB before compression, or 6.6 MB with local gzip, including the shared runtime. No remote runtime, credentials, or application server are required. The bundled [sql.js](https://github.com/sql-js/sql.js) 1.17.0 inline WebAssembly build and [MIT license](https://github.com/fenerty/poa-se/blob/main/site/vendor/sql-js-license.md) are unmodified files from the [npm package](https://registry.npmjs.org/sql.js/-/sql.js-1.17.0.tgz). The portable builder pins their SHA-256 hashes.
 
-The offline SQLite briefing allows one read-only SELECT or WITH statement, 50 columns, 16,000 characters of SQL, and five seconds of execution per run. Stop discards the worker. The grid, chart, and CSV use the first 200 rows. Sort explicitly for a repeatable order. CSV leaves null fields empty and protects text that looks like a spreadsheet formula. Import identifiers as text. Drafts stay in memory while switching examples. No visitor SQL is placed in a URL, sent to a service, or executed against the original warehouse.
+The offline SQLite editor allows one read-only SELECT or WITH statement, 50 columns, 16,000 characters of SQL, and five seconds of execution per run. Stop discards the worker. The grid, chart, and CSV use the first 200 rows. Sort explicitly for a repeatable order. CSV leaves null fields empty and protects text that looks like a spreadsheet formula. Import identifiers as text. Drafts stay in memory while switching examples. No visitor SQL is placed in a URL, sent to a service, or executed against the original warehouse.

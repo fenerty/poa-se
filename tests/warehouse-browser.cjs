@@ -59,12 +59,17 @@ const address = base+"site/catalog.html?mode=warehouse";
     const shot = async file=>{
       if (process.env.MOC_SCREENSHOTS) await page.screenshot({path:resolve(process.env.MOC_SCREENSHOTS,file+".png"),fullPage:true});
     };
+    // Measure the compact preview's single Parquet request in isolation.
+    // The desktop home runs the full dashboard query in its own editor.
+    await page.setViewportSize({width:1024,height:850});
     await page.goto(base);
     const preview = await page.inputValue("#quickSql");
     assert.match(preview,/ORDER BY published_revenue DESC/i);
+    assert.equal(parts().length,0);
     await page.click(".openRoute");
     await page.waitForURL(u=>u.searchParams.get("mode")==="warehouse");
     const published = await ready();
+    await page.setViewportSize({width:1366,height:850});
     assert.equal(await page.inputValue("#sql"),preview);
     assert.match(published,/Eastern Maine\s+2049507129[\s\S]*Maine Medical Center\s+1711879407/);
     assert.equal(await page.locator("#tree [data-table]").count(),44);
