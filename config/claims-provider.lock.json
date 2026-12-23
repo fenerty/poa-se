@@ -1,0 +1,19 @@
+{
+  "editions": [
+    {
+      "id": "provider-2024",
+      "title": "Medicare Inpatient Hospitals - by Provider : 2024-01-01",
+      "year": 2024,
+      "publisher": "Centers for Medicare & Medicaid Services",
+      "url": "https://data.cms.gov/sites/default/files/2026-04/d9525c59-002b-45b3-af22-c81061a62dcd/mup_inp_ry26_p04_v10_dy24_prv.csv",
+      "source": "https://data.cms.gov/provider-summary-by-type-of-service/medicare-inpatient-hospitals/medicare-inpatient-hospitals-by-provider",
+      "catalog_id": "https://data.cms.gov/data-api/v1/dataset/ee6fb1a5-39b9-46b3-a980-a7284551a732/data-viewer",
+      "catalog_modified": "2026-04-23",
+      "path": "data/raw/claims-provider/mup_inp_ry26_p04_v10_dy24_prv.csv",
+      "bytes": 1783618,
+      "sha256": "c8c556451429e3517efa4dd2c7cc9b707b2344af42ff96c284221ad1062dc705",
+      "captured_at": "2026-12-23T01:43:32+00:00",
+      "locator": "One-based provider CSV record including header. Calendar year of discharge."
+    }
+  ]
+}

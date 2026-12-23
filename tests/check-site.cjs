@@ -16,6 +16,7 @@ assert.equal(ledgerParents.study.inputs.mission,ledgerParents.mission.id);
 assert.equal(ledgerParents.panel.inputs.study,ledgerParents.study.id);
 const libraryHTML=read("site/library.html").toString();
 const libraryPages=new Set(Array.from(libraryHTML.matchAll(/class="libEntry" href="([a-z-]+\.html)/g),m=>m[1]));
+assert.equal((libraryHTML.match(/class="libEntry" href="claims\.html"/g)||[]).length,1);
 for(const file of fs.readdirSync(path.resolve(root,"site")).filter(n=>n.endsWith(".html"))){
   if(!["explore.html","library.html","tracker.html","guide.html"].includes(file)){
     assert.ok(libraryPages.has(file),file+" is missing from the library");
@@ -380,6 +381,7 @@ for(const f of ["site/library.html","site/dashboard.html","site/reconciliation.h
     assert.ok(fs.existsSync(path.resolve(root,path.dirname(f),decodeURIComponent(ref))),f+" broken link "+ref);
   }
   if(f.includes("tracker")||f.includes("guide")){
+    for(const anchor of ['id="claims"','id="claimsSources"','href="claims.html','href="../docs/claims.md"','href="../docs/claims-methods.md"'])assert.ok(s.includes(anchor),f+" missing "+anchor);
     assert.ok(s.includes('src="ledger-inputs.js"'));
     assert.doesNotMatch(s,/src="(?:mission|study|panel)-data\.js"/);
     for(const name of ["release","sources","opportunities","roadmap","evidence"])assert.ok(s.includes('src="'+name+'.js"'));
@@ -391,7 +393,23 @@ for(const f of ["site/library.html","site/dashboard.html","site/reconciliation.h
   }
 }
 const active=[...MOC_SOURCES,...OPPORTUNITIES].filter(x=>x.active);
-assert.equal(new Set(active.map(x=>x.active)).size,18);
+assert.equal(new Set(active.filter(x=>x.ledger!=="claims").map(x=>x.active)).size,18);
+// Both reference pages expose these receipts without loading the browser projection.
+// Check the copied metadata against the selected claims edition on every site audit.
+evaluate("claims-release.js");
+const claims=ctx.window.POA_CLAIMS;
+const claimSources=active.filter(x=>x.ledger==="claims");
+assert.deepEqual(claimSources.map(x=>x.active).sort(),["provider-2024","service-2024"]);
+for(const item of claimSources){
+  const src=claims.manifest.sources.find(x=>x.id===item.active);
+  assert.equal(item.file,src.url);
+  for(const key of ["captured_at","bytes","sha256"])assert.equal(item[key],src[key],item.active+" "+key);
+  assert.equal(hash(src.path),src.sha256);
+}
+const trackerHTML=read("site/tracker.html").toString();
+for(const id of [claims.id,claims.manifest.financial])assert.ok(trackerHTML.includes("<code>"+id+"</code>"),id);
+assert.ok(MILESTONES.find(m=>m.id==="p6").now.includes(claims.id));
+assert.match(read("site/reference.js").toString(),/\["claims",/);
 for(const v of active)assert.ok(v.evidence);
 console.log("Verified "+r.id+", "+rows+" browser rows, "+included+" eligible, "+MILESTONES.length+" milestones and "+[...MOC_SOURCES,...OPPORTUNITIES].filter(x=>!x.active&&!x.watch).length+" proposals.");
 console.log("Verified "+proof.id+", "+review.rows.length+" reviews, "+captured.size+" documents, "+links.size+" external reference and "+flips.length+" reversals.");

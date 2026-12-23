@@ -12,6 +12,7 @@ const shots=process.env.MOC_SCREENSHOTS;
   const errors=[];
   page.setDefaultTimeout(4500);
   page.on("pageerror",e=>errors.push(e.message));
+  page.on("console",m=>{if(m.type()==="error")errors.push(page.url()+" "+m.text())});
   await page.route(/^https?:/,r=>{errors.push("External call "+r.request().url());return r.abort()});
   const open=async file=>{await page.goto(local+"/"+file);await page.waitForLoadState("load")};
   const shot=async name=>{if(shots)await page.screenshot({path:resolve(shots,name+".png")})};
@@ -21,6 +22,169 @@ const shots=process.env.MOC_SCREENSHOTS;
     assert.deepEqual(overflow,[],"Overflow on "+page.url()+" "+JSON.stringify(overflow));
   };
   const value=sel=>page.locator(sel).innerText();
+  // Exercise both paths into lineage. A comparison-only summary must never
+  // inherit a source locator from the other report covering that period.
+  for(const width of [1376,390,320]){
+    await page.setViewportSize({width,height:960});
+    await open("financial.html");
+    const next=async()=>{
+      const href=await page.getAttribute("#steps .next","href");
+      await page.click("#steps .next");
+      if(href) await page.waitForSelector("#story."+href.slice(1));
+      await noOverflow();
+    };
+    const choice=async(k,i)=>page.click('main [data-set="'+k+'"][value="'+i+'"]');
+    await noOverflow();
+    await shot("finance-"+width);
+    await next();
+    assert.match(await value("#story"),/\+1\.00%/);
+    await page.selectOption("#kind","CAH");
+    await page.selectOption("#region","US");
+    await page.selectOption("#year","2018");
+    assert.match(await value("#story"),/net loss/);
+    await page.click("#reset");
+    await page.selectOption("#report","791705");
+    await page.click('main a[href="#lineage"]');
+    await choice("layer",1);
+    assert.match(await value("#story"),/withhold the worksheet link/);
+    await page.goBack();
+    await page.waitForSelector("#story.dashboard");
+    await next();
+    assert.match(await value("#story"),/338 million/);
+    await next();
+    assert.match(await value("#story"),/662 million/);
+    await next();
+    assert.match(await value("#story"),/7,399,694/);
+    await next();
+    assert.match(await value("#story"),/−19\.83%/);
+    await choice("scenario",2);
+    assert.match(await value("#story"),/16 of 16/);
+    await next();
+    await choice("layer",1);
+    assert.match(await value("#story"),/An exact filing match/);
+    await shot("finance-lineage-"+width);
+    for (const i of [0,1,2]) {
+      await choice("layer",i);
+      await page.locator("details summary").evaluateAll(nodes=>nodes.forEach(n=>n.click()));
+      await noOverflow();
+    }
+    await next();
+    await page.click('a[href="#research"]');
+    for (const [i,n] of [10,9,7,7].entries()) {
+      await choice("edition",i);
+      assert.ok((await value("#story")).includes(n+" of 10"));
+    }
+    await page.selectOption("#row","10");
+    await page.click("details:first-of-type summary");
+    await noOverflow();
+  }
+  for(const width of [1376,390,320]){
+    await page.setViewportSize({width,height:960});
+    const next=async chapter=>{
+      assert.equal(await page.getAttribute("#steps .next","href"),"#"+chapter);
+      await page.click("#steps .next");
+      await page.waitForURL("**/claims.html#"+chapter);
+      const ready={mix:"#pair",hospital:"#find",payment:"#az",lineage:'a[href="tracker.html#claims"]'};
+      await page.locator(ready[chapter]).waitFor({state:"attached"});
+      await noOverflow();
+    };
+    const choose=async(key,index)=>{
+      const button=page.locator('#story button[data-choice="'+key+'"][value="'+index+'"]');
+      await button.click();
+      assert.equal(await button.getAttribute("aria-pressed"),"true");
+      assert.equal(await page.locator('[data-choice="'+key+'"][aria-pressed="true"]').count(),1);
+      await noOverflow();
+    };
+    const inspect=async pattern=>{
+      await page.locator("#story details").evaluateAll(nodes=>nodes.forEach(n=>n.open=true));
+      assert.match(await value("#story"),pattern);
+      await noOverflow();
+    };
+    await open("claims.html");
+    await shot("claims-"+width);
+    assert.match(await value("#story"),/6,904,504[\s\S]*4,952,481[\s\S]*1,952,023/);
+    await inspect(/539[\s\S]*540[\s\S]*40,627/);
+    assert.match(await value("#story pre"),/FROM claims_finance/);
+    await page.click('[data-hospital="110209"]');
+    await page.waitForSelector("#facts");
+    assert.equal(await page.inputValue("#ccn"),"110209");
+    assert.match(await value("#facts"),/detail exceeds total[\s\S]*813626/);
+    await page.goBack();
+    await page.locator('#steps a[href="#mix"]').waitFor();
+    await next("mix");
+    for(const [stage,gap] of ["$2,603","$2,535","$1,568","$1,144"].entries()){
+      await choose("stage",stage);
+      assert.equal(await value("#story .major"),gap);
+    }
+    await page.click("#groups summary");
+    assert.equal(await page.locator("#drg option").count(),84);
+    await page.selectOption("#drg","1");
+    await inspect(/59,050[\s\S]*58,777/);
+    await page.selectOption("#pair","pennsylvania");
+    assert.equal(await page.locator("#drg option").count(),103);
+    assert.equal(await value("#story .major"),"$2,569");
+    await noOverflow();
+    await next("hospital");
+    await page.locator("#find").waitFor();
+    await page.fill("#find","no such hospital here");
+    assert.equal(await page.locator("#ccn option").count(),0);
+    assert.match(await value("#facts"),/No matching hospitals/);
+    await page.fill("#find","020026");
+    assert.match(await value("#facts"),/Report unavailable/);
+    assert.doesNotMatch(await value("#facts"),/Net patient revenue/);
+    await page.fill("#find","");
+    assert.equal(await page.locator("#ccn option").count(),3044);
+    // Recount direction within the aligned cohort only. An offset fiscal
+    // year must never present a computed difference for the reader.
+    for (const [scope,n] of [["above",1124],["below",54],["equal",29],["offset",1667],["unavailable",170]]){
+      await page.selectOption("#scope",scope);
+      assert.equal(await page.locator("#ccn option").count(),n);
+      assert.equal(await page.locator("#facts .pairFig").count(),["offset","unavailable"].includes(scope)?0:1);
+      await noOverflow();
+    }
+    await page.selectOption("#scope","all");
+    await page.selectOption("#ccn","020017");
+    assert.match(await value("#facts"),/818231[\s\S]*Exact filing link/);
+    await page.click('[data-hospital="200033"]');
+    assert.match(await value("#facts"),/58,728,897[\s\S]*799688[\s\S]*differs from the claims year/);
+    await inspect(/1,207 of 3,044[\s\S]*29 have the same/);
+    await next("payment");
+    await shot("claims-payment-"+width);
+    for(const [rule,total] of ["$11,519,986","$11,523,943"].entries()){
+      await choose("rule",rule);
+      assert.equal(await value("#story .major"),total);
+      assert.match(await value("#story"),/146,607 FY2017[\s\S]*54 hospitals[\s\S]*95\.3%/);
+    }
+    // The scenario switch only changes statewide totals. The provider
+    // trace uses v36 even when v35 is selected for the sensitivity test.
+    await page.click("#volume summary");
+    assert.match(await value("#volume"),/53 hospitals[\s\S]*356,109[\s\S]*146,362[\s\S]*11,506,216[\s\S]*150,945[\s\S]*11,862,325/);
+    await noOverflow();
+    await page.click("#roster summary");
+    assert.equal(await page.locator("#az option").count(),66);
+    assert.match(await value("#roster"),/v36[\s\S]*542,116[\s\S]*824429[\s\S]*5,685[\s\S]*588,941/);
+    for(const [ccn,check] of [
+      ["030001",/Included[\s\S]*13,769[\s\S]*99[\s\S]*95/],
+      ["030023",/Outside the affected wage floor[\s\S]*3,788[\s\S]*Unavailable/],
+      ["030118",/No Impact file row[\s\S]*Unavailable[\s\S]*151[\s\S]*Unavailable/]
+    ]){
+      await page.selectOption("#az",ccn);
+      assert.ok(await page.locator("#az").isVisible());
+      assert.match(await value("#roster .ledger:not(.paired-report)"),check);
+      await noOverflow();
+    }
+    await inspect(/FROM claims_payment[\s\S]*SHA-256/);
+    await next("lineage");
+    await shot("claims-lineage-"+width);
+    assert.match(await value("#story"),/145,879[\s\S]*86,212[\s\S]*Row 810[\s\S]*539 stays[\s\S]*540 stays/);
+    await inspect(/Unity Catalog[\s\S]*Financial parent [a-f0-9]{16}/);
+    assert.equal(await page.locator("#story details .ledger code").count(),20);
+    await page.click('[data-hospital="110209"]');
+    await page.locator("#facts").waitFor();
+    assert.equal(await page.inputValue("#ccn"),"110209");
+    await noOverflow();
+  }
+  await page.setViewportSize({width:1376,height:1050});
   await open("reconciliation.html");
   await shot("reconciliation");
   assert.match(await value("#uwResult"),/34,505,484/);
@@ -373,6 +537,8 @@ const shots=process.env.MOC_SCREENSHOTS;
   await page.click('.allCases');
   await page.waitForLoadState();
   assert.equal(await page.locator(".libEntry:visible").count(),4);
+  assert.equal(await page.locator(".libEntry").count(),39);
+  assert.equal(await page.locator('.libEntry[href^="claims.html"]').count(),1);
   await page.fill("#libQuery","Geisinger");
   assert.ok(await page.locator('.libEntry[href="labor.html"]').isVisible());
   await page.fill("#libQuery","500008");
@@ -384,7 +550,8 @@ const shots=process.env.MOC_SCREENSHOTS;
   await page.click('#moreCases a[href*="topic=payments"]');
   await page.locator('[data-filter="payments"][aria-current]').waitFor();
   assert.ok(page.url().includes("topic=payments"));
-  assert.equal(await page.locator(".libEntry:visible").count(),6);
+  assert.equal(await page.locator(".libEntry:visible").count(),7);
+  assert.ok(await page.locator('.libEntry[href^="claims.html"]').isVisible());
   await page.click('[data-filter="archive"]');
   assert.ok(await page.locator('.libEntry[href="transitions.html"]').isVisible());
   await page.goBack();
@@ -742,7 +909,8 @@ const shots=process.env.MOC_SCREENSHOTS;
       await page.click('#moreCases a[href*="topic=finance"]');
       await page.locator('#libChoice option[value="finance"]').waitFor({state:"attached"});
       await page.selectOption("#libChoice","all");
-      assert.equal(await page.locator(".libEntry:visible").count(),37);
+      assert.equal(await page.locator(".libEntry:visible").count(),39);
+      assert.ok(await page.locator('.libEntry[href^="claims.html"]').isVisible());
       await noOverflow();
     }
     if(name==="profile")await page.locator("#profileFacts table").waitFor();

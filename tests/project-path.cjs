@@ -15,6 +15,7 @@ const byline="Austin P. Fenerty";
   p.setDefaultTimeout(5000);
   const errors=[];
   p.on("pageerror",e=>errors.push(e.message));
+  p.on("console",m=>{if(m.type()==="error")errors.push(p.url()+" "+m.text())});
   await p.route("**/*",async r=>{
    const url=r.request().url();
    const name=decodeURIComponent(new URL(url).pathname.slice("/poa-se/".length))||"index.html";
@@ -24,8 +25,20 @@ const byline="Austin P. Fenerty";
    }
    return r.fulfill({path:target});
   });
+  // Pages can embed the introductory document with a base element or
+  // redirect to it. In either case, navigation must stay under /poa-se/.
   await p.goto(base);
-  assert.ok([base,base+"site/explore.html"].includes(p.url()));
+  await p.locator("#story.start h1").waitFor();
+  assert.ok([base,base+"site/financial.html"].includes(p.url()),p.url());
+  assert.equal(await p.evaluate(()=>document.baseURI),base+"site/financial.html");
+  assert.match(await p.locator(".brand small").innerText(),/A second opinion on\s+U\.S\. healthcare data\./);
+  assert.equal(await p.locator(".byline").innerText(),byline);
+  assert.match(await p.locator("#story").innerText(),/warehouse/i);
+  await p.click("#steps .next");
+  await p.waitForURL(base+"site/financial.html#dashboard");
+  await p.locator("#story.dashboard").waitFor();
+  assert.match(await p.locator("#story").innerText(),/\+1\.00%/);
+  await p.goto(base+"site/explore.html");
   assert.match(await p.locator(".gMotto").innerText(),/A second opinion on\s+U\.S\. healthcare data\./);
   assert.match(await p.locator("#gTitle").innerText(),/Whose community/);
   assert.equal(await p.locator(".gAuthor a").innerText(),byline);
@@ -41,9 +54,61 @@ const byline="Austin P. Fenerty";
   await p.click('#mainNav a[href="dashboard.html"]');
   await p.locator("#dMetrics > *").first().waitFor();
   assert.match(await p.locator("#dMetrics").innerText(),/2,936/);
+  // This path is served from the release, without a local SQL runtime.
+  await p.goto(base+"site/financial.html#lineage");
+  await p.click('[data-set="layer"][value="1"]');
+  assert.match(await p.locator("#story").innerText(),/7,399,705/);
+  await p.goto(base+"site/financial.html#research");
+  await p.click('[data-set="edition"][value="0"]');
+  assert.match(await p.locator("#story").innerText(),/10 of 10/);
   for(const width of [1366,390,320]){
    await p.setViewportSize({width,height:850});
-   await p.goto(base);
+   const checkWidth=async()=>assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),p.url()+" "+width);
+   await p.goto(base+"site/financial.html#further");
+   await p.click('#steps .next[href="claims.html"]');
+   await p.waitForURL(base+"site/claims.html");
+   assert.match(await p.locator("#story").innerText(),/1,952,023/);
+   await checkWidth();
+   await p.click('#steps .next[href="#mix"]');
+   await p.locator("#pair").waitFor();
+   assert.equal(await p.locator("#story .major").innerText(),"$2,603");
+   await p.click('#steps .next[data-choice="stage"][value="3"]');
+   assert.equal(await p.locator("#story .major").innerText(),"$1,144");
+   await checkWidth();
+   await p.click('#steps .next[href="#hospital"]');
+   await p.fill("#find","110209");
+   assert.match(await p.locator("#facts").innerText(),/539[\s\S]*detail exceeds total/);
+   await checkWidth();
+   await p.click('#steps .next[href="#payment"]');
+   await p.waitForURL(base+"site/claims.html#payment");
+   await p.reload();
+   for(const [mode,value] of [[1,"$11,523,943"],[0,"$11,519,986"]]){
+    await p.click('[data-choice="rule"][value="'+mode+'"]');
+    assert.equal(await p.locator("#story .major").innerText(),value);
+    await checkWidth();
+   }
+   await p.click("#roster summary");
+   await p.selectOption("#az","030002");
+   assert.match(await p.locator("#roster .ledger:not(.paired-report)").innerText(),/5,334[\s\S]*549,104/);
+   await checkWidth();
+   await p.click('#steps .next[href="#lineage"]');
+   await p.waitForURL(base+"site/claims.html#lineage");
+   await p.locator('a[href="guide.html#claims"]').waitFor();
+   await p.locator("#story details").evaluateAll(nodes=>nodes.forEach(n=>n.open=true));
+   assert.match(await p.locator("#story").innerText(),/claims_finance[\s\S]*Unity Catalog/);
+   for(const href of ["guide.html#claims","tracker.html#claims","../warehouse/claims_bridge.sql","../docs/claims.md"]){
+    const url=await p.locator('#story a[href="'+href+'"]').evaluate(link=>link.href);
+    assert.ok(url.startsWith(base)&&fs.existsSync(resolve(root,url.slice(base.length).split("#")[0])),url);
+   }
+   await checkWidth();
+   await p.click('#steps .next[href="library.html"]');
+   assert.equal(await p.locator(".libEntry").count(),39);
+   await p.fill("#libQuery","claims");
+   await p.click('.libEntry[href^="claims.html"]');
+   await p.locator("#steps .next").waitFor();
+   assert.equal(new URL(p.url()).pathname,"/poa-se/site/claims.html");
+   await checkWidth();
+   await p.goto(base+"site/explore.html");
    await p.click('[data-rank="1"]');
    assert.match(await p.locator("#homeConclusion").innerText(),/999,803,288/);
    await p.click("#homeOrigins > summary");
@@ -105,6 +170,9 @@ const byline="Austin P. Fenerty";
   }
   await p.setViewportSize({width:1366,height:850});
   await p.click("#mast .identity");
+  await p.waitForURL(base+"site/financial.html");
+  await p.locator("#story.start").waitFor();
+  await p.goto(base+"site/explore.html");
   await p.click('.allCases');
   await p.click('.libEntry[href="trace.html"]');
   assert.match(await p.locator("#rankMath").innerText(),/870,166,742/);
@@ -125,7 +193,7 @@ const byline="Austin P. Fenerty";
   assert.ok((await p.title()).includes(project));
   for(const width of [1366,390,320]){
    await p.setViewportSize({width,height:850});
-   await p.goto(base);
+   await p.goto(base+"site/explore.html");
    if(process.env.POA_SHOTS&&width===1366)await p.screenshot({path:resolve(process.env.POA_SHOTS,"labor-home.png")});
    await p.click('.allCases');
    await p.fill("#libQuery","Goodyear");
@@ -157,7 +225,7 @@ const byline="Austin P. Fenerty";
     assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"Income "+option+" "+width);
    }
    const overflow=async()=>assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),p.url()+" "+width);
-   await p.goto(base);
+   await p.goto(base+"site/explore.html");
    await p.click('.allCases');
    assert.ok(await p.locator('.libEntry[href="retirement.html"]').isVisible());
    await p.goto(base+"site/federal.html");
@@ -327,7 +395,7 @@ const byline="Austin P. Fenerty";
     assert.ok((await p.locator("#dealChart").innerText()).includes(val));
    }
    await p.locator("main details").evaluateAll(nodes=>nodes.forEach(n=>n.open=true));await peWidth();
-   await p.goto(base);
+   await p.goto(base+"site/explore.html");
    await p.click('.allCases');
    await p.click('.libEntry[href="labor.html"]');
    const shot=async name=>{if(process.env.POA_SHOTS&&width!==390)await p.screenshot({path:resolve(process.env.POA_SHOTS,name+width+".png")})};
@@ -375,7 +443,7 @@ const byline="Austin P. Fenerty";
     await p.click("#caseRecords summary");await overflow();
    }
    assert.match(await p.locator("#caseDetail").innerText(),/Unresolved/);
-   await p.goto(base);
+   await p.goto(base+"site/explore.html");
    await p.click('.allCases');
    await p.fill("#libQuery","Wisconsin");
    await p.click(".libEntry[href='holy-family.html']");
@@ -498,10 +566,26 @@ const byline="Austin P. Fenerty";
   for(const f of fs.readdirSync(resolve(root,"site")).filter(f=>f.endsWith(".html"))){
    await p.goto(base+"site/"+f);
    assert.ok((await p.title()).includes(project),f);
-   assert.ok((await p.locator("#foot").innerText()).includes(byline),f+" missing byline");
-   assert.equal(await p.locator("#mainNav>a:visible").count(),6,"Direct desktop navigation on "+f);
-   assert.equal(await p.locator("#mainNav>a[aria-current]").count(),1,f);
-   if(!["explore.html","guide.html","tracker.html","library.html"].includes(f)){
+   const guided=f==="financial.html"||f==="claims.html";
+   assert.ok((await p.locator(guided?"footer":"#foot").innerText()).includes(byline),f+" missing byline");
+   if(f==="claims.html"){
+    assert.equal(await p.locator("#steps .next").getAttribute("href"),"#mix");
+    assert.match(await p.locator("#story").innerText(),/1,952,023/);
+   } else if(guided){
+    // In the briefing the reader sees one next step. The full library
+    // follows the investigation, and the evidence links live with the SQL.
+    assert.equal(await p.locator("#steps a:visible").count(),1);
+    assert.equal(await p.locator("#steps .next").getAttribute("href"),"#dashboard");
+    await p.goto(base+"site/financial.html#further");
+    await p.locator('#story a[href="library.html"]').waitFor();
+    await p.goto(base+"site/financial.html#lineage");
+    await p.locator('#story a[href="guide.html#milestones"]').waitFor();
+    await p.locator('#story a[href="tracker.html#milestones"]').waitFor();
+   } else {
+    assert.equal(await p.locator("#mainNav>a:visible").count(),6,"Direct desktop navigation on "+f);
+    assert.equal(await p.locator("#mainNav>a[aria-current]").count(),1,f);
+   }
+   if(!guided&&!["explore.html","guide.html","tracker.html","library.html"].includes(f)){
     assert.equal(await p.locator(".localAudit a[href*='#']").count(),2,"Missing contextual evidence on "+f);
     if(!["observatory.html","dashboard.html"].includes(f))assert.ok(await p.locator(".sectionPath a").isVisible(),f);
    }

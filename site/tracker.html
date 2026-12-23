@@ -76,6 +76,21 @@
 </div>
 <div id="referenceContent">
  <div id="referenceLead" hidden></div>
+<section class="block" id="claims">
+ <p class="eyebrow">Medicare inpatient payments &nbsp; / &nbsp; Selected locally</p>
+ <div class="line"><h2>How many discharges can we compare?</h2><a href="claims.html">Open the claims dashboard →</a></div>
+ <p>For calendar 2024, CMS reports <strong>6,904,504 discharges</strong> in the provider file and <strong>4,952,481</strong> in the diagnosis groups it discloses. The net difference is 1,952,023. Both files cover short-term inpatient prospective payment hospitals serving Original Medicare Part A patients.</p>
+ <div id="claimsSources"></div>
+ <h3>Checks after joining the files</h3>
+ <p>All 3,044 providers and $107,019,986,512 in Medicare payments survive the join. The 138 providers without detail stay in the totals. At provider <code>110209</code> the three disclosed rows add to 540 stays, one more than the 539 on provider row 810. Coverage stays blank pending review. <a href="claims.html#coverage">Inspect the exception</a>.</p>
+ <p>Only 1,207 providers match a single eligible cost report for the exact calendar year. The remaining records have different fiscal dates or no usable report. No payments are split across fiscal years.</p>
+ <details><summary>Separate editions for origins and the Arizona rate model</summary>
+  <p>The <a href="#origins">2024 Hospital Service Area file</a> has 146,995 disclosed provider and ZIP rows and 1,009,706 suppressed rows. Of 13,512,386 disclosed discharges, 13,159,336 map to counties and 353,050 remain unmapped. The file includes some Medicare Advantage stays. Keep it separate from the Part A diagnosis groups.</p>
+  <p>The <a href="#retirement">Arizona audit reconstruction</a> uses 146,607 FY2017 cases for 54 providers. The corrected FY2019 wage index was 1.0528. Substituting the audit’s 1.0627 yields $11,519,986 in modeled avoided base payments. Nine other providers were off the floor and three lacked volume. Holding 53 hospitals fixed and substituting Title XVIII cost-report discharges increases the v36 estimate by $356,109. Report 711312 covers four months and is excluded from both paired sums.</p>
+ </details>
+ <p>Claims <code>ea7a36c7fa228737</code> · Financial parent <code>594e952b3ec457b4</code> · 32 source records · 20 local tables. Check the <a href="https://apf.fyi/poa-se/checksums.json">hosted checksums</a> to identify the public edition.</p>
+ <div class="toolbar"><a href="claims.html#lineage">Trace one record →</a><a href="guide.html#claims">Payment comparison</a><a href="../docs/claims.md">Rebuild instructions</a><a href="../docs/claims-methods.md">Methods and SQL</a><a href="claims-release.js">Browser release</a></div>
+</section>
 <section class="block" id="reconciliation">
  <p class="eyebrow" id="reconciliationVersion"></p>
  <h2>Where did UW Medical Center’s $34.5 million wage difference come from?</h2>
@@ -313,12 +328,14 @@
 <section id="nonprofit" class="block"></section>
 <section id="milestones" class="block">
   <div class="line"><h2>Delivery plan</h2><a href="../PLAN.md">Read the project plan ↗</a></div>
+  <p><a href="financial.html">Financial warehouse</a> · Selected locally · <code>594e952b3ec457b4</code>. Thirteen Parquet tables support the executive dashboard, Maine investigation and four-edition study replication. The <a href="../docs/financial.md">release notes</a> document the three parents, 82,027 exact matches, 4,183 different IDs and eight unmatched records. The public briefing contains a verified summary of the local tables.</p>
+  <p>Inspect <a href="financial.html#lineage">source rows and SQL</a> or revisit the <a href="../docs/warehouse-readiness.md">coverage review</a>. The <a href="#claims">claims release</a> links the 2024 provider and service files to these financial records.</p>
   <div id="stages"></div>
 </section>
 <section id="proposals" class="block catalog">
   <div class="line"><h2>Research opportunities</h2><span class="tag pending">Proposals only</span></div>
   <p>The proposed <a href="#prism-briefs">margin comparison</a> uses Geisinger as a control. The selected <a href="#labor">labor investigation</a> tests a different claim. A discrepancy that leaves the trend intact belongs in the supporting notes.</p>
-  <p><a href="../PLAN.md#next-investigations">Next checks for Geisinger and Maine</a> cover county uncertainty, Maine Medical Center’s remaining difference, historical availability and a new discharge year. The selected results still use calendar 2024 origins and the locked FY2022 Medicare summary for the ranking.</p>
+  <p><a href="../PLAN.md#next-investigations">Research priorities</a> include checking a published payment comparison with the <a href="#claims">2024 Medicare files</a>. The Maine revenue ranking uses the separate FY2022 Medicare summary.</p>
   <p>Start with a question. Each entry includes the observation, how to connect it, and where that connection can fail. No proposed source contributes to the current atlas.</p>
   <div class="choices"><label>Search<input type="search" id="q" placeholder="Try wages, ownership or disaster"></label>
     <label>Focus<select id="group"><option value="all">All proposals</option><option value="planned">Core roadmap</option><option value="extras">Context &amp; identity</option><option value="outside">Outside healthcare</option></select></label></div>

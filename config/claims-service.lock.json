@@ -1,0 +1,84 @@
+{
+  "year": 2024,
+  "catalog_id": "https://data.cms.gov/data-api/v1/dataset/690ddc6c-2767-4618-b277-420ffb2bf27c/data-viewer",
+  "catalog_modified": "2026-04-23",
+  "scope": "Original Medicare Part A fee-for-service short-term inpatient prospective payment system discharges by CMS Certification Number and Medicare Severity Diagnosis Related Group. The detailed file excludes aggregates with ten or fewer discharges. The provider summary uses the full population before this suppression.",
+  "limits": "The rows are calendar-year aggregates. A missing combination has unknown volume. Payment and charge estimates use the published average precision. They are not individual claims, final settlement amounts or all-payer totals.",
+  "controls": {
+    "rows": 145879,
+    "providers": 2906,
+    "drgs": 540,
+    "discharges": 4952481,
+    "min_discharges": 11,
+    "medicare_weighted": "75111479229.0019468",
+    "total_weighted": "90927479550.0001311",
+    "charge_weighted": "457648118614.0970072"
+  },
+  "editions": [
+    {
+      "id": "service-2024",
+      "title": "Medicare Inpatient Hospitals - by Provider and Service, CY2024",
+      "publisher": "Centers for Medicare & Medicaid Services",
+      "path": "data/raw/claims-service/MUP_INP_RY26_P03_V10_DY24_PrvSvc.CSV",
+      "url": "https://data.cms.gov/sites/default/files/2026-04/828defb5-c9e6-4442-8c1b-f27bc0799daf/MUP_INP_RY26_P03_V10_DY24_PrvSvc.CSV",
+      "sha256": "2ab6da15be4cd47c4ecc05e0f54545e4493ee4eea58df626d1aa2e6b19b65e0d",
+      "bytes": 37976130,
+      "captured_at": "2026-12-23T01:42:34+00:00",
+      "last_modified": "Fri, 10 Apr 2026 15:10:01 GMT",
+      "locator": "Header is row 1. Each data row describes one provider and one MS-DRG."
+    },
+    {
+      "id": "service-catalog",
+      "title": "CMS public data catalog",
+      "path": "data/raw/claims-service/catalog.json",
+      "url": "https://data.cms.gov/data.json",
+      "sha256": "abb743b9cb1274f68d929a0c843f236b661b631bc7b7abf198f98fc419797242",
+      "bytes": 18476133,
+      "captured_at": "2026-12-23T01:42:32+00:00",
+      "last_modified": "Tue, 22 Dec 2026 21:42:48 GMT"
+    },
+    {
+      "id": "service-dictionary",
+      "title": "Medicare Inpatient Hospitals - by Provider and Service Data Dictionary",
+      "path": "data/raw/claims-service/dictionary.json",
+      "url": "https://data.cms.gov/data-api/v1/dataset/ca9b5ef0-1386-4759-b2b6-5f9b35116786/dictionary",
+      "sha256": "c98fc4b8327bb1c0c7b2dafb4f2c5dfe7b2958afc98f83ca74bd5578590c13bd",
+      "bytes": 3841,
+      "captured_at": "2026-12-23T01:42:34+00:00",
+      "last_modified": "Wed, 23 Dec 2026 01:42:34 GMT",
+      "locator": "The dictionary calls the provider identifier Rndrng_CCN. The CSV header calls it Rndrng_Prvdr_CCN."
+    },
+    {
+      "id": "service-resources",
+      "title": "CMS release resources for the CY2024 provider and service file",
+      "path": "data/raw/claims-service/resources.json",
+      "url": "https://data.cms.gov/data-api/v1/dataset-resources/ca9b5ef0-1386-4759-b2b6-5f9b35116786",
+      "sha256": "aa0df709bfff6bd4d95e5fa86ab0490d20636641b675049c7afa65490263f3a6",
+      "bytes": 1008,
+      "captured_at": "2026-12-23T01:42:35+00:00",
+      "last_modified": "Wed, 23 Dec 2026 01:42:34 GMT"
+    },
+    {
+      "id": "service-methodology",
+      "title": "Medicare Inpatient Hospitals Methodology",
+      "path": "data/raw/claims-service/methodology.pdf",
+      "url": "https://data.cms.gov/sites/default/files/2024-06/MUP_INP_RY24_20240523_Methodology_508.pdf",
+      "sha256": "4f89e3418f1be3f3836d542e618432e99272f205e17b1c177551a6795530110f",
+      "bytes": 304374,
+      "captured_at": "2026-12-23T01:43:14+00:00",
+      "last_modified": "Mon, 03 Jun 2024 15:36:28 GMT",
+      "locator": "PDF pages 3 and 4. Population, exclusion threshold, source and independent summary definitions."
+    },
+    {
+      "id": "service-specifications",
+      "title": "Medicare Inpatient Hospitals Technical Specifications",
+      "path": "data/raw/claims-service/technical-specs.pdf",
+      "url": "https://data.cms.gov/sites/default/files/2023-05/MUP_INP_RY23_20230425_TechSpec_508.pdf",
+      "sha256": "98c197eba79d170632635f81a8ddfbdc563a1aa615811d9a776020a38b8284f9",
+      "bytes": 337217,
+      "captured_at": "2026-12-23T01:43:14+00:00",
+      "last_modified": "Mon, 01 May 2023 18:10:46 GMT",
+      "locator": "PDF pages 2 and 3. MedPAR selection, Medicare payment and provider and service grouping."
+    }
+  ]
+}

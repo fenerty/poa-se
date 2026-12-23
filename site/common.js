@@ -13,10 +13,10 @@ if(!R){
 }
 const first=R.years[0],last=R.years.at(-1);
 const page=document.body.dataset.page;
-// Keep the same destinations, names and order in the header and the start page.
+// Existing case links stay available. Start here leads to the guided warehouse tour.
 {
 const routes=[
-  ["explore","Start here","Check a Maine ranking and explore the national dashboard."],
+  ["financial","Start here","Trace a Maine ranking, then compare inpatient payments with the same mix of cases."],
   ["library","Case studies","See how a different choice of data changes a hospital ranking, a staffing trend or a payment estimate."],
   ["observatory","Engineering","Follow a wage difference from Medicare records through the warehouse, code and checks."],
   ["dashboard","National dashboard","Compare hospital finances by state and year, or look up one hospital’s reports, ownership and tax filings."],
@@ -26,30 +26,30 @@ const routes=[
 const sections={
  finance:["Hospital finances","arizona california retained ancillary holy-family campus profitability national proof reversals"],
  care:["Patients & staffing","community"],
- payments:["Medicare payments","federal wage payments dempsey connecticut"],
- engineering:["Engineering","observatory relationships reconciliation editions"],
+ payments:["Medicare payments","claims federal wage payments dempsey connecticut"],
+ engineering:["Engineering","observatory financial relationships reconciliation editions"],
  tools:["National dashboard","index dashboard profile history mission"],
  archive:["Research archive","study transitions events news staffing integrity signals"],
  cases:["Case studies","origins trace labor retirement"]
 };
 const topic=Object.keys(sections).find(k=>sections[k][1].split(" ").includes(page));
-const parent=topic==="engineering"?"observatory":topic==="tools"?"dashboard":topic?"library":page;
+const parent=page==="explore"?"financial":topic==="engineering"?"observatory":topic==="tools"?"dashboard":topic?"library":page;
 const roles={
  origins:"Defining a community",trace:"Verifying a ranking",labor:"Checking a definition",retirement:"Estimating a payment",
  index:"Financial atlas",profile:"Hospital profiles",history:"Ownership history",mission:"Nonprofit tax filings",
- reconciliation:"Wage reconciliation",relationships:"Matching providers",editions:"Comparing editions"
+ financial:"Shared financial warehouse",reconciliation:"Wage reconciliation",relationships:"Matching providers",editions:"Comparing editions"
 };
 const evidence={
   index:"denominator",dashboard:"national",profile:"national",mission:"links",history:"links",
   trace:"research-trace",arizona:"publication",california:"investigations","holy-family":"investigations",
   profitability:"investigations",reversals:"proof",community:"watch",federal:"wage",
-  observatory:"medicare",editions:"persistence",study:"provider-change",transitions:"longitudinal",
+  observatory:"medicare",financial:"milestones",editions:"persistence",study:"provider-change",transitions:"longitudinal",
   events:"geisinger",signals:"watch"
 };
 const guide=topic?(evidence[page]||page):null;
 const tracker=({denominator:"release",links:"nonprofit","provider-change":"study"})[guide]||guide;
 by("mast").innerHTML=`<div class="shell top">
-  <a class="identity" href="explore.html" aria-label="Present on Admission: Standard Error home"><img src="mark.svg" width="78" height="27" alt=""><span class="publication">Present on Admission: <em>Standard Error</em></span></a>
+  <a class="identity" href="financial.html" aria-label="Present on Admission: Standard Error home"><img src="mark.svg" width="78" height="27" alt=""><span class="publication">Present on Admission: <em>Standard Error</em></span></a>
   <button id="menuToggle" aria-controls="mainNav" aria-expanded="false"><span>Menu</span><svg width="18" height="18" aria-hidden="true" viewBox="0 0 20 20"><path d="M2 4h16M2 10h16M2 16h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
   <nav id="mainNav" aria-label="Main">
     ${routes.map(([key,title,help])=>'<a href="'+key+'.html" '+(page===key?'aria-current="page"':parent===key?'aria-current="location"':'')+'>'+title+'<span>'+help+'</span></a>').join("")}

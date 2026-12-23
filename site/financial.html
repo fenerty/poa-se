@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Financial warehouse · Present on Admission: Standard Error</title>
+  <meta name="description" content="Austin P. Fenerty follows a hospital ranking through three financial sources, a working dashboard and a research replication.">
+  <link rel="icon" href="favicon.svg">
+  <link rel="stylesheet" href="financial.css">
+  <!-- One verified projection serves all chapters, even when opened offline. -->
+  <script defer src="financial-release.js"></script>
+  <script defer src="financial.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#start">
+      <img src="mark.svg" width="75" height="27" alt="">
+      <span>Present on Admission: Standard Error<small>A second opinion on U.S. healthcare data.</small></span>
+    </a>
+    <span class="byline">Austin P. Fenerty</span>
+  </header>
+  <div class="track" aria-hidden="true"><div id="progress"></div></div>
+  <main id="story">
+    <p>Loading the verified financial release…</p>
+    <noscript>Enable JavaScript for this offline walkthrough or read the <a href="../docs/financial.md">engineering notes</a>.</noscript>
+  </main>
+  <nav id="steps" aria-label="Briefing"></nav>
+  <footer>Austin P. Fenerty <span id="version"></span></footer>
+  <!-- The routes describe independent sources and separate products. A shared
+       warehouse does not imply a direct join between every pair of tables. -->
+  <template id="intro">
+    <section class="split">
+      <div>
+        <p class="eyebrow">A public healthcare data warehouse</p>
+        <h1>Can we <em>trust</em> the numbers behind a healthcare decision?</h1>
+        <p class="intro">I built a warehouse to check hospital finances, compare Medicare payments and reproduce research using the same public records.</p>
+        <p id="scale"></p>
+        <p class="space"><a href="claims.html">Explore Medicare claims and payments</a></p>
+      </div>
+      <figure aria-label="Hospital data flows into a shared warehouse and out to three analyses">
+        <div class="ends"><span>CMS cost<br>reports</span><span>State hospital<br>accounts</span><span>Medicare claims<br>summaries</span></div>
+        <svg viewBox="0 0 450 288" aria-hidden="true">
+          <defs>
+            <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse">
+              <circle cx="3" cy="3" r="1" fill="#b7c9e5"/>
+            </pattern>
+            <linearGradient id="top" x1="0" x2="1" y1="0" y2="1">
+              <stop stop-color="#2563cf"/><stop offset="1" stop-color="#102d69"/>
+            </linearGradient>
+            <path id="wires" d="M75 12V45Q75 63 98 75L170 108M225 12V104M375 12V45Q375 63 352 75L280 108M75 276V243Q75 225 98 213L170 180M225 276V184M375 276V243Q375 225 352 213L280 180"/>
+            <g id="plate">
+              <path d="M92 110v12q0 6 8 10l115 50q10 5 20 0l115-50q8-4 8-10v-12" fill="#16243e"/>
+              <path d="M100 104l115-50q10-5 20 0l115 50q16 7 0 14l-115 50q-10 5-20 0l-115-50q-16-7 0-14"/>
+              <path d="M110 128l5 2m5 2l5 2m5 2l5 2" stroke="white" stroke-width="2"/>
+            </g>
+          </defs>
+          <rect x="10" y="28" width="430" height="232" fill="url(#grid)"/>
+          <use href="#wires" fill="none" stroke="#bccce2" stroke-width="2"/>
+          <use href="#wires" class="flow" fill="none" stroke="#154fbb" stroke-width="2" stroke-dasharray="12 34"/>
+          <g fill="#154fbb"><circle cx="75" cy="12" r="4"/><circle cx="225" cy="12" r="4"/><circle cx="375" cy="12" r="4"/></g>
+          <g fill="#007567"><circle cx="75" cy="276" r="4"/><circle cx="225" cy="276" r="4"/><circle cx="375" cy="276" r="4"/></g>
+          <use href="#plate" y="54" fill="#007567"/>
+          <use href="#plate" y="27" fill="#90addd"/>
+          <use href="#plate" fill="url(#top)"/>
+          <g fill="none" stroke="white" stroke-width="2">
+            <ellipse cx="225" cy="79" rx="18" ry="6"/>
+            <path d="M207 79v18a18 6 0 0 0 36 0V79m-36 9a18 6 0 0 0 36 0"/>
+          </g>
+          <text x="225" y="130" font-size="19" text-anchor="middle" fill="white" font-weight="600">Shared warehouse</text>
+        </svg>
+        <div class="ends"><span>Executive<br>dashboard</span><span>Independent<br>investigations</span><span>Research<br>replication</span></div>
+      </figure>
+    </section>
+  </template>
+</body>
+</html>

@@ -2,26 +2,61 @@
 
 **A second opinion on U.S. healthcare data.**
 
-Austin P. Fenerty · [Start here](site/explore.html) · [Case studies](site/library.html) · [Sources & checks](site/tracker.html)
+Austin P. Fenerty · [Start here](site/financial.html) · [Medicare claims](site/claims.html) · [Sources & checks](site/tracker.html)
 
-## What should someone remember?
+## Can we trust the healthcare numbers behind a decision?
 
-A published number can be accurate to the dollar and still answer the wrong question. Show a consequential decision, change one assumption, and give the reader the evidence needed to challenge the answer. A visitor should be able to finish one investigation without learning the history of the project.
+**Direction adopted 22 December 2026.** Show how one healthcare warehouse supports executive analysis, original investigations and independent checks of published research. Follow the same Maine hospitals from their financial reports to a second decision about Medicare payments. The [warehouse review](docs/warehouse-readiness.md) distinguishes the working local releases from proposed research.
 
-| Reader | First question | What to try |
+**The hiring goal**
+
+> “Austin could build our healthcare data platform, understand what goes into it, and recognize when the conclusions coming out of it are wrong.”
+
+Demonstrate engineering through reuse and reproducibility. Demonstrate healthcare expertise through accurate definitions and relationships. Demonstrate informatics, analytics and actuarial judgment through population selection, exposure weights, replication and uncertainty. Make the value of that expertise visible in a decision that changes or deserves a second look.
+
+## What to build next
+
+**Selected locally on 22 December 2026.** The [financial release](docs/financial.md) `594e952b3ec457b4` preserves 2,941,625 current financial cells and 156 historical observations. The [claims release](docs/claims.md) `ea7a36c7fa228737` builds on that exact version. Its 20 tables extend the 13 financial tables with inpatient payments, patient origins, fiscal-period links and a reimbursement model. The local warehouse powers both briefings. Verify the public projections in the [hosted checksums](https://apf.fyi/poa-se/checksums.json) separately.
+
+| Order | Work | Evidence and remaining tests |
 | --- | --- | --- |
-| Hiring manager | How does Austin reason about a healthcare problem? | Switch the [Maine ranking](site/explore.html) to the state accounts. Test what the hospital means for the state margin. |
-| Engineer or technical reviewer | Can I reproduce a result? | [Match all ten revenues](site/observatory.html#maineMatch), then [trace a wage discrepancy](site/observatory.html#lineage) through records, code and checks. |
-| Clinical informatics leader | Are we measuring the right people? | [Compare contract labor with benefits](site/labor.html) or [check an identifier shared by two hospitals](site/relationships.html). |
-| Actuary or medical economist | How much depends on the assumptions? | [Rebuild the Arizona estimate](site/retirement.html) or [test a state margin](site/dashboard.html) with the original and filtered populations. |
+| 1 | **Connected locally.** The Atlas, national statements and Medicare filing index feed typed report, pair and cell tables. | Annual dollar and count checks pass on both sides. Of 86,212 summaries, 82,027 match exactly, 4,183 have different IDs and two lack a period match. Six statements have no summary. |
+| 2 | **Reused locally.** The same tables produce the executive dashboard, Maine tests, California comparison and four-edition research replication. | The briefing shows tested SQL and the lineage of 17 Maine reports. Extend source inspection beyond Maine and compare affected products between successive financial releases. |
+| 3 | **Linked locally.** The 2024 inpatient provider file covers 6,904,504 discharges. The service breakdown discloses 4,952,481 across 145,879 provider and diagnosis-group rows. | Compare Maine payments on 84 shared groups. Test Arizona payments with two sources of volume. On 53 paired hospitals the modeled change differs by $356,109. Only 1,207 of 3,044 providers have an eligible cost report aligned to the calendar year. |
+| 4 | **Make publication review repeatable.** Register a ranking, a research exhibit and a regression replication. | Each shows the original figure, vintage, population, method, result, competing explanation and limits. Keep subsequent corrections and inconclusive checks. |
+| 5 | **Test the walkthrough with readers.** Follow the dashboard, Maine evidence and engineering explanation into the claims comparison. | Can an unfamiliar reader explain the project in 15 seconds and a decision within 90? Check whether they notice the change of period and population. |
 
-## How readers find the work
+**Next expansion.** Test whether the Medicare payment gap and the disputed discharge counts persist across years. Keep diagnosis code versions, payment rules and coverage explicit. Cloud deployment, unattended collection and additional years remain proposals.
 
-The header and phone menu share six destinations. The homepage leads with the work itself. Keep the full catalog one step away from the featured stories.
+## The guided first visit
+
+1. **What I built.** Show one sentence and a compact diagram of public records flowing into validated, related tables and then into a dashboard, research replications and original analyses. Use verified scope and one action, **See it at work**.
+2. **What the dashboard reveals.** Open the 2022 Maine short-term cohort. Sixteen of 17 eligible reports show patient-service losses. The combined margin is positive. Keep counts, revenue, expense, margin and coverage visible. Let the reader see which filing has the largest effect.
+3. **What put Eastern Maine first?** Switch both leaders between the published ranking and the state accounts. A $338 million lead becomes a $662 million gap in the other direction. Show the two $1.18 billion worksheet entries. Counting one with deductions unchanged comes within $1 of the state figure. Hold the ranking pending reconciliation. The publisher’s input and Portland’s $179.5 million gap remain unresolved.
+4. **What changes downstream?** Return to the same 17 reports. Keep changing one input, comparing two published sources and dropping a whole report visibly distinct. The published top ten and the 17-report dashboard are different populations. Explain differing fiscal dates. Preserve the original alongside every test.
+5. **How I know.** Follow the same number through its edition, source row, join, formula, checks and dependent outputs. Show how the local design would translate to an enterprise platform.
+6. **What does Medicare pay for comparable stays?** Switch explicitly to calendar 2024 Original Medicare inpatient discharges. Portland’s average exceeds Bangor’s by $2,603. After restricting to groups both disclose and applying common discharge weights, the gap is $1,144. Show how much volume remains and why the comparison cannot establish efficiency. Offer further research and code at the end.
+
+Keep default actions sequential. Preserve normal scrolling, Back, keyboard access, direct links and saved comparison state. Let readers who want to explore change state, period, hospital type or measure in place. An unavailable comparison should explain the missing evidence.
+
+### Headlines worth opening
+
+Use one lead and at most two short follow-ups at a time. Each gets a headline, one line of evidence and a way to investigate. Rotate by what the case teaches. Keep an observed result and a simulated change visibly distinct even in the teaser.
+
+| Candidate | What the reader can verify |
+| --- | --- |
+| [Maine’s top two hospitals trade places. The lead swings nearly $1 billion.](docs/research-trace.md) | A documented disagreement between published sources. The original ranking omits fiscal dates. |
+| [Could one zero take a hospital group from first to last?](docs/investigations.md#one-zero) | A five-hospital total matches a Wisconsin dashboard. A one-zero test puts it last among 23 groups. The intended entry is unknown. |
+| [Can one 8 explain a $1.19 billion gap?](docs/ancillary.md#which-side-is-wrong) | A Scripps charge test closes the gap to gross revenue within $3. [Follow the payment model](docs/payments.md) separately. Actual settlements remain unknown. |
+| [I reproduced the regression. Did staffing recover?](docs/staffing.md) | All 16 reported coefficient and t-statistic pairs match. The early and late samples include 177 and 52 acquired hospitals respectively. Paid hours and bedside staffing answer different questions. |
+
+## Current portfolio edition
+
+The [financial briefing](site/financial.html) is the review and Pages entry, followed by [claims](site/claims.html). Preserve the established URLs below for readers who want to explore.
 
 | Destination | What the visitor can do |
 | --- | --- |
-| [Start here](site/explore.html) | Compare the two Maine leaders, test an exclusion in the dashboard and explore Geisinger’s patient geography. |
+| [Earlier overview](site/explore.html) | Compare the two Maine leaders, test an exclusion in the dashboard and explore Geisinger’s patient geography. |
 | [Case studies](site/library.html) | Test four decisions. Verify a ranking in Maine, define Geisinger’s population, check a labor measure or model Arizona’s avoided payments. |
 | [Engineering](site/observatory.html) | Follow any of 119 wage differences. Inspect source rows and code, compare four update rules and export a trace. |
 | [National dashboard](site/dashboard.html) | Try the Maine example or compare states. Use the atlas, a profile, ownership history or tax filings for one hospital. |
@@ -30,26 +65,30 @@ The header and phone menu share six destinations. The homepage leads with the wo
 
 A study should answer one question before offering more detail. Each onward link should explain why that record, control or next check helps answer it. Keep a clear way back. Label estimates and unresolved questions explicitly. Preserve old links when folding secondary analyses into expandable sections.
 
-The [full index](site/library.html?topic=all) keeps all tools and analyses searchable. The [research archive](site/library.html?topic=archive) holds earlier studies and tentative leads. Four selected studies fit on the case page. When a stronger study takes a place, leave the previous one in the index. Proposed sources stay outside measured results.
+The [full index](site/library.html?topic=all) keeps all tools and analyses searchable. The [research archive](site/library.html?topic=archive) holds earlier studies and tentative leads. Proposed sources stay outside measured results.
 
-## Current portfolio edition
+The [earlier overview](site/explore.html) preserves research release `51c5c6b5bfba2f56`, 1,372 dashboard groups and origins release `bbd3bb2d51b6107c`. The [Medicare warehouse](docs/medicare.md) `abe1c2248db71041`, [provider relationships](docs/relationships.md) `2d1ddc8f2fa14366` and [wage reconciliation](docs/reconciliation.md) `66b6c3550ed70067` retain their analytical selections. The [portfolio build](pipeline/portfolio_inputs.py) verifies those views and their implementation hashes.
 
-The [homepage](site/explore.html) compares the ten-hospital ranking with two state accounts using research release `51c5c6b5bfba2f56`. A compact extract preserves 1,372 dashboard groups and the original and filtered totals. Geisinger uses origins release `bbd3bb2d51b6107c`. The [warehouse](docs/medicare.md) `abe1c2248db71041`, [provider relationships](docs/relationships.md) `2d1ddc8f2fa14366` and [wage reconciliation](docs/reconciliation.md) `66b6c3550ed70067` retain their analytical selections. The [portfolio build](pipeline/portfolio_inputs.py) verifies the new views against the source releases and checks implementation hashes. Methods and Sources & checks open with the same five worked examples.
-
-The [source repository](https://github.com/fenerty/poa-se) contains the implementation and full test suite on `main`. The [hosted portfolio](https://apf.fyi/poa-se/) serves the selected assets from `gh-pages`. Compare the [published checksums](https://apf.fyi/poa-se/checksums.json) with the staged Pages copy to verify the deployment. Keep the collector templates inactive. [Release procedures](docs/runbook.md) · [Earlier work and decisions](docs/project-history.md)
+Track the [source repository](https://github.com/fenerty/poa-se) on `main` separately from the [hosted portfolio](https://apf.fyi/poa-se/) on `gh-pages`. Compare the [published checksums](https://apf.fyi/poa-se/checksums.json) with the staged Pages copy to verify a deployment. Keep the collector templates inactive. [Release procedures](docs/runbook.md) · [Earlier work and decisions](docs/project-history.md)
 
 ## Next investigations
 
-These are retained leads. No outreach or new collection is scheduled.
+Select influential papers and widely read reporting with a consequential, checkable claim. Record the basis and date for any claim of influence. Reproduce the original result before changing an assumption. Check definitions, sample membership and data editions. Distinguish reuse from independent corroboration. Report a robust result as willingly as a reversal. No outreach or new collection is scheduled.
+
+1. **Can the same data reproduce a paper years later?** The [Health Affairs Exhibit 3 replay](docs/investigations.md#health-affairs) now uses shared financial cells. One archive matches all ten patient-care profits. Later editions match seven. Next, review whether the original sample and discharge denominator can be reconstructed before attempting the full ranking.
+2. **How far did the figure travel?** Trace a named financial measure from facility records to a ranking, dashboard or article. Seek the precise inclusion rule, source edition, numerator and denominator. A paper citing the dataset alone stays a lead. Preserve examples where the suspect amount never entered the calculation.
+3. **Does the payment comparison hold across years?** Repeat the [four-stage calculation](docs/claims-methods.md) on earlier provider and service editions. Review changes to diagnosis groups and provider identities. Compare each year’s eligible population and a stable set separately.
+4. **Does the discharge discrepancy persist?** For provider `110209` the 2024 service rows sum to 540 discharges against a provider total of 539. Recheck both files in adjacent years and any corrected editions. Preserve the mismatch and withhold the coverage rate until resolved.
+
+### Retained leads
 
 1. **Where did the wage entries go?** Preserve the [54-provider comparison](site/reconciliation.html#transition). Look for the first intervening archive or worksheet change history for the 26 missing entries. Compare UW’s physician allocation and related costs, Ochsner’s two equal entries and Tarzana’s $1 hourly result. Do not infer payment error from the differences.
-2. **Does a new identifier change a result?** Compare the actual values behind 963 differing report IDs. Resolve the 36 competing tax-location links only where dated independent records support a match.
+2. **Which revisions matter?** The [local comparison](docs/warehouse-readiness.md) found 11 of the 963 FY2023 pairs with different report IDs differ on at least one of four financial fields. Trace those 11 to individual source rows. Resolve the 36 competing tax-location links only where dated independent records support a match.
 3. **What would overturn a headline?** Test county estimate uncertainty for Geisinger. Resolve Maine Medical Center’s $179.5 million difference and verify the denominator behind the published system share. For Connecticut, the supporting contribution schedules and contractor adjustments remain missing.
-4. **Did the suspect input affect a published conclusion?** Prioritize reproducible studies and journalism with identifiable rows, editions and dates. A repeated data feed provides evidence of reuse. Seek a separate account to test accuracy. Stop if the conclusion depends on guessing identities or sample membership.
 
 ## Work kept off the front page
 
-Keep modest shifts, accurate reproductions and failed hypotheses with the methods. Earlier leadership and clinical work remains searchable. Reopen the anonymized private equity analysis only with new identifying evidence. Broader funding, trial and corporate research stays parked until a specific claim needs it.
+Keep modest shifts and failed hypotheses in the methods. Preserve the anonymized staffing replication without guessing identities. Earlier leadership and clinical work remains searchable. Broader funding, trial and corporate research stays parked until a specific claim needs it. Keep synthetic Claim Replay independent. Link to it only once the companion can demonstrate claim corrections and deterministic replay on its own.
 
 ## Release discipline
 

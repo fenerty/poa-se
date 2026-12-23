@@ -12,9 +12,9 @@ def build(output):
     for private in ('START.html','READ ME.txt'):
         files.pop(private)
     # Relative assets and interactive links keep working at the project URL.
-    files['index.html'] = files['site/explore.html'].replace(
-        b'<html lang="en"><head>', b'<html lang="en"><head><base href="./site/explore.html">', 1
-    ).replace(b'href="#main"', b'href="../#main"')
+    files['index.html'] = files['site/financial.html'].replace(
+        b'<head>', b'<head><base href="./site/financial.html">', 1
+    )
     files['.nojekyll'] = b''
     files['checksums.json'] = json.dumps(
         {path: hashlib.sha256(data).hexdigest() for path, data in sorted(files.items())},

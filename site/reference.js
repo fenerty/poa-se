@@ -70,7 +70,8 @@
      ["phc4","Pennsylvania reporting periods","PHC4 fiscal year revenue"],
      ["sites340b","340B participating sites","HRSA registrations outpatient"]
    ]],
-   ["Medicare payments","Wage floors, contractor prices and program rules",[
+   ["Medicare payments","Inpatient case mix, wage floors and program rules",[
+     ["claims","Inpatient claims and case mix","Maine Bangor Portland Medicare 2024 provider service MS-DRG suppression discharge payment 110209 Arizona reimbursement"],
      ["wage","Wage index corrections","Wilkes Ohio Nantucket reimbursement"],
      ["retirement","Arizona payments and retirement costs","pension near miss statewide wage floor"],
      ["connecticut","Connecticut wage data and research","John Dempsey revisions"],
