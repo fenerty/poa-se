@@ -6,7 +6,7 @@ Run from the Present on Admission: Standard Error root with Python 3.12 and Duck
 
 ## Test a source checkout
 
-Open `site/explore.html` locally. On Python 3.12, `python -B -m pipeline.portfolio_inputs --verify` validates the dashboard projection and implementation excerpts using the standard library. For the complete Python suite, install `requirements-audit.txt`, then run `python -B -m unittest discover -s tests -v`. Each skip names an unavailable source family, warehouse table or prerequisite. Inspect those reasons before interpreting a result. A complete release check requires the retained inputs and zero skips.
+Open [the financial briefing](../site/financial.html) locally and continue to [Medicare claims](../site/claims.html). The [earlier overview](../site/explore.html) keeps its existing links. On Python 3.12, `python -B -m pipeline.portfolio_inputs --verify` validates the earlier dashboard projection and implementation excerpts using the standard library. For the complete Python suite, install `requirements-audit.txt`, then run `python -B -m unittest discover -s tests -v`. Each skip names an unavailable source family, warehouse table or prerequisite. Inspect those reasons before interpreting a result. A complete release check requires the retained inputs and zero skips.
 
 For browser checks install Playwright for Node and Chromium in an isolated environment, then run `node tests/browser.cjs` from the repository root. Set `MOC_BROWSER` to use an existing Chromium-based browser instead. The suite blocks external page requests. The project-path check uses a staged Pages build as described [below](#site-navigation-and-evidence).
 
@@ -229,6 +229,8 @@ python -B -m pipeline.wage_inputs --verify
 python -B -m pipeline.observatory --verify
 python -B -m pipeline.relationships --verify
 python -B -m pipeline.reconciliation --verify
+python -B -m pipeline.financial --verify
+python -B -m pipeline.claims --verify
 python -B -m pipeline.ledger_inputs --verify
 python -B -m pipeline.news --verify
 python -B -m pipeline.news_triage --mode replay --suggestion data/monitor/agent-suggestion.json
@@ -254,6 +256,14 @@ python -B pipeline/portable.py
 - [Collector exceptions](agent-triage.md) retain a trusted inbox and a separate review packet. Recompute the receipt for the current snapshot. A changed snapshot requires a fresh decision. The hosted workflow remains unactivated.
 - Keep the new raw inputs local. Do not routinely retain daily workbooks or full research mirrors. Check the size and local links of each portable build. Verify its checksums after extraction and repeat the browser checks against the extracted site.
 
+### Shared financial and claims releases
+
+Verify [finance](financial.md) before [claims](claims.md). Each `--verify` builds a private candidate and checks the selected directory and browser projection. A reviewed refresh uses `--build` in the same order. Keep the prior selectors, manifests, source files and release directories together. If a child build fails after a parent change, restore the matching pair before staging. Never combine files from different selections.
+
+1. Check `site/financial-release.js` and `site/claims-release.js`. Claims `ea7a36c7fa228737` names financial parent `594e952b3ec457b4`. Inspect the 13 financial and 20 claims tables in the retained releases. Compare both selectors against the staged package separately.
+2. Reconcile the 3,044 provider records and 6,904,504 discharges against the enriched table. Confirm 145,879 service rows cover 4,952,481 disclosed discharges. Retain 138 providers without public detail. For `110209`, preserve 539 in the provider file and 540 in the service rows with coverage withheld.
+3. Follow both Maine providers through all four payment comparisons. Confirm 84 shared diagnosis groups, 2,593 Bangor discharges and 4,475 Portland discharges. Check that both 2024 fiscal reports remain offset. Review the [population rules](claims-methods.md), suppression tests and separate FY2017 volume and FY2019 rate inputs to the Arizona model.
+
 ## Medicare warehouse and Engineering Observatory
 
 The [first migration](medicare.md) uses 15 existing Medicare archive editions, the pinned national index, 15 hashed S-3 extracts and five existing identity and wage sources. Run the four Medicare commands above in order. For a fresh full workspace or reviewed update, substitute `--build` first. Archive files and selected numeric projections stay in the working project. The warehouse selector is `data/medicare/selected.json`. Record its previous ID before a rebuild. An explicit retained ID can always be opened using `medicare.attach(db, key)`.
@@ -276,7 +286,7 @@ Open the [UW comparison](../site/reconciliation.html), toggle both archives and 
 
 ## Site navigation and evidence
 
-1. Start at `site/explore.html`. The root page mounts the same file with a project-relative base. Compare both Maine sources, change the map filters and open the full dashboard with the same choices. Expand Geisinger and test hidden counts. Verify all six header destinations and five reference examples. Keep the four selected cases and the old deep links. Load full analytical datasets on demand.
+1. Start at `site/financial.html` and check that the staged root opens the same briefing with project-relative assets. Follow Maine through the dashboard, source rows and research replay, then continue to `site/claims.html`. Test the four payment comparisons and their coverage. Check the earlier `site/explore.html` separately, including map filters, Geisinger, all six header destinations and five reference examples. Preserve old deep links and load full datasets on demand.
 2. Give every public case or tool a library entry with the claim, a check and its limitation. Set the topic in `site/common.js` for the return link and verify both reference destinations. Put related supporting material in `details.caseMore` and make sure fragment links open it directly. Keep archive and proposal status visible. On both reference pages, keep section and generated receipt IDs stable. Check search, the matching evidence link, keyboard focus, Back and direct URLs.
 3. When mission, study or panel parents change, run `python -B -m pipeline.ledger_inputs --build` followed by `python -B -m pipeline.ledger_inputs --verify`. This projects receipts and counts only. The package builder verifies the projection against all three selected parents and the atlas before export.
 4. After a change to the ranking, atlas, national screen, warehouse, relationships, reconciliation or their selected implementation files, verify each parent first. Regenerate the public views with `python -B -m pipeline.portfolio_inputs --build` and run `python -B -m pipeline.portfolio_inputs --verify`. The package checks them again. Test all ten Maine matches, one wage export, all six lineage stages and the revision rules.
@@ -284,6 +294,8 @@ Open the [UW comparison](../site/reconciliation.html), toggle both archives and 
 
 ## Tracker upkeep
 
+- Record both [shared release IDs](#shared-financial-and-claims-releases) and verify the original source locks. Review the dashboard, Maine G-2 rows, study under all four editions and the claims coverage exception.
+- The [coverage review](warehouse-readiness.md) and [comparison SQL](../warehouse/financial_coverage.sql) distinguish matches, ties and different report IDs. Keep different IDs out of exact worksheet lineage. The CY2024 provider and service files are measured inputs. Keep earlier years proposed until verified.
 - For a proposed source update [core sources](../site/sources.js) or [context sources](../site/opportunities.js). Add a stable ID, publisher link, proposed vintage, record definition, join keys, limitations, question and skill. The tracker and guide both use these files. Keep proposals visibly separate from measured releases.
 - When work begins, record the observed publisher URL and date, capture timestamp and original digest per edition. Preserve input identity across corrections. For additional pipelines extend the evidence renderer and release verification to show the new input and its actual stage. Remove it from the proposal-only list once integrated. Leave unsupported stages unclaimed.
 - For a new model include the SQL or code in the build identity, add checks and independent expected results, then update the selection only after validation. Reconcile counts by edition. Verify the live evidence for an individual row. Update the [delivery plan](../site/roadmap.js), this guide and [plan](../PLAN.md) for changes in demo behavior or next work.

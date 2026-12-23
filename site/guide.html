@@ -51,6 +51,23 @@
 </div>
 <div id="referenceContent">
  <div id="referenceLead" hidden></div>
+<section class="block" id="claims">
+ <p class="eyebrow">Medicare inpatient payments &nbsp; / &nbsp; Calendar 2024</p>
+ <h2>What if Bangor and Portland treated the same mix of cases?</h2>
+ <p>Medicare paid Maine Medical Center in Portland <strong>$2,603 more per discharge</strong> than Eastern Maine Medical Center in Bangor. The difference falls to <strong>$1,144</strong> when both hospitals get the same mix of the diagnosis groups they share.</p>
+ <div class="steps">
+  <article class="tile"><h3>Start with all stays</h3><p>Divide each hospital’s Original Medicare Part A payments by its discharges. The provider totals include 3,886 stays in Bangor and 7,830 in Portland. Total payments also include money from patients and other payers.</p></article>
+  <article class="tile"><h3>Check what remains</h3><p>CMS omits groups with ten or fewer stays at a hospital. Using all disclosed groups gives a $2,535 gap. Keeping only the 84 groups both hospitals disclose leaves 2,593 stays in Bangor and 4,475 in Portland. The gap is now $1,568.</p></article>
+  <article class="tile"><h3>Change only the weights</h3><p>For each shared group, divide its combined stays by the 7,068 stays across all shared groups. Apply that weight to each hospital’s average payment for the group. Sum the results and compare the two averages.</p></article>
+ </div>
+ <p>The last step alone reduces the gap by $424. The earlier steps change which stays enter the comparison. These summaries cannot establish why payments differ or which hospital delivers better care.</p>
+ <div class="toolbar"><a href="claims.html#mix">Try the four comparisons →</a><a href="tracker.html#claims">Check the files</a><a href="../docs/claims-methods.md">Formulas and SQL</a></div>
+ <details><summary>Which other records can we connect?</summary>
+  <p>Link the provider number and state to a single eligible cost report covering January through December 2024. Keep other fiscal periods visible without allocating payments across dates. The separate <a href="claims.html#hospital">ZIP totals</a> also include some Medicare Advantage stays. They cannot tell us where patients in a diagnosis group lived.</p>
+  <p>The <a href="claims.html#payment">Arizona payment model</a> uses FY2017 volumes and FY2019 rates. The first test holds volume fixed. Switching to cost-report discharges for the same 53 hospitals changes the modeled increase by $356,109. Different fiscal periods and definitions matter. <a href="../docs/claims.md">Review the release and rebuild steps</a>.</p>
+ </details>
+ <div id="claimsSources"></div>
+</section>
 <section class="block" id="reconciliation">
  <p class="eyebrow">Engineering Observatory &nbsp; / &nbsp; Wage reconciliation</p>
  <h2>Which version explains a $34.5 million difference?</h2>
@@ -375,12 +392,14 @@
 </section>
 <section id="milestones" class="block">
   <div class="line"><h2>Delivery plan</h2><a href="../PLAN.md">Read the project plan ↗</a></div>
+  <p><a href="financial.html">Follow a number through the shared warehouse</a>. Compare a Maine hospital with the other 16 reports, test a repeated subtotal and inspect the actual source rows. The <a href="financial.html#lineage">medallion architecture</a> view pairs the working local pipeline with a proposed Databricks design.</p>
+  <p>Try Maine Medical Center in Portland. Its summary and worksheet IDs differ. The dashboard keeps the summary and withholds the worksheet link. Then <a href="financial.html#research">change the archive edition</a> while keeping ten hospital periods fixed.</p>
   <div id="stages"></div>
 </section>
 <section id="proposals" class="block catalog">
   <div class="line"><h2>Research opportunities</h2><span class="tag pending">Proposals only</span></div>
   <p>Can <a href="#prism-briefs">a changing provider group</a> explain an apparent margin recovery? Use cases where the conclusion survives as controls. Keep small discrepancies in the calculation notes.</p>
-  <p><a href="../PLAN.md#next-investigations">Next questions</a> include varying the county estimates themselves, explaining the remaining difference at Maine Medical Center and repeating the geography comparison for 2025. These tests have yet to enter the results.</p>
+  <p><a href="../PLAN.md#next-investigations">Next questions</a> include applying the <a href="#claims">case mix method</a> to a published comparison and explaining Maine Medical Center’s remaining revenue difference.</p>
   <p>Start with a question. Each entry includes the observation, how to connect it, and where that connection can fail. No proposed source contributes to the current atlas.</p>
   <div class="choices"><label>Search<input type="search" id="q" placeholder="Try wages, ownership or disaster"></label>
     <label>Focus<select id="group"><option value="all">All proposals</option><option value="planned">Core roadmap</option><option value="extras">Context &amp; identity</option><option value="outside">Outside healthcare</option></select></label></div>

@@ -38,6 +38,14 @@ const source=(id)=>{
   return '<a href="#'+id+'">'+esc(probes.get(id).name)+'</a>';
 };
 const block=(id,summary,content,cls="")=>'<details id="'+id+'"><summary class="'+cls+'">'+summary+'</summary><div class="receipt">'+content+'</div></details>';
+// These two CSVs belong to the claims release, outside the Form 990 and study ledger.
+// Keep their original source anchors available on both reference pages.
+const studySources=allSources.filter(i=>i.active&&i.ledger!=="claims");
+by("claimsSources").innerHTML=allSources.filter(i=>i.ledger==="claims").map(i=>block(i.id,
+  '<b>'+esc(i.name)+'</b> · '+esc(i.edition),
+  '<p>'+esc(i.evidence)+'</p><p>'+esc(i.grain)+' · '+esc(i.join)+'</p><p>'+esc(i.caveat)+'</p>'+
+  '<p>Captured '+esc(i.captured_at)+' · '+fmt(i.bytes)+' bytes</p><p>SHA-256 <code>'+esc(i.sha256)+'</code></p>'+
+  '<a href="'+esc(i.file)+'">CMS CSV ↗</a> · <a href="'+esc(i.url)+'">Dataset description ↗</a>')).join("");
 function showProof(){
   const d=window.MOC_PROOF, national=window.MOC_NATIONAL;
   if(!d||!national||d.inputs.national!==national.id||national.inputs.atlas!==R.id){
@@ -323,7 +331,7 @@ by("nonprofit").innerHTML='<div class="line"><h2>Phase 2 · Hospital relationshi
   '<p>'+fmt(compact.enrichment.rules.direct)+' direct matches plus '+compact.enrichment.added+' new links. A separate CMS check supports '+compact.enrichment.validation.added.agree+' of the additions. The '+compact.enrichment.provisional+' FY 2025 previews carry no financial amounts. Part VII and Schedule J reconcile for '+mission.pay.stats.matched+' filings.</p>'+
   '<div class="toolbar"><a href="mission.html#pay">CEO pay</a><a href="mission.html#coverage">Link checks</a><a href="mission.html#compare">Benefit comparison</a><a href="../docs/mission.md">Methods &amp; tests</a><a href="'+releaseFolder+'manifest.json">Manifest</a><a href="'+releaseFolder+'mission.duckdb">Warehouse</a><a href="../warehouse/mission.sql">Model</a></div>'+
   '<p class="note">The 2023 system lookup uses a pinned third-party extract. Direct AHRQ retrieval returned HTTP 403. It provides a historical lead. Use the filer’s own description to check affiliations separately.</p>'+
-  allSources.filter(i=>i.active).map(i=>{
+  studySources.map(i=>{
     const e=installed[i.active];
     const role=i.active==="cms-hcris-fy2025"?"Preliminary":i.active==="qies"?"Validation only":i.active==="lancaster"?"One audited example":i.active==="systems"?"Historical lead":i.active==="hospitals"?"Review only":"Local release";
     const fields='<p>'+esc(i.grain)+' · '+esc(i.join)+'</p><p>'+esc(i.caveat)+'</p>';
@@ -333,7 +341,7 @@ by("nonprofit").innerHTML='<div class="line"><h2>Phase 2 · Hospital relationshi
       '<p>SHA-256 <code>'+e.sha256+'</code></p>'+
       '<a href="'+esc(e.url)+'">'+(e.pages?'First API page':'Retrieval URL')+' ↗</a> · <a href="../'+esc(e.path)+'">Captured bytes</a> · <a href="'+esc(i.url)+'">Reference ↗</a> · <a href="'+(e.lock==="ownership"?"history":e.lock==="outcomes"?"study":"mission")+'.html">Release</a>'+(e.lock?' · <a href="../config/'+e.lock+'.lock.json">Edition details and hashes</a>':""),"listrow");
   }).join("")+
-  '<p class="small">The Part VII and Schedule J example and the original return use the same Lancaster XML. The combined study and Form 990 ledger covers '+new Set(allSources.filter(i=>i.active).map(i=>i.active)).size+' distinct inputs. The NPPES ZIP remains compressed. Only selected records enter the model. The FY 2024 CMS file is reused from the <a href="tracker.html#fy2024">financial atlas</a>.</p>';
+  '<p class="small">The Part VII and Schedule J example and the original return use the same Lancaster XML. The combined study and Form 990 ledger covers '+new Set(studySources.map(i=>i.active)).size+' distinct inputs. The NPPES ZIP remains compressed. Only selected records enter the model. The FY 2024 CMS file is reused from the <a href="tracker.html#fy2024">financial atlas</a>.</p>';
 if(page==="tracker"){
   const target="../data/panels/"+panel.id+"/";
   const listed=panel.sources;

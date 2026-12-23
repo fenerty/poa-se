@@ -7,9 +7,9 @@ import zipfile
 import re
 import posixpath
 if __package__:
-    from . import capture, ledger_inputs, portfolio_inputs
+    from . import capture, claims_receipt, financial_receipt, ledger_inputs, portfolio_inputs
 else:
-    import capture, ledger_inputs, portfolio_inputs
+    import capture, claims_receipt, financial_receipt, ledger_inputs, portfolio_inputs
 
 ROOT=Path(__file__).resolve().parents[1]
 PAGES="library dashboard reconciliation relationships observatory dempsey retirement connecticut federal wage payments ancillary retained arizona staffing labor holy-family profitability california origins trace campus editions news explore proof reversals national profile integrity signals community events index history mission study transitions guide tracker".split()
@@ -19,15 +19,15 @@ geisinger-data.js news.js news-data.js news.css edition-ledger.js dashboard.js p
 national-data.js national.css national.js national-ledger.js profile.css profile.js integrity.css integrity.js integrity-ledger.js integrity-data.js mark.svg favicon.svg signals.js signals.css community.js events.js watch-data.js context-data.js watch-ledger.js atlas.js common.js evidence.js explore.js history-data.js history.js mission-data.js
 mission.css mission.js monitor.js opportunities.js panel-data.js panel.css providers.js release.js
 roadmap.js sources.js states.js study-data.js study.css study.js style.css transitions.js us-map.js""".split()
-DOCS="""project-history reconciliation relationships medicare dempsey retirement connecticut wage payments ancillary retained publication staffing labor investigations origins phc4 340b research-trace agent-triage campus persistence geisinger news portfolio proof proof-network proof-state proof-public
+DOCS="""project-history warehouse-readiness reconciliation relationships medicare dempsey retirement connecticut wage payments ancillary retained publication staffing labor investigations origins phc4 340b research-trace agent-triage campus persistence geisinger news portfolio proof proof-network proof-state proof-public
 national financial-monitor sensitivity revisions eastern-maine integrity ad-east muscogee kauai watch hcris_trace community leadership-events alias-audit benefit_history clinical_history delivery historical identity-reviews leadership
 mission monitor npi outcomes ownership pay pay_history provisional qies runbook study study-plan
 transition-plan transition-reviews transitions verification""".split()
 AUDITS=["tests/"+n+".py" for n in ("audit_links","audit_mission","audit_study","audit_transitions","replay")]
 HOME="""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>Present on Admission: Standard Error</title>
-<meta http-equiv="refresh" content="0; url=site/explore.html"></head><body>
-<p><a href="site/explore.html">Open Present on Admission: Standard Error</a></p></body></html>"""
+<meta http-equiv="refresh" content="0; url=site/financial.html"></head><body>
+<p><a href="site/financial.html">Open Present on Admission: Standard Error</a></p></body></html>"""
 NOTE="""Present on Admission: Standard Error
 A second opinion on U.S. healthcare data.
 By Austin P. Fenerty
@@ -37,6 +37,8 @@ The site works offline. Source links to publishers require internet access.
 Compare the ranking with Maine’s accounts, then test an exclusion in the national dashboard.
 Open Case studies at site/library.html to choose a question or search the full index.
 Open site/observatory.html to trace a wage difference or site/dashboard.html for state comparisons.
+Open site/financial.html to follow the shared financial warehouse from a dashboard to its source rows.
+Open site/claims.html to compare inpatient volume, explore hospitals and model Medicare reimbursement.
 Choose Methods for assumptions or Sources & checks for source editions and checksums.
 Earlier leadership studies and experimental analyses remain searchable in the research archive.
 
@@ -363,6 +365,22 @@ def collect():
     paths+=["site/data/"+atlas["id"]+"/"+x for x in ["manifest.json","release.js"]+[str(y)+".js" for y in atlas["years"]]]
     paths+=["site/panel/"+pid+"/"+name+".js" for name in ["issuers",*"0123456789abcdef"]]
     paths+=["docs/"+d+".md" for d in DOCS]+["PLAN.md","data/monitor/latest.json"]
+    paths+=["site/financial.html","site/financial.js","site/financial.css","site/financial-release.js",
+            "docs/financial.md","tests/test_warehouse_readiness.py"]
+    paths+=["pipeline/"+module+".py" for module in
+            ("financial","financial_silver","financial_gold","financial_research","financial_view","financial_receipt")]
+    paths+=["tests/test_"+module+".py" for module in
+            ("financial","financial_silver","financial_gold","financial_research")]
+    paths+=["warehouse/financial_"+part+".sql" for part in ("coverage","silver","gold","research","views")]
+    # Ship only the small verified briefing, SQL and receipts. Neither the
+    # original CMS extracts nor local Parquet releases travel with the site.
+    paths+=["site/claims.html","site/claims.js","site/claims.css","site/claims-release.js",
+            "docs/claims.md","docs/claims-methods.md","config/claims-provider.lock.json",
+            "config/claims-service.lock.json","pipeline/claims.py","pipeline/claims_view.py",
+            "pipeline/claims_receipt.py","tests/test_claims.py"]
+    for part in ("origins","service","payment","bridge"):
+        paths+=["pipeline/claims_"+part+".py","warehouse/claims_"+part+".sql",
+                "tests/test_claims_"+part+".py"]
     paths+=["data/"+folder+"/"+key+"/manifest.json" for folder,key in (
         ("studies",study["id"]),("mission",mission["id"]),("panels",pid))]
     paths+=["config/"+s+".lock.json" for s in ("worksheet","hcris_trace","loma","community","cms","geography","nonprofit","narratives","systems","npi",
@@ -389,6 +407,9 @@ def collect():
         assets[name]=b+(PORTABLE.encode() if name=="site/evidence.js" else b"")
     ledger_inputs.verify(assets["site/ledger-inputs.js"],mission,study,panel,atlas["id"])
     portfolio_inputs.verify(assets,assignment,national)
+    parent=financial_receipt.verify_portable(assets, dict(atlas=atlas["id"], national=national["id"],
+                                                          medicare=assignment("medicare-release.js")["id"]))
+    claims_receipt.verify_portable(assets, parent)
     validate_proof(assets,proof,national)
     verify_additions(assets,national,proof,watch)
     for name,blob in assets.items():

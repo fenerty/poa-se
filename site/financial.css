@@ -1,0 +1,110 @@
+/* A single page of the briefing, with the engineering detail available on demand. */
+:root {
+  --ink:#16243e; --quiet:#506078; --blue:#144fb7; --teal:#007367; --rust:#a93824;
+  --paper:#fffefa; --rule:#d6dfec; --wash:#edf3fa; --display:Georgia,"Times New Roman",serif;
+  color:var(--ink); background:var(--paper); font:16px/1.52 "Segoe UI",Arial,sans-serif;
+  font-variant-numeric:tabular-nums;
+}
+* {box-sizing:border-box; min-width:0}
+body {margin:auto; max-width:1140px; padding:0 clamp(20px,5vw,64px)}
+h1,h2,h3,p,figure {margin:0}
+header,nav,footer,.spread,.brand,.controls {display:flex; align-items:center; justify-content:space-between; gap:14px}
+header {padding:23px 0}
+.brand {color:var(--ink); font-weight:650; text-decoration:none; line-height:1.3}
+.brand img {flex:none; padding-right:14px; width:88px; border-right:1px solid var(--rule)}
+small,.caption,.byline,footer {display:block; font-size:.86rem; font-weight:400; color:var(--quiet)}
+small {margin-top:4px}
+.track {background:var(--rule); height:2px}
+#progress {height:100%; background:var(--blue); transition:width .3s}
+main {display:grid; align-content:center; min-height:clamp(440px,64vh,630px); padding:clamp(30px,5vw,62px) 0}
+h1 {font:400 clamp(33px,4vw,47px)/1.09 var(--display); letter-spacing:-.035em; text-wrap:balance}
+h1:focus {outline:none}
+#story.start h1 {font-size:clamp(40px,5.2vw,63px); line-height:1.03}
+h1 em,a,summary {color:var(--blue)}
+h2 {font:600 1.13rem/1.3 "Segoe UI",Arial,sans-serif}
+.eyebrow {font-size:.75rem; font-weight:700; letter-spacing:.145em; text-transform:uppercase; color:var(--blue); margin-bottom:14px}
+.intro {font-size:clamp(17px,1.65vw,20px); line-height:1.47; color:var(--quiet); max-width:70ch; margin-top:15px}
+#scale {margin-top:26px; color:var(--quiet); font-size:.95rem}
+#scale b {font:400 24px var(--display); color:var(--ink)}
+.split {display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:clamp(20px,5vw,56px)}
+.ends {display:grid; grid-template-columns:repeat(3,1fr); text-align:center; font-weight:600; line-height:1.34; font-size:.94rem}
+.ends:first-child {color:var(--quiet); font-weight:500}
+svg {display:block; width:100%; height:auto}
+@media (prefers-reduced-motion:no-preference) {
+  .flow { animation:stream 6s linear infinite }
+  @keyframes stream { to { stroke-dashoffset:-92 } }
+}
+nav {border-top:1px solid var(--rule); padding:22px 0; flex-wrap:wrap}
+nav a,.next,button,select {font:600 .94rem/1.25 "Segoe UI",sans-serif}
+nav a {text-decoration:none}
+a:hover,summary:hover,button:hover {text-decoration:underline; text-underline-offset:4px}
+.next {display:inline-block; padding:15px 22px; border:none; border-radius:8px; color:white; background:var(--blue); text-align:center; text-decoration:none}
+.next:hover {background:#113e91; text-decoration:none}
+.next::after {content:" →"; margin-left:10px}
+footer {display:flex; font-size:.78rem; padding:4px 0 18px; flex-wrap:wrap}
+button,select,summary {cursor:pointer}
+button,select {min-height:43px; border:1px solid #bdcbe0; padding:9px 12px; border-radius:7px; background:white; color:var(--ink); max-width:100%}
+button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible {outline:3px solid #b15a0a; outline-offset:4px}
+label {display:block; color:var(--quiet); font-size:.86rem}
+label select {display:block; margin-top:4px}
+.controls,.spread {flex-wrap:wrap}
+.controls {justify-content:flex-start; align-items:end; gap:12px}
+.tabs {display:inline-flex; flex-wrap:wrap; gap:5px; padding:4px; background:var(--wash); border-radius:10px}
+.tabs button {border:0; background:none; color:var(--quiet); font-weight:500; flex:auto}
+.tabs [aria-pressed=true] {background:white; color:var(--blue); font-weight:700; box-shadow:0 1px 5px #12244022}
+/* Keep all three layers visible as one trace. Narrow screens keep the
+   controls in the same order and move the implementation below the evidence. */
+.layers {display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:20px}
+.layers button {text-align:left; font-size:1rem; position:relative; border:1px solid var(--rule); padding:13px 16px}
+.layers button[aria-pressed=true] {background:var(--ink); color:white; border-color:var(--ink)}
+.layers button span {display:block; font-size:.85rem; font-weight:400; margin-top:4px}
+.layers b {float:right}
+.block {margin-top:24px}
+.space {margin-top:11px}
+.well {padding:clamp(16px,2.3vw,26px); background:var(--wash); border-radius:12px; overflow-wrap:anywhere}
+.major {font:400 clamp(36px,4.35vw,52px)/1.18 var(--display); letter-spacing:-.035em; margin:6px 0}
+.negative {color:var(--rust)}
+.positive {color:var(--teal)}
+.blue {color:var(--blue)}
+.kpis {display:grid; grid-template-columns:repeat(4,1fr); gap:18px; margin:22px 0; padding:18px 0; border-block:1px solid var(--rule)}
+.kpis b {display:block; font-size:clamp(24px,3.1vw,36px); line-height:1.3; letter-spacing:-.035em}
+.ruler {position:relative; height:15px; background:var(--wash); border-radius:3px; margin:7px 0 15px}
+.ruler i {position:absolute; height:100%; background:currentColor; border-radius:3px}
+.signed::before {content:""; position:absolute; left:50%; inset-block:-3px; width:1px; background:#718096}
+.ledger .spread {padding:9px 0; border-bottom:1px solid var(--rule); font-size:.93rem; gap:2px 10px}
+.ledger b {margin-left:auto}
+.ledger .spread:last-child {border-bottom:none}
+details {margin-top:14px; font-size:.93rem; overflow-wrap:anywhere}
+summary {padding-block:8px; font-weight:600}
+code,pre {font:14px/1.55 Consolas,monospace; overflow-wrap:anywhere}
+pre {background:var(--ink); color:#fafbfd; padding:18px; border-radius:8px; white-space:pre-wrap}
+table {border-collapse:collapse; width:100%; font-size:.9rem}
+th,td {text-align:right; padding:7px 4px; border-bottom:1px solid var(--rule)}
+:is(td,th):first-child {text-align:left}
+.route {display:flex; justify-content:space-between; gap:16px; align-items:center; padding:18px 0; border-top:1px solid var(--rule); text-decoration:none; font-weight:600}
+.route::after {content:"→"}
+@media (max-width:760px) {
+  .split {grid-template-columns:1fr; gap:22px}
+  figure {max-width:400px; margin:auto; width:100%}
+  .byline {display:none}
+  .kpis {grid-template-columns:repeat(2,1fr)}
+  .brand {font-size:.88rem; gap:11px}
+  .brand img {width:66px; padding-right:10px}
+  small {font-size:.76rem}
+  .ends {font-size:.82rem}
+  nav {gap:10px}
+  .next {padding:14px; flex:1 1 auto}
+  .spread {gap:4px}
+  select {font-size:16px}
+  table {font-size:.8rem}
+  .controls label {max-width:100%}
+  .tabs button {font-size:.85rem}
+  .layers {gap:5px}
+  .layers button {padding:10px 7px; font-size:.89rem}
+  .layers button span {font-size:.75rem}
+  .layers b {display:none}
+  .major {font-size:clamp(28px,8.8vw,40px)}
+  #scale {font-size:.85rem; margin-top:14px}
+  #scale b {font-size:20px}
+  main {min-height:0; padding:25px 0}
+}

@@ -6,7 +6,13 @@
 
 [Austin P. Fenerty](https://apf.fyi/) · Healthcare data engineering · Python, DuckDB, SQL and Parquet
 
-[Explore the portfolio](https://apf.fyi/poa-se/) · [National dashboard](https://apf.fyi/poa-se/site/dashboard.html) · [Data lineage explorer](https://apf.fyi/poa-se/site/observatory.html#lineage)
+[Start the briefing](site/financial.html) · [Follow the Medicare payments](site/claims.html) · [Hosted portfolio](https://apf.fyi/poa-se/)
+
+## Can we trust the healthcare numbers behind a decision?
+
+I built a warehouse that lets you question a hospital ranking, test the effect on a statewide margin and trace the result to the original filing. Then follow the same two Maine hospitals into Medicare’s inpatient claims data and see how much the mix of services changes a payment comparison.
+
+The selected local [financial release](docs/financial.md) `594e952b3ec457b4` and [claims release](docs/claims.md) `ea7a36c7fa228737` share one set of provider and period checks. The warehouse runs locally. The [Databricks design](docs/financial.md#the-medallion-architecture) describes how the same controls could run in an enterprise stack.
 
 ## Which Maine hospital earned more patient revenue?
 
@@ -18,9 +24,15 @@ The other hospital’s $179.5 million difference remains open. The Medicare snap
 
 [Compare the two sources](https://apf.fyi/poa-se/site/trace.html#pair) · [Replay the ten matches](https://apf.fyi/poa-se/site/observatory.html#maineMatch) · [Inspect the matching code](pipeline/research_trace.py#L118) · [Check the arithmetic](docs/research-trace.md#which-hospital-led)
 
+## How much more does Medicare pay per discharge in Portland?
+
+**$2,603 more than in Bangor** across the two hospitals’ 2024 Original Medicare inpatient populations. Restrict the comparison to the 84 diagnosis groups both hospitals disclose and the gap narrows to $1,568. Apply the same discharge weights and it narrows again to **$1,144**. The shared groups cover 67% of Bangor’s discharges and 57% of Portland’s. The result alone cannot establish which hospital is more efficient.
+
+The [claims comparison](site/claims.html) separates Medicare’s share from total payments and billed charges. The [source checks](docs/claims-methods.md) explain why one hospital has 540 discharges in the detailed rows and 539 in the provider file. I kept both counts and withheld its coverage percentage.
+
 ## How I built the Medicare warehouse
 
-I preserved **15 archive editions, 92,299 filings and 967,098 worksheet cells**. A filing keeps its original report number, fiscal dates, source file and row. Each release records the code and file checksums needed to reproduce it.
+I preserved **15 archive editions, 92,299 filings and 967,098 selected S-3 worksheet cells**. The financial layer adds 2,941,625 current G-2 and G-3 cells. The claims layer links calendar years to actual fiscal dates. Of 3,044 providers in the 2024 inpatient file, only 1,207 had an eligible financial report covering precisely the same dates.
 
 At the University of Washington, a later cost report omitted **$34,505,484 and 221,660 hours** of physician administration. Six Medicare wage releases retained the entry. I traced all 119 discrepancies in the comparison to individual worksheet lines. The arithmetic identifies what changed. Whether a payment was wrong is a separate question.
 
@@ -40,7 +52,7 @@ At the University of Washington, a later cost report omitted **$34,505,484 and 2
 
 ## Run the checks
 
-After cloning `main`, open `site/explore.html` in a browser. The interactive portfolio runs offline. The publisher links require internet access.
+For local review, open `site/financial.html` in a browser and continue to `site/claims.html`. The [earlier overview](site/explore.html) remains available. The interactive portfolio runs offline. Publisher links require internet access.
 
 **Start with Python 3.12.** These checks use only the standard library. They verify the dashboard figures, detect mismatched releases and compare the code in the explorer with the selected source files.
 
@@ -59,7 +71,7 @@ python -m pip install -r requirements-audit.txt
 python -B -m unittest discover -s tests -v
 ```
 
-For this release, **347 tests passed** in a clean checkout. The other 87 require retained sources or build outputs. **All 434 passed** in the full build environment. The public checks include the ten ranking matches against 6,069 records and all 119 wage reconciliations.
+The public checks include ten ranking matches against 6,069 records and 119 wage reconciliations. Some tests require retained source files or Parquet exports and report a skip in a source-only checkout. With those inputs available, run `python -B -m pipeline.financial --verify` followed by `python -B -m pipeline.claims --verify` to rebuild and compare both releases without switching the selected versions.
 
 For the offline browser suite, use Node.js with Playwright and Chromium installed.
 
