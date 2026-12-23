@@ -3,7 +3,8 @@
  * Send the public route selectors, never SQL, search text, or result rows. */
 (() => {
   "use strict";
-  if (window === parent || new URL(location.href).searchParams.get("paired") !== "1") return;
+  const frame = new URL(location.href).searchParams;
+  if (window === parent || frame.get("paired") !== "1") return;
   const local = location.protocol==="file:";
   const send = message => parent.postMessage(message,local ? "*" : location.origin);
   const steps = document.getElementById("steps");
@@ -85,6 +86,9 @@
     } else if (dest.origin===location.origin && /\/(claims|financial)\.html$/.test(dest.pathname)) {
       event.preventDefault();
       dest.searchParams.set("paired","1");
+      // A chapter link can cross from finance to claims without passing
+      // through the picker. Preserve the same versioned HTML on that path.
+      if (frame.has("v")) dest.searchParams.set("v",frame.get("v"));
       location.assign(dest);
     } else if (!link.hasAttribute("target")) link.target="_top";
   },true);

@@ -115,6 +115,8 @@ In the [Medicare replay](../site/paired.html?demo=medicare), the chart uses sums
 
 Each edition stays separate. The browser compares the selected figure with the unedited SQL result. An edited query stays in the menu as a draft. Intermediate slider positions drop out of the menu. See [the assumptions and their limits](claims-research.md).
 
+When each discharge has equal weight and dates match, the [state comparison](../site/state-mix.js) adds two exploratory queries. Both restrict the analysis to states with hospitals in each group. **Actual state mix** pools the stays as observed. **Same state mix** gives each state its share of combined stays in both groups. Select either amount to run the query. The additional comparison leaves the published model unchanged.
+
 ## How would this work on Databricks?
 
 Choose **Compare the open-source stack** in the desktop introduction or **How it works** in datavibes. The guide compares the open-source implementation with a proposed Databricks design. From there, open table lineage or Maine’s dbt test.

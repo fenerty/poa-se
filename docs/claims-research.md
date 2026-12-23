@@ -54,11 +54,51 @@ Of 2,679 provider numbers present in both editions, 60 switch sides of the cutof
 
 ### Can the direction change?
 
-Select **Each discharge**, then open **Test the cutoff, dates, financial match, and rounding**. Limit the sample to exact report dates. The FY2014 cohort shrinks from 2,702 hospitals to 428. A match requires the same provider, state, and dates and a single eligible short-term hospital report. The calendar file has 1,061 such matches. Keep these overlapping editions separate.
+**I picked 225 after seeing the result.** The useful finding is how easily a change in the hospital mix can change the answer. For the paper’s payment question, keep all 2,702 hospitals and reproduce Table 2 at 100. In the [replay](../site/paired.html?demo=medicare&v=cutoff1), open **Test the cutoff, dates, financial match, and rounding**, start with **428 hospitals at 100**, then **Explore 225 stays**. Both examples weight discharges equally. A positive gap means Medicare paid more per stay at lower-volume hospitals.
 
-With the fiscal matches and the paper’s cutoff, the discharge-weighted illustration is **+$4,597,658**. Try **225** stays instead. The 308 lower-volume hospitals account for 27,887 stays averaging $12,179.08, and the 120 higher-volume hospitals account for 51,273 stays averaging $12,294.86. The unrounded means give a gap of about −$115.79. Multiplying the whole-dollar gap of −$116 by 27,887 gives **−$3,234,892**.
+**Why 100?** [Courtney and colleagues, page 3](https://www.nickfrischmd.com/pdf/improving-value-in-total-hip-and-knee-arthroplasty.pdf#page=3) describe using their plot of average Medicare payments against hospital volume to choose 100. That makes it a useful replication target. The data here do not establish a clinical threshold. A [separate study of length of stay](https://pmc.ncbi.nlm.nih.gov/articles/PMC3138906/) used 225 or more hip replacements for its highest volume quartile and a different threshold for knees. That definition cannot validate a split above 225 combined Medicare DRG 470 stays. The 75th percentile of hospital volume in our full FY2014 sample is 222. At 222 the gap is +$448.64 nationally and −$106.29 among the fiscal matches. Checking this nearby cutoff after inspecting the results is still exploratory.
 
-I picked 225 to illustrate a reversal within this small subset. Across all 2,702 hospitals, the discharge-weighted difference stays positive throughout the tested range of 25 to 250. Matching dates changes which hospitals we compare. The accompanying all-payer service margins divide total service income by total net patient revenue in each group. They cover all patient services and cannot establish profitability for these operations.
+**Why 428?** Asking how a hospital’s payments relate to its finances during the same period gives us a reason to require October 1, 2013, through September 30, 2014. The [warehouse match](../warehouse/inpatient_research.sql) requires one eligible short-term hospital report with the same provider, state, start date, and end date. Annual cost reports follow the hospital’s own reporting calendar. Of 2,702 hospitals, 2,219 had an eligible overlapping report with different dates and 55 had no eligible overlap. Count each provider once when checking overlaps. The remaining 428 cover 79,160 of 458,259 stays and 37 states. This rule excludes about 83% of stays for a reason unrelated to measuring the national payment gap. The accompanying all-payer service margin divides combined service income by combined net patient revenue. It cannot establish profitability for one procedure.
+
+| Comparison, lower minus higher volume | At 100 | At 225 |
+| --- | ---: | ---: |
+| All 2,702 FY hospitals, equal weight per stay | +$939.12 | +$456.10 |
+| 428 FY matches, equal weight per stay | +$494.50 | −$115.79 |
+| 1,061 CY matches, equal weight per stay | +$961.63 | +$511.47 |
+
+Giving each of the 428 hospitals one vote at 225 also leaves a positive gap of **+$250.93**. CY2014 overlaps FY2014 and uses a different set of financial matches. That overlap limits its use to a sensitivity check.
+
+#### Who changed groups?
+
+| FY hospital volume | Matched hospitals | Disclosed stays | Mean payment per stay |
+| --- | ---: | ---: | ---: |
+| 100 or fewer | 190 | 9,307 | $12,690.43 |
+| 101–225 | 118 | 18,580 | $11,922.93 |
+| Above 225 | 120 | 51,273 | $12,294.86 |
+
+No matched hospital had exactly 225 stays. The middle group has the lowest payment. At 100 it pulls down the higher-volume mean. At 225 it pulls down the lower-volume mean. The lower mean falls to $12,179.08, and the higher mean rises from $12,195.93 to $12,294.86. Compute gaps before rounding the means. The first gap is $494.4971 before rounding, so its nearest whole dollar is $494. Following the paper’s multiplication changes +$494 × 9,307 = **+$4,597,658** to −$116 × 27,887 = **−$3,234,892**. No individual payment changed.
+
+#### How much of this depends on where care occurred?
+
+1. At 225, keep all 428 matches. The gap is **−$115.79**. Removing one hospital at a time gives gaps from −$152.22 to −$29.53. No single hospital explains the sign.
+2. Keep only the 29 states with at least one hospital in each group. This drops 1,842 lower-volume stays and leaves 26,045 lower-volume and 51,273 higher-volume stays. The gap using these groups’ actual state shares is **−$86.67**.
+3. Keep those same 77,318 stays. Calculate each state’s lower minus higher gap. Average the gaps using the state’s share of combined stays. With identical state shares on both sides, the gap is **+$108.07**. In 19 of 29 states, lower-volume hospitals received more per stay.
+
+In the 29 shared states, Massachusetts accounted for 2,065 of 26,045 lower-volume stays (7.9%) and 7,942 of 51,273 higher-volume stays (15.5%). Its respective means were $14,664 and $15,460. Both exceed their group averages. Keeping the state and changing the weights lets us examine its influence. Differences in patient mix, geography within states, and payment policies can still affect the comparison. This calculation cannot identify what would happen to a patient who changed hospitals.
+
+Select either state comparison in datavibes to [inspect its SQL](../site/state-mix.js). For a per-state audit, replace the final SELECT after the shared_states definition with the following query.
+
+```sql
+SELECT state, low_n, high_n, low_usd / low_n AS low_mean,
+       high_usd / high_n AS high_mean, gap,
+       1.0 * state_n / SUM(state_n) OVER () AS shared_weight
+FROM shared_states
+ORDER BY shared_weight DESC
+```
+
+#### What holds across the full slider?
+
+Across all 226 integers from 25 through 250, the FY discharge-weighted gap stays positive nationally. Among exact matches it turns negative at **166–172 and 206–250** (52 cutoffs). Limiting to states with both groups leaves 45 negative gaps (206–250). Equalizing their state mix leaves two (249–250). The shared states can change as the slider moves. Adjacent settings reuse almost all the same observations, so these counts do not measure probability or statistical significance. A future test should specify the population, exposure weights, cutoff rule, and geographic comparison before examining a nonoverlapping year.
 
 ### What remains untested
 

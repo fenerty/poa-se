@@ -8,7 +8,7 @@ const studyReplay = (() => {
   "use strict";
   const data = window.POA_STUDY_REPLAY;
   const history = window.POA_INPATIENT;
-  const ready = !!data && data.release===history?.id &&
+  const ready = !!data?.geography && data.release===history?.id &&
     data.claims===history.manifest.claims && data.financial===history.manifest.financial;
   const curves = new Map();
   // SQL round() resolves ties away from zero, including negative gaps.
@@ -53,6 +53,44 @@ const studyReplay = (() => {
     return points;
   }
   const current = state=>curve(state)[state.cutoff-data.min];
+  // Compare like geographies before changing their weights. Dropping states
+  // that lack one group and balancing state shares are two separate steps.
+  // Use the same discharges on both sides of the second comparison.
+  function stateMix(state) {
+    if (!state.weighting || !state.subset) return;
+    const states = new Map();
+    for (const [name,bucket,stays,paid] of data.geography[period(state)]) {
+      if (!states.has(name)) states.set(name,[[0,0],[0,0]]);
+      const side=states.get(name)[bucket<=state.cutoff ? 0 : 1];
+      side[0]+=stays;
+      side[1]+=paid;
+    }
+    let low=0, high=0, lowPaid=0, highPaid=0, weighted=0, shared=0, positive=0;
+    for (const [[n,a],[m,b]] of states.values()) {
+      if (!n || !m) continue;
+      const gap=a/n-b/m;
+      low+=n; high+=m;
+      lowPaid+=a; highPaid+=b;
+      weighted+=(n+m)*gap;
+      shared++;
+      if (gap>0) positive++;
+    }
+    return {common_states:shared,positive_states:positive,low_cases:low,high_cases:high,
+      common_gap:lowPaid/low-highPaid/high,same_mix:weighted/(low+high)};
+  }
+
+  // Show which hospitals cross the boundary as it moves away from 100.
+  // Use disjoint bands, keeping full precision until the displayed means.
+  function bands(state) {
+    const a=Math.min(100,state.cutoff), b=Math.max(100,state.cutoff);
+    const groups=[0,1,2].map(()=>({hospitals:0,stays:0,paid:0}));
+    for (const [bucket,n,stays,,paid] of data.bins[period(state)][cohort(state)]) {
+      const group=groups[bucket<=a?0:bucket<=b?1:2];
+      group.hospitals+=n; group.stays+=stays; group.paid+=paid;
+    }
+    return groups.map((g,i)=>({...g,mean:g.stays ? g.paid/g.stays : null,
+      label:["≤ "+a,(a+1)+"–"+b,"> "+b][i]}));
+  }
   // Plot the entire tested range. Keep zero in view when every point
   // is positive, and leave room below it for a reversal. Axis labels
   // update when switching populations, never while dragging the cutoff.
@@ -80,5 +118,5 @@ const studyReplay = (() => {
     cursor.style.left=100*(state.cutoff-data.min)/(data.max-data.min)+"%";
     cursor.firstElementChild.style.top=100*(top-value)/(top-bottom)+"%";
   }
-  return {ready,paper,metric,period,cohort,current,curve,rounded,plot,position};
+  return {ready,paper,metric,period,cohort,current,curve,rounded,plot,position,stateMix,bands};
 })();

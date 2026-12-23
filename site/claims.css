@@ -51,9 +51,19 @@ main {align-content:start}
 }
 .studyActions {margin:16px 0 11px;align-items:end;flex-wrap:wrap}
 .studyActions .tabs {display:inline-flex;gap:4px;margin-top:4px}
-.studyActions button,#studyStress {font-size:.88rem;min-height:38px}
+.studyActions button,.studyPresets button {font-size:.88rem;min-height:38px}
 #paperReset {border:0;background:none;color:var(--blue);padding:4px 0;min-height:46px}
-#studyStress {color:var(--blue);margin:10px 0 4px}
+.studyPresets {display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 4px}
+.studyPresets button {color:var(--blue)}
+.mixCheck {margin:14px 0 4px}
+.mixCheck h2,#study-options h2 {font-size:1.06rem;line-height:1.35;margin:17px 0 6px}
+.mixCheck .moved {background:var(--wash);color:var(--blue)}
+.mixCheck .moved th,.mixCheck .moved td {font-weight:600}
+.mixGaps {background:var(--wash);border-radius:9px;padding:11px 14px;margin:12px 0}
+.mixGaps div {display:flex;align-items:baseline;justify-content:space-between;gap:6px;margin-top:6px}
+.mixGaps b {white-space:nowrap}
+.mixCheck p+p {margin-top:9px}
+.mixCheck .details-link {display:inline-block;margin:9px 0}
 .studyCard {border:1px solid var(--rule);border-radius:12px;background:var(--surface);padding:18px 22px}
 .studyEstimate {align-items:flex-end}
 .research .studyEstimate .major {margin:3px 0;font:600 clamp(27px,4.7vw,42px)/1.18 "Segoe UI",sans-serif;letter-spacing:-.045em}

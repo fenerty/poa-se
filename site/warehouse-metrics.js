@@ -210,10 +210,14 @@ FROM selected_case CROSS JOIN ranking_summary`;
     ]);
     const period = params.get("period"), cutoff = Number(params.get("cutoff"));
     const weighting = params.get("weighting"), cohort = params.get("cohort");
-    if (params.get("from")!=="claims" || params.get("scope")!=="replay" || !measures.has(key) ||
+    if (params.get("from")!=="claims" || params.get("scope")!=="replay" ||
         !["FY","CY"].includes(period) || !["hospital","stay"].includes(weighting) ||
         !["all","aligned"].includes(cohort) || !Number.isInteger(cutoff) ||
         cutoff<25 || cutoff>250 || String(cutoff)!==params.get("cutoff")) return;
+    if (!measures.has(key)) {
+      if (cohort==="aligned" && weighting==="stay") return stateMixQuery(false,period,cutoff,key);
+      return;
+    }
     const [name,needle] = measures.get(key);
     const grouped = model(study,"inpatient_results"), result = model(study,"inpatient_sensitivity");
     const published = "VALUES (99),(100)";
