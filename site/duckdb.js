@@ -7,7 +7,7 @@ const request = self.fetch.bind(self);
 const literal = text => "'" + String(text).replaceAll("'", "''") + "'";
 const ident = name => '"' + name.replaceAll('"', '""') + '"';
 const note = progress => postMessage({progress});
-let db, connection, parse;
+let db, connection, parse, lastRun;
 
 // Use same-origin, immutable files only. A failed or truncated transfer must
 // stop the query. Silently skipping one year would change the denominator.
@@ -196,8 +196,29 @@ function scalar(value,type) {
   return String(value);
 }
 
-async function execute(input, maineEdition) {
+// DuckDB profiles an explicit rerun of the same bounded SELECT. Only this
+// worker adds EXPLAIN. Keep visitor statements behind the normal parser.
+function profile(preview) {
+  const result = connection.query("EXPLAIN (ANALYZE, FORMAT JSON) "+preview);
+  const json = result.getChildAt(1)?.get(0);
+  if (typeof json!=="string" || json.length>2_000_000)
+    throw Error("The query plan is unavailable or too large. Try a simpler query.");
+  // The top-level receipt includes the input SQL, and EXPLAIN_ANALYZE is
+  // the profiler itself. Return just the measured physical operator tree.
+  const explain = JSON.parse(json).children?.[0];
+  const root = explain?.children?.[0];
+  if (explain?.operator_name!=="EXPLAIN_ANALYZE" || !root?.operator_name)
+    throw Error("DuckDB did not return an operator profile for this query.");
+  return root;
+}
+
+async function execute(input, maineEdition, analyze) {
   const start = performance.now();
+  // Reset eligibility on any new Run, even if its validation fails. The
+  // editor may request a profile only for the result this worker produced.
+  if (analyze && (!lastRun || lastRun.input!==input || lastRun.maineEdition!==maineEdition))
+    throw Error("Run this query first, then analyze its plan.");
+  if (!analyze) lastRun = null;
   const {sql,reads} = plan(input);
   // The unchanged Maine model binds both cell references to the same
   // edition. Never infer this from a visitor's free-form SQL.
@@ -210,10 +231,21 @@ async function execute(input, maineEdition) {
   let loaded;
   try { loaded = await mount(reads); }
   catch (e) {postMessage({startup:true,error:e.message}); return;}
-  note("Running in DuckDB…");
+  note(analyze ? "Profiling in DuckDB…" : "Running in DuckDB…");
   try {
-    // A fresh query never sees a previous query's subset of partitions.
-    const result = connection.query("SELECT * FROM (\n"+sql+"\n) LIMIT 201");
+    // Include reused buffers even when loaded is zero. These are the exact
+    // mounted files after pruning. DuckDB may skip groups or whole inputs.
+    const inputs = [...reads].map(([table,parts])=>({
+      table:table.name, files:parts.map(file=>file.name)
+    }));
+    // Both paths request one extra row to detect a truncated 200-row grid.
+    const preview = "SELECT * FROM (\n"+sql+"\n) LIMIT 201";
+    if (analyze) {
+      const plan = profile(preview);
+      postMessage({plan,ms:Math.round(performance.now()-start),loaded,inputs});
+      return;
+    }
+    const result = connection.query(preview);
     const fields = result.schema.fields.map(f=>f.name);
     if (fields.length>150) throw Error("Choose up to 150 result columns.");
     const cols = fields.map((_,i)=>result.getChildAt(i));
@@ -223,12 +255,7 @@ async function execute(input, maineEdition) {
       if (typeof v==="string" && (length+=v.length)>2_000_000) throw Error("Select fewer or shorter values.");
       return v;
     }));
-    // Report the exact Parquet files mounted for this query after pruning.
-    // Include reused buffers even when loaded is zero. DuckDB may skip row
-    // groups or entire inputs, so this list cannot measure rows scanned.
-    const inputs = [...reads].map(([table,parts])=>({
-      table:table.name, files:parts.map(file=>file.name)
-    }));
+    lastRun = {input,maineEdition};
     postMessage({fields,rows,more:result.numRows>200,ms:Math.round(performance.now()-start),loaded,inputs});
   } finally {
     for (const t of reads.keys()) placeholder(t);
@@ -238,7 +265,7 @@ async function execute(input, maineEdition) {
 self.onmessage = async ({data}) => {
   try {
     if (data.tables) await boot(data.tables,data.marginMacro);
-    else await execute(data.sql,data.maineEdition);
+    else await execute(data.sql,data.maineEdition===true,data.analyze===true);
   } catch (err) {
     postMessage({startup:!!data.tables,error:String(err.message || err).slice(0,1200)});
   }

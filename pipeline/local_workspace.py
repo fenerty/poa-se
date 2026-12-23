@@ -23,9 +23,10 @@ MAX_POST = 98_304
 TIMEOUT = 5
 LIMIT = 200
 ASSETS = frozenset("""
-site/catalog.html site/catalog.css site/catalog.js
+site/catalog.html site/catalog.css site/catalog.js site/query-plan.js site/datavibes.css
 site/theme.css site/theme.js site/launchpad.js site/medallion.js site/datavibes.svg
 site/vendor/dm-sans-latin.woff2 site/vendor/dm-sans-license.md
+site/vendor/dm-mono-latin.woff2 site/vendor/dm-mono-license.md
 site/workspace.js site/workspace.css
 site/favicon.svg site/mark.svg docs/catalog.md
 """.split())

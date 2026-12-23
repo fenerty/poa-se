@@ -20,8 +20,8 @@
   const first = {year:2022, kind:"STH", region:"ME"};
   const selection = {...first, report:bangor.report_id, source:0, scenario:1, layer:0, edition:3, row:1};
   const chapters = ["start","dashboard","ranking","filing","decision","lineage","further"];
-  const labels = [null,"Check the ranking","Inspect the filing","Test the dashboard",
-                  "Trace the numbers","Continue","Explore Medicare claims"];
+  const labels = [null,"Check the ranking","Inspect the filing","Try the simulator",
+                  "Trace the filing","Continue","Explore Medicare claims"];
   const treatments = ["as_filed","count_once","omit_report"];
   const kinds = {STH:"Short-term", CAH:"Critical access"};
 
@@ -54,6 +54,11 @@
       if (link.dataset.metric) {
         route.set("metric",link.dataset.metric);
         for (const key of ["kind","year","region","report"]) route.set(key,selection[key]);
+        // The trace always describes Maine's original 2022 cohort, even
+        // when the visitor previously explored a different state or year.
+        if (step==="lineage" || step==="decision") {
+          for (const [key,value] of Object.entries(first)) route.set(key,value);
+        }
         if (step==="decision") route.set("scenario",treatments[selection.scenario]);
         if (link.dataset.scope) route.set("scope",link.dataset.scope);
         if (link.dataset.year) route.set("year",link.dataset.year);
@@ -67,6 +72,11 @@
         const selected = maine.find(r=>r.report_id===selection.report);
         if (link.dataset.scope==="selected") row=selected;
         let expected = row?.[key];
+        if (step==="decision" && link.dataset.scope==="ranking") {
+          const report = link.closest("[data-rank-id]").dataset.rankId;
+          route.set("report",report);
+          expected = simulateRanking(row).find(item=>item.atlas_id===report)?.amount;
+        }
         if (link.dataset.scope==="others") expected-=selected?.[key];
         if (Number.isFinite(expected)) {
           link.dataset.expected = key==="pooled_margin" ? (100*expected).toFixed(2) : String(expected);
@@ -173,9 +183,10 @@
         toggle.textContent = visible ? "Hide intro" : "Show intro";
         state();
       }
+      let ready=false;
       function receive({source,origin,data}) {
         if (source!==frame.contentWindow || origin!==(local ? "null" : location.origin) || !data) return;
-        if (data.type==="poa:player-ready") state();
+        if (data.type==="poa:player-ready") { ready=true; state(); }
         if (data.type==="poa:exit") location.assign(new URL("financial.html?view=compact#start",document.baseURI));
         if (data.type==="poa:intro") introduce(data.visible===true);
         if (data.type==="poa:mode") {
@@ -188,9 +199,15 @@
       for (const b of buttons) b.onclick = ()=>send({type:"poa:layout",mode:b.dataset.layout});
       if (document.querySelector('meta[name="poa-warehouse"]')) {
         main.querySelector("#stackSummary span").textContent =
-          "DuckDB runs real SQL in your browser, joining hospital records from Parquet files on demand.";
+          "Try a query. DuckDB runs the SQL in your browser and reads the Parquet files it needs on demand.";
       }
       main.querySelector("#compareStack").onclick = ()=>send({type:"poa:stack"});
+      // Keep the normal link for new tabs, mobile, and very early clicks.
+      main.querySelector("#tryMaine").onclick = event=>{
+        if (!ready || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        send({type:"poa:simulate"});
+      };
       frame.src = "paired.html?embed=1";
       main.append(frame);
       release = ()=>{
@@ -250,7 +267,8 @@
         line("Operating expenses",metric("expense",money(r.expense),"expenses","selected"))+
         line("Service income",metric("service_income",money(r.service_income),"service income","selected"))+
         '</div><a href="#lineage">Trace this report</a></div></div>';
-      html += caption("Eastern Maine’s reported surplus covers all 16 losses with "+metric("service_income",compact(d.service_income),"service income")+" to spare.");
+      html += caption("Eastern Maine’s reported surplus covers all 16 losses with "+metric("service_income",compact(d.service_income),"service income")+" to spare. "+
+        '<a href="#decision">Try the Maine simulator</a>.');
     } else {
       const history = dashboard.filter(r=>r.region===region && r.kind===kind).sort((a,b)=>b.file_year-a.file_year);
       html += '<div class="split"><div>'+number(metric("service_losses",whole(d.service_losses)+" of "+whole(d.reports),"losses"))+
@@ -303,15 +321,15 @@
     const portland = ranking[1];
     const difference = ((portland.published_revenue-portland.state_revenue)/1e6).toFixed(1);
     return heading("Eastern Maine Medical Center  /  Bangor · Report "+bangor.report_id,"The same $1.18 billion appears twice.")+
-      '<p class="intro">Bangor’s report adds both entries to inpatient revenue. I counted the amount once and left all deductions unchanged.</p>'+
+      '<p class="intro">Both lines feed Bangor’s inpatient revenue. Here’s what caught my eye when I counted the amount once and kept the deductions the same.</p>'+
       '<div class="split block"><div><h2>Worksheet G-2 · Column 1</h2><div class="ledger space">'+
       cells.map((c,i)=>line("Line "+(i?"27.02":"18")+" · Row "+whole(c.source_row),money(c.amount))).join("")+
       '</div>'+caption(esc(cells[0].member)+" · "+bangor.starts+" – "+bangor.ends)+'</div>'+
       '<div class="well"><h2>Net patient revenue</h2><div class="ledger space">'+line("As filed",money(bangor.revenue))+
       line("Count once",money(once))+line("State accounts",money(ranking[0].state_revenue))+
       '</div><b class="positive">Counting once comes within $1 of the state figure.</b></div></div>'+
-      '<p class="block"><b>I wouldn’t rely on this ranking yet.</b> Counting once puts Portland ahead. The ranking also gives Portland $'+
-      difference+' million more revenue than the state does. I still can’t explain that gap.</p>'+
+      '<p class="block"><b>I’d call both hospitals before publishing a ranking.</b> Portland’s figure is $'+
+      difference+' million higher on the list than in the state accounts, and I haven’t explained that gap yet.</p>'+
       detail("Run the same check in dbt",
         '<p>The numbers add up. My dbt test verifies that both entries feed the inpatient total. For all 15 matching reports, gross revenue minus deductions equals net revenue.</p>'+
         '<p>That arithmetic still works if a hospital counts an amount twice. I needed the state accounts to check whether the amount belonged there twice.</p>'+
@@ -322,17 +340,102 @@
       code("cells");
   }
 
+  // Keep the two denominators independent. The ranking is the publisher’s
+  // original ten hospitals. The statewide measure comes from the Gold model
+  // for short-term hospitals. Only Bangor's report ID connects these tests.
+  function simulateRanking(scenario) {
+    return ranking.filter(row=>scenario.scenario!=="omit_report" || row.atlas_id!==scenario.report)
+      .map(row=>({
+        ...row,
+        amount:row.published_revenue -
+          (scenario.scenario==="count_once" && row.atlas_id===scenario.report ? scenario.repeated : 0)
+      }))
+      .sort((a,b)=>b.amount-a.amount || a.rank-b.rank);
+  }
+
   function decision() {
     const mode = selection.scenario;
     const r = scenarios.find(s=>s.scenario===treatments[mode]);
-    const notes = ["Bangor counts both entries. Its reported surplus covers the other 16 hospitals’ losses.",
-      "Keep all 17 hospitals. Subtract one copy of Bangor’s $1.18 billion and leave expenses unchanged.",
-      "Remove Bangor’s revenue and expenses. Only the other 16 hospitals remain."];
-    return heading("Back to the dashboard  /  Maine · 2022","Would you still report a surplus?")+
-      tabs("scenario",["As filed","Count once","Omit report"],"Scenario")+note(mode,notes)+metrics(r)+
-      '<div class="split"><div>'+number(metric("service_losses",r.service_losses+" of "+r.reports,"losses"))+'<h2>hospitals show a loss on patient care.</h2></div>'+
-      '<div class="well"><h2>As filed · '+pct(baseline.pooled_margin)+'</h2><p class="space">Both tests turn the surplus into a loss. I’d verify Bangor’s figures before using this margin in a budget.</p>'+
-      caption("These are what-if calculations. The original reports stay unchanged.")+'</div></div>'+code("margin");
+    const order = simulateRanking(r);
+    const leader = order[0];
+    const notes = [
+      "Keep both entries. Bangor’s surplus covers the losses at the other 16 hospitals.",
+      "Subtract one entry from Bangor’s revenue. Keep deductions and expenses the same.",
+      "Leave Bangor out of both comparisons. We lose its expenses as well as its revenue."
+    ];
+    const city = row=>row.atlas_id===r.report ? "Bangor" : row.atlas_id===ranking[1].atlas_id ? "Portland" : "";
+    // Use a fixed scale across all three views, even when the leader changes.
+    const race = order.slice(0,3).map((row,i)=>{
+      const label = city(row) || row.label;
+      const tone = row.atlas_id===r.report ? "blue" : i===0 || city(row) ? "positive" : "";
+      return '<li data-rank-id="'+esc(row.atlas_id)+'" class="'+tone+'">'+
+        '<span class="place">'+(i+1)+'</span><span>'+esc(label)+'</span>'+
+        '<strong>'+metric("revenue",compact(row.amount),row.label+" · "+money(row.amount),"ranking")+'</strong>'+
+        '<span class="raceTrack"><i style="width:'+(100*row.amount/ranking[0].published_revenue)+'%"></i></span></li>';
+    }).join("");
+    const full = '<table><thead><tr><th>Hospital</th><th>Rank</th><th>Net revenue</th></tr></thead><tbody>'+
+      order.map((row,i)=>'<tr data-rank-id="'+esc(row.atlas_id)+'"><td>'+esc(row.label)+'</td><td>'+(i+1)+'</td><td>'+
+        metric("revenue",money(row.amount),row.label,"ranking")+'</td></tr>').join("")+
+      '</tbody></table>';
+    // The diverging bar is anchored at zero. Each side spans 25 percentage
+    // points, with a persistent reference mark at the filed margin.
+    const margin = r.pooled_margin;
+    const move = 100*(margin-baseline.pooled_margin);
+    const baselineLabel = mode ? pct(baseline.pooled_margin)+" as filed · "+Math.abs(move).toFixed(2)+" points lower" :
+      "All "+r.reports+" reports as filed";
+    return heading("Data quality simulator  /  Maine · 2022","Can one entry turn a surplus into a loss?")+
+      '<p class="intro">Bangor’s cost report includes the same $1.18 billion twice. How would you handle it?</p>'+
+      tabs("scenario",["As filed","Count once","Omit report"],"How should we treat the repeated amount?")+
+      note(mode,notes)+
+      '<div class="impact kpis"><section><h2>Net patient revenue</h2>'+
+      '<p class="caption">Top 3 of '+order.length+(mode===2?' · Bangor omitted':' · Published list')+'</p>'+
+      '<ol class="race" aria-label="Simulated ranking">'+race+'</ol></section>'+
+      '<section><h2>Maine’s combined margin</h2><p class="caption">'+r.reports+' short-term hospitals · Patient care</p>'+
+      '<div class="impactValue '+color(margin)+'">'+metric("pooled_margin",pct(margin),"margin and ranking","simulation")+
+      '<span>'+(margin<0?"Loss":"Surplus")+'</span></div>'+
+      '<div class="marginTrack '+color(margin)+'" aria-hidden="true"><i style="left:'+(50+Math.min(0,200*margin))+
+      '%;width:'+Math.abs(200*margin)+'%"></i><u style="left:'+(50+200*baseline.pooled_margin)+'%"></u></div>'+
+      '<div class="scaleLabels" aria-hidden="true"><span>−25%</span><span>0</span><span>+25%</span></div>'+
+      '<p class="caption">'+baselineLabel+'</p></section>'+
+      '<div class="impactTotals">'+[
+        ["Net patient revenue","revenue",compact(r.revenue)],["Operating expenses","expense",compact(r.expense)],
+        ["Service income","service_income",compact(r.service_income,true)],["Hospitals with losses","service_losses",r.service_losses+" of "+r.reports]
+      ].map(([label,key,value])=>'<div><span class="caption">'+label+'</span><strong>'+metric(key,value,label)+'</strong></div>').join("")+
+      '</div></div>'+
+      '<p class="takeaway"><strong>'+esc(city(leader))+' leads by $'+Math.round((leader.amount-order[1].amount)/1e6)+
+      ' million.</strong> '+["I’d check that second entry before putting a surplus in the budget.",
+        "Bangor falls to second. Its revenue now comes within $1 of the state figure. I’d still ask about those two lines and Portland’s separate $179.5 million gap.",
+        "Even without Bangor, expenses exceed patient revenue. We can only rank the nine hospitals left on the list."][mode]+'</p>'+
+      caption('This is a what-if test. The filings stay unchanged. <a href="#filing">See the two worksheet entries</a>.')+
+      detail("Compare the full ranking and check the math",
+        '<p>I started with the ten net revenue figures Definitive Healthcare published in June 2024. All ten match CMS’s 2022 summaries. The article doesn’t give fiscal dates. Only Bangor’s entry can change here. Portland’s published figure still exceeds the state’s by $179.5 million.</p>'+
+        full+'<p class="space">For the margin, I divide total patient service income by total net patient revenue across Maine’s eligible short-term hospital reports. Fiscal dates vary. The published list and the statewide group cover different hospitals.</p>'+
+        '<div class="ledger space">'+line("Net patient revenue",money(r.revenue))+line("Operating expenses",money(r.expense))+
+        line("Service income",money(r.service_income))+'</div>')+code("margin");
+  }
+
+  // Capture actual, possibly mid-animation positions before replacing the
+  // chapter. The numbers update immediately. Only the marks move, and only
+  // on a deliberate change. No in-between amount becomes a data point.
+  function chartPositions() {
+    const tracks = new Map();
+    for (const row of main.querySelectorAll(".race li")) {
+      tracks.set(row.dataset.rankId,{top:row.getBoundingClientRect().top, width:row.querySelector("i").getBoundingClientRect().width});
+    }
+    return {tracks,margin:main.querySelector(".marginTrack i").getBoundingClientRect()};
+  }
+  function moveCharts(before) {
+    const timing = {duration:420,easing:"cubic-bezier(.2,.7,.2,1)"};
+    for (const row of main.querySelectorAll(".race li")) {
+      const old = before.tracks.get(row.dataset.rankId);
+      if (!old) { row.animate([{opacity:0},{opacity:1}],timing); continue; }
+      const dy = old.top-row.getBoundingClientRect().top;
+      row.animate([{transform:"translateY("+dy+"px)"},{transform:"none"}],timing);
+      row.querySelector("i").animate([{width:old.width+"px"},{}],timing);
+    }
+    const mark = main.querySelector(".marginTrack i");
+    const left = before.margin.left-mark.parentElement.getBoundingClientRect().left;
+    mark.animate([{left:left+"px",width:before.margin.width+"px"},{}],timing);
   }
 
   // The trace is deliberately keyed by report, never hospital name. A different
@@ -348,40 +451,21 @@
       '<div class="ledger">'+view.uses.map(u=>line(esc(u.family)+" · "+esc(u.edition),
         esc(u.product)+" / "+esc(u.output_key))).join("")+'</div>'+
       caption("These results reuse the same filing. Adding them together would count the hospital more than once.")) : "";
-    const location = linked ?
-      '<p class="space">'+esc(r.rpt_member)+' · Row '+whole(r.rpt_row)+'</p>'+
-      caption(esc(g3.member)+" · G-3 line 3, column 1 · Row "+whole(g3.source_row)+" · "+money(g3.amount)) :
-      '<p class="space">Report '+esc(r.candidate_id)+' covers the same dates but has a different number. I count the summary in the totals and withhold the worksheet link.</p>';
-    const layers = [
-      ["Preserve the original files",
-        "I found "+money(r.revenue)+" on row "+whole(r.csv_row)+
-        " of the summary file, counting the header. I keep both the original CSV and the ZIP of Medicare worksheets.",
-        "Keep the original downloads in object storage. Record each file’s checksum, capture date, and path in a Bronze Delta table.",
-        detail("Inspect both source receipts",[csv,zip].map(s=>'<p class="space"><b>'+esc(s.id)+'</b> · '+whole(s.bytes)+' bytes</p>'+
-          '<p>Captured '+esc(s.captured_at)+'</p><code>SHA-256 '+esc(s.sha256)+'</code><p>'+esc(s.url)+'</p>').join(""))],
-      [linked?"An exact filing match":"Same dates, different filing",
-        "I match the file year, provider number, fiscal dates, and report number. Then I verify the report header and check that the join preserves total revenue.",
-        "Store reports and worksheet cells in separate Delta tables. Set aside uncertain matches and stop the job if the join changes total revenue.",location],
-      ["Count each report once",
-        "This hospital contributes "+money(r.service_income)+" in service income to the Maine total and to the national total for short-term hospitals."+
-        (inRanking?" It ranked #"+inRanking.rank+" by revenue on the published list.":" It fell outside the published top ten."),
-        "Publish the measures with Databricks SQL. Use Unity Catalog to trace tables and columns. Keep file names and row numbers for each amount.",
-        caption("A separate research measure adds government appropriations to service income. The dashboard keeps them separate.")]
-    ];
-    const [title,description,cloud,extra] = layers[selection.layer];
-    const stages = [["Bronze","Source files"],["Silver","Report links"],["Gold","Measures"]];
-    const trace = stages.map(([label,verb],i)=>
-      '<button data-set="layer" value="'+i+'" aria-pressed="'+(i===selection.layer)+'">'+
-      (i===2?"":'<b aria-hidden="true">→</b>')+label+'<span>'+verb+'</span></button>').join("");
-    return heading("Medallion architecture  /  Maine · 2022","Follow a number through the warehouse.")+
+    const receipts = [csv,zip].filter(Boolean).map(s=>'<p class="space"><b>'+esc(s.id)+'</b> · '+whole(s.bytes)+' bytes</p>'+
+      '<p>Captured '+esc(s.captured_at)+'</p><code>SHA-256 '+esc(s.sha256)+'</code><p>'+esc(s.url)+'</p>').join("");
+    return heading("Medallion architecture  /  Maine · 2022","How did this number get here?")+
       '<div class="controls block">'+picker("report","Hospital",maine.map(a=>[a.report_id,name(a)]))+
-      '<div><b>'+money(r.revenue)+' net patient revenue</b>'+
-      caption("CCN "+r.ccn+" · Report "+r.report_id+" · "+r.starts+" – "+r.ends)+'</div>'+
-      '<a class="query-link" data-catalog href="catalog.html">Query the Maine ranking in SQL</a></div>'+
-      '<div class="layers" role="group" aria-label="Medallion layer">'+trace+'</div>'+
-      '<div class="split block" aria-live="polite"><div><p class="eyebrow">Local  /  Python · DuckDB · Parquet</p><h2>'+title+'</h2>'+
-      '<p class="space">'+description+'</p>'+extra+'</div><div class="well"><p class="eyebrow">Databricks  /  Proposed design</p>'+
-      '<p>'+cloud+'</p>'+caption("Lakeflow Jobs could run these checks before each release.")+'</div></div>'+
+      '<div>'+caption("CCN "+r.ccn+" · Report "+r.report_id+" · "+r.starts+" – "+r.ends)+'</div></div>'+
+      filingTrace({r,g3,csv,zip,inRanking,bangor,view,layer:selection.layer,metric})+
+      caption('Select the amount to run its SQL. <a href="#decision">Try the Maine simulator</a>.')+
+      detail("How would I build this in Databricks?",
+        '<p><b>Bronze.</b> I’d save the original downloads in object storage and log each file’s checksum, capture date, and path in a Delta table.</p>'+
+        '<p class="space"><b>Silver.</b> I’d keep reports and cells in separate tables, set aside uncertain links, and stop the job if a join changed total revenue.</p>'+
+        '<p class="space"><b>Gold.</b> I’d publish the measures through Databricks SQL and trace columns in Unity Catalog. I’d keep the source rows, too. That’s how I got back to Bangor’s two entries.</p>'+
+        caption("This warehouse uses Python, DuckDB, and Parquet. Lakeflow Jobs could coordinate the same checks in Databricks."))+
+      detail("Check the source files and receipts",
+        (linked ? '<p>Report header · '+esc(r.rpt_member)+' · Row '+whole(r.rpt_row)+'</p>' : '')+receipts+
+        caption("This report contributes "+money(r.service_income)+" in service income. The separate research measure adds government appropriations."))+
       detail("How many reports match nationwide?",'<div class="ledger">'+
         line("Same report number",whole(silver.pairing.same_id))+line("Same dates, different number",whole(silver.pairing.different_id))+
         line("Summary only",silver.pairing.atlas_only)+line("Statement only",silver.pairing.statement_only)+
@@ -449,6 +533,11 @@
   // Hash routes support the browser's Back button and direct chapter links
   // under both file and HTTPS URLs. Controls change only the current chapter.
   const views = {dashboard:executive, ranking:compare, filing, decision, lineage, further, research, california};
+  // Keep the live region mounted while the rest of the chapter is replaced.
+  const announcement = document.createElement("div");
+  announcement.className="changeSummary";
+  announcement.setAttribute("role","status");
+  main.after(announcement);
   function render(changedPage=false) {
     closePreview?.();
     closePreview = undefined;
@@ -498,14 +587,22 @@
       main.querySelector("#region").focus();
     } else if (button?.dataset.set) {
       const key = button.dataset.set;
+      const before = key==="scenario" && !matchMedia("(prefers-reduced-motion: reduce)").matches &&
+        main.animate ? chartPositions() : null;
       selection[key] = Number(button.value);
       render();
+      if (before) moveCharts(before);
+      if (key==="scenario") {
+        announcement.textContent=main.querySelector(".takeaway").textContent+" Maine margin "+
+          main.querySelector(".impactValue a").textContent+".";
+      }
       main.querySelector('[data-set="'+key+'"][aria-pressed="true"]').focus({preventScroll:true});
     }
     // The guided path resumes at Eastern Maine, regardless of which hospital
     // the visitor inspected while exploring the dashboard.
     if (event.target.closest('a[href="#lineage"]') && main.className==="decision") {
       selection.report = bangor.report_id;
+      selection.layer = 0;
     }
     if (event.target.closest('a[href="#start"]')) {
       Object.assign(selection, first, {report:bangor.report_id, source:0, scenario:1, layer:0});

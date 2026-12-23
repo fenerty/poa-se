@@ -66,6 +66,28 @@ WHERE l.low = 1 AND h.low = 0;`};
     const scenario = params.get("scenario");
     const scenarios = new Map([["as_filed","As filed"],["count_once","Count once"],["omit_report","Omit report"]]);
     if (!scenarios.has(scenario)) return;
+    if (key==="revenue" && params.get("scope")==="ranking") {
+      // The ZIP keeps the ten published figures and all three case rules.
+      // Select the hospital only after ordering the remaining list.
+      const row = tables.get("gold.financial_ranking").rows.find(r=>r[5]===params.get("report"));
+      if (!row || (scenario==="omit_report" && row[5]==="800403")) return;
+      const sql = `WITH adjusted AS (
+  SELECT r.report_id, r.label, r.rank AS original_rank,
+         r.published_revenue - CASE
+           WHEN s.scenario = 'count_once' AND r.report_id = s.report_id
+           THEN s.repeated ELSE 0 END AS revenue
+  FROM gold.financial_ranking r CROSS JOIN gold.financial_maine s
+  WHERE s.scenario = '${scenario}'
+    AND NOT (s.scenario = 'omit_report' AND r.report_id = s.report_id)
+), ranked AS (
+  SELECT *, ROW_NUMBER() OVER (ORDER BY revenue DESC, original_rank) AS place
+  FROM adjusted
+)
+SELECT revenue, label, place, original_rank
+FROM ranked WHERE report_id = '${row[5]}';`;
+      return {name:row[2]+" · "+scenarios.get(scenario),sql,table:"gold.financial_ranking",
+        source:[finance,68,64,79],note:"The ZIP reapplies Bangor’s scenario to the published list."};
+    }
     // The verification step checks that both G-2 coordinates are present
     // and identical. A missing cell should never silently become zero.
     const sql = scenario === "count_once" ?

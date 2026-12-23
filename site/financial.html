@@ -7,14 +7,17 @@
   <meta name="description" content="Austin P. Fenerty uses public hospital records to test a revenue ranking, check Maine’s reported surplus, and reproduce a published study.">
   <link rel="icon" href="favicon.svg">
   <script src="theme.js?v=vibes1"></script>
-  <link rel="stylesheet" href="financial.css?v=stage1">
+  <link rel="stylesheet" href="financial.css?v=lab1">
+  <link rel="stylesheet" href="datavibes.css?v=lab1">
+  <link rel="stylesheet" href="filing-trace.css?v=lab1">
   <link rel="stylesheet" href="theme.css?v=vibes1">
   <!-- One verified projection serves all chapters, even when opened offline. -->
   <script defer src="financial-release.js"></script>
   <script defer src="catalog-engine.js?v=workspace1"></script>
   <script defer src="launchpad.js?v=stage1"></script>
-  <script defer src="financial.js?v=stage1"></script>
-  <script defer src="paired-evidence.js?v=routes1"></script>
+  <script defer src="filing-trace.js?v=lab1"></script>
+  <script defer src="financial.js?v=lab1"></script>
+  <script defer src="paired-evidence.js?v=lab1"></script>
   <script defer src="paired-story.js?v=stage1"></script>
 </head>
 <body class="financial">
@@ -50,14 +53,15 @@
   <template id="intro">
     <section class="split" id="overview">
       <aside class="stackIntro">
-        <h2><img src="datavibes.svg?v=routes1" width="43" height="43" alt="">datavibes</h2>
+        <h2 class="vibeType"><img src="datavibes.svg?v=routes1" width="43" height="43" alt="">datavibes</h2>
         <p id="stackSummary">I vibe coded a lightweight simulation of Databricks SQL. <span>The public site runs DuckDB in your browser. This offline edition uses SQLite.</span></p>
         <button id="compareStack">Compare the open-source stack <span aria-hidden="true">→</span></button>
       </aside>
       <div>
         <p class="eyebrow">A public healthcare data warehouse</p>
         <h1>Can we <em>trust</em> the numbers?</h1>
-        <p class="intro">When an error arrives in the source file, it’s <em>present on admission</em>. I cross-check hospital records to catch it. <em>Standard Error</em> nods to my background in analytics, actuarial science, and health informatics.</p>
+        <p class="intro">Before I worry about the <em>standard error</em> of an estimate, I look for errors that were <em>present on admission</em>. In Maine, I found the same $1.18 billion on two lines of a hospital’s cost report.</p>
+        <a id="tryMaine" href="paired.html?demo=maine">What if we count it once? <span aria-hidden="true">→</span></a>
         <p id="scale"></p>
       </div>
       <figure aria-label="Hospital data flows into a shared warehouse and out to three analyses">
@@ -101,7 +105,7 @@
         <div class="entryPath">
           <div>
             <p class="routeKind">Engineering</p>
-            <h2 class="workspaceBrand"><img src="datavibes.svg?v=routes1" width="29" height="29" alt="">datavibes</h2>
+            <h2 class="workspaceBrand vibeType"><img src="datavibes.svg?v=routes1" width="29" height="29" alt="">datavibes</h2>
           </div>
           <a class="openRoute" href="catalog.html?from=financial&amp;step=start&amp;mode=warehouse" aria-describedby="workspaceNote">Open workspace <span aria-hidden="true">→</span></a>
           <p id="workspaceNote">I vibe coded this take on Databricks SQL.</p>

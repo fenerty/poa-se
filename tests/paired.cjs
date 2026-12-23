@@ -49,6 +49,7 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
     await page.locator("#overview").waitFor();
     assert.match(await page.locator("#overview").innerText(),/vibe coded/);
     assert.match(await page.locator("#overview").innerText(),/present on admission/);
+    assert.match(await page.locator("#overview").innerText(),/standard error/);
     await chapter("dashboard");
     await shot("pair-initial");
     await result(/^1(?:\.0+)?$/);
@@ -71,7 +72,27 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
       await work("#inputFiles summary").first().click();
       await shot("pair-query");
       await work('#queryGuide button').click();
-    } else assert.equal(await work("#queryDetails").isVisible(),false);
+      // The profiler runs only on request. Reuse the two loaded inputs and
+      // leave the original result and dashboard comparison untouched.
+      const before=requests.filter(s=>s.includes(".parquet")).length;
+      const statement=await work("#sql").inputValue();
+      await work("#queryPlan").click();
+      await work("#planGuide[open] #planTree [data-operator='HASH_JOIN']").click();
+      assert.match(await work("#planDetail").innerText(),/Operator time/);
+      const scans=work("#planTree [data-operator='READ_PARQUET']");
+      assert.equal(await scans.count(),2);
+      await scans.first().click();
+      assert.match(await work("#planDetail").innerText(),/Rows scanned/);
+      await work("#planSummary button").click();
+      await shot("pair-plan");
+      await work("#closePlan").click();
+      assert.equal(await work("#sql").inputValue(),statement);
+      assert.equal(requests.filter(s=>s.includes(".parquet")).length,before);
+      await work('#metricCheck[data-state="match"]').waitFor();
+    } else {
+      assert.equal(await work("#queryDetails").isVisible(),false);
+      assert.equal(await work("#queryPlan").isVisible(),false);
+    }
     await page.click("#compareStack");
     await work("#stackGuide[open]").waitFor();
     assert.match(await work("#stackGuide").innerText(),/Unity Catalog/);
@@ -88,6 +109,7 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
     const draft="SELECT 99 AS untouched";
     await work('#metricCheck[data-state="match"]').filter({hasText:"$6.784B"}).waitFor();
     await work("#sql").fill(draft);
+    if (root||live) assert.ok(await work("#queryPlan").isDisabled());
     assert.equal(await work("#metricCheck").getAttribute("data-state"),null);
     assert.equal(await work("#queryDetails").isVisible(),false);
     await work("#expandCatalog").click();
@@ -124,8 +146,50 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
     await work('#workfiles[data-path="dbt/tests/maine_worksheet.sql"]').waitFor();
     await next("decision");
     await result(/19\.83/);
+    const treatment=i=>story('[data-set="scenario"][value="'+i+'"]');
+    const positions=()=>treatment(0).boundingBox();
+    const firstPosition=await positions();
+    await shot("pair-simulator");
+    for (const [i,city,margin,amount,total] of [
+      [0,"Bangor","+1.00%","2,049,507,129","16 of 17"],
+      [2,"Portland","−19.40%","NULL","16 of 16"],
+      [1,"Portland","−19.83%","870,166,742","17 of 17"]
+    ]) {
+      await treatment(i).click();
+      assert.ok(Math.abs((await positions()).y-firstPosition.y)<1);
+      assert.ok((await story(".race li").first().innerText()).includes(city));
+      assert.equal(await story(".impactValue .metric").innerText(),margin);
+      assert.equal(await story('[data-metric="service_losses"]').innerText(),total);
+      await work('#metricCheck[data-state="match"]').filter({hasText:margin}).waitFor();
+      if (root||live) {
+        const cells=await work("#results tbody td").allTextContents();
+        assert.equal(cells[3],amount);
+        assert.deepEqual(cells.slice(4),i===2 ? ["9","16"] : ["10","17"]);
+      }
+    }
+    await story('.race [data-rank-id="800403"] .metric').click();
+    await result(/870,166,742/);
+    assert.deepEqual(await work("#results tbody td").allTextContents(),["870,166,742","Eastern Maine","2","1"]);
+    // Churn during a run must ultimately show the last visible scenario.
+    for (const choice of [0,2,0,1]) await treatment(choice).click();
+    await work('#metricCheck[data-state="match"]').filter({hasText:"−19.83%"}).waitFor();
+    await fits();
     await next("lineage");
     await result(/2,049,507,129/);
+    await story(".ft-play").click();
+    await story(".filing-trace[data-layer='1']").waitFor();
+    await story(".ft-play").click();
+    assert.equal(await story(".ft-play").innerText(),"Resume");
+    assert.match(await story("#ft-1").innerText(),/7,399,694/);
+    await shot("pair-trace");
+    await story(".ft-play").click();
+    await story(".filing-trace[data-layer='2']").waitFor();
+    assert.match(await story("#ft-2").innerText(),/6,783,996,949/);
+    await story("#report").selectOption("791705");
+    await story('[data-set=layer][value="1"]').click();
+    assert.match(await story("#ft-1").innerText(),/withhold the worksheet link/);
+    assert.equal(await story(".ft-check").count(),0);
+    await fits();
     await next("further");
     for (const [step,file] of [["research","financial_research"],["california","financial_gold"]]) {
       await story('a[href="#'+step+'"]').click();
@@ -160,6 +224,16 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
     await el("#catalogFrame").waitFor({state:"hidden"});
     await page.click('[data-layout="both"]');
     await el("#catalogFrame").waitFor();
+    await page.click("#toggleIntro");
+    await page.click("#tryMaine");
+    await chapter("decision");
+    await result(/19\.83/);
+    await page.locator("#overview").waitFor({state:"hidden"});
+    await el("#chapters").selectOption("financial.dashboard");
+    await chapter("dashboard");
+    await story('.kpis [data-metric="revenue"]').click();
+    await work("#context").filter({hasText:/Draft restored/}).waitFor();
+    assert.equal(await work("#sql").inputValue(),draft);
     console.log("Desktop pairing, drafts, expansion, source changes, dbt, and Medicare transition passed.");
 
     // New mobile visits should reach the story without an engine download.
@@ -191,6 +265,19 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
       await page.click('[data-mode="both"]');
       await fits();
     }
+    // The intro has a shareable, direct route. On a phone it can operate
+    // the simulator without downloading the SQL engine or any Parquet.
+    await page.setViewportSize({width:320,height:740});
+    await page.emulateMedia({reducedMotion:"reduce"});
+    const mobileStart=requests.length;
+    await page.goto(url);
+    await page.click("#tryMaine");
+    await chapter("decision");
+    await treatment(0).click();
+    assert.equal(await story(".race").evaluate(el=>el.getAnimations({subtree:true}).length),0);
+    await story("details summary").first().click();
+    await fits();
+    assert.equal(requests.slice(mobileStart).filter(s=>/\.parquet|\.wasm\.gz/.test(s)).length,0);
     assert.deepEqual(errors,[]);
     console.log("Alternate order, backtracking, and layout controls passed on six widths.");
   } finally {await browser.close();}

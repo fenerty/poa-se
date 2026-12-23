@@ -45,17 +45,8 @@ function pairedEvidence() {
       case "filing": return example("cells");
       case "decision":
         return metric('.kpis [data-metric="pooled_margin"]') || model("financial_gold",64);
-      case "lineage": {
-        // The guided trace always uses Maine's 2022 short-term cohort.
-        // The existing selected-report dashboard query also covers reports
-        // outside the top ten and does not require an exact worksheet link.
-        const report = story.querySelector("#report")?.value;
-        if (!report) return model("financial_views",11);
-        params.delete("example");
-        for (const [key,value] of Object.entries({step:"dashboard",metric:"revenue",
-          scope:"selected",region:"ME",year:"2022",kind:"STH",report})) params.set(key,value);
-        return params;
-      }
+      case "lineage":
+        return metric('.filing-trace [data-metric="revenue"]') || model("financial_views",11);
       case "further": return example("bridge");
       case "research": return model("financial_research",8);
       case "california": return model("financial_gold",34);

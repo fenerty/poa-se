@@ -103,13 +103,55 @@ const warehouseMetric = (() => {
     const maine = model(finance,"financial_maine");
     // This exact filing is in hcris-2022. Read its edition before the
     // source model checks both worksheet coordinates and archive members.
+    const steps = [cohort(),
+      cte("financial_cells","SELECT * FROM warehouse.financial_cells WHERE edition = 'hcris-2022'"),
+      cte("gold_subtotal",model(finance,"gold_subtotal").sql),cte("scenarios",maine.sql)];
+    const selected = "FROM scenarios\nWHERE scenario = '"+choice+"'";
+    let output = "SELECT "+project(key)+"\n"+selected;
+    const simulation = key==="pooled_margin" && params.get("scope")==="simulation";
+    const single = key==="revenue" && params.get("scope")==="ranking";
+    if (simulation || single) {
+      // Match the chart's reordering of the original ten. Calculate the
+      // margin first so the ranking can never multiply cohort dollars.
+      steps.push(cte("selected_case","SELECT * "+selected),
+        cte("adjusted",`-- Only the matched Bangor report can change.
+SELECT r.label, r.atlas_id, r.atlas_id = s.report AS is_bangor,
+       r.published_revenue -
+         CASE WHEN s.scenario = 'count_once' AND r.atlas_id = s.report
+              THEN s.repeated ELSE 0 END AS net_revenue,
+       r.rank AS original_rank
+FROM warehouse.financial_ranking r CROSS JOIN selected_case s
+WHERE NOT (s.scenario = 'omit_report' AND r.atlas_id = s.report)`),
+        cte("ranked",`SELECT *, row_number() OVER (ORDER BY net_revenue DESC, original_rank) AS place
+FROM adjusted`));
+    }
+    if (single) {
+      // Filter after the window so the selected hospital keeps its place.
+      const {ranking,scenarios:cases} = window.POA_FINANCE.view;
+      const row = ranking.find(h=>h.atlas_id===params.get("report"));
+      if (!row || (choice==="omit_report" && cases.some(c=>c.report===row.atlas_id))) return;
+      return {
+        name:row.label+" · "+scenarios.get(choice),table:"warehouse.financial_maine",source:maine.source("AS reduction"),
+        note:"The chart applies the same filing rule to the published list. The last SELECT keeps just this hospital.",
+        sql:query(steps,"SELECT net_revenue AS revenue, label, place, original_rank\nFROM ranked\nWHERE atlas_id = '"+row.atlas_id+"'")
+      };
+    }
+    if (simulation) {
+      steps.push(cte("ranking_summary",`-- Reduce the list to one row before combining the two answers.
+SELECT max(label) FILTER (WHERE place = 1) AS leader,
+       max(place) FILTER (WHERE is_bangor) AS bangor_rank,
+       max(net_revenue) FILTER (WHERE is_bangor) AS bangor_usd,
+       count(*) AS ranked
+FROM ranked`));
+      output = `-- Ranked hospitals and margin reports have different populations.
+SELECT round(100 * pooled_margin, 2) AS margin_pct,
+       leader, bangor_rank, bangor_usd, ranked, reports
+FROM selected_case CROSS JOIN ranking_summary`;
+    }
     return {
-      name:labels.get(key),table:"warehouse.financial_maine",source:maine.source("AS "+key),
-      note:"Maine · 2022 · "+scenarios.get(choice)+". Both tests leave the filed amounts unchanged.",
-      sql:query([cohort(),
-        cte("financial_cells","SELECT * FROM warehouse.financial_cells WHERE edition = 'hcris-2022'"),
-        cte("gold_subtotal",model(finance,"gold_subtotal").sql),cte("scenarios",maine.sql)],
-        "SELECT "+project(key)+"\nFROM scenarios\nWHERE scenario = '"+choice+"'")
+      name:simulation ? "Margin and ranking" : labels.get(key),table:"warehouse.financial_maine",source:maine.source("AS "+key),
+      note:"Maine · 2022 · "+scenarios.get(choice)+". The original filings stay unchanged.",
+      sql:query(steps,output)
     };
   }
 

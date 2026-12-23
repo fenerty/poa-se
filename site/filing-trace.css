@@ -1,0 +1,121 @@
+/* The diagram lives inside a chapter that can be a narrow iframe or the
+   entire page. Its labels and arrows use the same grid at either width. */
+.filing-trace {
+  --bronze:#995126; --silver:#456080; --gold:#8a5b05;
+  --medal-size:46px;
+  margin:16px 0; border:1px solid var(--rule); border-radius:14px;
+  background:var(--surface); overflow-wrap:anywhere; color:var(--ink);
+}
+[data-theme="dark"] .filing-trace {
+  --bronze:#ffb88c; --silver:#b1cdee; --gold:#ffd276;
+}
+.ft-top {
+  display:flex; align-items:center; justify-content:space-between; gap:8px;
+  padding:16px 20px 12px; flex-wrap:wrap;
+}
+.ft-top span {display:block; font-size:.83rem; color:var(--quiet)}
+.ft-top strong {
+  display:block; font:500 clamp(1.6rem,4vw,2.25rem)/1.19 var(--display);
+  letter-spacing:-.025em; margin-top:2px;
+}
+.ft-play {
+  display:flex; justify-content:center; align-items:center; gap:8px;
+  color:var(--blue); background:var(--wash); border:0; min-height:40px;
+  width:7rem; font-size:.88rem; padding:7px; border-radius:20px;
+}
+.ft-play::before {
+  content:""; width:0; height:0; border-block:5px solid transparent;
+  border-inline-start:8px solid currentColor;
+}
+.ft-playing .ft-play::before {
+  width:4px; height:11px; border:0; border-inline:3px solid;
+}
+.ft-steps {
+  position:relative; isolation:isolate; display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
+  background:radial-gradient(circle,var(--rule) .8px,transparent 1px) center 5px/14px 14px;
+  border-block:1px solid var(--rule); padding:12px 0;
+}
+.ft-steps button {
+  --metal:var(--bronze);
+  display:grid; justify-items:center; align-content:start; gap:2px;
+  padding:0; background:transparent; border:0; line-height:1.25; font-size:.93rem;
+}
+.ft-steps button[value="1"] {--metal:var(--silver)}
+.ft-steps button[value="2"] {--metal:var(--gold)}
+.ft-steps button:focus-visible {outline-offset:-1px}
+.ft-steps button > :last-child {font-size:.8rem; color:var(--quiet); font-weight:400}
+.ft-steps b,.ft-steps button > :last-child {background:var(--surface); padding-inline:3px}
+.ft-steps button[aria-pressed="true"] b {color:var(--metal)}
+.ft-medal {
+  display:grid; place-items:center; width:var(--medal-size); height:var(--medal-size);
+  margin-bottom:5px; border-radius:50%; border:1px solid var(--metal);
+  color:var(--metal); background:var(--surface);
+}
+.ft-medal svg {
+  width:53%; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round;
+}
+.ft-steps button[aria-pressed="true"] .ft-medal {
+  background:var(--metal); color:var(--surface); box-shadow:0 0 0 4px color-mix(in srgb,var(--metal) 15%,transparent);
+}
+
+/* Each stop sits above the same point on the line in every layout. Move
+   a single marker to the next stop as the source becomes a dashboard input. */
+.ft-rail {
+  position:absolute; z-index:-1; left:calc(100% / 6); right:calc(100% / 6);
+  top:calc(11px + var(--medal-size) / 2); height:2px; background:var(--control);
+}
+.ft-rail::before,.ft-rail::after {
+  content:""; position:absolute; top:-3px; left:calc(25% - 4px);
+  width:6px; height:6px; border-right:2px solid var(--quiet); border-top:2px solid var(--quiet); transform:rotate(45deg);
+}
+.ft-rail::after {left:calc(75% - 4px)}
+.ft-rail i {display:block; position:relative; width:0; height:100%; background:var(--teal)}
+[data-layer="1"] .ft-rail i {width:50%}
+[data-layer="2"] .ft-rail i {width:100%}
+.ft-rail i::after {
+  content:""; position:absolute; right:-5px; top:-4px; width:10px; height:10px;
+  border-radius:50%; background:var(--teal); box-shadow:0 0 0 5px var(--wash);
+}
+.ft-note {padding:16px 20px 18px; font-size:.94rem; line-height:1.45}
+.ft-note h3 {font-size:1.04rem; margin:0}
+.ft-note p {margin-top:5px; max-width:68ch}
+.ft-source {font:.82rem/1.45 Consolas,monospace; color:var(--quiet)}
+.ft-check {
+  margin-top:10px; padding:9px 12px; border-radius:6px;
+  background:color-mix(in srgb,var(--bronze) 8%,var(--surface)); font-size:.86rem;
+}
+.ft-check b {color:var(--bronze)}
+.ft-check div {
+  display:flex; justify-content:space-between; flex-wrap:wrap; gap:0 8px;
+  font-size:.82rem; margin-top:5px; color:var(--quiet);
+}
+.ft-share {background:var(--track); height:10px; border-radius:5px; overflow:hidden; margin:11px 0}
+.ft-share i {display:block; height:100%; background:var(--teal)}
+
+/* Never auto-advance. Reduced motion keeps all three buttons and the timed
+   walkthrough available, with instantaneous changes in place of travel. */
+@media (prefers-reduced-motion:no-preference) {
+  .ft-rail i {transition:width .75s cubic-bezier(.4,0,.25,1)}
+  .ft-steps button[aria-pressed="true"] .ft-medal {animation:ft-arrive .5s ease-out}
+  .ft-note > :not([hidden]) {animation:ft-reveal .35s ease-out}
+  .ft-share i {transform-origin:left; animation:ft-fill .7s ease-out}
+  @keyframes ft-arrive {from {transform:scale(.85)} 55% {transform:scale(1.08)}}
+  @keyframes ft-reveal {from {opacity:.35; transform:translateY(4px)}}
+  @keyframes ft-fill {from {transform:scaleX(0)}}
+}
+@media (max-width:540px) {
+  .filing-trace {--medal-size:40px; margin-block:12px}
+  .ft-top,.ft-note {padding:12px 14px}
+  .ft-steps {padding-bottom:10px}
+  .ft-note {font-size:.9rem}
+  .ft-note h3 {font-size:.98rem}
+  .ft-play {width:6.6rem; font-size:.83rem}
+}
+@media (max-width:375px) {
+  .ft-top {padding:10px; gap:5px}
+  .ft-top strong {font-size:1.35rem}
+  .ft-top span,.ft-steps button > :last-child {font-size:.75rem}
+  .ft-play {width:5.8rem; font-size:.79rem; gap:5px; padding:5px}
+  .ft-note {padding:12px 10px}
+  .ft-check {padding-inline:8px}
+}

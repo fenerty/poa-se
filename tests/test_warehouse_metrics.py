@@ -55,6 +55,8 @@ class QuerySources(unittest.TestCase):
             {**finance("expense"), "kind": "CAH", "region": "DC", "year": "2023"},
             {**finance("expense"), "from": "national"},
             dict(step="decision", metric="expense", scenario="unknown"),
+            dict(step="decision", metric="revenue", scope="ranking", scenario="omit_report", report="800403"),
+            dict(step="decision", metric="revenue", scope="ranking", scenario="count_once", report="1' OR TRUE --"),
             dict(step="coverage", metric="net_gap", year="2024 OR TRUE"),
             dict(step="coverage", metric="discharges", year=2012),
             dict(step="research", metric="round_first", period="2014",
@@ -133,6 +135,30 @@ class DashboardValues(unittest.TestCase):
                     expected = (row[key], row["reports"])
                 cases.append((dict(step="decision", metric=key, scenario=row["scenario"]), expected))
         self.check_metrics(cases)
+
+    def test_simulator_keeps_ranking_and_margin_populations_separate(self):
+        cases = {
+            "as_filed": (1.00, "Eastern Maine", 1, 2049507129, 10, 17),
+            "count_once": (-19.83, "Maine Medical Center", 2, 870166742, 10, 17),
+            "omit_report": (-19.40, "Maine Medical Center", None, None, 9, 16),
+        }
+        self.check_metrics([(dict(step="decision", metric="pooled_margin", scenario=scenario,
+                                  scope="simulation"), row) for scenario, row in cases.items()])
+        # A filter before the window would incorrectly put everyone first.
+        checks = []
+        for scenario in cases:
+            ordered = []
+            for row in self.financial["ranking"]:
+                bangor = row["atlas_id"] == "800403"
+                if bangor and scenario == "omit_report":
+                    continue
+                reduction = 1179340387 if bangor and scenario == "count_once" else 0
+                ordered.append((row["published_revenue"] - reduction, row))
+            for rank, (amount, row) in enumerate(sorted(ordered, reverse=True), 1):
+                checks.append((dict(step="decision", metric="revenue", scenario=scenario,
+                                    scope="ranking", report=row["atlas_id"]),
+                               (amount, row["label"], rank, row["rank"])))
+        self.check_metrics(checks)
 
     def test_annual_totals_and_both_study_periods(self):
         cases = []
