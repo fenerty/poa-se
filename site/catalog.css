@@ -215,6 +215,31 @@ dialog button {float:right; font-size:20px; padding:1px 10px}
 .warehouse {--layer:#327769}
 .privateMode #tree {max-height:65vh; overflow:auto; scrollbar-width:thin}
 .privateMode .workbench:not(.filesOpen) {grid-template-columns:305px 1fr}
+#modes {display:flex; gap:3px; padding:3px; background:#e7edf5; border-radius:9px}
+#modes a {padding:7px 13px; text-decoration:none; font-weight:600; color:#3d5068; border-radius:6px}
+#modes span {font-size:12px; margin-left:4px; font-weight:400}
+#modes a:hover {color:var(--blue)}
+#modes a[aria-current] {color:var(--blue); background:white; box-shadow:0 1px 4px #13254122}
+.publicMode .workbench:not(.filesOpen) {grid-template-columns:clamp(263px,23vw,312px) minmax(0,1fr)}
+.publicMode #tree {position:relative; max-height:clamp(385px,55vh,590px); overflow:auto; scrollbar-width:thin}
+.publicMode #tree summary {font:600 14px "Segoe UI",sans-serif}
+.publicMode #tree .catalogName {font-size:13px}
+.publicMode #tree button {padding-left:30px}
+.publicMode #tree button::before {left:10px}
+.publicMode .footnote {padding-top:15px}
+.publicMode .storage {color:var(--teal); font-size:13px}
+.publicMode .source {overflow-wrap:anywhere}
+.publicMode .grid {max-height:360px}
+@media(max-width:900px) {
+  .top:has(#modes:not([hidden])) {flex-wrap:wrap; gap:10px}
+  #modes {order:3; width:100%}
+  #modes a {flex:1; text-align:center; padding-inline:4px}
+}
+@media(max-width:480px) {
+  #modes span {display:block; margin:0}
+  .publicMode .resultsbar span {overflow-wrap:anywhere}
+  .publicMode #tree {max-height:44vh}
+}
 @media (max-width:960px) {
   nav {gap:12px; flex-wrap:wrap; padding-inline:14px}
 }

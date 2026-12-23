@@ -1,6 +1,6 @@
 /* The SQL editor is a consumer of the selected warehouse release. Keep
    identifiers and drafts local. Never accept executable SQL from a URL. */
-(() => {
+(async () => {
   "use strict";
   const $ = id => document.getElementById(id);
   const params = new URLSearchParams(location.search);
@@ -19,10 +19,13 @@
   const full = t => t.schema + "." + t.name;
   const editor = $("sql");
   const back = $("return");
-  // The local server supplies metadata only on loopback. Public parameters
-  // cannot select an endpoint or change the query engine.
+  // Only the Pages builder supplies this capability marker. A file:// ZIP
+  // and a private loopback session never depend on public network requests.
   const local = location.hostname === "127.0.0.1" && !!window.POA_LOCAL;
-  const catalog = local ? window.POA_LOCAL : window.POA_CATALOG;
+  const hosted = !local && !!document.querySelector('meta[name="poa-warehouse"]');
+  const warehouse = hosted && params.get("mode")==="warehouse";
+  const duck = local || warehouse;
+  const size = n => n<1e6 ? Math.ceil(n/1000)+" KB" : (n/1e6).toFixed(1)+" MB";
   $("about").onclick = () => $("helpTitle").closest("dialog").showModal();
 
   // Allow only known destinations, even in a link shared outside the site.
@@ -50,7 +53,63 @@
     back.href = from + ".html" + (from === "library" ? "?topic=engineering" : "#claims");
     back.textContent = "← " + ({guide:"Methods",tracker:"Sources",library:"Library"})[from];
   }
-  if (local) {
+  let catalog;
+  if (hosted) {
+    $("modes").hidden = false;
+    for (const [id,full] of [["warehouseLink",true],["snapshotLink",false]]) {
+      const href = new URL(location.href);
+      if (full) href.searchParams.set("mode","warehouse");
+      else href.searchParams.delete("mode");
+      $(id).href = href;
+      if (full===warehouse) $(id).setAttribute("aria-current","page");
+    }
+    // Avoid downloading the SQLite engine and national extract on the
+    // warehouse path. Dashboard replays still use their original snapshot.
+    try {
+      if (warehouse) {
+        $("connection").textContent = "Opening catalog…";
+        const response = await fetch("warehouse/manifest.json",{mode:"same-origin",credentials:"omit",cache:"no-cache"});
+        if (!response.ok) throw Error();
+        const bytes = await response.arrayBuffer();
+        const hash = new Uint8Array(await crypto.subtle.digest("SHA-256",bytes));
+        if (Array.from(hash,b=>b.toString(16).padStart(2,"0")).join("")!==
+            "59b1284fdfea3e11920e0fc8348e144f10e265b32d416e0390ac2e40ed8e5872") throw Error();
+        catalog = JSON.parse(new TextDecoder().decode(bytes));
+      } else {
+        await Promise.all(Array.from(document.querySelectorAll("script[data-snapshot]"),tag=>
+          new Promise((resolve,reject)=>{
+            const script = document.createElement("script");
+            script.async = false;
+            script.src = tag.dataset.snapshot;
+            script.onload = resolve;
+            script.onerror = reject;
+            document.head.append(script);
+          })));
+      }
+    } catch {
+      $("connection").textContent = "Download unavailable";
+      $("results").textContent = "Refresh this page to retry, or switch data sources above.";
+      return;
+    }
+  }
+  if (!warehouse) catalog = local ? window.POA_LOCAL : window.POA_CATALOG;
+  if (warehouse) {
+    document.body.classList.add("publicMode");
+    document.querySelector("footer span").textContent = "Public records · Reviewed fields · Read-only";
+    $("engine").textContent = "DuckDB-Wasm · SELECT or WITH · 200 rows shown";
+    const help = $("helpTitle").closest("dialog");
+    help.querySelectorAll("p").forEach(p=>p.remove());
+    help.querySelector("a").before(
+      make("p","Explore all 44 tables from three releases. The financial, claims, and inpatient tables overlap. A discharge counts a stay, and one patient can have several stays."),
+      make("p","Search by table or column, inspect the sample, then choose Query table. Use names like warehouse.inpatient_service. The catalog, samples, and lineage open without downloading the full tables."),
+      make("p","DuckDB runs on your device. The first query loads the engine. Referenced Parquet files load on demand. A simple year = 2024 filter on inpatient_service reads one year. Joins and more complex filters may read all years."),
+      make("p","Results show up to 200 rows. Query text stays here. Switching data sources resets the editor. Briefing opens the smaller SQLite views used in dashboard replays."),
+      make("p","Free text, street addresses, and the original legacy ZIP field are excluded. Suppressed measures remain missing. A gap between sources cannot reveal a suppressed value.")
+    );
+    const notices = make("a","Software licenses");
+    notices.href = "duckdb/licenses.txt";
+    help.append(" · ",notices);
+  } else if (local) {
     document.body.classList.add("privateMode");
     document.querySelector("h1").textContent = "Local warehouse";
     document.querySelector("footer span").textContent = "DuckDB · Full local snapshot · Read-only";
@@ -177,11 +236,14 @@ WHERE visible_cases > discharges
 ORDER BY year;`
     }]
   ]);
-  const replay = local ? null : metricQuery(params,tables);
-  if (local) {
+  const replay = duck ? null : metricQuery(params,tables);
+  if (duck) {
+    const maine = examples.get("maine");
     examples.clear();
+    if (warehouse) examples.set("maine",{...maine,table:"warehouse.financial_ranking",
+      sql:maine.sql.replace("gold.","warehouse.")});
     examples.set("totals", {name:"Where does the diagnosis detail stop?",table:"warehouse.inpatient_year",
-      note:"Compare 12 calendar years in the complete local release. Do not add overlapping counts.",
+      note:"Compare 12 calendar years of hospital totals and disclosed diagnoses. The counts overlap.",
       sql:"SELECT year, providers, discharges, disclosed, net_gap\nFROM warehouse.inpatient_year\nORDER BY year DESC;"});
     examples.set("periods", {name:"Which reports match the same year?",table:"warehouse.inpatient_finance",
       note:"The all-payer margin includes only exact matches.",
@@ -198,6 +260,34 @@ GROUP BY year ORDER BY year;`});
 FROM warehouse.financial_dashboard
 WHERE region = 'ME' AND kind = 'STH'
 ORDER BY file_year DESC;`});
+    if (warehouse) {
+      examples.set("diagnoses",{name:"What drives Medicare volume in Maine?",table:"warehouse.inpatient_service",
+        note:"Disclosed stays by diagnosis group. Change ME or the calendar year. A single year loads one Parquet file.",
+        sql:`SELECT drg, drg_desc AS diagnosis, sum(discharges) AS stays,
+       round(sum(avg_medicare * discharges)
+             / sum(discharges), 2) AS paid_per_stay_usd
+FROM warehouse.inpatient_service
+WHERE year = ${year} AND state = 'ME'
+GROUP BY drg, drg_desc
+ORDER BY stays DESC, drg LIMIT 10;`});
+      examples.set("cells",{name:"Where does $1.18 billion repeat?",table:"warehouse.financial_cells",
+        note:"Two G-2 cells carry the same amount. Keep the original edition and row when tracing the filing.",
+        sql:`SELECT report, worksheet, line, col, amount, source_row
+FROM warehouse.financial_cells
+WHERE edition = 'hcris-2022' AND report = '800403'
+  AND worksheet = 'G2' AND col = '001'
+  AND line IN ('01800', '02702')
+ORDER BY line;`});
+      examples.set("join",{name:"Can we link stays to the same fiscal year?",table:"warehouse.inpatient_finance",
+        note:"Match the provider, state, and reporting dates. Hospital revenue covers all payers. Stays cover Original Medicare.",
+        sql:`SELECT p.year, count(*) AS hospitals, sum(p.discharges) AS stays,
+       round(100 * sum(f.service_income) / sum(f.revenue), 2) AS margin_pct
+FROM warehouse.inpatient_finance p
+JOIN warehouse.financial_reports f USING (ccn, report_id, state, starts, ends)
+WHERE p.year = f.file_year AND p.fiscal_status = 'aligned'
+  AND f.disposition = 'Included' AND f.kind = 'STH'
+GROUP BY p.year ORDER BY p.year DESC;`});
+    }
   } else {
     examples.set("finance", {name:"What did hospitals report nationally?",table:"silver.financial_reports",
       note:"Eligible short-term hospital summaries. Group by CMS file year. Fiscal dates can vary.",
@@ -216,8 +306,15 @@ GROUP BY file_year ORDER BY file_year DESC;`});
   let selected, active, latest;
   const saved = new Map();
   const tabs = document.querySelectorAll("[data-panel]");
-  const layerText = local ? {warehouse:"All selected local products"} : {bronze:"Source cells", silver:"Standardized records", gold:"Analysis tables"};
-  const openLayers = new Set(Object.keys(layerText));
+  // The three public folders organize releases. Every public table still
+  // uses the warehouse schema, so the breadcrumb is the actual SQL name.
+  const layerText = warehouse ? {claims:"Medicare claims",inpatient:"Inpatient history",financial:"Hospital finance"} :
+    local ? {warehouse:"All selected local products"} : {bronze:"Source cells", silver:"Standardized records", gold:"Analysis tables"};
+  // Two claims_legacy tables arrived with inpatient history. Classify them
+  // by their actual build receipt, independent of the physical name.
+  const group = t => !warehouse ? t.schema :
+    t.release===catalog.financial ? "financial" : t.release===catalog.claims ? "claims" : "inpatient";
+  const openLayers = new Set(warehouse ? [] : Object.keys(layerText));
   function toggleTree(open) {
     $("browse").setAttribute("aria-expanded", String(open));
     $("browse").textContent = open ? "Hide tables" : "Browse tables";
@@ -227,13 +324,13 @@ GROUP BY file_year ORDER BY file_year DESC;`});
   function drawTree() {
     const filter = $("find").value.trim().toLowerCase();
     const tree = $("tree");
-    tree.replaceChildren(make("div", "poa_se", "catalogName"));
+    tree.replaceChildren(make("div", warehouse ? "poa_se / warehouse" : "poa_se", "catalogName"));
     let count = 0;
     for (const schema of Object.keys(layerText)) {
-      const matches = catalog.tables.filter(t => t.schema === schema &&
+      const matches = catalog.tables.filter(t => group(t) === schema &&
         (full(t).includes(filter) || t.columns.some(([col]) => col.includes(filter))));
       if (!matches.length) continue;
-      const layer = make("details", null, schema);
+      const layer = make("details", null, warehouse ? "warehouse" : schema);
       layer.open = !!filter || openLayers.has(schema);
       layer.ontoggle = () => {
         if (tree.contains(layer) && !filter) {
@@ -241,7 +338,7 @@ GROUP BY file_year ORDER BY file_year DESC;`});
           else openLayers.delete(schema);
         }
       };
-      const title = make("summary", schema);
+      const title = make("summary", warehouse ? layerText[schema] : schema);
       title.title = layerText[schema];
       title.append(make("span", matches.length));
       layer.append(title);
@@ -267,9 +364,14 @@ GROUP BY file_year ORDER BY file_year DESC;`});
   }
   function choose(t) {
     selected = t;
-    openLayers.add(t.schema);
+    openLayers.add(group(t));
     $("path").replaceChildren(make("span","poa_se"), make("span",t.schema), make("strong",t.name));
     drawTree();
+    if (warehouse) {
+      const tree = $("tree"), item = tree.querySelector("[aria-current]");
+      if (item && item.offsetTop+item.offsetHeight>tree.clientHeight)
+        tree.scrollTop = item.offsetTop+item.offsetHeight-tree.clientHeight;
+    }
   }
   function showPanel(name, file, line) {
     for (const tab of tabs) tab.setAttribute("aria-pressed", String(tab.dataset.panel === name));
@@ -286,6 +388,9 @@ GROUP BY file_year ORDER BY file_year DESC;`});
     const section = $("inspect");
     section.replaceChildren(make("h2", full(t)), make("p", t.description),
       make("p", fmt(t.count ?? t.rows.length) + " rows · " + t.columns.length + " columns · " + t.grain, "summary"));
+    if (warehouse) section.append(make("p",size(t.bytes)+" of Parquet"+
+      (t.partition ? " across "+t.files.length+" files. Filter on "+t.partition+" to load one edition." :
+        " · One file, loaded when you query this table."),"storage"));
     if (name === "columns") {
       section.append(grid(["Column", "Type", "Description"], t.columns, "dictionary"));
     } else if (name === "sample") {
@@ -311,7 +416,7 @@ GROUP BY file_year ORDER BY file_year DESC;`});
       here.append(make("h3","Selected table"), make("strong",full(t),"node current"));
       flow.append(related("Upstream", t.parents, "See source below"), here,
         related("Downstream", children, "No further published tables"));
-      section.append(flow, make("p","Follow a table to inspect its connections. Arrows include evidence links and cohort filters." + (local ? "" : " Some source tables stay in the local warehouse.")));
+      section.append(flow, make("p","Follow a table to inspect its connections. Arrows include evidence links and cohort filters." + (duck ? "" : " Switch to the hosted warehouse to see the full catalog.")));
       section.firstChild.tabIndex = -1;
     }
     const source = make("a","Source notes ↗");
@@ -327,7 +432,15 @@ GROUP BY file_year ORDER BY file_year DESC;`});
   $("queryTable").onclick = () => {
     const key = full(selected);
     if (!examples.has(key)) {
-      examples.set(key, {table:key, name:key, note:selected.description, sql:"SELECT *\nFROM " + key + "\nLIMIT 25;"});
+      let where = "", note = selected.description;
+      if (warehouse && selected.partition) {
+        // Begin with the latest complete partition. Removing this visible
+        // filter requests the whole table, never an undisclosed sample.
+        const part = selected.files.at(-1);
+        where = "\nWHERE "+selected.partition+" = "+(typeof part.value==="string" ? "'"+part.value+"'" : part.value);
+        note += " "+size(part.bytes)+" for this edition. Remove the filter for all "+size(selected.bytes)+".";
+      }
+      examples.set(key, {table:key, name:key, note, sql:"SELECT *\nFROM " + key + where + "\nLIMIT 25;"});
       $("examples").add(new Option(key,key));
     }
     openQuery(key);
@@ -381,7 +494,7 @@ GROUP BY file_year ORDER BY file_year DESC;`});
   };
   $("examples").onchange = () => openQuery($("examples").value);
   $("reset").onclick = () => openQuery(active,true);
-  function openQuery(key, reset = false) {
+  function openQuery(key, reset = false, autorun = true) {
     if (active) saved.set(active,editor.value);
     if (reset) saved.delete(key);
     const ex = examples.get(key);
@@ -405,7 +518,12 @@ GROUP BY file_year ORDER BY file_year DESC;`});
     editor.scrollTop = editor.scrollLeft = 0;
     editor.oninput();
     // Only reviewed examples auto-run. A draft might be incomplete or slow.
-    if (editor.value === ex.sql) execute();
+    if (!autorun) {
+      setBusy(false);
+      $("connection").textContent = "Catalog ready";
+      $("connection").className = "ready";
+      clearResult("Run to load DuckDB and the selected data");
+    } else if (editor.value === ex.sql) execute();
   }
 
   // The console never needs a server. Stop cancels even a recursive CTE by
@@ -439,9 +557,13 @@ GROUP BY file_year ORDER BY file_year DESC;`});
   }
   function receive({data}) {
     if (this !== worker) return;
+    if (data.progress) {
+      $("metrics").textContent = data.progress;
+      return;
+    }
     clearTimeout(timer);
     if (data.ready) {
-      $("connection").textContent = "Read-only · In browser";
+      $("connection").textContent = warehouse ? "DuckDB · In browser" : "Read-only · In browser";
       $("connection").className = "ready";
       return send();
     }
@@ -454,14 +576,16 @@ GROUP BY file_year ORDER BY file_year DESC;`});
     if (data.error) return fail(data.error);
     latest = data;
     const n = data.rows.length;
-    $("metrics").textContent = (data.more ? "First 200 rows" : n + (n === 1 ? " row" : " rows")) + " · " + data.ms + " ms";
+    $("metrics").textContent = (data.more ? "First 200 rows" : n + (n === 1 ? " row" : " rows")) + " · " + data.ms + " ms"+
+      (warehouse ? data.loaded ? " · "+size(data.loaded)+" loaded" : " · No new files" : "");
     $("resultTools").hidden = n === 0;
     $("chart").hidden = !chartMeasures(data).length;
     showTable();
   }
   function send() {
     $("metrics").textContent = "Running…";
-    timer = setTimeout(() => stop("Stopped after 5 seconds · Narrow your query"),5000);
+    const seconds = warehouse ? 60 : 5;
+    timer = setTimeout(() => stop("Stopped after "+seconds+" seconds · Narrow your query"),seconds*1000);
     worker.postMessage({sql: submitted});
   }
   function execute() {
@@ -488,10 +612,10 @@ GROUP BY file_year ORDER BY file_year DESC;`});
     }
     if (worker) return send();
     try {
-      worker = catalogWorker();
+      worker = warehouse ? new Worker("duckdb.js?v=warehouse2") : catalogWorker();
       worker.onmessage = receive;
-      worker.onerror = () => stop("Couldn’t open SQLite · Reload or retry Run");
-      timer = setTimeout(() => stop("Load timed out · Retry Run"),20000);
+      worker.onerror = () => stop("Couldn’t open "+(warehouse ? "DuckDB" : "SQLite")+" · Reload or retry Run");
+      timer = setTimeout(() => stop("Load timed out · Retry Run"),warehouse ? 60000 : 20000);
       worker.postMessage({tables:catalog.tables});
     } catch {
       stop("This editor needs WebAssembly, workers, and the full review package.");
@@ -599,8 +723,9 @@ GROUP BY file_year ORDER BY file_year DESC;`});
     setTimeout(() => URL.revokeObjectURL(link.href),1000);
   };
   const initial = params.get("example");
-  openQuery(replay ? "dashboard" : examples.has(initial) ? initial : examples.keys().next().value);
   const panel = params.get("panel");
+  const inspectOnly = warehouse && ["columns","lineage","sample","files","dbt"].includes(panel);
+  openQuery(replay ? "dashboard" : examples.has(initial) ? initial : examples.keys().next().value,false,!inspectOnly);
   if (panel === "dbt") showPanel("files","dbt/tests/maine_worksheet.sql",1);
   else if (["columns","lineage","sample","files"].includes(panel)) showPanel(panel);
 })();
