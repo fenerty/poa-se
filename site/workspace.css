@@ -3,10 +3,10 @@
 #workfiles {
   display:grid;
   grid-template-columns:var(--sidebar) minmax(0,1fr);
-  --source-height:clamp(325px,calc(100dvh - 426px),760px);
+  --source-height:clamp(325px,calc(100dvh - 275px),760px);
 }
 #ws-browse {display:none}
-#ws-files {max-height:calc(var(--source-height) + 180px)}
+#ws-files {max-height:calc(var(--source-height) + 200px)}
 #ws-files h2,.ws-heading,.ws-controls,#ws-jump,.ws-info {
   display:flex;
   align-items:center;
@@ -23,7 +23,7 @@
   gap:5px;
   width:100%;
   padding:8px 4px 8px 40px;
-  color:#344860;
+  color:var(--ink);
   text-align:left;
   background:none;
   font:13px/1.45 var(--mono);
@@ -70,7 +70,7 @@
 #ws-jump {gap:6px}
 #ws-reader #ws-line {width:85px; padding-inline:6px; font-variant-numeric:tabular-nums}
 #ws-wrap {margin-left:auto}
-#ws-wrap[aria-pressed=true] {color:var(--blue); background:var(--wash); border-color:#b5ccee}
+#ws-wrap[aria-pressed=true] {color:var(--blue); background:var(--wash); border-color:var(--edge)}
 
 /* Each line has its own sticky, nonselectable number. Wrapping leaves the
    source text untouched and keeps continuations under the original line. */
@@ -94,21 +94,21 @@
   user-select:none;
   position:sticky;
   left:0;
-  color:#596c87;
+  color:var(--quiet);
   background:var(--fog);
   border-right:1px solid var(--rule);
   padding-right:12px;
   font-size:13px;
 }
-.ws-line:hover {background:#f5f8fc}
-.ws-line.ws-target {background:#fff3d8}
-.ws-line.ws-target::before {box-shadow:inset 3px 0 #b86a10; color:#86440b; background:#ffe8b3}
+.ws-line:hover {background:var(--fog)}
+.ws-line.ws-target {background:var(--highlight)}
+.ws-line.ws-target::before {box-shadow:inset 3px 0 #b86a10; color:var(--gold); background:var(--highlight)}
 #ws-reader:has(#ws-wrap[aria-pressed=true]) #ws-code {width:100%; white-space:pre-wrap; overflow-wrap:anywhere}
-.ws-template {color:#7446a2}
+.ws-template {color:var(--purple)}
 .ws-info {justify-content:space-between; gap:0 8px; padding-top:3px}
 #ws-provenance[open] {width:100%}
 #ws-provenance summary {
-  font:600 13px/1.4 "Segoe UI",Arial,sans-serif;
+  font:600 13px/1.4 var(--ui);
   color:var(--blue);
   width:max-content;
   margin-left:auto;

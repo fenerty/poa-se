@@ -1,0 +1,139 @@
+/* The archive shares one masthead. Keep the six desktop destinations
+   visible and leave the mobile menu and hospital finder within reach. */
+#mast .theme-toggle {flex:0 0 32px; min-height:32px; padding:0; color:var(--quiet)}
+#mast .theme-toggle:hover {color:var(--accent)}
+@media (min-width:1281px) {
+  #mast .top {gap:16px}
+  #mast #mainNav {gap:19px}
+}
+@media (min-width:1001px) and (max-width:1280px) {
+  #mast .top {gap:9px}
+  #mast #mainNav {gap:clamp(10px,calc(7vw - 60px),20px)}
+  #mast #hospitalFinder {min-width:44px; padding:8px}
+  #hospitalFinder span {position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden}
+}
+@media (max-width:1000px) {
+  #mainNav>a {min-width:0}
+}
+@media (max-width:470px) {
+  #mast .top {gap:5px}
+  #mast .identity {max-width:calc(100% - 135px); font-size:clamp(13px,4vw,17px)}
+  #mast .publication {white-space:normal}
+  #mast .identity img {flex:none}
+  #mast #menuToggle {display:grid; place-items:center; width:44px; padding:8px}
+  #menuToggle svg {display:block}
+  #menuToggle span {position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden}
+}
+
+/* Set the shared reading palette first. Several earlier case studies used
+   literal paper colors, so their panels are grouped by purpose below. */
+:root[data-theme="dark"] {
+  --paper:#101722;
+  --panel:#182333;
+  --faint:#22334b;
+  --wash:var(--faint);
+  --line:#364960;
+  --ink:#e9f0fa;
+  --quiet:#b0c2d9;
+  --accent:#95bcff;
+  --warm:#ffa582;
+  --signal:var(--warm);
+  --selected:#234e99;
+  --band:#1a3458;
+  --control:#526781;
+  color-scheme:dark;
+}
+:root[data-theme="dark"] body {background:var(--paper)}
+:root[data-theme="dark"] :is(#mast,#finder,.skip:focus) {background:var(--panel)}
+:root[data-theme="dark"] #mast .identity img {filter:brightness(0) invert(96%)}
+:root[data-theme="dark"] #mast .identity,
+:root[data-theme="dark"] #mainNav>a {color:var(--ink)}
+:root[data-theme="dark"] #mast .identity:hover,
+:root[data-theme="dark"] #mainNav>a:hover {color:var(--accent)}
+@media (max-width:1000px) {
+  :root[data-theme="dark"] #mainNav>a:not([aria-current],:hover) {border-color:var(--line)}
+}
+:root[data-theme="dark"] #finder::backdrop {background:#030710ba}
+:root[data-theme="dark"] :is(input,select,button:not(.theme-toggle)) {background-color:var(--panel); border-color:var(--control)}
+:root[data-theme="dark"] :is(#menuToggle,#hospitalFinder) {border-color:var(--control)}
+:root[data-theme="dark"] input::placeholder {color:var(--quiet)}
+:root[data-theme="dark"] :is(input,select):focus-visible {outline-color:var(--accent)}
+:root[data-theme="dark"] #recovery .iSelect select {background-color:var(--panel)}
+:root[data-theme="dark"] button:not(:disabled):hover {background-color:var(--faint)}
+
+/* Cards, evidence tables, and source receipts. The main text and links
+   inherit their normal hierarchy, including on the national dashboard. */
+:root[data-theme="dark"] :is(
+  .tile,.observation,.referenceWalk,.spread,.desk,.pTwin,.proofScores,.pCaution,.scores,
+  .brief,.casePad,.caseRow a,.cases button,.chartBox,.dVs button,.auditBand>div,
+  .event,.experiment,.facility,.featurechart,.file-grid aside,.frontCheck+.leadstory,
+  .frontNumbers,.homeChart,.homePanel,.iPanel,.ledger,.paper-detail,.newsDesk,
+  .nt table,.profile-timeline,.stateResult,.study-feature,.traceBox,.bars,
+  .county-view,.county .scroll-table,.county-hospital,.county-forest,.event-layout,.nearby,
+  .lineFlow button,.lineScroll th:first-child,
+  #caseRecord,#gComparison,#lineHospital,#lineage,#nSources details,#orgHistory,
+  #profileChecks details,#profileResults,#profileTable,#ranking button,#referenceIndex details,
+  #originLedger article,#relationshipSources article,#medicareSources article,#countyResults,#nList
+) {background:var(--panel)}
+:root[data-theme="dark"] :is(
+  .detail,.dTrend,.receipt,.pending,.tag,.hop,.journey a,.journey .check,.pay-line,
+  .measures,.lesson,.nt thead th,.nt tbody tr:hover,.lineScroll thead th,.scroll-table th:first-child,
+  .ledger table tbody tr:nth-child(2),.experiment tr:nth-child(4),.experiment tr:last-child,
+  .oSide,.oReceipt,.oStudy .oTools,.cGrid .equal,.labor .equals,.pLead,.select-result,
+  .county .scroll-table tr.current td,.iScroll tr:hover,.brief .relative,.cases button:hover,
+  .cases button[aria-pressed=true],.caseRow a:hover,summary:hover,details:target,
+  #profileStatus,#meaning,#models .receipt,#lineFinding,#oResult,#rStory,
+  #profileTimeline button:hover,#profileTimeline button[aria-pressed=true],
+  #libFilters a:hover:not([aria-current]),.homeSwitch button[aria-pressed=false]:hover,
+  .gChoice button[aria-pressed=false]:hover
+) {background:var(--faint)}
+:root[data-theme="dark"] :is(.tag,.labor .equals,#profileTimeline button[aria-pressed=true]) {color:var(--accent)}
+:root[data-theme="dark"] :is(.pending,.context,.miniaxis b,.gIntro,.homeStory p:not(.eyebrow),
+  .welcome>div>p:last-child,.headline p:last-child,.homeSwitch button) {color:var(--quiet)}
+:root[data-theme="dark"] :is(.note,.lineage,.journey .boundary,.editions .eGrid .eDiff,
+  #profileStatus.focus,.iDigit mark) {background:#432b25}
+:root[data-theme="dark"] :is(.iDigit mark,.editions .eGrid .eDiff,#profileStatus.focus) {color:var(--warm)}
+:root[data-theme="dark"] .lineSum span {color:#81deca}
+
+/* Separate filled controls from the lighter accent used for text. */
+:root[data-theme="dark"] :is(.dMetrics,.rSum,.relRoot,.lineSelect,#countyTip,#cSteps>div:last-child) {
+  background:var(--band)
+}
+:root[data-theme="dark"] :is(#gNext,#tScenario,#matchRun,#homeSearch button,.search-line button,
+  .action,.frontCheck+.leadstory .action,.homeAction,#libFilters a[aria-current]),
+:root[data-theme="dark"] :is(.segment,.lineFlow,.homeSwitch,.gChoice,.picks,.tabs,.iChoice,
+  .proofScores,.editions .eChooser,#eventTimeline,#caseList,#profileReports,#actions,#tBars)
+  [aria-pressed="true"] {
+  background:var(--selected);
+  border-color:#77a2eb;
+  color:white
+}
+:root[data-theme="dark"] :is(.action,.homeAction,.go,#gNext,#tScenario,#homeSearch button,.search-line button):hover {
+  background:#3268c2;
+  color:white
+}
+
+/* Keep categorical scales and map fills identical to their legends.
+   Recolor the surrounding rails, grid lines, and selection indicators. */
+:root[data-theme="dark"] :is(.iRail,.recAxis,.meter,.cTrack,.cBar,.track,.tYear .track,.report-span,#newsSummary .bar) {
+  background:var(--line)
+}
+:root[data-theme="dark"] :is(.changebar i,.coverbars i,.meter i,.minibars span,.dbars i,.barRail i,.ci i) {background:var(--accent)}
+:root[data-theme="dark"] :is(.coverbars>div:nth-child(-n+3) i,.barRail:last-child i,.meter i+i,#profileTimeline .bar-box i.focus) {
+  background:var(--warm)
+}
+:root[data-theme="dark"] #chart text {fill:var(--accent)}
+:root[data-theme="dark"] :is(#history,#dPlot,#countyChart) [stroke="#d3daf0"] {stroke:var(--line)}
+:root[data-theme="dark"] :is(#history,#dPlot,.county) [stroke="#214cce"] {stroke:var(--accent)}
+:root[data-theme="dark"] :is(#history,#dPlot,#countyChart) [fill="#214cce"] {fill:var(--accent)}
+:root[data-theme="dark"] :is(#history,#dPlot,#countyChart) [stroke="white"] {stroke:var(--paper)}
+:root[data-theme="dark"] :is(#history,#dPlot,#countyChart) :is([fill="#da4b20"],[fill="#ab3516"],[fill="#c6441d"]) {fill:var(--warm)}
+:root[data-theme="dark"] :is(#history,#dPlot,.county) :is([stroke="#ab3516"],[stroke="#bd401a"]) {stroke:var(--warm)}
+:root[data-theme="dark"] .county [stroke="#812faa"] {stroke:#d6a5ff}
+:root[data-theme="dark"] #countyChart [fill="#812faa"] {fill:#d6a5ff}
+:root[data-theme="dark"] :is(#countyChart [stroke="#101b3a"],.moc-geography .region line) {stroke:var(--quiet)}
+:root[data-theme="dark"] .moc-geography .region .shape {stroke:var(--paper)}
+:root[data-theme="dark"] .moc-geography .region:is(:hover,:focus-visible,[aria-pressed="true"]) .shape {
+  stroke:var(--warm);
+  stroke-width:3px
+}

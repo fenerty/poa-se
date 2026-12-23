@@ -1,8 +1,9 @@
 /* The claims pages share the financial briefing's typography and controls.
    Keep source records inspectable even on a narrow hospital lookup. */
 select,input {max-width:100%}
-input {border:1px solid #bdcbe0; min-height:43px; padding:9px 12px; border-radius:7px;
-       color:var(--ink); background:white; font:1rem "Segoe UI",sans-serif; width:100%}
+input {border:1px solid var(--control); min-height:43px; padding:9px 12px; border-radius:7px;
+       color:var(--ink); background:var(--surface); font:1rem "Segoe UI",sans-serif; width:100%}
+input::placeholder {color:var(--quiet)}
 label input {display:block; margin-top:4px}
 .lookup {display:grid; grid-template-columns:2fr 5fr 4fr 6fr; gap:12px}
 .lookup select {width:100%}
@@ -11,7 +12,7 @@ main section {overflow-wrap:anywhere}
 .meter i {display:block; height:100%; background:currentColor}
 .measure {font:400 clamp(26px,3.6vw,41px)/1.2 var(--display); letter-spacing:-.025em; margin:8px 0}
 .pairFig {font-weight:600; font-size:1.05rem; margin:12px 0}
-.well .meter {background:#cfdaec}
+.well .meter {background:var(--track)}
 .data {border-top:1px solid var(--rule); padding-top:16px; margin-top:20px}
 .usage {display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; margin-top:14px}
 .usage a {font-size:.9rem}

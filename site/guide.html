@@ -3,9 +3,10 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Methods · Present on Admission: Standard Error</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script src="theme.js?v=vibes1"></script>
 <link rel="stylesheet" href="style.css">
 <style>:is(#proof,#geisinger) .tile{display:flex;flex-direction:column}:is(#proof,#geisinger) .tile>a{margin-top:auto;padding-top:10px}</style>
-<script defer src="release.js"></script><script defer src="common.js"></script>
+<script defer src="release.js"></script><script defer src="common.js?v=vibes1"></script>
 <script defer src="sources.js"></script><script defer src="opportunities.js"></script>
 <script defer src="monitor.js"></script><script defer src="ledger-inputs.js"></script>
 <script defer src="watch-data.js"></script>
@@ -16,6 +17,8 @@
 <script defer src="roadmap.js"></script><script defer src="evidence.js"></script>
 <link rel="stylesheet" href="reference.css">
 <script defer src="reference.js"></script>
+<link rel="stylesheet" href="archive-theme.css?v=vibes1">
+<link rel="stylesheet" href="theme.css?v=vibes1">
 </head><body data-page="guide">
 <a class="skip" href="#main">Skip to content</a>
 <header id="mast"></header><main class="shell" id="main">
@@ -73,7 +76,7 @@
  <h3>Can you reproduce the numbers in SQL?</h3>
  <p>On the live site, <a href="catalog.html?mode=warehouse&amp;from=guide&amp;example=diagnoses">explore Maine’s Medicare stays</a>. Change the state or year and run the query. The warehouse offers 44 tables. DuckDB-Wasm loads one year of diagnosis detail for this example. <a href="../docs/public-fields.md">See which fields are public</a>.</p>
  <p>Open <a href="catalog.html?from=guide&amp;example=bridge">the claims and finance join</a>. In 2024, 1,207 of 3,044 providers have exactly matching cost reports. Change the year in the editor, run the query, and compare the count with the <a href="../docs/inpatient-history.md">yearly checks</a>.</p>
- <p>Follow <strong>Lineage</strong> from the Maine ranking to the financial reports. The medallion architecture keeps source cells in Bronze, aligns dates and identifiers in Silver, and calculates the ranking in Gold. The <a href="../docs/catalog.md">workspace guide</a> maps those steps to Databricks.</p>
+ <p>Open <a href="catalog.html?from=guide&amp;group=medallion&amp;panel=lineage">datavibes in the Medallion view</a>. Follow the Maine ranking back from Gold to the Silver reports and matching rules. Bronze preserves the original files in the local archive. The <a href="../docs/catalog.md">workspace guide</a> maps those steps to Databricks.</p>
  <h3>Which reports produced this margin?</h3>
  <p>Select <strong>Combined margin</strong> on the <a href="financial.html#dashboard">executive dashboard</a>. The live SQL editor runs the original calculation for your year, region, and hospital type in DuckDB. Open <strong>Project files</strong> to see the highlighted formula or the <a href="catalog.html?from=guide&amp;panel=dbt">dbt worksheet check</a>. Return to <strong>SQL editor</strong> to pick up your draft and results.</p>
  <div id="claimsSources"></div>

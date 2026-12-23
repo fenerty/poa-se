@@ -1,15 +1,29 @@
-/* A compact, self-contained analyst workspace within the briefing identity. */
+/* datavibes uses a local font and semantic colors in the live, private,
+   and offline workspaces. Keep the source editor on a fixed-width face. */
+@font-face {
+  font-family:"DM Sans"; font-weight:400 800; font-style:normal; font-display:swap;
+  src:url("vendor/dm-sans-latin.woff2") format("woff2");
+}
 :root {
-  --ink:#16243e; --quiet:#50647b; --blue:#144fb7; --teal:#007367; --rust:#a93824;
-  --rule:#d8e1ec; --wash:#edf4ff; --fog:#f7f9fc;
+  --word:#0b2026; --ink:#1f2933; --quiet:#536475; --blue:#115eae; --teal:#007563; --rust:#b43b26;
+  --rule:#dfe4e9; --edge:#c9d1da; --wash:#dfedff; --fog:#f6f8fa; --surface:#fff; --shell:#f0f3f6;
+  --hover:#e3e9ef; --action:#186bc3; --highlight:#fff3d8; --number:#a63d10; --comment:#5b6d80;
+  --bronze:#8e4516; --silver:#445870; --gold:#805500; --purple:#7446a2;
+  --ui:"DM Sans","Segoe UI",Arial,sans-serif;
   --mono:"Cascadia Mono",Consolas,"Liberation Mono",monospace;
-  font:14px/1.45 "Segoe UI",Arial,sans-serif; color:var(--ink); background:#f6f8fc;
+  font:14px/1.45 var(--ui); color:var(--ink); background:var(--shell);
+}
+:root[data-theme="dark"] {
+  --word:#fafafa; --ink:#e3e9ef; --quiet:#adbccc; --blue:#85bbff; --teal:#6bdcc0; --rust:#ff9785;
+  --rule:#353e48; --edge:#485360; --wash:#193959; --fog:#232b34; --surface:#1c222b; --shell:#12171e;
+  --hover:#26303a; --action:#186bc3; --highlight:#48391e; --number:#ffac82; --comment:#9caebd;
+  --bronze:#f5b380; --silver:#c6d5e7; --gold:#ffcf65; --purple:#dcb5ff;
 }
 * {box-sizing:border-box; min-width:0}
 html {scrollbar-gutter:stable}
-body {margin:auto; max-width:1500px; padding:0 clamp(16px,3.6vw,60px); font-variant-numeric:tabular-nums}
+body {margin:0; padding:0 12px; font-variant-numeric:tabular-nums}
 h1,h2,h3,p,pre {margin:0}
-button,select,input {font:inherit; color:inherit; background:white; border:1px solid #bdcbde; border-radius:6px; padding:7px 11px}
+button,select,input {font:inherit; color:inherit; background:var(--surface); border:1px solid var(--edge); border-radius:6px; padding:7px 11px}
 button,select {font-weight:600}
 button,select,summary {cursor:pointer}
 button:disabled {opacity:.6; cursor:wait}
@@ -19,26 +33,54 @@ button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible,
 }
 a {color:var(--blue); text-underline-offset:3px}
 [hidden],.mobile {display:none!important}
-header,footer,.top,.brand,.tools,.bar,.buttons,.resultsbar,.connection,nav,aside h2,.hint,.source,.measure {
+header,footer,.brand,.tools,.bar,.buttons,.resultsbar,nav,aside h2,.hint,.source,.measure {
   display:flex; align-items:center; justify-content:space-between; gap:12px
 }
-header {padding:19px 0; border-bottom:1px solid var(--rule)}
-.brand {text-decoration:none; color:var(--ink); font-size:16px; font-weight:650; line-height:1.3}
-.brand img {width:90px; padding-right:14px; border-right:1px solid #cad5e3; flex:none}
-.brand small {display:block; font-weight:400; color:var(--quiet); margin-top:2px}
-#return {flex:none; white-space:nowrap; text-decoration:none; font-weight:600}
-#return:hover,#about:hover {text-decoration:underline}
-.top {padding:18px 0}
-h1 {font:400 32px/1.1 Georgia,serif; letter-spacing:-.03em}
+/* A full-width utility bar with one workspace search entry point. */
+header {height:56px; padding:0 5px; display:grid; grid-template-columns:1fr minmax(220px,38vw) 1fr}
+.brand {display:inline-flex; width:fit-content; justify-content:start; gap:5px; color:var(--word);
+  font-size:26px; font-weight:700; line-height:1; letter-spacing:-1.35px; text-decoration:none}
+.brand img {flex:none}
+.utilities {display:flex; align-items:center; gap:5px; justify-content:flex-end}
+.poa {display:flex; align-items:center; padding-left:14px; margin-left:6px; height:22px; border-left:1px solid var(--edge)}
+[data-theme="dark"] .poa img {filter:brightness(0) invert(1)}
+#return {font-weight:550; text-decoration:none; margin-right:9px; white-space:nowrap; color:var(--ink)}
+#return:hover {text-decoration:underline}
+#about {background:transparent; color:var(--ink); padding:6px; border:none}
+#about:hover {background:var(--wash)}
+#searchAll {display:flex; align-items:center; gap:10px; color:var(--quiet); text-align:left; font-weight:400; height:34px}
+#searchAll:hover {border-color:var(--blue)}
+header svg,nav svg {width:18px; height:18px; display:block; flex:none; stroke:currentColor; stroke-width:1.5;
+  stroke-linecap:round; stroke-linejoin:round; fill:none}
+#about svg {width:20px; height:20px}
+kbd {font:12px var(--ui); padding:1px 5px; margin-left:auto; border-radius:4px; border:1px solid var(--rule); background:var(--fog)}
+h1 {position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden; white-space:nowrap}
 h2 {font-size:16px}
 h3 {font-size:14px}
-.connection,.hint,.resultsbar span,footer,.footnote,#count,.source {color:var(--quiet); font-size:13px}
-.connection,#about {gap:15px}
-#about {padding:3px 0; border:none; color:var(--blue); background:none}
+.hint,.resultsbar span,footer,.footnote,#count,.source {color:var(--quiet); font-size:13px}
+#connection {color:var(--quiet);font-size:13px}
+.compute {display:flex;align-items:center;gap:14px;margin:12px 0 10px}
 #connection::before {content:""; display:inline-block; background:#b67e20; width:8px; height:8px; border-radius:50%; margin-right:6px}
 #connection.ready::before {background:var(--teal)}
-.workbench {--sidebar:260px; --gutter-x:21px; display:grid; grid-template-columns:var(--sidebar) minmax(0,1fr); border-radius:12px; background:white; border:1px solid #cbd7e6; box-shadow:0 4px 15px #12264c06}
-aside,#ws-files {display:flex; flex-direction:column; padding:18px 12px; border-right:1px solid var(--rule); border-radius:0 0 0 12px; background:#fbfcfe}
+.workbench {--rail:170px; --sidebar:clamp(248px,21vw,308px); --gutter-x:18px;
+  display:grid; grid-template-columns:var(--rail) var(--sidebar) minmax(0,1fr);
+  min-height:calc(100dvh - 91px); align-content:stretch}
+.workspace,aside,#ws-files,#ws-reader {background:var(--surface); border:1px solid var(--rule)}
+.workspace,#ws-reader {border-radius:0 9px 9px 0}
+aside,#ws-files {display:flex; flex-direction:column; padding:16px 10px; border-right:0; border-radius:9px 0 0 9px}
+.grouping {display:flex; margin:0 3px 13px; background:var(--fog); border-radius:6px; padding:3px; gap:3px}
+.grouping button {font-size:13px; flex:1; border:1px solid transparent; padding:3px 7px; color:var(--quiet); background:transparent}
+.grouping button:is(:hover,[aria-pressed=true]) {background:var(--surface);color:var(--ink)}
+.grouping button[aria-pressed=true] {border-color:var(--rule); box-shadow:0 1px 2px #0001}
+#tree .layerHint {font-size:12px; padding:0 8px 6px 28px}
+#layerBadge {border-radius:4px; border:0; font-size:12px; padding:3px 8px; color:var(--tag);
+  background:color-mix(in srgb,var(--layer) 16%,var(--surface))}
+#layerBadge:hover {outline:1px solid var(--layer)}
+#queryTable {margin-left:auto}
+.stages {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:22px}
+.stages > div {padding:9px 10px; border-top:3px solid var(--layer); font-size:13px; color:var(--quiet)}
+.stages strong {display:block; color:var(--tag); margin-bottom:4px}
+.stages [aria-current] {background:color-mix(in srgb,var(--layer) 10%,var(--surface))}
 aside h2,.footnote {padding:0 6px}
 #count {font-weight:400}
 .footnote {margin-top:auto; padding-top:28px; font:12px var(--mono)}
@@ -49,17 +91,17 @@ input::placeholder {color:var(--quiet)}
 .catalogName,summary,#tree button {position:relative; display:flex; align-items:center; gap:8px; min-height:34px; padding-left:7px}
 .catalogName,summary {font:600 14px var(--mono)}
 .catalogName::before,summary::before,#tree button::before {content:""; flex:none; width:16px; height:16px; background:var(--quiet)}
-.catalogName::before {background:none; height:13px; border-radius:50%/25%; border:1.5px solid var(--blue); box-shadow:inset 0 -3px 0 #c8dff7,inset 0 -5px 0 white,inset 0 -7px 0 #c8dff7}
+.catalogName::before {background:none; height:13px; border-radius:50%/25%; border:1.5px solid var(--blue); box-shadow:inset 0 -3px 0 #c8dff7,inset 0 -5px 0 var(--surface),inset 0 -7px 0 #c8dff7}
 summary {padding:0 8px 0 29px; list-style:none; gap:9px}
 summary::-webkit-details-marker {display:none}
 summary::before {background:var(--layer); height:12px; width:14px; clip-path:polygon(0 0,40% 0,55% 20%,100% 20%,100% 100%,0 100%)}
 summary::after {content:""; position:absolute; left:12px; height:5px; width:5px; border:solid var(--quiet); border-width:0 1.5px 1.5px 0; transform:rotate(-45deg)}
 details[open] summary::after {transform:rotate(45deg)}
-summary span {font:12px "Segoe UI",sans-serif; margin-left:auto; color:var(--quiet)}
-.bronze {--layer:#ad663a}
-.silver {--layer:#7388a8}
-.gold {--layer:#cc931d}
-#tree button {display:block; width:100%; padding:7px 2px 7px 56px; color:#344860; text-align:left; background:none; font:13px/1.45 var(--mono); border:0; overflow-wrap:anywhere}
+summary span {font:12px var(--ui); margin-left:auto; color:var(--quiet)}
+.bronze {--layer:#b06e39;--tag:var(--bronze)}
+.silver {--layer:#8494a8;--tag:var(--silver)}
+.gold {--layer:#db9f15;--tag:var(--gold)}
+#tree button {display:block; width:100%; padding:7px 2px 7px 56px; color:var(--ink); text-align:left; background:none; font:13px/1.45 var(--mono); border:0; overflow-wrap:anywhere}
 #tree button::before {position:absolute; top:11px; left:34px; width:12px; height:11px; border:1px solid currentColor; border-radius:2px; background:linear-gradient(currentColor,currentColor) center 33%/100% 1px no-repeat,linear-gradient(currentColor,currentColor) 42% 100%/1px 66% no-repeat}
 #tree button small {display:block; color:var(--quiet); font-size:12px}
 #tree button[aria-current],#tree button:hover,summary:hover {background:var(--wash); color:var(--blue)}
@@ -70,52 +112,53 @@ summary span {font:12px "Segoe UI",sans-serif; margin-left:auto; color:var(--qui
 #path span::after {content:"/"; color:#899bb4; margin-left:8px}
 #path strong {color:var(--ink)}
 #queryTable {color:var(--blue); font-size:13px; flex:none}
-/* The same toolbar stays above both panes. Keep the source and SQL
-   destinations adjacent, even when the smaller table tools wrap below. */
-.workbench nav {position:sticky; top:0; z-index:3; grid-column:1/-1; justify-content:start; gap:0;
-  background:white; border-radius:12px 12px 0 0; border-bottom:1px solid var(--rule)}
-.workspaceViews,.tableViews {display:flex; align-items:center}
-.workspaceViews {width:var(--sidebar); border-right:1px solid var(--rule)}
-.tableViews {padding-inline:8px}
-nav button {display:flex; gap:8px; align-items:center; justify-content:center; min-height:48px;
-  padding:8px 15px; border:0; border-radius:0; background:transparent; color:var(--quiet)}
-.workspaceViews button {color:var(--ink); flex:1; padding-inline:4px}
-.workspaceViews button:first-child {border-radius:12px 0 0 0}
-nav svg {width:18px; height:18px; flex:none; stroke:currentColor; stroke-width:1.6; fill:none; stroke-linecap:round; stroke-linejoin:round}
-nav button:hover {color:var(--blue); background:var(--fog)}
-nav button[aria-pressed=true] {color:var(--blue); background:var(--wash); box-shadow:inset 0 -3px currentColor}
-nav button:focus-visible {outline-offset:-4px}
-/* Keep keyboard targets clear of the sticky toolbar without moving the
-   toolbar itself when a metric opens its source line. */
-.workbench :is(aside,.workspace) :focus {scroll-margin-top:56px}
+/* Both editor panes share this navigation. Compact screens use the
+   same controls as horizontal tabs above the drawers. */
+.workbench nav {position:sticky; top:8px; align-self:start; display:block; padding-right:12px}
+nav :is(button,a) {display:flex; align-items:center; gap:10px; height:36px; width:100%; border:none; border-radius:5px;
+  color:var(--ink); padding:7px 10px; background:transparent; font-weight:500; text-decoration:none}
+nav h2 {font-size:12px; color:var(--quiet); margin:20px 10px 6px; font-weight:600}
+nav :is(button,a):hover {background:var(--hover)}
+nav button[aria-pressed=true] {color:var(--blue); background:var(--wash); font-weight:650}
+nav #newQuery {background:var(--surface); border:1px solid var(--edge); margin:0 0 13px; box-shadow:0 1px 3px #0001}
+nav #newQuery:hover {border-color:var(--blue)}
+nav button:focus-visible {outline-offset:-3px}
+#finder label {display:block;font-weight:650;margin:4px 0 18px}
+#finder input {padding-left:12px;font-size:16px}
+#matches {margin-top:9px; max-height:52vh; overflow:auto}
+#matches button {display:flex;flex-wrap:wrap;justify-content:space-between;gap:5px; width:100%;font:13px/1.5 var(--mono);
+  padding:9px;overflow-wrap:anywhere;text-align:left;border:0}
+#matches button:focus-visible {outline-offset:-2px}
+#matches small {font:12px var(--ui);color:var(--quiet)}
+.credit {border:0; border-radius:6px; background:var(--fog); margin:12px 0; padding:12px; display:block}
 #editor,#inspect {padding:14px var(--gutter-x) 22px}
 .buttons {gap:8px}
-#examples {font-size:16px; flex:1; max-width:415px; border-color:var(--rule); padding:6px 9px}
+#examples {font-size:15px; flex:1; max-width:460px; border-color:var(--rule); padding:6px 9px}
 #reset {border:0; color:var(--quiet)}
-.primary {background:var(--blue); border-color:var(--blue); color:white; min-width:84px}
+.primary {background:var(--action); border-color:var(--action); color:white; min-width:84px}
 .primary::before {content:"▶"; font-size:12px; margin-right:9px}
 .primary:hover {background:#103f91}
-.primary.stop {background:var(--rust); border-color:var(--rust)}
+.primary.stop {background:#b52e20; border-color:#b52e20}
 .primary.stop::before {content:"■"}
 p {color:var(--quiet)}
 #context {margin:9px 0 13px}
-.codebox {display:flex; height:clamp(178px,24vh,265px); border:1px solid var(--rule); border-radius:7px; overflow:hidden}
-.codebox:focus-within {border-color:#5183ca; box-shadow:0 0 0 2px #dceaff}
+.codebox {display:flex; height:clamp(192px,30vh,440px); border:1px solid var(--rule); border-radius:7px; overflow:hidden}
+.codebox:focus-within {border-color:#5183ca; box-shadow:0 0 0 2px var(--wash)}
 .code {flex:1; position:relative}
 .codebox pre,textarea {margin:0; white-space:pre; font:14px/21px var(--mono); tab-size:2; padding:11px 14px; letter-spacing:0; font-variant-ligatures:none}
 .codebox pre {overflow:hidden; pointer-events:none}
-#lines {text-align:right; color:#62738d; background:var(--fog); border-right:1px solid #e2e9f2; min-width:44px}
+#lines {text-align:right; color:var(--quiet); background:var(--fog); border-right:1px solid var(--rule); min-width:44px}
 #paint,textarea {width:100%; height:100%; position:absolute; inset:0; overflow:auto}
 #paint {scrollbar-color:transparent transparent}
 #paint.showCalculation {
-  background:linear-gradient(#fff4d7,#fff4d7) 0 var(--expression-top)/100% 21px no-repeat local;
+  background:linear-gradient(var(--highlight),var(--highlight)) 0 var(--expression-top)/100% 21px no-repeat local;
 }
 textarea {background:transparent; resize:none; color:transparent; caret-color:var(--ink); border:none; outline:none}
 textarea::selection {background:#a5cafd80; color:transparent}
-.keyword {color:#114fbe}
-.number {color:#ab3c08}
-.literal {color:#006454}
-.comment {color:#61708a}
+.keyword {color:var(--blue)}
+.number {color:var(--number)}
+.literal {color:var(--teal)}
+.comment {color:var(--comment)}
 .hint {font-size:12px; margin-top:6px}
 .resultsbar {justify-content:flex-start; border-top:1px solid var(--rule); margin-top:15px; padding:11px 0; min-height:55px}
 #resultTools {margin-left:auto}
@@ -123,11 +166,11 @@ textarea::selection {background:#a5cafd80; color:transparent}
 .warning {color:var(--rust); white-space:pre-wrap; overflow-wrap:anywhere}
 .grid,.bars {overflow:auto; max-height:390px; border:1px solid var(--rule); border-radius:7px}
 table {width:100%; border-spacing:0; font-size:14px; text-align:left}
-th,td {padding:9px 12px; vertical-align:top; white-space:pre; border-left:1px solid #e6ecf4}
-th {position:sticky; z-index:1; top:0; background:var(--fog); font:600 13px/1.55 var(--mono); color:#425774}
-td {border-top:1px solid #e6ecf4}
+th,td {padding:9px 12px; vertical-align:top; white-space:pre; border-left:1px solid var(--rule)}
+th {position:sticky; z-index:1; top:0; background:var(--fog); font:600 13px/1.55 var(--mono); color:var(--ink)}
+td {border-top:1px solid var(--rule)}
 td:first-child,th:first-child {border-left:0}
-tr:hover td {background:#f2f7ff}
+tr:hover td {background:var(--wash)}
 .numeric {text-align:right}
 .null {font:italic 13px/1.55 var(--mono); color:var(--quiet)}
 #results > p {padding:10px 0}
@@ -144,62 +187,86 @@ tr:hover td {background:#f2f7ff}
 #inspect h3 {margin-bottom:10px}
 #inspect .summary {font-weight:600; margin:18px 0}
 .dictionary td {font:13px/1.55 var(--mono)}
-.dictionary td:last-child {font:14px/1.45 "Segoe UI",sans-serif; white-space:normal; min-width:210px}
+.dictionary td:last-child {font:14px/1.45 var(--ui); white-space:normal; min-width:210px}
 .dictionary td:nth-child(2) {color:var(--teal)}
 .source {margin-top:18px; flex-wrap:wrap}
 .flow {display:grid; grid-template-columns:repeat(3,1fr); gap:32px; padding:24px 0; text-align:center; border-block:1px solid var(--rule)}
 .flow > div {position:relative}
 .flow > div + div::before {content:"→"; position:absolute; top:35px; left:-26px; font-size:22px; color:#627895}
 .node {display:block; width:100%; font:13px/1.45 var(--mono); overflow-wrap:anywhere; padding:12px 8px; border-radius:6px; color:var(--blue); margin-bottom:8px}
-.current {background:var(--blue); color:white}
-footer {padding:17px 0}
-dialog {border:1px solid var(--rule); width:min(550px,93vw); padding:26px; color:var(--ink); border-radius:12px; font-size:15px}
+.current {background:var(--action); color:white}
+footer {padding:8px 4px;font-size:12px}
+dialog {background:var(--surface); border:1px solid var(--rule); width:min(550px,93vw); padding:26px; color:var(--ink); border-radius:12px; font-size:15px}
 dialog::backdrop {background:#10264461}
 dialog p {margin:14px 0}
-dialog button {float:right; font-size:20px; padding:1px 10px}
-@media(max-width:1000px) {
-  body {padding:0 16px}
-  .workbench {--gutter-x:15px}
-  aside,#ws-files {padding:15px 7px}
-  #tree button {padding-left:48px; font-size:12.5px}
-  #tree button::before {left:27px}
-  #editor,#inspect {padding:15px}
+dialog form button {float:right; font-size:20px; padding:1px 10px}
+@media(max-width:1170px) {
+  .workbench {--rail:150px;--gutter-x:13px}
+  nav :is(button,a) {padding-inline:6px; gap:6px; font-size:13px}
+  aside,#ws-files {padding-inline:7px}
   .tools {flex-wrap:wrap}
   #examples {font-size:14px}
+  header {grid-template-columns:1fr minmax(210px,33vw) 1fr}
+  kbd,.poa {display:none}
+}
+@media(max-width:1020px) {
+  .workbench {grid-template-columns:var(--sidebar) minmax(0,1fr); grid-template-rows:auto 1fr}
+  .workbench nav {display:flex; grid-column:1/-1; top:0; z-index:3; justify-content:start;
+    background:var(--shell); padding:0 0 7px; gap:5px}
+  .workspaceViews,.tableViews {display:flex; gap:3px}
+  nav h2,nav .destinations {display:none}
+  nav :is(button,a) {justify-content:center; width:auto; padding:7px 12px}
+  nav #newQuery {margin:0}
+  .workbench :is(aside,.workspace) :focus {scroll-margin-top:55px}
+  #tree button {padding-left:44px; font-size:12.5px}
+  #tree button::before {left:24px}
+  #editor,#inspect {padding:13px}
+  .stages {grid-template-columns:1fr;gap:7px}
+  .stages > div {border-top:0;border-left:3px solid var(--layer)}
+  .stages strong {display:inline; margin-right:7px}
+  .workspace > .bar {flex-wrap:wrap;gap:8px}
+  #path {font-size:13px}
 }
 @media(max-width:800px) {
   .workbench {display:block}
-  #browse,#ws-browse {display:block!important; border:none; border-bottom:1px solid var(--rule); min-height:40px;
-    width:100%; padding-inline:var(--gutter-x); text-align:left; color:var(--blue); border-radius:0; background:var(--fog)}
+  .workspace,#ws-reader {border-radius:0 0 8px 8px}
+  .workbench nav {gap:0}
+  nav #newQuery,.tableViews svg {display:none}
+  nav button {padding:7px 9px}
+  nav .workspaceViews,nav .tableViews {flex:auto}
+  nav .workspaceViews button,nav .tableViews button {flex:auto}
+  #browse,#ws-browse {display:block!important; border:1px solid var(--rule); border-bottom:none; min-height:40px;
+    width:100%; padding-inline:var(--gutter-x); text-align:left; color:var(--blue); border-radius:8px 8px 0 0; background:var(--surface)}
   #browse::before,#ws-browse::before {content:"☰"; margin-right:8px}
   #browse[aria-expanded=false]+aside,#ws-browse[aria-expanded=false]+#ws-files {display:none}
-  aside,#ws-files {border-width:0 0 1px; border-radius:0; padding:12px}
+  aside,#ws-files {border-width:1px 1px 0; border-radius:0; padding:12px}
   #find,#ws-find {font-size:16px}
   #tree button {font-size:14px}
   .footnote {padding-top:10px}
+  header {display:flex; gap:4px; padding-inline:0}
+  #searchAll {background:none; margin-left:auto; border:none; padding:6px}
+  #searchAll span {display:none}
 }
 @media(max-width:650px) {
-  .workbench :is(aside,.workspace) :focus {scroll-margin-top:94px}
+  .workbench :is(aside,.workspace) :focus {scroll-margin-top:96px}
   .workbench {--gutter-x:12px}
-  body {padding:0 10px}
-  header {padding:14px 0}
-  .brand {font-size:13px; gap:9px}
-  .brand img {width:62px; padding-right:8px}
-  .brand small,#shortcut {display:none}
-  .top {padding:12px 0; flex-wrap:wrap; gap:6px}
-  h1 {font-size:24px}
-  .connection {font-size:12px; gap:10px}
+  body {padding:0 8px}
+  header {height:50px}
+  .brand {font-size:21px; gap:3px; letter-spacing:-1px}
+  .brand img {width:25px; height:25px}
+  #shortcut {display:none}
+  #return {order:-1; margin:0 2px; max-width:90px; white-space:normal; font-size:12px; text-align:center}
+  .utilities {gap:0}
+  .workbench nav {display:block}
+  .workspaceViews button {min-height:38px}
+  .tableViews button {font-size:13px; min-height:35px; padding:6px 1px}
+  #path {width:100%}
   #editor,#inspect {padding:12px}
   #examples {flex-basis:100%; max-width:none; font-size:15px}
   .tools {gap:8px}
   .buttons {margin-left:auto}
-  .workbench nav {display:block}
-  .workspaceViews {width:100%; border:0; border-bottom:1px solid var(--rule)}
-  .workspaceViews button {min-height:44px}
-  .workspaceViews button:last-child {border-radius:0 12px 0 0}
-  .tableViews {padding:0}
-  .tableViews button {font-size:13px; min-height:40px; flex:1; padding:6px 1px}
-  .connection {flex-wrap:wrap}
+  #context {line-height:1.4}
+  #path strong {overflow-wrap:anywhere}
   .bar {padding-top:10px}
   #path {gap:2px 7px; font-size:12px}
   #path strong {flex-basis:100%}
@@ -231,19 +298,18 @@ dialog button {float:right; font-size:20px; padding:1px 10px}
 }
 /* Source inspection shares the workbench. Leave the editor mounted so
    visitors can switch back without losing a draft, results, or scroll state. */
-.filesOpen .workspace {grid-column:1/-1}
+.filesOpen .workspace {grid-column:2/-1; border:none; background:none}
+@media(max-width:1020px) {.filesOpen .workspace {grid-column:1/-1}}
 .filesOpen #sidebar,.filesOpen #browse,.filesOpen .workspace > .bar {display:none!important}
 #sourceRoute {display:flex; align-items:center; gap:8px 16px; flex-wrap:wrap; justify-content:space-between; font-size:13px; color:var(--quiet); margin:0 0 10px}
 #sourceSQL {color:var(--blue); padding:6px 10px}
 #original {border-top:1px solid var(--rule); margin-top:18px; padding-top:16px}
 #original h3 {overflow-wrap:anywhere}
-#original pre {font:13px/1.55 var(--mono); overflow:auto; margin-top:8px; padding:14px; background:var(--fog); color:#23416e; border-radius:7px}
-.warehouse {--layer:#327769}
+#original pre {font:13px/1.55 var(--mono); overflow:auto; margin-top:8px; padding:14px; background:var(--fog); color:var(--ink); border-radius:7px}
+.warehouse {--layer:var(--quiet)}
 .privateMode #tree {max-height:65vh; overflow:auto; scrollbar-width:thin}
-.privateMode .workbench {--sidebar:305px}
-.publicMode .workbench {--sidebar:clamp(263px,23vw,312px)}
-.publicMode #tree {position:relative; max-height:clamp(385px,55vh,590px); overflow:auto; scrollbar-width:thin}
-.publicMode #tree summary {font:600 14px "Segoe UI",sans-serif}
+.publicMode #tree {position:relative; max-height:clamp(375px,calc(100dvh - 306px),820px); overflow:auto; scrollbar-width:thin}
+#tree summary {font:600 14px var(--ui)}
 .publicMode #tree .catalogName {font-size:13px}
 .publicMode #tree button {padding-left:30px}
 .publicMode #tree button::before {left:10px}
@@ -252,7 +318,10 @@ dialog button {float:right; font-size:20px; padding:1px 10px}
 .publicMode .source {overflow-wrap:anywhere}
 .publicMode .grid {max-height:360px}
 @media(max-width:480px) {
-  #return {max-width:33%; text-align:right; white-space:normal; font-size:13px}
+  .utilities {flex:none}
+  #return {max-width:78px}
+  .brand {flex:none}
+  .brand img {width:23px}
   .publicMode .resultsbar span {overflow-wrap:anywhere}
   .publicMode #tree {max-height:44vh}
 }

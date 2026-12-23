@@ -11,7 +11,7 @@ const address = base+"site/catalog.html?mode=warehouse";
 (async()=>{
   const browser = await chromium.launch({headless:true,executablePath:process.env.MOC_BROWSER || undefined});
   try {
-    const page = await browser.newPage({viewport:{width:1366,height:850},serviceWorkers:"block"});
+    const page = await browser.newPage({viewport:{width:1366,height:850},serviceWorkers:"block",colorScheme:"light"});
     const requests=[], failures=[], sizes=[];
     if (live) page.on("requestfinished",req=>{
       sizes.push(req.sizes().then(s=>[req.url().split("/").at(-1),s.responseBodySize]).catch(()=>[req.url(),null]));
@@ -71,6 +71,45 @@ const address = base+"site/catalog.html?mode=warehouse";
     assert.match(parts()[0],/financial_ranking-/);
     await shot("warehouse-1366");
     await fits();
+    // Browsing the medallion architecture changes labels, never physical
+    // SQL names, draft text, or the result set. Bronze is a local archive.
+    assert.equal(await text("header .brand"),"datavibes");
+    assert.ok(await page.evaluate(async()=>{await document.fonts.ready;return document.fonts.check('700 24px "DM Sans"');}));
+    const originalSQL = await page.inputValue("#sql");
+    await page.click(".theme-toggle");
+    assert.equal(await page.getAttribute("html","data-theme"),"dark");
+    await page.click("#byLayer");
+    assert.deepEqual(await page.locator("#tree summary span").allTextContents(),["Local archive","26","18"]);
+    assert.equal(await page.locator("#tree .bronze [data-table]").count(),0);
+    assert.equal(await page.locator("#tree [data-table]").count(),44);
+    assert.equal(await text("#layerBadge"),"Gold");
+    await shot("datavibes-dark");
+    await page.click("#layerBadge");
+    assert.match(await text("#inspect"),/Medallion architecture/);
+    assert.equal(await text(".stages [aria-current] strong"),"Gold");
+    await shot("datavibes-lineage");
+    await page.press("body","Control+k");
+    await page.fill("#lookup","financial_gold.sql");
+    await page.press("#lookup","Enter");
+    await page.locator("#workfiles[data-path='warehouse/financial_gold.sql']").waitFor();
+    await shot("datavibes-files");
+    await page.click("#searchAll");
+    await page.fill("#lookup","financial_reports");
+    await page.press("#lookup","Enter");
+    assert.equal(await text("#layerBadge"),"Silver");
+    assert.match(await text("#path"),/financial_reports/);
+    await page.click("#byRelease");
+    await page.click("[data-panel=editor]");
+    assert.equal(await page.inputValue("#sql"),originalSQL);
+    assert.match(await ready(),/1179340386/);
+    assert.equal(parts().length,1);
+    await page.click("#newQuery");
+    assert.equal(await page.inputValue("#sql"),"");
+    assert.match(await sql("SELECT 17 AS vibing"),/17/);
+    assert.equal(parts().length,1);
+    await page.click("#about");
+    assert.match(await text("dialog[open]"),/vibe coded/);
+    await page.keyboard.press("Escape");
     assert.match(await example("cells"),/1179340387[\s\S]*1179340387/);
     assert.match(parts().at(-1),/financial_cells-2022/);
     assert.equal(parts().length,2);
@@ -128,6 +167,7 @@ const address = base+"site/catalog.html?mode=warehouse";
     const before = requests.length;
     await page.goto(address+"&panel=columns");
     await page.locator("#inspect table").waitFor();
+    assert.equal(await page.getAttribute(".theme-toggle","aria-pressed"),"true");
     assert.equal(requests.slice(before).filter(u=>/\.parquet|duckdb\//.test(u)).length,0);
     for (const width of [1024,820,768,390,320]) {
       await page.setViewportSize({width,height:850});
@@ -148,6 +188,8 @@ const address = base+"site/catalog.html?mode=warehouse";
     assert.match(await page.inputValue("#sql"),/WHERE year = 2024/);
     await fits();
     await shot("warehouse-390");
+    await page.click(".theme-toggle");
+    assert.equal(await page.getAttribute("html","data-theme"),"light");
     // Legacy bookmarks and the homepage now enter one DuckDB workspace.
     await page.goto(base+"site/catalog.html");
     assert.match(await ready(),/1179340386/);

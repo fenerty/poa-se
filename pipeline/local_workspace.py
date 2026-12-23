@@ -24,11 +24,13 @@ TIMEOUT = 5
 LIMIT = 200
 ASSETS = frozenset("""
 site/catalog.html site/catalog.css site/catalog.js
+site/theme.css site/theme.js site/medallion.js site/datavibes.svg
+site/vendor/dm-sans-latin.woff2 site/vendor/dm-sans-license.md
 site/workspace.js site/workspace.css
 site/favicon.svg site/mark.svg docs/catalog.md
 """.split())
 MIME = {".html": "text/html", ".js": "text/javascript", ".css": "text/css",
-        ".svg": "image/svg+xml", ".md": "text/plain"}
+        ".svg": "image/svg+xml", ".md": "text/plain", ".woff2": "font/woff2"}
 
 # Reviewed grain and dependencies. Exclude the extra helper views installed
 # by attach(), and never derive the set of published tables from SHOW TABLES.
@@ -240,14 +242,14 @@ class Handler(BaseHTTPRequestHandler):
 
     def send(self, code, body=b"", mime="text/plain"):
         self.send_response(code)
-        self.send_header("Content-Type", mime + "; charset=utf-8")
+        self.send_header("Content-Type", mime if mime.startswith("font/") else mime + "; charset=utf-8")
         self.send_header("Content-Length", str(len(body)))
         self.send_header("Cache-Control", "no-store")
         self.send_header("Referrer-Policy", "no-referrer")
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header("Cross-Origin-Resource-Policy", "same-origin")
         self.send_header("Content-Security-Policy", "default-src 'none'; script-src 'self'; "
-                         "style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self'; "
+                         "style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self'; "
                          "base-uri 'none'; frame-ancestors 'none'; form-action 'none'")
         self.end_headers()
         self.wfile.write(body)

@@ -299,7 +299,8 @@ def collect():
     pid=panel["id"]
     paths=["site/"+p+".html" for p in PAGES]+["site/"+p for p in ASSETS]
     companion={"README.md","docs/medicare-lineage.png","workflows/monitor.yml","requirements.txt","requirements-study.txt","requirements-audit.txt","tests/check-site.cjs",
-               "tests/warehouse-browser.cjs","tests/national-metrics.cjs","pipeline/pay.py","pipeline/provisional.py"}
+               "tests/warehouse-browser.cjs","tests/national-metrics.cjs","tests/medallion.cjs",
+               "site/vendor/dm-sans-latin.woff2","pipeline/pay.py","pipeline/provisional.py"}
     paths+=sorted(companion)
     paths+=["config/geisinger.json","config/news.lock.json","config/news-notes.json","data/monitor/news.json",
             "workflows/news.yml"]
@@ -372,7 +373,9 @@ def collect():
     # The landing page uses ten ranking records from the briefing. Only the
     # workspace loads the full browser extract. No private DuckDB session,
     # temporary database, or local service metadata belongs in this list.
-    paths+=["site/catalog.html","site/catalog.css","site/catalog.js","site/catalog-engine.js",
+    paths+=["site/theme.js","site/theme.css","site/archive-theme.css","site/datavibes.svg",
+            "site/medallion.js","site/vendor/dm-sans-license.md",
+            "site/catalog.html","site/catalog.css","site/catalog.js","site/catalog-engine.js",
             "site/launchpad.js","site/offline-metrics.js","site/workspace.js","site/workspace.css",
             workspace.OUTPUT,"pipeline/workspace.py",
             catalog.OUTPUT,"site/vendor/sql-wasm-inline.js","site/vendor/sql-js-license.md",
@@ -441,11 +444,13 @@ def collect():
     catalog.verify_public(assets)
     workspace.verify_public(assets)
     for path, digest in {
+        "site/vendor/dm-sans-latin.woff2": "9fea608a947e67020c33cad9a6fe3d60c54119dfb8cff87768a8117a15ed7543",
+        "site/vendor/dm-sans-license.md": "7ec15e79c59bc14b86436a17e5eb7926b46cbcaeb08e1a7e6c110b415e6eb2a2",
         "site/vendor/sql-wasm-inline.js": "b2e4d04078fbf750e1d8d4b5b1a6e8e704aa770b88ff2a9a424838ba4ae95259",
         "site/vendor/sql-js-license.md": "60a3f6e4d7b29b4321359e683b36cf198d24f58e24582070f56e6fa89d5ee2be"
     }.items():
         if sha256(assets[path]).hexdigest()!=digest:
-            raise ValueError("Unexpected SQLite runtime or license for "+path)
+            raise ValueError("Unexpected bundled asset or license for "+path)
     validate_proof(assets,proof,national)
     verify_additions(assets,national,proof,watch)
     for name,blob in assets.items():

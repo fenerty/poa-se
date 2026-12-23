@@ -2,7 +2,9 @@
 
 Austin P. Fenerty · Present on Admission: Standard Error
 
-[Open Catalog & SQL](../site/catalog.html) from either briefing. The first query orders the two leaders by net patient revenue in Maine’s accounts. Change the last line to `ORDER BY published_usd DESC`, then run it again. The hospitals trade places. The two sources disagree about the size of each hospital’s revenue. The comparison alone cannot establish what caused the gap.
+[Open datavibes](../site/catalog.html) from either briefing. The first query orders the two leaders by net patient revenue in Maine’s accounts. Change the last line to `ORDER BY published_usd DESC`, then run it again. The hospitals trade places. The comparison alone cannot establish what caused the gap.
+
+Use the search bar or **Ctrl+K** (**⌘K** on a Mac) to find a table, column, or project file. **New query** opens a blank draft on desktop. Choose a saved draft from the query menu while the tab stays open. The moon and sun control follows your device until you choose a theme. The browser saves that choice when local storage is available.
 
 ## Follow a number
 
@@ -73,7 +75,18 @@ ORDER BY year
 
 ## How would this work on Databricks?
 
-The [medallion architecture](financial.md#the-medallion-architecture) separates source evidence, typed relationships, and analysis products. The browser presents a compact selection of these layers. Bronze here is a worksheet projection with original coordinates. Original files remain in the local archive.
+In [datavibes](../site/catalog.html?group=medallion&panel=lineage), select **Medallion** in the catalog or click a layer badge beside a table name. The [medallion architecture](financial.md#the-medallion-architecture) describes the work performed on a record. Switch to **Release** to see which product published it. Both views preserve the SQL name and the current draft.
+
+| Release | Silver · records and links | Gold · measures and comparisons |
+| --- | ---: | ---: |
+| Hospital finance | 8 | 5 |
+| Medicare claims | 13 | 7 |
+| Inpatient history | 5 | 6 |
+| Total | 26 | 18 |
+
+Bronze preserves original source files and capture receipts locally. The typed worksheet mirror `warehouse.financial_cells` belongs to Silver. Gold includes `warehouse.financial_ranking`. The offline ZIP separately labels 459 selected worksheet values `bronze.worksheet_cells`. Its three schema names describe that smaller projection.
+
+The name datavibes is a nod to vibe coding and the [Databricks SQL editor](https://docs.databricks.com/aws/en/sql/user/sql-editor/). The wave mark is original. The workspace bundles [DM Sans](../site/vendor/dm-sans-license.md) locally. Austin P. Fenerty built this independent portfolio project.
 
 | Here | Enterprise counterpart |
 | --- | --- |

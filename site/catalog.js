@@ -69,6 +69,7 @@
     help.querySelectorAll("p").forEach(p=>p.remove());
     help.querySelector("a").before(
       make("p","Explore all 44 tables from three releases. The financial, claims, and inpatient tables overlap. A discharge counts a stay, and one patient can have several stays."),
+      make("p","Choose Medallion to browse by processing stage. Bronze keeps the source files locally. Silver aligns records, and Gold calculates measures. The catalog uses the same warehouse schema in both views."),
       make("p","Search by table or column, inspect the sample, then choose Query table. Use names like warehouse.inpatient_service. The catalog, samples, and lineage open without downloading the full tables."),
       make("p","DuckDB runs on your device. The first query loads the engine. Referenced Parquet files load on demand. A simple year = 2024 filter on inpatient_service reads one year. Joins and more complex filters may read all years."),
       make("p","Results show up to 200 rows. Use SQL editor and Project files to move between a query and its source. Your draft and results stay in this tab. The original SQL runs as read-only SELECT statements."),
@@ -85,8 +86,12 @@
     document.querySelector("footer span").textContent = "DuckDB · Full local snapshot · Read-only";
     $("engine").textContent = "DuckDB · One SELECT or WITH query";
     back.textContent = "← Public briefing";
-    for (const link of [back,document.querySelector(".brand")]) {
+    for (const link of [back,document.querySelector(".brand"),document.querySelector(".poa")]) {
       link.href = "https://apf.fyi/poa-se/";
+      link.referrerPolicy = "no-referrer";
+    }
+    for (const link of document.querySelectorAll(".destinations a")) {
+      link.href = new URL(link.getAttribute("href"),"https://apf.fyi/poa-se/site/");
       link.referrerPolicy = "no-referrer";
     }
     const help = $("helpTitle").closest("dialog");
@@ -205,13 +210,29 @@ GROUP BY year;`});
   const tabs = document.querySelectorAll("[data-panel]");
   // The three public folders organize releases. Every public table still
   // uses the warehouse schema, so the breadcrumb is the actual SQL name.
-  const layerText = warehouse ? {claims:"Medicare claims",inpatient:"Inpatient history",financial:"Hospital finance"} :
+  const releases = warehouse ? {claims:"Medicare claims",inpatient:"Inpatient history",financial:"Hospital finance"} :
     local ? {warehouse:"All selected local products"} : {bronze:"Source cells", silver:"Standardized records", gold:"Analysis tables"};
+  const layers = {bronze:"Bronze",silver:"Silver",gold:"Gold"};
+  const role = t => duck ? medallion.layer(t.name) : t.schema;
+  const describe = layer => !duck && layer==="bronze" ? "Selected worksheet values retain their source coordinates." :
+    medallion.description(layer);
+  let byLayer = duck && params.get("group")==="medallion";
   // Two claims_legacy tables arrived with inpatient history. Classify them
   // by their actual build receipt, independent of the physical name.
-  const group = t => !warehouse ? t.schema :
+  const group = t => byLayer ? role(t) : !warehouse ? t.schema :
     t.release===catalog.financial ? "financial" : t.release===catalog.claims ? "claims" : "inpatient";
-  const openLayers = new Set(warehouse ? [] : Object.keys(layerText));
+  const openLayers = new Set(warehouse ? [] : Object.keys(releases));
+  document.querySelector(".grouping").hidden = !duck;
+  function regroup(next) {
+    byLayer = next;
+    choose(selected);
+  }
+  $("byLayer").onclick = () => regroup(true);
+  $("byRelease").onclick = () => regroup(false);
+  $("layerBadge").onclick = () => {
+    if (duck) regroup(true);
+    showPanel("lineage");
+  };
   function toggleTree(open) {
     $("browse").setAttribute("aria-expanded", String(open));
     $("browse").textContent = open ? "Hide tables" : "Browse tables";
@@ -219,15 +240,22 @@ GROUP BY year;`});
   $("browse").onclick = () => toggleTree($("browse").getAttribute("aria-expanded") !== "true");
   $("find").oninput = drawTree;
   function drawTree() {
+    $("byRelease").setAttribute("aria-pressed",String(!byLayer));
+    $("byLayer").setAttribute("aria-pressed",String(byLayer));
+    const layerText = byLayer ? layers : releases;
     const filter = $("find").value.trim().toLowerCase();
     const tree = $("tree");
-    tree.replaceChildren(make("div", warehouse ? "poa_se / warehouse" : "poa_se", "catalogName"));
+    tree.replaceChildren();
+    if (!byLayer) tree.append(make("div", duck ? "poa_se / warehouse" : "poa_se", "catalogName"));
     let count = 0;
     for (const schema of Object.keys(layerText)) {
       const matches = catalog.tables.filter(t => group(t) === schema &&
         (full(t).includes(filter) || t.columns.some(([col]) => col.includes(filter))));
-      if (!matches.length) continue;
-      const layer = make("details", null, warehouse ? "warehouse" : schema);
+      // Bronze has no downloadable table in the hosted edition. Show the
+      // capture boundary explicitly, without adding a fictitious table.
+      const archive = byLayer && schema==="bronze" && !filter;
+      if (!matches.length && !archive) continue;
+      const layer = make("details", null, byLayer || !duck ? schema : "warehouse");
       layer.open = !!filter || openLayers.has(schema);
       layer.ontoggle = () => {
         if (tree.contains(layer) && !filter) {
@@ -235,10 +263,11 @@ GROUP BY year;`});
           else openLayers.delete(schema);
         }
       };
-      const title = make("summary", warehouse ? layerText[schema] : schema);
-      title.title = layerText[schema];
-      title.append(make("span", matches.length));
+      const title = make("summary", byLayer || warehouse ? layerText[schema] : schema);
+      title.title = byLayer ? describe(schema) : layerText[schema];
+      title.append(make("span", archive ? "Local archive" : matches.length));
       layer.append(title);
+      if (byLayer) layer.append(make("p",describe(schema),"layerHint"));
       for (const t of matches) {
         const item = button(t.name, () => {
           choose(t);
@@ -263,11 +292,15 @@ GROUP BY year;`});
     selected = t;
     openLayers.add(group(t));
     $("path").replaceChildren(make("span","poa_se"), make("span",t.schema), make("strong",t.name));
+    const badge = $("layerBadge");
+    badge.hidden = !role(t);
+    badge.className = role(t) || "";
+    badge.textContent = layers[role(t)];
+    badge.title = "Medallion architecture · "+describe(role(t))+" Open lineage";
     drawTree();
-    if (warehouse) {
+    if (duck) {
       const tree = $("tree"), item = tree.querySelector("[aria-current]");
-      if (item && item.offsetTop+item.offsetHeight>tree.clientHeight)
-        tree.scrollTop = item.offsetTop+item.offsetHeight-tree.clientHeight;
+      if (item) tree.scrollTop = Math.max(0,item.offsetTop+item.offsetHeight-tree.clientHeight);
     }
   }
   function showPanel(name, file, line) {
@@ -289,8 +322,9 @@ GROUP BY year;`});
     if (name === "editor") return;
     const t = selected;
     const section = $("inspect");
-    section.replaceChildren(make("h2", full(t)), make("p", t.description),
-      make("p", fmt(t.count ?? t.rows.length) + " rows · " + t.columns.length + " columns · " + t.grain, "summary"));
+    section.replaceChildren(make("h2", full(t)));
+    if (t.description !== t.grain+".") section.append(make("p",t.description));
+    section.append(make("p", fmt(t.count ?? t.rows.length) + " rows · " + t.columns.length + " columns · " + t.grain, "summary"));
     if (warehouse) section.append(make("p",size(t.bytes)+" of Parquet"+
       (t.partition ? " across "+t.files.length+" files. Filter on "+t.partition+" to load one edition." :
         " · One file, loaded when you query this table."),"storage"));
@@ -319,7 +353,15 @@ GROUP BY year;`});
       here.append(make("h3","Selected table"), make("strong",full(t),"node current"));
       flow.append(related("Upstream", t.parents, "See source below"), here,
         related("Downstream", children, "No further published tables"));
-      section.append(flow, make("p","Follow a table to inspect its connections. Arrows include evidence links and cohort filters." + (duck ? "" : " Switch to the hosted warehouse to see the full catalog.")));
+      const steps = make("div",null,"stages");
+      for (const [key,name] of Object.entries(layers)) {
+        const step = make("div",null,key);
+        if (key===role(t)) step.setAttribute("aria-current","step");
+        step.append(make("strong",name),make("span",describe(key)));
+        steps.append(step);
+      }
+      section.append(make("h3","Medallion architecture"),steps,flow,
+        make("p","Follow a table to inspect its connections. Arrows include evidence links and cohort filters." + (duck ? "" : " Switch to the hosted warehouse to see the full catalog.")));
       section.firstChild.tabIndex = -1;
     }
     const source = make("a","Source notes ↗");
@@ -332,6 +374,63 @@ GROUP BY year;`});
   }
   for (const tab of tabs) tab.onclick = () => showPanel(tab.dataset.panel);
   $("release").textContent = "Snapshot " + catalog.release;
+  // Drafts have their own entry. Opening a fresh editor never overwrites
+  // another draft, reruns visitor SQL, or changes the warehouse.
+  let untitled = 0;
+  $("newQuery").onclick = () => {
+    const key = "draft-"+(++untitled), name = "Untitled query "+untitled;
+    examples.set(key,{name,table:full(selected),sql:"",note:"Write a SELECT or WITH query. Use Query table for a preview."});
+    $("examples").add(new Option(name,key));
+    openQuery(key,false,false);
+    editor.focus();
+  };
+
+  // Search the verified catalog and file names in memory. Search terms
+  // never become SQL and no table data downloads until a query runs.
+  const finder = $("finder"), lookup = $("lookup");
+  function search() {
+    const term = lookup.value.trim().toLowerCase();
+    const matches = $("matches");
+    matches.replaceChildren();
+    const result = (label,kind,open) => {
+      const row = button(label,()=>{ finder.close(); open(); });
+      row.append(make("small",kind));
+      matches.append(row);
+    };
+    for (const t of catalog.tables) {
+      const direct = full(t).includes(term);
+      const field = !direct && t.columns.find(([c])=>c.toLowerCase().includes(term));
+      if (!direct && !field) continue;
+      result(full(t),field ? "Column · "+field[0] : layers[role(t)]+" table",()=>{
+        $("find").value = "";
+        choose(t);
+        showPanel("columns");
+        $("queryTable").focus({preventScroll:true});
+      });
+    }
+    for (const {path} of window.POA_WORKSPACE || []) {
+      if (path.toLowerCase().includes(term)) result(path,"Project file",()=>showPanel("files",path));
+    }
+    if (!matches.childElementCount) matches.append(make("p","No matching tables, columns, or files."));
+    matches.scrollTop = 0;
+  }
+  $("searchAll").disabled = false;
+  $("searchAll").onclick = () => { lookup.value=""; search(); finder.showModal(); lookup.focus(); };
+  lookup.oninput = search;
+  lookup.onkeydown = e => {
+    const first = $("matches").querySelector("button");
+    // Closing a dialog restores the previous focus. Consume Enter here
+    // so it cannot also activate the button that just regained focus.
+    if (e.key==="Enter") { e.preventDefault(); first?.click(); }
+    if (e.key==="ArrowDown") { e.preventDefault(); first?.focus(); }
+  };
+  if (/Mac|iPhone|iPad/.test(navigator.platform)) $("searchAll").querySelector("kbd").textContent = "⌘ K";
+  document.addEventListener("keydown",e=>{
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase()==="k" && !document.querySelector("dialog[open]")) {
+      e.preventDefault();
+      $("searchAll").click();
+    }
+  });
   $("queryTable").onclick = () => {
     const key = full(selected);
     if (!examples.has(key)) {
@@ -446,9 +545,11 @@ GROUP BY year;`});
     // Only reviewed examples auto-run. A draft might be incomplete or slow.
     if (!autorun) {
       setBusy(false);
-      $("connection").textContent = "Catalog ready";
-      $("connection").className = "ready";
-      clearResult("Run to load DuckDB and the selected data");
+      if (!worker) {
+        $("connection").textContent = "Catalog ready";
+        $("connection").className = "ready";
+      }
+      clearResult("Run your query to see results");
     } else if (editor.value === ex.sql) execute();
   }
 
@@ -466,7 +567,7 @@ GROUP BY year;`});
     $("run").disabled = false;
     $("run").textContent = value ? "Stop" : "Run";
     $("run").classList.toggle("stop", value);
-    for (const id of ["reset","examples","queryTable"]) $(id).disabled = value;
+    for (const id of ["reset","examples","queryTable","newQuery"]) $(id).disabled = value;
   }
   function stop(message) {
     clearTimeout(timer);
