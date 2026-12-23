@@ -16,15 +16,18 @@
   function markMetric(link) {
     story.querySelector('.metric[aria-current]')?.removeAttribute("aria-current");
     link?.setAttribute("aria-current","true");
+    if (link?.hasAttribute("data-expected")) {
+      return {value:Number(link.dataset.expected),label:link.textContent};
+    }
   }
   function show() {
     if (story.className==="start") return send({type:"poa:home"});
     const next = steps.querySelector(".next");
     if (!next) return;
     const route = pairedEvidence().toString();
-    markMetric([...story.querySelectorAll(".metric[data-catalog]")].find(link=>
+    const expected = markMetric([...story.querySelectorAll(".metric[data-catalog]")].find(link=>
       new URL(link.href).searchParams.toString()===route));
-    send({type:"poa:slide",family,step:story.className,
+    send({type:"poa:slide",family,step:story.className,expected,
       number:steps.querySelector(".caption").textContent,
       next:next.textContent,route});
   }
@@ -42,6 +45,7 @@
     if (source!==parent || origin!==(local ? "null" : location.origin)) return;
     if (data?.type==="poa:theme" && ["dark","light"].includes(data.theme))
       document.documentElement.dataset.theme = data.theme;
+    if (data?.type==="poa:chapter" && /^[a-z]+$/.test(data.step)) location.hash=data.step;
     if (data?.type!=="poa:navigate") return;
     if (data.direction==="next") steps.querySelector(".next")?.click();
     // Optional financial studies have a single return link to the briefing.
@@ -53,8 +57,8 @@
     const dest = new URL(link.href);
     if (link.hasAttribute("data-catalog")) {
       event.preventDefault();
-      markMetric(link.matches(".metric") ? link : null);
-      send({type:"poa:inspect",route:dest.searchParams.toString()});
+      const expected = markMetric(link.matches(".metric") ? link : null);
+      send({type:"poa:inspect",route:dest.searchParams.toString(),expected});
       return;
     }
     // Keep ordinary in-page links, including the comparison controls.

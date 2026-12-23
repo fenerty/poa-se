@@ -59,9 +59,24 @@ h2 {font-size:16px}
 h3 {font-size:14px}
 .hint,.resultsbar span,footer,.footnote,#count,.source {color:var(--quiet); font-size:13px}
 #connection {color:var(--quiet);font-size:13px}
-.compute {display:flex;align-items:center;gap:14px;margin:12px 0 10px}
+.compute {display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin:12px 0 10px}
+.pairedCatalog .compute {flex-wrap:wrap; gap:6px 10px}
+#metricCheck {font-size:12px; font-weight:650; padding:4px 8px; border-radius:5px; overflow-wrap:anywhere;
+  color:var(--quiet); background:color-mix(in srgb,currentColor 9%,var(--surface))}
+#metricCheck[data-state=match] {color:var(--teal)}
+#metricCheck[data-state=difference] {color:var(--rust)}
 #connection::before {content:""; display:inline-block; background:#b67e20; width:8px; height:8px; border-radius:50%; margin-right:6px}
 #connection.ready::before {background:var(--teal)}
+#queryDetails {font:600 13px var(--ui);min-height:30px;padding:4px 8px;margin-left:auto;color:var(--blue);background:var(--wash);border:none}
+#queryDetails:hover {text-decoration:underline}
+#queryGuide {width:min(600px,95vw);font-size:14px;overflow-wrap:anywhere;max-height:92dvh}
+#queryGuide h2 {font-size:20px}
+#runSummary {color:var(--teal);font-weight:600}
+#inputFiles details {border-top:1px solid var(--rule)}
+#inputFiles summary {padding-block:10px;color:var(--blue);overflow-wrap:anywhere}
+#inputFiles small {display:block;font:13px var(--ui);color:var(--quiet);margin-top:3px}
+#inputFiles code {display:block;font:12px/1.55 var(--mono);padding:5px 8px;margin-bottom:6px;background:var(--wash)}
+.queryFoot {color:var(--quiet);border-top:1px solid var(--rule);padding-top:12px}
 .workbench {--rail:170px; --sidebar:clamp(248px,21vw,308px); --gutter-x:18px;
   display:grid; grid-template-columns:var(--rail) var(--sidebar) minmax(0,1fr);
   min-height:calc(100dvh - 91px); align-content:stretch}
@@ -130,7 +145,6 @@ nav button:focus-visible {outline-offset:-3px}
   padding:9px;overflow-wrap:anywhere;text-align:left;border:0}
 #matches button:focus-visible {outline-offset:-2px}
 #matches small {font:12px var(--ui);color:var(--quiet)}
-.credit {border:0; border-radius:6px; background:var(--fog); margin:12px 0; padding:12px; display:block}
 #editor,#inspect {padding:14px var(--gutter-x) 22px}
 .buttons {gap:8px}
 #examples {font-size:15px; flex:1; max-width:460px; border-color:var(--rule); padding:6px 9px}
@@ -200,6 +214,48 @@ dialog {background:var(--surface); border:1px solid var(--rule); width:min(550px
 dialog::backdrop {background:#10264461}
 dialog p {margin:14px 0}
 dialog form button {float:right; font-size:20px; padding:1px 10px}
+/* Both columns stay together, including inside the narrower paired pane.
+   Keep the close control reachable as the optional query notes expand. */
+#stackGuide {--inset:clamp(12px,3vw,22px); width:min(680px,95vw); max-height:93dvh;
+  padding:0; overscroll-behavior:contain; font-size:14px; overflow-wrap:anywhere}
+#stackGuide form {display:flex; align-items:center; gap:10px; position:sticky; top:0; z-index:2;
+  background:var(--surface); border-bottom:1px solid var(--rule); padding:12px var(--inset)}
+#stackGuide form button {margin-left:auto; flex:none; width:34px; height:34px; padding:0}
+#stackGuide h2 {font-size:clamp(17px,3.4vw,21px); line-height:1.2; letter-spacing:-.4px}
+#stackGuide h3 {font-size:14px; margin:16px 0 7px}
+.guideBody {padding:12px var(--inset) 18px}
+#stackSession {color:var(--teal); font-weight:600; margin:0}
+.stackLayers {display:grid; grid-template-columns:repeat(3,1fr); gap:8px; padding:0;
+  margin:0 0 16px; list-style:none; font-size:13px}
+.stackLayers li {padding:6px 8px; background:var(--fog); border-top:3px solid var(--layer)}
+.stackLayers strong {display:block; color:var(--tag); font-size:14px}
+.stackMap {table-layout:fixed; border:1px solid var(--rule); border-radius:8px; overflow:hidden}
+.stackMap :is(th,td) {padding:8px 12px; white-space:normal}
+.stackMap th {position:static; font:700 15px/1.35 var(--ui)}
+.stackMap th:first-child {color:var(--blue); background:var(--wash)}
+.stackMap th span {display:inline-block; font-size:12px; margin-left:4px; font-weight:500}
+.stackMap td {color:var(--quiet)}
+.stackMap td strong {color:var(--ink)}
+.stackMap tr:hover td {background:var(--fog)}
+.stackActions,#stackNotes {display:flex; flex-wrap:wrap; gap:7px 14px}
+.stackActions {margin-top:14px; gap:8px}
+.stackActions button {flex:auto; color:var(--blue)}
+#stackGuide details {margin-top:12px; border-block:1px solid var(--rule)}
+#stackGuide summary {min-height:42px; font:600 14px var(--ui); padding-left:21px}
+#stackGuide summary::before {display:none}
+#stackGuide summary::after {left:4px}
+#stackGuide details p {margin:0 0 12px}
+#stackGuide .credit,#stackNotes {font-size:13px}
+#stackGuide .credit {margin:12px 0 7px}
+@media(max-width:480px) {
+  #stackGuide form {gap:7px}
+  #stackGuide form img {width:22px; height:22px}
+  .stackLayers {gap:4px}
+  .stackLayers li {padding:5px}
+  .stackMap {font-size:13px}
+  .stackMap :is(th,td) {padding:7px}
+  .stackMap th span {display:block; margin-left:0}
+}
 @media(max-width:1170px) {
   .workbench {--rail:150px;--gutter-x:13px}
   nav :is(button,a) {padding-inline:6px; gap:6px; font-size:13px}
@@ -351,4 +407,32 @@ dialog form button {float:right; font-size:20px; padding:1px 10px}
   .pairedCatalog .tools {flex-wrap:nowrap}
   .pairedCatalog #examples {flex:1; font-size:14px}
   .pairedCatalog #path {width:auto; flex:1}
+}
+
+/* Put the actual SQL and its runtime next to the figures at laptop height.
+   Keep the source and definition in the same pane, just below the editor. */
+@media(min-width:520px) and (max-height:670px) {
+  .pairedCatalog #editor {display:flex;flex-direction:column;padding-block:7px 14px}
+  .pairedCatalog #context,.pairedCatalog #sourceRoute {order:1}
+  .pairedCatalog .compute {margin:6px 0}
+  .pairedCatalog .codebox {height:clamp(133px,31dvh,220px)}
+  .pairedCatalog .workspace > .bar {padding-top:7px}
+  .pairedCatalog #path {font-size:12px;gap:5px}
+  .pairedCatalog #path strong {flex-basis:auto}
+  .pairedCatalog #examples {font-size:14px}
+  .pairedCatalog #context {margin:8px 0}
+  .pairedCatalog .resultsbar {margin-top:5px;padding:5px 0;min-height:36px}
+  .pairedCatalog #connection {font-size:12px}
+  .pairedCatalog #queryDetails {font-size:12px}
+  .pairedCatalog .compute {gap:6px}
+  .pairedCatalog .compute #run {padding-inline:12px}
+  .pairedCatalog .tools button,.pairedCatalog .bar button,.pairedCatalog #examples {min-height:31px;padding:5px 9px}
+}
+@media(min-width:520px) and (max-width:800px) and (max-height:670px) {
+  .pairedCatalog #browse[aria-expanded="false"] {
+    float:left;width:auto;min-height:31px;padding:5px 9px;margin:7px 5px 0 10px;
+    border:0;color:var(--blue);background:var(--wash);border-radius:5px;
+  }
+  .pairedCatalog #browse[aria-expanded="false"] ~ .workspace {border-radius:8px}
+  .pairedCatalog #path span {display:none}
 }

@@ -6,7 +6,7 @@
 
 [Austin P. Fenerty](https://apf.fyi/) · Healthcare data engineering · Python, DuckDB, SQL, and Parquet
 
-[Start the briefing](site/financial.html#dashboard) · [Open datavibes](https://apf.fyi/poa-se/site/catalog.html) · [See both together](https://apf.fyi/poa-se/site/paired.html) · [Follow the Medicare payments](site/claims.html) · [Hosted portfolio](https://apf.fyi/poa-se/)
+[Explore the warehouse](https://apf.fyi/poa-se/) · [Open datavibes](https://apf.fyi/poa-se/site/catalog.html) · [Open the Dashboard](site/financial.html#dashboard) · [Follow the Medicare payments](site/claims.html)
 
 ## Can we trust the healthcare numbers behind a decision?
 
@@ -16,11 +16,13 @@ The selected local [financial release](docs/financial.md) `594e952b3ec457b4` and
 
 ## Can you reproduce the result?
 
-On the [homepage](https://apf.fyi/poa-se/), switch the source for the Maine ranking and watch the SQL change. Open both views to see the dashboard beside datavibes, or follow each chapter with its SQL or source on a phone. Expand either view without losing your place.
+On wide screens, the [homepage](https://apf.fyi/poa-se/) opens datavibes on the left and the Dashboard on the right. Select **Combined margin** to run the model with your filters. **Matches** means the SQL reproduced the dashboard value. The Maine investigation shows why a filing can still be wrong. Use the chapter picker to jump to the ranking or Medicare claims.
+
+On a phone, start with the [compact view](site/financial.html?view=compact#start). Switch the source for the Maine ranking, take its SQL into datavibes, or [alternate each chapter with its evidence](site/paired.html).
 
 The catalog groups the 44 tables by release or [medallion layer](https://apf.fyi/poa-se/site/catalog.html?group=medallion&panel=lineage). DuckDB-Wasm reads the [public fields](docs/public-fields.md) from Parquet as needed. The 9,909,766 stored rows overlap across analyses.
 
-Select **Combined margin** on the [executive dashboard](site/financial.html#dashboard) to run the original model SQL in DuckDB with your filters. Switch between **SQL editor** and [Project files](site/catalog.html?panel=files) to compare your query with the SQL, dbt tests, and Python code. The [workspace guide](docs/catalog.md) explains which calculations started in Python and how the offline edition works.
+Select the file count beside the result to open **Query details**. Switch between **SQL editor** and [Project files](site/catalog.html?panel=files) to inspect the SQL, dbt tests, and Python code. The [workspace guide](docs/catalog.md) explains which calculations started in Python and how the offline edition works.
 
 With the retained releases, run `python -B -m pipeline.local_workspace --open` for all 44 tables in a private DuckDB session. The [local application](https://github.com/fenerty/poa-se/blob/main/pipeline/local_workspace.py) requires the original build environment. No local service is required to use the public website.
 
