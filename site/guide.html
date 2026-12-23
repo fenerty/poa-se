@@ -61,11 +61,15 @@
   <article class="tile"><h3>Change only the weights</h3><p>For each shared group, divide its combined stays by the 7,068 stays across all shared groups. Apply that weight to each hospital’s average payment for the group. Sum the results and compare the two averages.</p></article>
  </div>
  <p>The last step alone reduces the gap by $424. The earlier steps change which stays enter the comparison. These summaries cannot establish why payments differ or which hospital delivers better care.</p>
- <div class="toolbar"><a href="claims.html#mix">Try the four comparisons →</a><a href="tracker.html#claims">Check the files</a><a href="../docs/claims-methods.md">Formulas and SQL</a></div>
+ <div class="toolbar"><a href="claims.html?from=guide#mix">Try the four comparisons →</a><a href="tracker.html#claims">Check the files</a><a href="../docs/claims-methods.md">Formulas and SQL</a></div>
  <details><summary>Which other records can we connect?</summary>
-  <p>Link the provider number and state to a single eligible cost report covering January through December 2024. Keep other fiscal periods visible without allocating payments across dates. The separate <a href="claims.html#hospital">ZIP totals</a> also include some Medicare Advantage stays. They cannot tell us where patients in a diagnosis group lived.</p>
-  <p>The <a href="claims.html#payment">Arizona payment model</a> uses FY2017 volumes and FY2019 rates. The first test holds volume fixed. Switching to cost-report discharges for the same 53 hospitals changes the modeled increase by $356,109. Different fiscal periods and definitions matter. <a href="../docs/claims.md">Review the release and rebuild steps</a>.</p>
+  <p>Link the provider number and state to a single eligible cost report covering January through December 2024. Keep other fiscal periods visible without allocating payments across dates. The separate <a href="claims.html?from=guide#hospital">ZIP totals</a> also include some Medicare Advantage stays. They cannot tell us where patients in a diagnosis group lived.</p>
+  <p>The <a href="claims.html?from=guide#payment">Arizona payment model</a> uses FY2017 volumes and FY2019 rates. The first test holds volume fixed. Switching to cost-report discharges for the same 53 hospitals changes the modeled increase by $356,109. Different fiscal periods and definitions matter. <a href="../docs/claims.md">Review the release and rebuild steps</a>.</p>
  </details>
+ <h3>Which year and which average?</h3>
+ <p>The <a href="claims.html?from=guide">year selector</a> uses January through December, from 2013 through 2024. The older files cover federal fiscal years ending in September. The first three include only the top 100 groups. Adding both series would count overlapping stays twice.</p>
+ <p><a href="claims.html?from=guide#research">Test a joint replacement study</a>. The published estimate gives each hospital one vote. Giving each stay one vote changes the hypothetical from $70.5 million to $57.2 million. Neither estimates what a specific patient would save. <a href="../docs/claims-research.md">Check the paper and assumptions</a>.</p>
+ <p>In the financial briefing, <a href="financial.html#filing">the dbt check</a> ties 15 summaries to worksheets. The remaining two summaries count toward the margin, but their report numbers differ. The state accounts help assess whether the inputs make sense.</p>
  <div id="claimsSources"></div>
 </section>
 <section class="block" id="reconciliation">

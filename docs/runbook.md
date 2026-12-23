@@ -231,6 +231,7 @@ python -B -m pipeline.relationships --verify
 python -B -m pipeline.reconciliation --verify
 python -B -m pipeline.financial --verify
 python -B -m pipeline.claims --verify
+python -B -m pipeline.inpatient --verify
 python -B -m pipeline.ledger_inputs --verify
 python -B -m pipeline.news --verify
 python -B -m pipeline.news_triage --mode replay --suggestion data/monitor/agent-suggestion.json
@@ -263,6 +264,9 @@ Verify [finance](financial.md) before [claims](claims.md). Each `--verify` build
 1. Check `site/financial-release.js` and `site/claims-release.js`. Claims `ea7a36c7fa228737` names financial parent `594e952b3ec457b4`. Inspect the 13 financial and 20 claims tables in the retained releases. Compare both selectors against the staged package separately.
 2. Reconcile the 3,044 provider records and 6,904,504 discharges against the enriched table. Confirm 145,879 service rows cover 4,952,481 disclosed discharges. Retain 138 providers without public detail. For `110209`, preserve 539 in the provider file and 540 in the service rows with coverage withheld.
 3. Follow both Maine providers through all four payment comparisons. Confirm 84 shared diagnosis groups, 2,593 Bangor discharges and 4,475 Portland discharges. Check that both 2024 fiscal reports remain offset. Review the [population rules](claims-methods.md), suppression tests and separate FY2017 volume and FY2019 rate inputs to the Arizona model.
+
+4. Verify [inpatient history](inpatient-history.md) after claims. Release `fe51b73094277b21` pins 39 source receipts, including the two CY2024 inputs. For a refresh, run `python -B -m pipeline.inpatient --build` only after auditing the candidate, then replay with `--verify`. Confirm 38,594 provider-years, 2,131,132 service rows, 14,825 matching dates, and four exceptions. Check the [legacy FY cohorts](claims-legacy.md) separately. Retain all eleven versioned year files plus the single selector. Compare [the study](claims-research.md) at both weights.
+5. Run the [dbt check](../dbt/README.md) separately in its isolated environment. Do not copy a local dbt target, user profile, or log into a release. Check the previous and next controls from the opening slide, the final slide, and the archive.
 
 ## Medicare warehouse and Engineering Observatory
 

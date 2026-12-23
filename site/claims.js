@@ -1,6 +1,6 @@
 /* Public Medicare claims briefing. The release is read-only. Form controls
  * select reconciled rows instead of recalculating the underlying joins.
- * All provider names, descriptions and external locators are escaped.
+ * All provider names, descriptions, and external locators are escaped.
  */
 (() => {
   "use strict";
@@ -11,14 +11,67 @@
     return;
   }
   const {id, manifest, view} = window.POA_CLAIMS;
-  const totals = manifest.checks.bridge;
-  const hospitals = new Map(view.providers.map(row => {
-    const h = Object.fromEntries(view.fields.map((field,i)=>[field,row[i]]));
-    return [h.ccn,h];
-  }));
+  const historyData = window.POA_INPATIENT;
+  if (!historyData || historyData.manifest.claims!==id) {
+    main.textContent = "This history belongs to another release. Open the complete review edition.";
+    return;
+  }
+  const annual = historyData.view;
   const chapters = ["coverage","mix","hospital","payment","lineage"];
-  const onward = ["Compare the Maine hospitals","Explore hospital records","Model reimbursement","Inspect the lineage","More investigations"];
-  const state = {pair:"maine", stage:0, drg:0, ccn:"200033", scope:"all", query:"", rule:0, az:"030024"};
+  const onward = ["Compare the Maine hospitals","Explore hospital records","Model reimbursement","Inspect the lineage","Test a published study"];
+  const state = {pair:"maine", stage:0, drg:0, ccn:"200033", scope:"all", query:"", rule:0, az:"030024",
+    year:2024, weighting:0, cutoff:0, period:0, subset:0};
+  let totals, hospitals, groupsForYear;
+  function useYear(year,source) {
+    // Replace the entire analytical context together. Never show the old
+    // hospital roster underneath new totals while a file is loading.
+    state.year = year;
+    state.scope="all";
+    state.query="";
+    state.drg=0;
+    totals = annual.years.find(d=>d.year===year);
+    groupsForYear = source.groups;
+    hospitals = new Map(source.providers.map(row => {
+      const h = Object.fromEntries(source.fields.map((field,i)=>[field,row[i]]));
+      return [h.ccn,h];
+    }));
+    if (!hospitals.has(state.ccn)) {
+      // Preserve the missing provider as a search term. Never silently
+      // substitute another hospital after a user changes years.
+      state.query = state.ccn;
+      state.ccn = state.query ? "" : "200033";
+    }
+  }
+  useYear(2024,view);
+  // Allow only years with a reviewed local artifact. This works under both
+  // file:// and GitHub Pages and never requests a publisher resource.
+  let pending=0;
+  function changeYear(year) {
+    const request = ++pending;
+    const sha = historyData.manifest.shards[year];
+    if (year!==2024 && !sha) return;
+    const finish = data=>{
+      if (request!==pending) return;
+      if (!data || (year!==2024 && data.year!==year)) {
+        render();
+        main.insertAdjacentHTML("afterbegin",'<p role="alert">This year could not load. The last complete year is still selected.</p>');
+        return;
+      }
+      useYear(year,data);
+      render();
+      main.querySelector("#year")?.focus({preventScroll:true});
+    };
+    if (year===2024) return finish(view);
+    const key="POA_YEAR_"+year;
+    if (window[key]) return finish(window[key]);
+    const script=document.createElement("script");
+    script.src="inpatient/"+year+"-"+sha.slice(0,16)+".js";
+    script.onload=()=>finish(window[key]);
+    script.onerror=()=>finish(null);
+    main.querySelector("#year").disabled=true;
+    document.head.append(script);
+  }
+  const yearPicker = ()=>select("year","Calendar year",annual.years.slice().reverse().map(d=>[d.year,d.year]));
   // A volume comparison is meaningful only after establishing a common
   // reporting period. Direction is descriptive. It cannot diagnose an error.
   function cohort(h) {
@@ -29,8 +82,8 @@
   }
   const scopes = [["all","All providers"],["above","Same dates · claims higher"],
     ["below","Same dates · report higher"],["equal","Same dates · equal counts"],
-    ["offset","Different dates"],["unavailable","No eligible report"]];
-  const scopeOptions = scopes.map(([key,label])=>[key,label+" ("+
+    ["unknown","Same dates · missing count"],["offset","Different dates"],["unavailable","No eligible report"]];
+  const scopeOptions = ()=>scopes.map(([key,label])=>[key,label+" ("+
     [...hospitals.values()].filter(h=>key==="all" || cohort(h)===key).length.toLocaleString("en-US")+")"]);
   const esc = text => String(text).replaceAll("&","&amp;").replaceAll("<","&lt;")
     .replaceAll(">","&gt;").replaceAll('"',"&quot;");
@@ -62,7 +115,7 @@
   function receipts(...keys) {
     // Only links from the approved publication register are eligible.
     return detail("Inspect original sources",keys.map(key=>{
-      const file = manifest.sources.find(r=>r.id===key);
+      const file = [...manifest.sources,...historyData.manifest.sources].find(r=>r.id===key);
       const path = file.path.split("/").pop();
       return '<div class="data"><a href="'+esc(file.url)+'">'+esc(path)+'</a>'+
         note(fmt(file.bytes)+' bytes · Captured '+esc(file.captured_at))+
@@ -71,47 +124,55 @@
   }
 
   function coverage() {
-    const x = hospitals.get("110209");
-    return heading("Medicare claims  /  Calendar 2024","Where did 1.95 million discharges go?")+
-      intro("I counted inpatient discharges two ways. Adding up the diagnosis groups misses more than a quarter of the volume in CMS’s hospital totals.")+
-      '<div class="split block"><div><h2>Original Medicare · Short-term inpatient care</h2><div class="block">'+
+    const x = annual.exceptions.find(row=>row.year===state.year);
+    const issue = !x ? "" : detail("One hospital reports more detail than total. How?",
+      '<p>At CCN '+x.ccn+', provider row '+fmt(x.source_row)+' reports '+fmt(x.discharges)+
+      ' stays. The '+x.drgs+' diagnosis groups add to '+fmt(x.visible_cases)+
+      '. The public files don’t explain the difference. I kept both counts and left the percentage blank.</p>'+
+      note(x.ccn==="340168"?"The detail exceeds this hospital’s total in 2015, 2017, and 2021.":"No earlier year from 2013 to 2023 shows this pattern at this hospital.")+
+      '<div class="ledger">'+(state.year===2024 ?
+        view.exceptions.map(r=>line("MS-DRG "+esc(r.drg)+" · Row "+fmt(r.source_row),fmt(r.discharges))).join("") :
+        line("Service rows "+fmt(x.first_row)+"–"+fmt(x.last_row),fmt(x.visible_cases)))+
+      '</div><a href="#hospital" data-hospital="'+x.ccn+'">Inspect the hospital and cost report</a>');
+    return heading("Medicare claims  /  Calendar "+state.year,"Where did "+(totals.net_gap/1e6).toFixed(2)+" million discharges go?")+
+      intro("CMS publishes hospital totals and a breakdown by diagnosis. The breakdown leaves out small groups, so adding its rows misses "+pct(totals.net_gap/totals.discharges)+" of reported stays.")+
+      '<div class="controls space">'+yearPicker()+'<span class="caption">Original Medicare · Short-term inpatient care</span></div>'+
+      '<div class="split block"><div>'+
       meter("Provider totals",totals.discharges,fmt(totals.discharges),totals.discharges)+
       meter("Published diagnosis groups",totals.disclosed,fmt(totals.disclosed),totals.discharges,"positive")+
-      '</div>'+note("CMS withholds hospital and diagnosis combinations with ten or fewer discharges. Provider totals include those stays.")+
-      '</div><div class="well"><h2>Net difference between the files</h2><p class="major blue">'+fmt(totals.net_gap)+'</p>'+
-      '<p>'+pct(totals.net_gap/totals.discharges)+' of reported volume. '+fmt(totals.no_detail)+' hospitals have no rows in the detailed file.</p>'+
-      note("I use the provider file for overall payments and the detailed file for comparisons within diagnosis groups.")+'</div></div>'+
-      detail("One hospital has more detail than total. How?",'<p>At CCN '+x.ccn+', the provider file reports '+fmt(x.discharges)+
-        ' discharges on row '+fmt(x.source_row)+'. The three public service rows add to '+fmt(x.visible_cases)+
-        '. Suppression alone cannot explain that direction. The cause remains open.</p><div class="ledger">'+
-        view.exceptions.map(r=>line("MS-DRG "+esc(r.drg)+" · Row "+fmt(r.source_row),fmt(r.discharges))).join("")+
-        '</div><a href="#hospital" data-hospital="'+x.ccn+'">Inspect the hospital and cost report</a>')+
-      query("coverage")+receipts("provider-2024","service-2024","service-methodology");
+      note("CMS omits groups with ten or fewer stays at a hospital. "+fmt(totals.no_detail)+" hospitals have no published groups.")+
+      '</div><div class="well"><h2>Gap between the files</h2><p class="major blue">'+fmt(totals.net_gap)+'</p>'+
+      '<p>Use hospital totals for overall volume. Use diagnosis groups to compare similar stays.</p></div></div>'+
+      detail("Compare all 12 calendar years",note("Medicare payment per stay uses only providers reporting payments. Dollars are unadjusted for inflation. Hospital coverage and Medicare enrollment can change.")+
+        '<table><thead><tr><th>Year</th><th>Stays</th><th>Visible</th><th>Paid per stay</th></tr></thead><tbody>'+
+        annual.years.map(y=>'<tr><td>'+y.year+'</td><td>'+fmt(y.discharges)+'</td><td>'+pct(y.disclosed/y.discharges)+'</td><td>'+dollars(y.payment_per_discharge)+'</td></tr>').join("")+
+        '</tbody></table>'+note("The 2011–17 archive uses federal fiscal years. The earliest files include only the 100 most common groups, so I keep that series separate."))+
+      issue+detail("Read the tested SQL · 2024",'<pre><code>'+esc(view.sql.coverage)+'</code></pre>')+
+      receipts("provider-"+state.year,"service-"+state.year,"service-methodology");
   }
 
   function mix() {
-    const m = view.mixes.find(r=>r.pair===state.pair && r.stage===state.stage+1);
-    const groups = view.groups.filter(g=>g.pair===state.pair);
+    const rows = annual.mixes.filter(r=>r.year===state.year && r.pair===state.pair);
+    const [original,,common,fixed] = rows;
+    const m = rows[state.stage];
+    const groups = groupsForYear.filter(g=>g.pair===state.pair);
     const g = groups[state.drg];
     const [a,b] = state.pair==="maine" ? ["Eastern Maine","Maine Medical"] : ["Danville","Wyoming Valley"];
-    const original = view.mixes.find(r=>r.pair===state.pair && r.stage===1);
-    const common = view.mixes.find(r=>r.pair===state.pair && r.stage===3);
-    const fixed = view.mixes.find(r=>r.pair===state.pair && r.stage===4);
     const definitions = [
       "Use all discharges in the CMS provider file, including groups missing from the service file.",
       "Use each hospital’s own disclosed diagnosis groups and their discharge counts.",
       "Keep only the "+m.groups_shared+" groups both hospitals disclose. Each hospital still has its own mix.",
       "Give both hospitals the same mix. Each shared group’s weight is its share of both hospitals’ combined discharges."
     ];
-    return heading("Case mix  /  Calendar 2024","How much of the payment gap survives a fairer comparison?")+
-      '<div class="controls block">'+select("pair","Hospital pair",[["maine","Maine · Bangor and Portland"],["pennsylvania","Pennsylvania · Geisinger"]])+'</div>'+
+    return heading("Case mix  /  Calendar "+state.year,"What if both hospitals treated the same mix of cases?")+
+      '<div class="controls block">'+yearPicker()+select("pair","Hospital pair",[["maine","Maine · Bangor and Portland"],["pennsylvania","Pennsylvania · Geisinger"]])+'</div>'+
       choose("stage",["All stays","Disclosed","Shared groups","Same mix"],"Payment comparison")+
-      note(definitions[state.stage])+
+      '<div class="explain">'+note(definitions[state.stage])+'</div>'+
       '<div class="split block" aria-live="polite"><div><h2>Medicare payment per discharge</h2><div class="block">'+
       meter(a,m.left_payment,dollars(m.left_payment),20000)+meter(b,m.right_payment,dollars(m.right_payment),20000,"positive")+
       '</div>'+note(a+" · "+fmt(m.left_cases)+" stays ("+pct(m.left_share)+")<br>"+b+" · "+fmt(m.right_cases)+" stays ("+pct(m.right_share)+")")+
       '</div><div class="well"><h2>'+(m.gap>0?b:a)+' is higher by</h2><p class="major blue">'+dollars(Math.abs(m.gap))+'</p>'+
-      '<p>Per discharge · '+m.groups_shared+' shared Medicare Severity Diagnosis Related Groups (MS-DRGs)</p>'+
+      '<p>Per discharge · '+m.groups_shared+' diagnosis groups appear at both hospitals</p>'+
       note("The all-stay gap is "+dollars(Math.abs(original.gap))+". Restricting to shared groups leaves "+dollars(Math.abs(common.gap))+
         ". Reweighting those groups leaves "+dollars(Math.abs(fixed.gap))+".")+'</div></div>'+
       note("The remaining difference can reflect payment rules and differences within a diagnosis group. It cannot establish relative efficiency or quality.")+
@@ -120,27 +181,27 @@
       '<div class="ledger space">'+line(a+" · "+fmt(g.left_cases)+" stays · Row "+fmt(g.left_row),dollars(g.left_mean))+
       line(b+" · "+fmt(g.right_cases)+" stays · Row "+fmt(g.right_row),dollars(g.right_mean))+
       line("Share of combined common stays",pct(g.weight))+'</div></details>'+
-      detail("Read the tested SQL · Maine pooled mix",'<pre><code>'+esc(view.sql.mix)+'</code></pre>');
+      detail("Read the tested SQL · Maine, 2024",'<pre><code>'+esc(view.sql.mix)+'</code></pre>');
   }
 
   // A hospital can be in the Medicare roster without an eligible fiscal report.
   // The summary fields stay unavailable in that case. Never substitute zero.
   function hospitalBody(h) {
-    if (!h) return '<p class="well block">No matching hospitals. Try another name, city or six-digit provider number.</p>';
-    const amount = h.medicare/h.discharges;
+    if (!h) return '<p class="well block">No matching hospitals. Try another name, city, or six-digit provider number.</p>';
+    const amount = h.medicare==null ? null : h.medicare/h.discharges;
     const alignment = {aligned:"The report covers the same calendar dates. Definitions can still differ.",
       offset:"This fiscal period differs from the claims year. A direct volume or dollar reconciliation would mix periods.",
-      unavailable:"No unique eligible short-term report in the 2024 financial file for this provider and state."};
+      unavailable:"No unique eligible short-term report in the "+state.year+" financial file for this provider and state."};
     const visible = h.detail_status==="review" ? "Review · detail exceeds total" :
       (h.visible_cases===null ? "None disclosed" : fmt(h.visible_cases)+" · "+pct(h.visible_cases/h.discharges));
     const money = h.report_id ? '<div class="ledger space">'+line("Net patient revenue",dollars(h.net_patient_revenue))+
       line("Operating expense",dollars(h.expense))+line("Service income",dollars(h.service_income))+
       line("Title XVIII discharges",fmt(h.title_xviii))+line("All discharges",fmt(h.all_discharges))+'</div>'+
       note("Report "+h.report_id+" · Summary row "+fmt(h.csv_row)+" · "+(h.worksheet_status==="exact"?"Exact filing link":"No exact worksheet link"))+
-      '<a class="details-link" href="profile.html?ccn='+encodeURIComponent(h.ccn)+'&amp;report='+encodeURIComponent(h.report_id)+'">Inspect the financial report</a>' : "";
+      '<a class="details-link" href="profile.html?ccn='+encodeURIComponent(h.ccn)+'&amp;report='+encodeURIComponent(h.report_id)+'">Archive · Full financial report</a>' : "";
     const delta = h.fiscal_status==="aligned" && h.title_xviii!=null ? h.discharges-h.title_xviii : null;
     return '<div class="split block"><div><p class="eyebrow">CMS claims  /  CCN '+esc(h.ccn)+'</p>'+
-      '<h2>Original Medicare · Jan–Dec 2024</h2><div class="ledger space">'+line("Inpatient discharges",fmt(h.discharges))+
+      '<h2>Original Medicare · Jan–Dec '+state.year+'</h2><div class="ledger space">'+line("Inpatient discharges",fmt(h.discharges))+
       line("Visible in service detail",visible)+line("Covered charges",dollars(h.charges))+
       line("Total payments",dollars(h.total_payment))+line("Medicare payments",dollars(h.medicare))+
       line("Medicare per discharge",dollars(amount))+'</div>'+note("Provider CSV row "+fmt(h.source_row)+
@@ -150,14 +211,15 @@
       (delta===null?"":'<p class="pairFig">'+(delta===0?"Both files report the same number of discharges.":
         "The claims file reports "+fmt(Math.abs(delta))+(delta>0?" more":" fewer")+" discharges than the cost report’s Title XVIII count.")+'</p>')+
       note("Title XVIII is the cost report’s Medicare category. A hospital cost report covers a broader set of services and payers. Its revenue is a different measure from Medicare inpatient payments.")+
-      detail("Compare the separate patient-origin file",'<p>'+fmt(h.origin_disclosed)+' disclosed discharges · '+
+      (state.year===2024 ? detail("Compare the separate patient-origin file",'<p>'+fmt(h.origin_disclosed)+' disclosed discharges · '+
         fmt(h.origin_hidden)+' suppressed ZIP rows · '+fmt(h.origin_mapped)+' estimated mapped discharges.</p>'+
         note("The Hospital Service Area file includes fee-for-service and applicable Medicare Advantage activity. It cannot tell us which diagnoses went with each ZIP. Unavailable values remain unknown.")+
-        '<a href="origins.html">Explore the original geography analysis</a>')+
+        '<a href="origins.html">Archive · Original geography analysis</a>') : "")+
       detail("How often do matching dates produce matching counts?",'<p>'+fmt(totals.aligned)+" of "+fmt(totals.providers)+
         " hospitals have an eligible report for exactly January through December. "+fmt(totals.equal_counts)+
         " have the same Title XVIII and claims discharge counts. Different definitions and reporting rules warrant investigation before calling a mismatch an error.</p>")+
-      query("dates")+receipts("provider-2024","bcddce31-68ff-4475-9024-77f6eb3a1e96","hsa");
+      (state.year===2024 ? query("dates") : "")+
+      receipts("provider-"+state.year,manifest.sources.find(r=>r.year===state.year).id,...(state.year===2024?["hsa"]:[]));
   }
   function matches() {
     const needle = state.query.trim().toLowerCase();
@@ -166,12 +228,13 @@
   }
   const hospitalOptions = rows => rows.map(h=>[h.ccn,h.ccn+" · "+h.name+" ("+h.state+")"]);
   function hospital() {
+    const issue = annual.exceptions.find(r=>r.year===state.year);
     return heading("Hospital explorer  /  "+fmt(totals.providers)+" providers","Do the claims agree with the cost report?")+
-      '<div class="lookup block">'+select("scope","Compare discharge counts",scopeOptions)+
-      '<label>Find a hospital<input type="search" id="find" placeholder="Name, city, state or CCN" value="'+esc(state.query)+'"></label>'+
+      '<div class="lookup block">'+yearPicker()+select("scope","Compare discharge counts",scopeOptions())+
+      '<label>Find a hospital<input type="search" id="find" placeholder="Name, city, state, or CCN" value="'+esc(state.query)+'"></label>'+
       select("ccn","Hospital",hospitalOptions(matches()))+'</div>'+
       '<div class="usage"><a data-hospital="200033" href="#hospital">Bangor</a><a data-hospital="200009" href="#hospital">Portland</a>'+
-      '<a data-hospital="110209" href="#hospital">Investigate 539 vs. 540</a></div>'+
+      (issue?'<a data-hospital="'+issue.ccn+'" href="#hospital">Investigate '+fmt(issue.discharges)+' vs. '+fmt(issue.visible_cases)+'</a>':"")+'</div>'+
       '<div id="facts" aria-live="polite">'+hospitalBody(hospitals.get(state.ccn))+'</div>';
   }
 
@@ -183,8 +246,8 @@
     // The selector changes only the statewide sensitivity. The hospital
     // detail below always uses v36 and labels that assumption explicitly.
     return heading("Reimbursement model  /  Arizona","How far can one hospital’s wage error travel?")+
-      intro("Medicare uses a shared wage floor. I estimated how much higher FY2019 base payments would have been if the wage data at St. Joseph’s had gone uncorrected.")+
-      choose("rule",["FY2019 groups · v36","FY2018 groups · v35"],"Transfer-adjusted case mix")+
+      intro("A hospital’s wages help set a minimum payment adjustment for other hospitals in its state. I estimated how much more Medicare would have paid in FY2019 if the wage error at St. Joseph’s had gone uncorrected.")+
+      choose("rule",["2019 weights · v36","2018 weights · v35"],"Transfer-adjusted case mix")+
       '<div class="split block"><div><h2>Modeled increase prevented</h2><p class="major blue">'+dollars(s.modeled_base)+'</p>'+
       note(fmt(s.cases)+" FY2017 MedPAR discharges · "+s.hospitals+" hospitals · FY2019 rates")+
       '<div class="ledger space">'+line("Operating",dollars(s.operating))+line("Capital",dollars(s.capital))+'</div></div>'+
@@ -195,14 +258,14 @@
         " below that rounded estimate. Neither figure measures money paid in error.")+
       '<details id="volume"><summary>What changes if we use cost reports for volume?</summary>'+
       '<p>The auditors used Medicare discharges from cost reports. I matched '+paired.hospitals+
-        ' hospitals with annual reports starting in federal FY2017. Holding the hospitals, rates and v36 weights fixed, switching volume sources raises the estimate by <b>'+
+        ' hospitals with annual reports starting in federal FY2017. Holding the hospitals, rates, and v36 weights fixed, switching volume sources raises the estimate by <b>'+
         dollars(paired.difference)+'</b>.</p><div class="ledger space">'+
       line("MedPAR · "+fmt(paired.medpar_cases)+" discharges",dollars(paired.medpar_dollars))+
       line("Title XVIII · "+fmt(paired.report_cases)+" discharges",dollars(paired.report_dollars))+'</div>'+
       note("I excluded CCN 030001 from both sums because its filing covers four months. Reporting periods and definitions differ. The audit used older reports for 11 hospitals, so this test cannot reproduce its exact inputs.")+
       '<pre><code>'+esc(view.sql.volume)+'</code></pre></details>'+
       detail("How the model works",'<p>Hold case volume and rates fixed. Change the corrected wage index from 1.0528 to a hypothetical 1.0627. Apply the operating labor rate and the capital adjustment to each hospital’s transfer-adjusted case mix and discharge count.</p>'+
-        '<p class="space">Changing grouper versions varies the case weights on the same historical volume. The model omits claim-specific adjustments. Nine providers are outside the floor and three lack volume.</p>'+
+        '<p class="space">The buttons change how Medicare weights the same set of hospital stays. The model omits claim-specific adjustments. Nine providers are outside the floor and three lack volume.</p>'+
         '<a class="details-link" href="../docs/claims-methods.md">Check the formula and rate sources</a>')+
       '<details id="roster"><summary>Trace a hospital through the FY2019 model · v36</summary>'+
       select("az","Arizona provider",view.arizona.map(r=>[r.ccn,r.ccn+" · "+(r.name||"No Impact file row")]))+
@@ -217,38 +280,95 @@
       '</details>'+query("model")+receipts("az","impact","rates","t19","n19");
   }
   function lineage() {
-    const tables = manifest.tables;
+    const tables = {...manifest.tables,...historyData.manifest.tables};
+    const row = annual.exceptions.find(r=>r.year===state.year) || annual.exceptions.at(-1);
     return heading("Medallion architecture  /  DuckDB and Parquet","Can I get back to the source row?")+
       intro("Follow one hospital through the warehouse. I keep each file at its published level of detail until I know what I can safely combine.")+
       '<div class="split block"><div><h2>Bronze · Preserve original files</h2>'+
-      note(fmt(manifest.sources.length)+" locked source records. Each keeps its URL, download time and SHA-256 digest.")+
+      note("The two releases share the 2024 files. Each source has a URL, capture time, and SHA-256 digest.")+
       '<h2 class="block">Silver · Keep the reporting periods</h2>'+
-      note(fmt(tables.claims_service.rows)+" hospital and diagnosis rows. "+fmt(tables.claims_utilization.rows)+" cost reports. Provider numbers stay text to retain leading zeros.")+
+      note(fmt(tables.inpatient_service.rows)+" diagnosis rows for calendar years 2013–24. "+fmt(tables.claims_utilization.rows)+" cost reports. Provider numbers stay text to retain leading zeros.")+
       '<h2 class="block">Gold · Compare at hospital level</h2>'+
       note("Aggregate the detail first. Keep one row per provider and year, including hospitals without service detail. Check total discharges and dollars again.")+'</div>'+
       '<div class="well"><h2>One record through all three layers</h2><div class="ledger space">'+
-      line("CMS provider CSV","Row "+fmt(hospitals.get("110209").source_row))+
-      line("claims_provider","110209 · 539 stays")+line("claims_service","3 rows · 540 stays")+
-      line("claims_finance","Review · coverage withheld")+'</div><a class="details-link" href="#hospital" data-hospital="110209">Trace this record</a></div></div>'+
-      detail("Where this fits in Databricks",'<p>On Databricks I would land source files in cloud storage, materialize typed Silver and Gold tables in Delta Lake and orchestrate the checks with Lakeflow Jobs. Unity Catalog would expose table lineage. Source row numbers and fiscal dates still belong in the tables.</p>'+
+      line(row.year+" CMS provider CSV","Row "+fmt(row.source_row))+
+      line("inpatient_provider",row.ccn+" · "+fmt(row.discharges)+" stays")+
+      line("inpatient_service",row.drgs+" rows · "+fmt(row.visible_cases)+" stays")+
+      line("inpatient_finance","Review · coverage withheld")+'</div><a class="details-link" href="#hospital" data-hospital="'+row.ccn+'" data-year="'+row.year+'">Trace this record</a></div></div>'+
+      detail("Where this fits in Databricks",'<p>On Databricks I would land source files in cloud storage, materialize typed Silver and Gold tables in Delta Lake, and orchestrate the checks with Lakeflow Jobs. Unity Catalog would expose table lineage. Source row numbers and fiscal dates still belong in the tables.</p>'+
         '<a href="financial.html#lineage">Compare the local and enterprise stacks</a>')+
-      detail("Inspect all "+Object.keys(tables).length+" local claims tables",note("Claims "+id+" · Financial parent "+manifest.financial)+
+      detail("Inspect all "+Object.keys(tables).length+" local claims tables",note("History "+historyData.id+" · Claims "+id+" · Financial parent "+manifest.financial)+
         '<div class="ledger">'+Object.entries(tables).map(([name,t])=>line('<code>'+esc(name)+'</code>',fmt(t.rows)+" rows")).join("")+'</div>')+
-      '<div class="usage"><a href="../docs/claims.md">Rebuild instructions</a><a href="../warehouse/claims_bridge.sql">Join SQL</a>'+
-      '<a href="guide.html#claims">Field guide</a><a href="tracker.html#claims">Build evidence</a></div>';
+      '<div class="usage"><a href="../docs/inpatient-history.md">Rebuild instructions</a><a href="../warehouse/inpatient_history.sql">Join SQL</a>'+
+      '<a href="guide.html#claims">Archive · Field guide</a><a href="tracker.html#claims">Archive · Build evidence</a></div>';
   }
 
+  function research() {
+    // The study population, threshold, and weighting can vary independently.
+    // No option mixes fiscal-year and calendar-year observations.
+    const period = state.period ? "CY" : "FY";
+    const cohort = state.subset ? "aligned" : "all";
+    const cutoff = state.cutoff ? 99 : 100;
+    const r = annual.study.find(s=>s.period===period && s.cohort===cohort && s.cutoff===cutoff &&
+        s.weighting===(state.weighting?"stay":"hospital"));
+    const dollarsM = n=>"$"+(n/1e6).toFixed(1)+" million";
+    const percent = value=>(value*100).toFixed(1)+"%";
+    const label = state.cutoff ? "Fewer than 100" : "100 or fewer";
+    const margin = state.subset ? '<div class="well space"><h2>All-payer patient service margin</h2>'+
+      '<div class="ledger">'+line("Lower volume",percent(r.low_margin))+line("Higher volume",percent(r.high_margin))+'</div>'+
+      note("I kept only hospitals with a unique, eligible cost report covering the exact dates. These margins cover the whole hospital. They cannot tell us whether a joint replacement was profitable.")+'</div>' : "";
+    return heading("Study replay  /  Joint replacement · 2014","How does a $70.5 million estimate become $57.2 million?")+
+      intro("A study asked how much Medicare might save if lower-volume hospitals received the same average payment as higher-volume hospitals. Try changing what gets equal weight.")+
+      choose("weighting",["Each hospital","Each discharge"],"What gets equal weight?")+
+      '<div class="split block"><div><h2>Medicare payment per stay</h2><div class="ledger space">'+
+      line(label+" stays",dollars(r.low_mean))+line("More than "+cutoff+" stays",dollars(r.high_mean))+
+      line("Difference",dollars(r.gap))+'</div>'+
+      note(fmt(r.low_hospitals+r.high_hospitals)+" hospitals · "+fmt(r.low_cases+r.high_cases)+" disclosed stays · "+period+"2014"+(state.subset?" · Exact dates only":""))+
+      '</div><div class="well" aria-live="polite"><h2>Hypothetical difference</h2>'+
+      '<p class="major blue">'+dollarsM(r.round_first)+'</p>'+
+      '<p>'+fmt(r.low_cases)+' lower-volume stays × '+dollars(r.gap)+'</p>'+
+      note(state.weighting?"Hospitals with more stays have more influence.":"A hospital with 20 stays counts as much as one with 500.")+'</div></div>'+
+      note("The study used the rounded gap per stay. Neither calculation proves that moving patients would save money.")+
+      '<details id="study-options"><summary>Change the cutoff, time period, or financial match</summary>'+
+      '<div class="controls space">'+select("cutoff","Lower volume",[[0,"100 or fewer · Table 2"],[1,"Fewer than 100 · abstract"]])+
+      select("period","Source edition",[[0,"Federal FY2014"],[1,"Calendar 2014"]])+
+      select("subset","Financial match",[[0,"All disclosed hospitals"],[1,"Exact report dates only"]])+'</div>'+
+      note("Eleven hospitals reported exactly 100 stays in the original fiscal year. Including them reproduces Table 2. The calendar file starts three months later. Among "+fmt(annual.crosswalk.shared)+" hospitals in both files, "+annual.crosswalk.switched+" cross the 100-or-fewer cutoff.")+
+      margin+'</details>'+
+      detail("Check the paper and the calculation",'<p>I reproduced Table 2’s payment comparison for Medicare diagnosis group 470. The original file omits small groups. The study’s quality and patient outcomes require other data.</p>'+
+        note("Multiplying before rounding gives "+dollars(r.unrounded)+". This selection uses "+fmt(r.low_hospitals)+" lower-volume hospitals and "+fmt(r.high_hospitals)+" higher-volume hospitals.")+
+        '<div class="usage"><a href="https://doi.org/10.1016/j.arth.2017.07.040">Courtney et al. · 2018</a>'+
+        '<a href="../warehouse/inpatient_research.sql">Reproduction SQL</a><a href="../docs/claims-research.md">Research notes and next studies</a></div>')+
+      detail("Two more studies to investigate",'<p>Which hospitals charge the most relative to cost? Bai and Anderson’s ranking gives us a way to test the worksheet definitions behind one published result.</p>'+
+        '<p class="space">Park, Kim, and Werner studied how much hospitals charge for the same conditions. The early fiscal-year files give us a starting population.</p>'+
+        '<a class="details-link" href="../docs/claims-research.md">See the evidence and missing inputs</a>')+
+      '<div class="usage"><a href="library.html">Browse the full archive</a></div>';
+  }
+
+  // Only known internal destinations can be return links. Direct visitors
+  // get an explicitly labeled home route, never an invented previous slide.
+  const from = new URLSearchParams(location.search).get("from");
+  const routes = new Map([["start","financial.html#start"],["further","financial.html#further"],
+    ["cases","financial.html#further"],["library","library.html"],["guide","guide.html#claims"],
+    ["tracker","tracker.html#claims"]]);
+  const entry = routes.get(from);
   const pages = [coverage,mix,hospital,payment,lineage];
   function render(move=false) {
+    const isStudy = location.hash==="#research";
     const index = Math.max(0,chapters.indexOf(location.hash.slice(1)));
-    main.innerHTML = '<section>'+pages[index]()+'</section>';
-    document.querySelector("#progress").style.width = (index+1)*100/chapters.length+"%";
-    const previous = index ? "#"+chapters[index-1] : "financial.html#further";
-    const next = index===chapters.length-1 ? "library.html" : "#"+chapters[index+1];
-    const action = index===1 && state.stage===0 ?
+    main.className = isStudy ? "research" : chapters[index];
+    main.innerHTML = '<section>'+(isStudy?research():pages[index]())+'</section>';
+    document.querySelector("#progress").style.width = (isStudy?100:(index+1)*100/chapters.length)+"%";
+    const previous = isStudy ? (["cases","guide","tracker"].includes(from)?entry:"#lineage") :
+      (index ? "#"+chapters[index-1] : entry || "financial.html");
+    const next = isStudy ? (from==="cases"?"claims.html?from=further":"financial.html") :
+      index===chapters.length-1 ? "#research" : "#"+chapters[index+1];
+    const action = index===1 && state.stage===0 && !isStudy ?
       '<button class="next" data-choice="stage" value="3">Hold the mix fixed</button>' :
-      '<a class="next" href="'+next+'">'+onward[index]+'</a>';
-    steps.innerHTML = '<a href="'+previous+'">← Back</a><span class="caption">0'+(index+1)+' / 05</span>'+action;
+      '<a class="next" href="'+next+'">'+(isStudy?(from==="cases"?"Explore Medicare claims":"Return to the warehouse"):onward[index])+'</a>';
+    const back = !isStudy && index===0 && !entry ? "Warehouse" : "Back";
+    steps.innerHTML = '<a href="'+previous+'">← '+back+'</a><span class="caption">'+
+      (isStudy?"Study replay":"0"+(index+1)+" / 05")+'</span>'+action;
     if (move) {
       const title = main.querySelector("h1");
       title.tabIndex = -1;
@@ -267,7 +387,8 @@
   });
   main.addEventListener("change",({target})=>{
     if (!target.matches("select")) return;
-    state[target.id] = target.id==="drg" ? Number(target.value) : target.value;
+    if (target.id==="year") return changeYear(Number(target.value));
+    state[target.id] = ["drg","period","subset","cutoff"].includes(target.id) ? Number(target.value) : target.value;
     if (target.id==="pair") state.drg=0;
     if (target.id==="scope") {
       const rows=matches();
@@ -283,19 +404,22 @@
     const button = event.target.closest("[data-choice]");
     if (button) {
       const key = button.dataset.choice;
+      const exploring = main.querySelector("#study-options")?.open;
       state[key] = Number(button.value);
       render();
+      if (exploring) main.querySelector("#study-options").open = true;
       main.querySelector('[data-choice="'+key+'"][aria-pressed="true"]').focus();
     }
     const link = event.target.closest("[data-hospital]");
     if (link) {
+      if (link.dataset.year==="2024" && state.year!==2024) useYear(2024,view);
       state.ccn = link.dataset.hospital;
       state.query = "";
       state.scope = "all";
       if (location.hash==="#hospital") render(true);
     }
   });
-  window.addEventListener("hashchange",()=>render(true));
-  document.querySelector("#version").textContent = "Claims release · "+id;
+  window.addEventListener("hashchange",()=>{pending++; render(true);});
+  document.querySelector("#version").textContent = "Claims · "+id+" · History · "+historyData.id;
   render();
 })();

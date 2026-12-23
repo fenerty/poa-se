@@ -2,7 +2,7 @@
 
 Austin P. Fenerty · Present on Admission: Standard Error
 
-The three sources count different populations. Keep the CMS Certification Number (CCN), ZIP and diagnosis code as text. Count discharges separately from people. The queries below run in DuckDB with the local claims tables attached.
+The three sources count different populations. Keep the CMS Certification Number (CCN), ZIP, and diagnosis code as text. Count discharges separately from people. The queries below run in DuckDB with the local claims tables attached.
 
 ## Inpatient payments in calendar 2024
 
