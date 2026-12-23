@@ -7,12 +7,14 @@
   <title>Financial warehouse · Present on Admission: Standard Error</title>
   <meta name="description" content="Austin P. Fenerty uses public hospital records to test a revenue ranking, check Maine’s reported surplus, and reproduce a published study.">
   <link rel="icon" href="favicon.svg">
-  <link rel="stylesheet" href="financial.css?v=workspace1">
+  <script src="theme.js?v=vibes1"></script>
+  <link rel="stylesheet" href="financial.css?v=vibes1">
+  <link rel="stylesheet" href="theme.css?v=vibes1">
   <!-- One verified projection serves all chapters, even when opened offline. -->
   <script defer src="financial-release.js"></script>
   <script defer src="warehouse-client.js?v=workspace3"></script>
   <script defer src="launchpad.js?v=workspace3"></script>
-  <script defer src="financial.js?v=workspace3"></script>
+  <script defer src="financial.js?v=vibes1"></script>
 </head>
 <body class="financial">
   <header>
@@ -22,7 +24,8 @@
     </a>
     <div class="tools">
       <span class="byline">Austin P. Fenerty</span>
-      <a class="catalog" data-catalog href="catalog.html" aria-label="Open the SQL workspace">SQL workspace <span aria-hidden="true">↗</span></a>
+      <a class="catalog" data-catalog href="catalog.html" aria-label="Open the SQL workspace">SQL <span class="workspaceLabel">workspace</span><span aria-hidden="true">↗</span></a>
+      <button type="button" class="theme-toggle" aria-label="Toggle dark mode" aria-pressed="false"></button>
     </div>
   </header>
   <div class="track" aria-hidden="true"><div id="progress"></div></div>
@@ -66,8 +69,8 @@
           <rect x="10" y="28" width="430" height="232" fill="url(#grid)"/>
           <use href="#wires" fill="none" stroke="#bccce2" stroke-width="2"/>
           <use href="#wires" class="flow" fill="none" stroke="#154fbb" stroke-width="2" stroke-dasharray="12 34"/>
-          <g fill="#154fbb"><circle cx="75" cy="12" r="4"/><circle cx="225" cy="12" r="4"/><circle cx="375" cy="12" r="4"/></g>
-          <g fill="#007567"><circle cx="75" cy="276" r="4"/><circle cx="225" cy="276" r="4"/><circle cx="375" cy="276" r="4"/></g>
+          <g fill="var(--blue)"><circle cx="75" cy="12" r="4"/><circle cx="225" cy="12" r="4"/><circle cx="375" cy="12" r="4"/></g>
+          <g fill="var(--teal)"><circle cx="75" cy="276" r="4"/><circle cx="225" cy="276" r="4"/><circle cx="375" cy="276" r="4"/></g>
           <use href="#plate" y="54" fill="#007567"/>
           <use href="#plate" y="27" fill="#90addd"/>
           <use href="#plate" fill="url(#top)"/>
@@ -82,7 +85,7 @@
     </section>
     <section class="launchpad" aria-label="Interactive SQL workspace">
       <div class="workspaceStrip">
-        <h2>Try the warehouse</h2>
+        <h2><a class="workspaceBrand" href="catalog.html?from=financial&amp;step=start&amp;mode=warehouse" aria-label="Open the DataVibes SQL workspace"><img src="datavibes.svg" width="23" height="23" alt="">datavibes</a><span>SQL workspace</span></h2>
         <div>
           <a href="catalog.html?from=financial&amp;step=start&amp;panel=columns&amp;mode=warehouse">Browse tables</a>
           <a href="catalog.html?from=financial&amp;step=start&amp;panel=files">Project files</a>

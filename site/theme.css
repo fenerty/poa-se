@@ -1,0 +1,20 @@
+/* The same compact, keyboard-operable switch appears in each header. */
+:root[data-theme="dark"] {color-scheme:dark}
+:root[data-theme="light"] {color-scheme:light}
+header button.theme-toggle {
+  display:inline-grid; place-items:center; flex:none; padding:0;
+  height:32px; width:32px; min-width:32px; min-height:32px;
+  color:var(--ink); border:1px solid transparent; border-radius:6px;
+  background:transparent; cursor:pointer;
+}
+header button.theme-toggle:is(:hover,:focus-visible) {
+  background:color-mix(in srgb,currentColor 8%,transparent);
+  border-color:color-mix(in srgb,currentColor 20%,transparent);
+}
+header button.theme-toggle:focus-visible {outline:2px solid currentColor;outline-offset:1px}
+header button.theme-toggle svg {
+  display:block; width:19px; height:19px; stroke:currentColor; stroke-width:1.8;
+  fill:none; stroke-linejoin:round; stroke-linecap:round;
+}
+:root[data-theme="dark"] .theme-toggle .moon,
+:root[data-theme="light"] .theme-toggle .sun {display:none}

@@ -5,10 +5,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Explore Austin P. Fenerty’s public healthcare warehouse. Inspect tables, follow their lineage, and run read-only SQL in your browser.">
-  <title>Catalog &amp; SQL · Present on Admission: Standard Error</title>
-  <link rel="icon" href="favicon.svg">
-  <link rel="stylesheet" href="catalog.css?v=workspace3">
-  <link rel="stylesheet" href="workspace.css?v=workspace3">
+  <title>datavibes · Catalog &amp; SQL · Present on Admission: Standard Error</title>
+  <script src="theme.js?v=vibes1"></script>
+  <link rel="icon" href="datavibes.svg">
+  <link rel="stylesheet" href="catalog.css?v=vibes1">
+  <link rel="stylesheet" href="workspace.css?v=vibes1">
+  <link rel="stylesheet" href="theme.css?v=vibes1">
   <!-- The optional loopback server substitutes its own metadata for the
        large browser projection. No SQL endpoint is deployed to Pages. -->
   <script defer src="warehouse-client.js?v=workspace3"></script>
@@ -19,42 +21,61 @@
   <script defer src="financial-release.js"></script>
   <script defer src="warehouse-metrics.js?v=workspace3"></script>
   <script defer src="national-metrics.js?v=workspace3"></script>
-  <script defer src="catalog.js?v=workspace3"></script>
+  <script defer src="medallion.js?v=vibes1"></script>
+  <script defer src="catalog.js?v=vibes1"></script>
 </head>
 <body>
   <header>
-    <a class="brand" href="financial.html">
-      <img src="mark.svg" width="76" height="27" alt="">
-      <span>Present on Admission: Standard Error<small>A second opinion on U.S. healthcare data.</small></span>
+    <a class="brand" href="financial.html" aria-label="datavibes · Return to the warehouse">
+      <img src="datavibes.svg" width="32" height="32" alt="">datavibes
     </a>
-    <a id="return" href="financial.html">← Warehouse</a>
+    <button type="button" id="searchAll" aria-label="Search tables and project files" aria-haspopup="dialog" disabled>
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M12 12l5 5"/></svg>
+      <span>Search tables and project files</span><kbd>Ctrl K</kbd>
+    </button>
+    <div class="utilities">
+      <a id="return" href="financial.html">← Warehouse</a>
+      <button type="button" id="about" title="How it works" aria-label="How it works" aria-haspopup="dialog">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M7.8 7.8a2.2 2.2 0 1 1 3.5 1.7c-1.1.8-1.3 1-1.3 2.1m0 2.3v.1"/></svg>
+      </button>
+      <button type="button" class="theme-toggle" aria-label="Toggle dark mode" aria-pressed="false"></button>
+      <a class="poa" href="financial.html" title="Present on Admission: Standard Error · A second opinion on U.S. healthcare data."><img src="mark.svg" width="45" height="16" alt="Present on Admission: Standard Error"></a>
+    </div>
   </header>
   <main>
-    <div class="top">
-      <h1>Data workspace</h1>
-      <div class="connection">
-        <span id="connection" role="status">Opening catalog…</span>
-        <button id="about">How it works</button>
-      </div>
-    </div>
+    <h1>Data workspace</h1>
     <div class="workbench">
-      <!-- Navigation belongs to the whole workbench. Swapping the table
-           browser for the project tree leaves these controls in place. -->
       <nav aria-label="Workspace">
+        <button type="button" id="newQuery" disabled>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14"/></svg>New query
+        </button>
         <div class="workspaceViews">
           <button data-panel="editor" aria-pressed="true" aria-controls="editor">
             <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1.5" y="2.5" width="17" height="15" rx="2"/><path d="m5 7 3 3-3 3m5 0h5"/></svg>
             SQL editor
           </button>
           <button data-panel="files" aria-pressed="false" aria-controls="workfiles">
-            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1.5 6.5V4a1.5 1.5 0 0 1 1.5-1.5h4l2 2h8A1.5 1.5 0 0 1 18.5 6v9a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2zM1.5 7.5h17"/></svg>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1.5 6.5V4a1.5 1.5 0 0 1 1.5-1.5h4l2 2h8A1.5 1.5 0 0 1 18.5 6v9a2 2 0 0 1-2 2h-14zM1.5 7.5h17"/></svg>
             Project files
           </button>
         </div>
         <div class="tableViews">
-          <button data-panel="columns" aria-pressed="false" aria-controls="inspect">Columns</button>
-          <button data-panel="sample" aria-pressed="false" aria-controls="inspect">Sample data</button>
-          <button data-panel="lineage" aria-pressed="false" aria-controls="inspect">Lineage</button>
+          <h2>Catalog</h2>
+          <button data-panel="columns" aria-pressed="false" aria-controls="inspect">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="2"/><path d="M2 8h16M7 8v9m6-9v9"/></svg>Columns
+          </button>
+          <button data-panel="sample" aria-pressed="false" aria-controls="inspect">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="2"/><path d="M2 8h16M2 12.5h16M8 3v14"/></svg>Sample data
+          </button>
+          <button data-panel="lineage" aria-pressed="false" aria-controls="inspect">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1.5" y="8" width="5" height="4" rx=".8"/><rect x="13" y="2" width="5.5" height="4" rx=".8"/><rect x="13" y="14" width="5.5" height="4" rx=".8"/><path d="M6.5 10h3V4H13m-3.5 6v6H13"/></svg>Lineage
+          </button>
+        </div>
+        <div class="destinations">
+          <h2>Dashboards</h2>
+          <a href="financial.html#dashboard"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="2" width="16" height="16" rx="2"/><path d="M6 14v-3m4 3V6m4 8V9"/></svg>Hospital finance</a>
+          <a href="claims.html#coverage"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1 10h4l3-7 4 14 3-7h4"/></svg>Medicare</a>
+          <a href="dashboard.html"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5l5-2 6 2 5-2v12l-5 2-6-2-5 2zM7 3v12m6-10v12"/></svg>National map</a>
         </div>
       </nav>
       <button class="mobile" id="browse" aria-expanded="false" aria-controls="sidebar">Browse tables</button>
@@ -64,12 +85,17 @@
           <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M12 12l5 5"/></svg>
           <input type="search" id="find" placeholder="Find tables or columns" aria-label="Find tables or columns">
         </div>
+        <div class="grouping" role="group" aria-label="Group tables by" hidden>
+          <button id="byRelease" aria-pressed="true">Release</button>
+          <button id="byLayer" aria-pressed="false">Medallion</button>
+        </div>
         <div id="tree"></div>
         <p class="footnote" id="release"></p>
       </aside>
       <section class="workspace" aria-label="Query workspace">
         <div class="bar">
           <div id="path"></div>
+          <button id="layerBadge" title="Explore the medallion architecture" hidden></button>
           <button id="queryTable" title="Start an editable SELECT on this table">Query table</button>
         </div>
         <section id="editor">
@@ -78,13 +104,16 @@
             <div class="buttons">
               <button id="reset" title="Restore the original query">Reset</button>
               <button id="copy">Copy SQL</button>
-              <button class="primary" id="run" aria-keyshortcuts="Control+Enter Meta+Enter" title="Ctrl or Command + Enter" disabled>Run</button>
             </div>
           </div>
           <p id="context"></p>
           <div id="sourceRoute" hidden>
             <span>Offline calculation</span>
             <button id="sourceSQL">View original SQL ↗</button>
+          </div>
+          <div class="compute">
+            <button class="primary" id="run" aria-keyshortcuts="Control+Enter Meta+Enter" title="Ctrl or Command + Enter" disabled>Run</button>
+            <span id="connection" role="status">Opening catalog…</span>
           </div>
           <div class="codebox">
             <pre id="lines" aria-hidden="true"></pre>
@@ -110,7 +139,13 @@
     </div>
     <noscript>Enable JavaScript to run SQL, or read the <a href="../docs/catalog.md">catalog notes</a>.</noscript>
   </main>
-  <footer>Austin P. Fenerty <span>Public records · Selected columns · Read-only</span></footer>
+  <footer>Present on Admission: Standard Error · Austin P. Fenerty <span>Public records · Selected columns · Read-only</span></footer>
+  <dialog id="finder" aria-label="Search this workspace">
+    <form method="dialog"><button aria-label="Close search">×</button></form>
+    <label for="lookup">Search tables and project files</label>
+    <input type="search" id="lookup" autocomplete="off" placeholder="Table, column, or file name" autofocus>
+    <div id="matches"></div>
+  </dialog>
   <dialog aria-labelledby="helpTitle">
     <form method="dialog"><button aria-label="Close">×</button></form>
     <h2 id="helpTitle">What am I querying?</h2>
@@ -119,7 +154,8 @@
     <p><b>Browse the medallion architecture.</b> Bronze preserves source values, Silver aligns identifiers and dates, and Gold holds analysis results. Choose a table to inspect its columns, sample rows, and lineage. Choose <b>Query table</b> to start editing.</p>
     <p><b>Run real SQL.</b> The catalog is called <code>poa_se</code>. Use the two-part name shown above the editor. Only the first 200 rows are shown. Edits last until you leave this page. Query text stays on your device.</p>
     <p><b>Enterprise comparison.</b> This interface follows the browsing and query workflow of Databricks Catalog Explorer. Your browser runs the SQL. Unity Catalog permissions, automatic lineage capture, and Databricks compute would run in an enterprise deployment.</p>
-    <a href="../docs/catalog.md">Read the build and validation notes</a>
+    <aside class="credit"><b>Why datavibes?</b> I vibe coded this workspace as a nod to Databricks. The warehouse runs on DuckDB. This is an independent project by Austin P. Fenerty.</aside>
+    <a href="../docs/catalog.md">Read the build and validation notes</a> · <a href="vendor/dm-sans-license.md">Font license</a>
   </dialog>
 </body>
 </html>

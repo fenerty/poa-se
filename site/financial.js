@@ -282,7 +282,7 @@
     const trace = stages.map(([label,verb],i)=>
       '<button data-set="layer" value="'+i+'" aria-pressed="'+(i===selection.layer)+'">'+
       (i===2?"":'<b aria-hidden="true">→</b>')+label+'<span>'+verb+'</span></button>').join("");
-    return heading("Data lineage  /  Maine · 2022","Follow a number through the warehouse.")+
+    return heading("Medallion architecture  /  Maine · 2022","Follow a number through the warehouse.")+
       '<div class="controls block">'+picker("report","Hospital",maine.map(a=>[a.report_id,name(a)]))+
       '<div><b>'+money(r.revenue)+' net patient revenue</b>'+
       caption("CCN "+r.ccn+" · Report "+r.report_id+" · "+r.starts+" – "+r.ends)+'</div>'+

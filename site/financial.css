@@ -1,10 +1,34 @@
 /* A single page of the briefing, with the engineering detail available on demand. */
+@font-face {
+  font-family:"DM Sans"; font-style:normal; font-weight:100 1000; font-display:swap;
+  src:url("vendor/dm-sans-latin.woff2") format("woff2");
+}
 :root {
   --ink:#16243e; --quiet:#506078; --blue:#144fb7; --teal:#007367; --rust:#a93824;
   --paper:#fffefa; --rule:#d6dfec; --wash:#edf3fa; --display:Georgia,"Times New Roman",serif;
+  --surface:white; --control:#bdcbe0; --selected:white; --focus:#b15a0a;
+  --action:var(--blue); --action-hover:#113e91; --inverse:var(--ink);
+  --editor:#f5f8fc; --statement:#114798; --track:#cfdaec;
   color:var(--ink); background:var(--paper); font:16px/1.52 "Segoe UI",Arial,sans-serif;
   font-variant-numeric:tabular-nums;
 }
+/* Keep links and chart marks bright against navy. Filled buttons need a
+   deeper blue so their white labels stay legible in both themes. */
+:root[data-theme="dark"] {
+  color-scheme:dark;
+  --ink:#ecf2fc; --quiet:#b3c2d7; --blue:#93beff; --teal:#58deca; --rust:#ff9988;
+  --paper:#101827; --rule:#334761; --wash:#1b2a41; --surface:#182437;
+  --control:#647c99; --selected:#304560; --focus:#ffbf75;
+  --action:#245fc1; --action-hover:#2b6bce; --inverse:#283b57;
+  --editor:#121f32; --statement:#b4d3ff; --track:#374e6b;
+}
+/* Preserve the A3 silhouette and the graphic's semantic source colors. */
+[data-theme="dark"] .brand img {filter:brightness(0) invert(.95)}
+[data-theme="dark"] #grid circle {fill:#354d6c}
+[data-theme="dark"] figure use[stroke] {stroke:#4c6688}
+[data-theme="dark"] figure use.flow {stroke:var(--blue)}
+[data-theme="dark"] figure use[y="54"] {fill:#16a995}
+[data-theme="dark"] figure #plate path:first-child {fill:#0b1220}
 * {box-sizing:border-box; min-width:0}
 body {margin:auto; max-width:1140px; padding:0 clamp(20px,5vw,64px)}
 h1,h2,h3,p,figure {margin:0}
@@ -12,9 +36,9 @@ header,nav,footer,.spread,.brand,.controls {display:flex; align-items:center; ju
 header {padding:23px 0}
 .brand {color:var(--ink); font-weight:650; text-decoration:none; line-height:1.3}
 .brand img {flex:none; padding-right:14px; width:88px; border-right:1px solid var(--rule)}
-.tools,.catalog {display:flex; align-items:center; gap:20px; flex:none}
-.catalog {gap:6px; min-height:40px; padding:8px 12px; border:1px solid #bdcbe0; border-radius:7px;
-  background:white; font-size:.88rem; font-weight:600; text-decoration:none}
+.tools,.catalog {display:flex; align-items:center; gap:12px; flex:none}
+.catalog {gap:4px; min-height:40px; padding:8px 12px; border:1px solid var(--control); border-radius:7px;
+  background:var(--surface); font-size:.88rem; font-weight:600; text-decoration:none}
 .catalog svg {width:18px; fill:none; stroke:currentColor; stroke-width:1.5}
 .catalog:hover {background:var(--wash); text-decoration:none}
 .query-link {font-size:.9rem; font-weight:600}
@@ -46,20 +70,20 @@ nav {border-top:1px solid var(--rule); padding:22px 0; flex-wrap:wrap}
 nav a,.next,button,select {font:600 .94rem/1.25 "Segoe UI",sans-serif}
 nav a {text-decoration:none}
 a:hover,summary:hover,button:hover {text-decoration:underline; text-underline-offset:4px}
-.next {display:inline-block; padding:15px 22px; border:none; border-radius:8px; color:white; background:var(--blue); text-align:center; text-decoration:none}
-.next:hover {background:#113e91; text-decoration:none}
+.next {display:inline-block; padding:15px 22px; border:none; border-radius:8px; color:white; background:var(--action); text-align:center; text-decoration:none}
+.next:hover {background:var(--action-hover); text-decoration:none}
 .next::after {content:" →"; margin-left:10px}
 footer {display:flex; font-size:.78rem; padding:4px 0 18px; flex-wrap:wrap}
 button,select,summary {cursor:pointer}
-button,select {min-height:43px; border:1px solid #bdcbe0; padding:9px 12px; border-radius:7px; background:white; color:var(--ink); max-width:100%}
-button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible {outline:3px solid #b15a0a; outline-offset:4px}
+button,select {min-height:43px; border:1px solid var(--control); padding:9px 12px; border-radius:7px; background:var(--surface); color:var(--ink); max-width:100%}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible {outline:3px solid var(--focus); outline-offset:4px}
 label {display:block; color:var(--quiet); font-size:.86rem}
 label select {display:block; margin-top:4px}
 .controls,.spread {flex-wrap:wrap}
 .controls {justify-content:flex-start; align-items:end; gap:12px}
 .tabs {display:inline-flex; flex-wrap:wrap; gap:5px; padding:4px; background:var(--wash); border-radius:10px}
 .tabs button {border:0; background:none; color:var(--quiet); font-weight:500; flex:auto}
-.tabs [aria-pressed=true] {background:white; color:var(--blue); font-weight:700; box-shadow:0 1px 5px #12244022}
+.tabs [aria-pressed=true] {background:var(--selected); color:var(--blue); font-weight:700; box-shadow:0 1px 5px #12244022}
 /* Anchor the controls and charts to the same top edge as the source changes.
    Let the longest note size its row, including at narrow widths and zoom. */
 .financial main:not(.start) .split {align-items:start}
@@ -86,7 +110,7 @@ label select {display:block; margin-top:4px}
    controls in the same order and move the implementation below the evidence. */
 .layers {display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:20px}
 .layers button {text-align:left; font-size:1rem; position:relative; border:1px solid var(--rule); padding:13px 16px}
-.layers button[aria-pressed=true] {background:var(--ink); color:white; border-color:var(--ink)}
+.layers button[aria-pressed=true] {background:var(--inverse); color:white; border-color:var(--ink)}
 .layers button span {display:block; font-size:.85rem; font-weight:400; margin-top:4px}
 .layers b {float:right}
 .block {margin-top:24px}
@@ -107,7 +131,7 @@ label select {display:block; margin-top:4px}
 details {margin-top:14px; font-size:.93rem; overflow-wrap:anywhere}
 summary {padding-block:8px; font-weight:600}
 code,pre {font:14px/1.55 Consolas,monospace; overflow-wrap:anywhere}
-pre {background:var(--ink); color:#fafbfd; padding:18px; border-radius:8px; white-space:pre-wrap}
+pre {background:var(--inverse); color:#fafbfd; padding:18px; border-radius:8px; white-space:pre-wrap}
 table {border-collapse:collapse; width:100%; font-size:.9rem}
 th,td {text-align:right; padding:7px 4px; border-bottom:1px solid var(--rule)}
 :is(td,th):first-child {text-align:left}
@@ -152,7 +176,7 @@ th,td {text-align:right; padding:7px 4px; border-bottom:1px solid var(--rule)}
 }
 @media (max-width:510px) {
   header {gap:9px}
-  .catalog {flex-direction:column; gap:2px; padding:6px 7px; font-size:.75rem}
+  .tools {gap:7px}
   .brand img {width:51px; padding-right:7px}
   .brand {gap:8px}
 }
@@ -171,7 +195,7 @@ body {padding-bottom:calc(var(--rail) + 6px + env(safe-area-inset-bottom))}
 #steps .caption {grid-column:2; grid-row:1; text-align:center}
 #steps .next {grid-column:3; grid-row:1; width:100%; height:48px; min-width:0; display:flex; align-items:center; justify-content:center; padding:6px 11px}
 #steps .next::after {margin-left:10px}
-.catalog {color:var(--blue); font-weight:650; display:inline-flex; gap:7px; white-space:nowrap}
+.catalog {color:var(--blue); font-weight:650; display:inline-flex; white-space:nowrap}
 .catalog:hover,.openRoute:hover {background:var(--wash); border-color:var(--blue); text-decoration:none}
 .metric {color:inherit; text-decoration:underline dotted #94a8c8; text-underline-offset:.14em; text-decoration-thickness:1.5px}
 .metric:hover,.metric:focus-visible {color:var(--blue); text-decoration:underline; text-decoration-thickness:2px}
@@ -191,24 +215,27 @@ body:has(.start) header .catalog {display:none}
 .heroChoices,.workspaceStrip,.workspaceStrip div,.quickTitle {display:flex; align-items:center; gap:12px}
 .heroChoices {margin-top:20px; flex-wrap:wrap; gap:10px}
 .heroChoices a {display:inline-flex; align-items:center; justify-content:center; gap:12px; min-height:45px; padding:10px 16px; text-decoration:none; border-radius:8px; font-size:.95rem; font-weight:650}
-.primaryRoute {background:var(--blue); color:white}
-.primaryRoute:hover {background:#103f91; text-decoration:none}
-.openRoute {border:1px solid #a6bad9; background:white}
-.launchpad {margin-top:clamp(20px,3.6vh,42px); border:1px solid #cbd7e6; border-radius:12px; background:white; overflow:hidden; box-shadow:0 7px 23px #12264c08}
+.primaryRoute {background:var(--action); color:white}
+.primaryRoute:hover {background:var(--action-hover); text-decoration:none}
+.openRoute {border:1px solid var(--control); background:var(--surface)}
+.launchpad {margin-top:clamp(20px,3.6vh,42px); border:1px solid var(--rule); border-radius:12px; background:var(--surface); overflow:hidden; box-shadow:0 7px 23px #12264c08}
 .workspaceStrip,.quickTitle {justify-content:space-between}
-.workspaceStrip {background:var(--ink); color:white; padding:11px 20px}
-.workspaceStrip h2 {font-size:1rem}
+.workspaceStrip {background:var(--inverse); color:white; padding:11px 20px}
+.workspaceStrip h2,.workspaceBrand {display:flex; align-items:center; gap:12px}
+.workspaceStrip h2 span {padding-left:12px; border-left:1px solid #8192ab; font-size:.88rem; font-weight:500}
+.workspaceStrip .workspaceBrand {font:700 1.12rem/1 "DM Sans","Segoe UI",sans-serif; letter-spacing:-.025em; gap:6px; color:white}
 .workspaceStrip div {gap:22px}
 .workspaceStrip a {font-size:.85rem; font-weight:600; color:#f0f5ff; text-decoration:none}
 .workspaceStrip a:hover {text-decoration:underline}
 .quickPanels {display:grid; grid-template-columns:1fr 1fr}
 .quickQuery,.quickResults {padding:14px 20px 15px}
-.quickQuery {background:#f5f8fc; border-right:1px solid var(--rule)}
+.quickQuery {background:var(--editor); border-right:1px solid var(--rule)}
 .quickTitle label,.quickTitle h3 {font-size:.98rem; font-weight:650; color:var(--ink)}
 .quickTitle button {font-size:.83rem; font-weight:600; padding:6px 12px; min-height:33px; color:var(--blue)}
 .quickTitle button:disabled {cursor:progress; opacity:.75}
-#quickRun {background:var(--blue); color:white; border-color:var(--blue); min-width:75px}
-#quickSql {display:block; font:14px/21px Consolas,monospace; padding:5px 0; margin:6px 0; width:100%; height:98px; color:#114798; background:none; border:none; resize:vertical; tab-size:2}
+#quickRun {background:var(--action); color:white; border-color:var(--action); min-width:75px}
+#quickRun:hover {background:var(--action-hover)}
+#quickSql {display:block; font:14px/21px Consolas,monospace; padding:5px 0; margin:6px 0; width:100%; height:98px; color:var(--statement); background:none; border:none; resize:vertical; tab-size:2}
 #quickSql:focus-visible {outline:2px solid var(--blue); outline-offset:3px}
 #quickHelp,#quickOutput p,.claimsEntry {font-size:.805rem; color:var(--quiet); line-height:1.45}
 #quickOutput {margin-top:13px; font-size:.9rem; overflow:auto; max-height:174px; overflow-wrap:anywhere}
@@ -247,8 +274,8 @@ body:has(.start) header .catalog {display:none}
 @media(max-width:560px) {
   :root {--rail:69px; --edge:15px}
   body {padding-inline:var(--edge)}
-  .catalog {flex-direction:row; font-size:.78rem; padding-inline:7px}
-  .catalog span {display:none}
+  .catalog {font-size:.78rem; padding-inline:7px}
+  .catalog .workspaceLabel {display:none}
   #steps {grid-template-columns:78px 1fr min(52vw,190px); gap:3px}
   #steps .caption {font-size:.75rem}
   #steps > a:not(.next),#steps .next {font-size:.82rem; line-height:1.16}
@@ -261,6 +288,7 @@ body:has(.start) header .catalog {display:none}
   #story.start figure {max-width:265px}
   #story.start .ends {font-size:.73rem}
   .workspaceStrip {padding:10px 12px; flex-wrap:wrap; gap:6px}
+  .workspaceStrip h2 span {display:none}
   .workspaceStrip div {gap:13px}
   .workspaceStrip a {font-size:.79rem}
   #quickSql {font-size:13px}

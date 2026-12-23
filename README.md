@@ -16,7 +16,7 @@ The selected local [financial release](docs/financial.md) `594e952b3ec457b4` and
 
 ## Can you reproduce the result?
 
-Try a live query on the landing page, or open the [DuckDB workspace](https://apf.fyi/poa-se/site/catalog.html?mode=warehouse). Query all 44 tables across the three selected releases. DuckDB-Wasm reads the [public fields](docs/public-fields.md) from Parquet as needed. The 9,909,766 stored rows overlap across analyses.
+Try a live query on the landing page, or open [datavibes](https://apf.fyi/poa-se/site/catalog.html). Its catalog groups the 44 tables by release or [medallion layer](https://apf.fyi/poa-se/site/catalog.html?group=medallion&panel=lineage). DuckDB-Wasm reads the [public fields](docs/public-fields.md) from Parquet as needed. The 9,909,766 stored rows overlap across analyses.
 
 Select **Combined margin** on the [executive dashboard](site/financial.html#dashboard) to run the original model SQL in DuckDB with your filters. Switch between **SQL editor** and [Project files](site/catalog.html?panel=files) to compare your query with the SQL, dbt tests, and Python code. The [workspace guide](docs/catalog.md) explains which calculations started in Python and how the offline edition works.
 

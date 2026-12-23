@@ -54,6 +54,7 @@ by("mast").innerHTML=`<div class="shell top">
   <nav id="mainNav" aria-label="Main">
     ${routes.map(([key,title,help])=>'<a href="'+key+'.html" '+(page===key?'aria-current="page"':parent===key?'aria-current="location"':'')+'>'+title+'<span>'+help+'</span></a>').join("")}
   </nav>
+  <button type="button" class="theme-toggle" aria-label="Toggle dark mode" aria-pressed="false"></button>
   <button id="hospitalFinder" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg> <span>Find hospital</span></button>
   </div>`;
 // A reader arriving via a shared link should be able to place the page without browser history.

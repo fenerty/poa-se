@@ -3,6 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sources &amp; checks · Present on Admission: Standard Error</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script src="theme.js?v=vibes1"></script>
 <link rel="stylesheet" href="style.css">
 <style>
  .tiles .tile>span+a{display:block;margin-top:8px}
@@ -26,7 +27,7 @@
  @media(max-width:460px){#newsMetrics,#campusMetrics,#geisingerMetrics,#persistenceMetrics{grid-template-columns:1fr}}
  @media(max-width:420px){#proofMetrics{grid-template-columns:1fr}}
 </style>
-<script defer src="release.js"></script><script defer src="common.js"></script>
+<script defer src="release.js"></script><script defer src="common.js?v=vibes1"></script>
 <script defer src="sources.js"></script><script defer src="opportunities.js"></script>
 <script defer src="monitor.js"></script><script defer src="ledger-inputs.js"></script>
 <script defer src="campus-data.js"></script><script defer src="persistence-data.js"></script>
@@ -41,6 +42,8 @@
 <script defer src="reconciliation-release.js"></script><script defer src="reconciliation-ledger.js"></script>
 <link rel="stylesheet" href="reference.css">
 <script defer src="reference.js"></script>
+<link rel="stylesheet" href="archive-theme.css?v=vibes1">
+<link rel="stylesheet" href="theme.css?v=vibes1">
 </head><body data-page="tracker">
 <a class="skip" href="#main">Skip to content</a>
 <header id="mast"></header><main class="shell" id="main">
@@ -87,6 +90,7 @@
  <p><a href="catalog.html?from=tracker&amp;example=volume">Query the annual counts</a> in DuckDB on the live site. The warehouse combines financial release <code>594e952b3ec457b4</code>, claims release <code>ea7a36c7fa228737</code>, and inpatient history <code>fe51b73094277b21</code>. The <a href="../docs/catalog.md">local checks</a> cover dates, missing payments, and totals on both sides of the join.</p>
  <p>All 86,212 financial summaries retain their eligibility decisions. The <a href="catalog.html?from=tracker&amp;panel=files">26 project files</a> match the reviewed originals. The executive dashboard opens the original model SQL. Local checks cover 1,372 groups and 16,464 national results across four measures and three inclusion rules. The national dashboard’s final Python calculations are expressed in SQL for the browser.</p>
  <p>The <a href="catalog.html?from=tracker&amp;example=join">hosted warehouse</a> includes 13 financial, 20 Medicare, and 11 inpatient tables. The <a href="../docs/public-fields.md">field review</a> accounts for 695 public fields and five withheld fields. The 9,909,766 rows overlap across products. Compare the 74 Parquet files and <code>site/warehouse/manifest.json</code> with the <a href="https://apf.fyi/poa-se/checksums.json">hosted checksums</a>. The offline ZIP carries 11 SQLite views.</p>
+ <p>The <a href="catalog.html?from=tracker&amp;panel=lineage&amp;group=medallion">datavibes medallion view</a> groups the same 44 tables by purpose. Local checks account for 26 standardized Silver tables and 18 Gold analysis tables. Original Bronze downloads remain local. Toggle the moon or sun in the header to review either theme.</p>
  <details><summary>Check source editions and transformations</summary>
   <p><a href="../config/inpatient-history.lock.json">Historical calendar receipts</a> · <a href="../config/claims-legacy.lock.json">Fiscal receipts</a> · <a href="inpatient-release.js">Selector with 39 receipts</a> · <a href="../warehouse/inpatient_research.sql">Study SQL</a> · <a href="../dbt/tests/maine_worksheet.sql">Maine dbt test</a></p>
   <p>The local replay checks each edition against its source controls. Compare the selected browser scripts and eleven historical rosters against the <a href="https://apf.fyi/poa-se/checksums.json">hosted checksums</a>. Original archives and analytical tables stay local.</p>
