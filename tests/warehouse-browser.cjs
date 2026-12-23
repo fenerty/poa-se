@@ -1,0 +1,161 @@
+// POA_RELEASE points to a verified Pages tree. POA_LIVE=1 runs a low-
+// bandwidth smoke test against the deployed site. Use headless Chromium.
+const {chromium} = require("playwright");
+const {resolve, sep} = require("node:path");
+const fs = require("node:fs");
+const assert = require("node:assert/strict");
+const base = "https://apf.fyi/poa-se/";
+const live = process.env.POA_LIVE === "1";
+const root = resolve(process.env.POA_RELEASE || ".");
+const address = base+"site/catalog.html?mode=warehouse";
+(async()=>{
+  const browser = await chromium.launch({headless:true,executablePath:process.env.MOC_BROWSER || undefined});
+  try {
+    const page = await browser.newPage({viewport:{width:1366,height:850},serviceWorkers:"block"});
+    const requests=[], failures=[], sizes=[];
+    if (live) page.on("requestfinished",req=>{
+      sizes.push(req.sizes().then(s=>[req.url().split("/").at(-1),s.responseBodySize]).catch(()=>[req.url(),null]));
+    });
+    const text = sel=>page.locator(sel).innerText();
+    const parts = ()=>requests.filter(u=>u.includes(".parquet"));
+    let damage=false;
+    page.setDefaultTimeout(70000);
+    page.on("pageerror",e=>failures.push(e.message));
+    page.on("request",req=>requests.push(req.url()));
+    await page.route("**/*",route=>{
+      const {url,method} = {url:route.request().url(),method:route.request().method()};
+      if (!url.startsWith(base) || method!=="GET") {
+        failures.push(url);
+        return route.abort();
+      }
+      if (live) return route.continue();
+      const name = decodeURIComponent(new URL(url).pathname.slice("/poa-se/".length)) || "index.html";
+      const target = resolve(root,name);
+      if (damage && name.endsWith(".parquet")) return route.fulfill({body:"incomplete"});
+      if (!target.startsWith(root+sep) || !fs.existsSync(target)) {
+        failures.push(url);
+        return route.abort();
+      }
+      return route.fulfill({path:target});
+    });
+    const ready = async ()=>{
+      await page.waitForFunction(()=>document.querySelector("#run")?.textContent==="Run" && !document.querySelector("#run").disabled);
+      const result = await text("#results");
+      if (!result) throw Error(await text("#metrics"));
+      return result.replaceAll(",","");
+    };
+    const example = async key=>{
+      await page.selectOption("#examples",key);
+      return ready();
+    };
+    const sql = async value=>{
+      await page.fill("#sql",value);
+      await page.press("#sql","Control+Enter");
+      return ready();
+    };
+    const fits = async ()=>{
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"Page overflow at "+page.viewportSize().width);
+    };
+    const shot = async file=>{
+      if (process.env.MOC_SCREENSHOTS) await page.screenshot({path:resolve(process.env.MOC_SCREENSHOTS,file+".png"),fullPage:true});
+    };
+    await page.goto(base);
+    await page.click(".openRoute");
+    await page.waitForURL(u=>u.searchParams.get("mode")==="warehouse");
+    assert.match(await ready(),/Maine Medical Center[\s\S]*179537098[\s\S]*1179340386/);
+    assert.equal(await page.locator("#tree [data-table]").count(),44);
+    assert.deepEqual(await page.locator("#tree summary span").allTextContents(),["20","11","13"]);
+    if (live) console.log("Homepage and first warehouse query · encoded bytes",await Promise.all(sizes));
+    assert.equal(requests.filter(u=>u.includes("catalog-data.js")).length,0);
+    assert.equal(parts().length,1);
+    assert.match(parts()[0],/financial_ranking-/);
+    await shot("warehouse-1366");
+    await fits();
+    assert.match(await example("cells"),/1179340387[\s\S]*1179340387/);
+    assert.match(parts().at(-1),/financial_cells-2022/);
+    assert.equal(parts().length,2);
+    assert.match(await example("totals"),/2024[\s\S]*4952481/);
+    assert.match(await example("diagnoses"),/diagnosis[\s\S]*paid_per_stay_usd/);
+    assert.match(parts().at(-1),/inpatient_service-2024/);
+    assert.equal(parts().length,4);
+    const n=parts().length;
+    assert.match(await sql("SELECT SUM(discharges) FROM warehouse.inpatient_service WHERE year=2024;"),/4952481/);
+    assert.equal(parts().length,n);
+    assert.match(await sql("SELECT count(*) FROM information_schema.tables WHERE table_schema='warehouse'"),/44/);
+    assert.match(await sql("SELECT count(*) FROM information_schema.columns WHERE table_schema='warehouse'"),/695/);
+    assert.match(await sql("SELECT 3; SELECT 4"),/one read-only/);
+    assert.match(await sql("DELETE FROM warehouse.inpatient_service"),/read-only/);
+    assert.match(await sql("SELECT * FROM read_csv('https://example.org/test')"),/disabled/);
+    assert.match(await sql("-- café\nSELECT 'a;b' AS note, '010001' AS ccn; -- end"),/a;b[\s\S]*010001/);
+    if (!live) {
+      assert.match(await example("periods"),/2024\s+3044\s+1207/);
+      assert.match(await example("hospitals"),/2022\s+17/);
+      assert.match(await example("join"),/2024\s+1207/);
+      assert.match(await sql("SELECT count(*) FROM warehouse.claims_origins_zip WHERE suppressed AND cases IS NULL"),/1009706/);
+      assert.match(await sql("SELECT count(*) FROM warehouse.inpatient_provider WHERE medicare IS NULL"),/\b20\b/);
+      assert.match(await sql("WITH totals AS (SELECT SUM(discharges) s FROM warehouse.inpatient_service) SELECT * FROM totals"),/76776238/);
+      assert.match(await sql("SELECT count(*) FROM warehouse.inpatient_service WHERE year=2013 OR year=2024"),/353775/);
+      assert.match(await sql("SELECT count(*) FROM warehouse.inpatient_service TABLESAMPLE 100% WHERE year=2024"),/145879/);
+      assert.match(await sql("SELECT count(*) FROM warehouse.inpatient_service WHERE year=2024.0"),/145879/);
+      // Both forms above need conservative full-table planning. A new
+      // read of an older year must still find that partition in memory.
+      const fullReads=parts().length;
+      assert.match(await sql("SELECT count(*) FROM warehouse.inpatient_service WHERE year=2013"),/207896/);
+      assert.equal(parts().length,fullReads);
+      assert.match(await sql("SELECT COUNT(*) FROM warehouse.claims_legacy_service WHERE fiscal_year=2011"),/163065/);
+      assert.match(parts().at(-1),/claims_legacy_service-2011/);
+      // Every production table must bind with the pinned engine, including
+      // dates, wide decimals, and sparse tables outside the starter queries.
+      const manifest = JSON.parse(fs.readFileSync(resolve(root,"site/warehouse/manifest.json")));
+      for (const t of manifest.tables) {
+        const count = await sql("SELECT count(*) AS records FROM warehouse."+t.name);
+        assert.equal(Number(count.split(/\s/).at(-1)),t.count,t.name+" returned "+count);
+        const row = await sql("SELECT * FROM warehouse."+t.name+" LIMIT 1");
+        assert.ok(row.includes(t.columns[0][0]),t.name+" "+row.slice(0,150));
+      }
+      assert.equal(new Set(parts()).size,74);
+      console.log("All 44 tables read. Counts, partitions, joins, and NULL controls agree.");
+      damage=true;
+      assert.match(await example("maine"),/verification failed/i);
+      damage=false;
+      assert.match(await example("maine"),/1179340386/);
+      await page.fill("#sql","SELECT sum(sin(i)) FROM range(10000000000) x(i)");
+      await page.click("#run");
+      await page.locator("#run.stop").click({timeout:5000});
+      assert.match(await text("#metrics"),/Stopped/);
+      assert.match(await sql("SELECT 123 AS restarted"),/123/);
+    }
+    const before = requests.length;
+    await page.goto(address+"&panel=columns");
+    await page.locator("#inspect table").waitFor();
+    assert.equal(requests.slice(before).filter(u=>/\.parquet|duckdb\//.test(u)).length,0);
+    for (const width of [1024,820,768,390,320]) {
+      await page.setViewportSize({width,height:850});
+      await fits();
+    }
+    await page.setViewportSize({width:390,height:844});
+    await page.click("#browse");
+    await page.fill("#find","fiscal_status");
+    await page.click('[data-table="warehouse.inpatient_finance"]');
+    await page.click('[data-panel="lineage"]');
+    await page.getByRole("button",{name:"warehouse.inpatient_service",exact:true}).click();
+    assert.match(await text("#inspect h2"),/inpatient_service/);
+    await fits();
+    await page.click('[data-panel="sample"]');
+    assert.match(await text("#inspect"),/010001/);
+    await page.click("#queryTable");
+    assert.match(await ready(),/2024/);
+    assert.match(await page.inputValue("#sql"),/WHERE year = 2024/);
+    await fits();
+    await shot("warehouse-390");
+    await page.click("#snapshotLink");
+    assert.match(await ready(),/1179340386/);
+    assert.equal(await page.locator("#tree [data-table]").count(),11);
+    await page.click("#warehouseLink");
+    await page.locator("#inspect table").waitFor();
+    assert.equal(await page.locator("#tree [data-table]").count(),44);
+    if (live) console.log("Parquet requests · encoded bytes",(await Promise.all(sizes)).filter(([n])=>n.endsWith(".parquet")));
+    assert.deepEqual(failures,[]);
+    console.log(live?"Live":"Staged","warehouse starter queries, bounded access, browsing, and mobile checks passed.");
+  } finally {await browser.close();}
+})().catch(err=>{console.error(err);process.exitCode=1;});

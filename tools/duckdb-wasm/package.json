@@ -1,0 +1,7 @@
+{
+	"dependencies": {
+		"@duckdb/duckdb-wasm": "1.32.0",
+		"esbuild": "0.25.12",
+		"apache-arrow": "17.0.0"
+	}
+}

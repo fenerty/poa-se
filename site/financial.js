@@ -49,6 +49,7 @@
     if (snapshot()!==defaults) params.set("resume",snapshot());
     for (const link of document.querySelectorAll("[data-catalog]")) {
       const route = new URLSearchParams(params);
+      if (step==="start") route.set("mode","warehouse");
       if (link.dataset.panel) route.set("panel",link.dataset.panel);
       if (link.dataset.metric) {
         route.set("metric",link.dataset.metric);

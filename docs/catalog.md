@@ -15,7 +15,29 @@ The [national dashboard](../site/dashboard.html) adds three choices for inclusio
 3. Choose **Which stays line up with cost reports?** Change 2024 to 2019. Only 1,193 of 3,198 providers match that year. The left join keeps the excluded providers visible. The all-payer margin uses only matched reports.
 4. Choose **Rebuild the study from hospital rows**. Change 100 to 99. Eleven hospitals change groups. Compare the per-stay and per-hospital estimates with the [published research replay](../site/claims.html#research). A hypothetical difference does not show what patients or Medicare would save.
 
-## What can I query?
+## Query all 44 tables online
+
+Open the [hosted warehouse](https://apf.fyi/poa-se/site/catalog.html?mode=warehouse). Select **What drives Medicare volume in Maine?** and change the state or year. Try **Can we link stays to the same fiscal year?** to join hospital payments and cost reports with the original provider and date restrictions. The [field review](public-fields.md) lists each exclusion, the three releases, and the coverage limits. The 44 tables represent 9,909,766 rows at different levels of aggregation. Never add those counts to estimate unique people or stays.
+
+The catalog and five-row previews open from a 99 KB manifest. The first query starts DuckDB-Wasm in a dedicated browser worker. The compressed core, bindings, and two signed extensions together occupy 12.9 MB before any additional HTTP compression. Data transfers depend on the SQL. The ranking needs 3,235 bytes of Parquet. The following 2024 query reads one 3.58 MB file and returns 4,952,481 disclosed stays.
+
+```sql
+SELECT sum(discharges) AS disclosed_stays
+FROM warehouse.inpatient_service
+WHERE year = 2024
+```
+
+The [worker](../site/duckdb.js) parses one SELECT or WITH query and checks table references against the export. A simple equality on one table's partition key can restrict the download. Use `year` on inpatient services, `fiscal_year` on legacy services, or `edition` on worksheet cells. Joins, sampling, subqueries, and broader filters can read entire tables. Each downloaded file must match its SHA-256 digest. The editor reports newly registered data bytes, which can include browser cache hits. The server sees asset requests. SQL stays on the device.
+
+DuckDB uses one thread and a 256 MB buffer budget. Total browser memory use can be higher. The editor stops a query after 60 seconds, including file transfers. It displays the first 200 rows across at most 150 columns. Sort explicitly for reproducible results. Narrow a large query on a phone. The **Briefing** option returns to the smaller SQLite views. Changing between engines resets the editor.
+
+### Reproduce the public build
+
+1. From the source repository with retained releases, run `python -B -m pipeline.public_warehouse`. This writes a separate field-reviewed copy to `data/public-warehouse/`. Use `--verify` for a temporary rebuild. Reconcile new columns, counts, joins, suppression, and sample rows before updating any pins.
+2. With Node 24 and pnpm 11, run `pnpm install --frozen-lockfile --ignore-scripts` and `node build.cjs` in the [runtime build folder](https://github.com/fenerty/poa-se/tree/main/tools/duckdb-wasm). This bundles DuckDB-Wasm 1.32.0, Arrow 17, and notices. Back at the repository root, run `python -B -m pipeline.duckdb_wasm --fetch-extensions` to obtain DuckDB 1.4.3's signed Parquet and JSON modules. Omit the flag for subsequent offline verification. Any version or byte change requires a fresh review.
+3. Stage with `python -B -m pipeline.pages OUTPUT_DIR`. Set `POA_RELEASE` to that directory and run `node tests/warehouse-browser.cjs`. The staged test reads every Parquet file, checks all table counts, and verifies failure on incomplete bytes. After deploying only the verified tree, compare the [live manifest](https://apf.fyi/poa-se/checksums.json) and rerun with `POA_LIVE=1`. The portable ZIP keeps the 11 SQLite views and omits the Parquet files and DuckDB binaries.
+
+## What can I query in the briefing?
 
 The [builder](../pipeline/catalog.py) attaches the local DuckDB and Parquet warehouse and publishes only the rows and fields listed in its projections. See the [financial](financial.md), [claims](claims.md), and [inpatient history](inpatient-history.md) registers for dates, exclusions, and evidence by edition. The browser snapshot follows those releases in order, from `594e952b3ec457b4` through `ea7a36c7fa228737` to `fe51b73094277b21`.
 
@@ -55,7 +77,7 @@ The [medallion architecture](financial.md#the-medallion-architecture) separates 
 | --- | --- |
 | The `poa_se` tree groups tables by schema. Query SQLite with two-part names such as `gold.financial_ranking`. | [Catalog Explorer](https://docs.databricks.com/aws/en/catalog-explorer/) can expose tables registered in Unity Catalog with a three-part name such as `poa_se.gold.financial_ranking`. |
 | **Columns**, **Sample data**, and **Lineage** show types, row definitions, and reviewed table relationships. Links include checks and cohort restrictions. The two calendar projections share the same underlying finance table. | An enterprise team could publish Delta tables and use platform lineage, ownership, and access controls. Here the relationships are curated from the build code. |
-| [The editor](../site/catalog.js) sends text to an isolated [SQLite worker](../site/catalog-engine.js). Queries run locally, even offline. | The [Databricks SQL editor](https://docs.databricks.com/aws/en/sql/user/sql-editor/) can run queries on a SQL warehouse. A production deployment would need compute, identity, and governance. |
+| [The editor](../site/catalog.js) runs DuckDB-Wasm against Parquet on the live site or [SQLite](../site/catalog-engine.js) against the portable snapshot. | The [Databricks SQL editor](https://docs.databricks.com/aws/en/sql/user/sql-editor/) can run queries on a SQL warehouse. A production deployment would need compute, identity, and governance. |
 | [Project files](../site/catalog.html?panel=files) includes 25 verified files, with line numbers, search, downloads, and source hashes. | A [workspace browser](https://docs.databricks.com/aws/en/workspace/workspace-browser) lets teams navigate shared code. The public reader here is read-only. |
 
 ## Query every table locally
@@ -80,7 +102,7 @@ GROUP BY year
 ORDER BY year
 ```
 
-For wider hosted access, start with a separately reviewed, column-limited export of diagnosis detail. Partition by calendar year, verify suppression and source locators, and test a browser engine that can [query Parquet](https://duckdb.org/docs/stable/clients/wasm/data_ingestion) on demand. Measure memory and network transfer on phones before expanding. A public static file is downloadable. Omit free text, raw archives, and undisclosed values. A controlled server would be needed for restricted access or centrally managed quotas. The public site still uses its 11 selected projections.
+The private session includes the five fields withheld from the public export. All 44 public tables can be queried online without starting the local server. Anyone can download the static files, so access restrictions must be applied before export.
 
 ## Rebuild and verify
 
@@ -90,4 +112,4 @@ Run `python -B -m pipeline.workspace --verify` to compare every displayed source
 
 The opening editor uses ten existing ranking rows and a 981 KB inline SQLite engine. The national catalog and file browser load on their own page. Including the shared runtime, that page requires about 22.2 MB before compression, or 6.6 MB with local gzip. No remote runtime, credentials, or application server are required. The bundled [sql.js](https://github.com/sql-js/sql.js) 1.17.0 inline WebAssembly build and [MIT license](../site/vendor/sql-js-license.md) are unmodified files from the [npm package](https://registry.npmjs.org/sql.js/-/sql.js-1.17.0.tgz). The portable builder pins their SHA-256 hashes.
 
-The workspace allows one read-only SELECT or WITH statement, 50 columns, 16,000 characters of SQL, and five seconds of execution per run. Stop discards the worker. The grid, chart, and CSV use the first 200 rows. Sort explicitly for a repeatable order. CSV leaves null fields empty and protects text that looks like a spreadsheet formula. Import identifiers as text. Drafts stay in memory while switching examples. No visitor SQL is placed in a URL, sent to a service, or executed against the original warehouse.
+The SQLite briefing allows one read-only SELECT or WITH statement, 50 columns, 16,000 characters of SQL, and five seconds of execution per run. Stop discards the worker. The grid, chart, and CSV use the first 200 rows. Sort explicitly for a repeatable order. CSV leaves null fields empty and protects text that looks like a spreadsheet formula. Import identifiers as text. Drafts stay in memory while switching examples. No visitor SQL is placed in a URL, sent to a service, or executed against the original warehouse.

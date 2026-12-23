@@ -300,6 +300,8 @@ Open the [UW comparison](../site/reconciliation.html), toggle both archives and 
 
 ## Tracker upkeep
 
+- For a live workspace refresh, follow the [DuckDB-Wasm build](catalog.md#query-all-44-tables-online). Audit added fields, suppression, editions, and partitions before approving a new manifest digest. Keep the worker, manifest, and runtime checks synchronized. Run `python -B -m pipeline.public_warehouse --verify` and `python -B -m pipeline.duckdb_wasm` before staging. Use `node tests/warehouse-browser.cjs` with `POA_RELEASE` set to the staged Pages directory. Verify the live manifest, and rerun with `POA_LIVE=1` after publication. Keep the original databases and unreviewed columns local.
+
 - Verify the [catalog extract](catalog.md) after its three parents. Check each annual total, all exact-date joins, the two Maine worksheet rows, and both study weightings. Regenerate the source browser with `python -B -m pipeline.workspace` when an included file changes. Update the versioned URLs in the briefing and workspace HTML when their dependencies change. Run `node tests/catalog.cjs` and `node tests/workspace.cjs` with Playwright after an editor or navigation change. Compare the locally staged manifest to the hosted one before calling a build live.
 - In the full build environment, run `node tests/local-workspace.cjs` with `POA_PYTHON` pointing to the project's Python executable. This smoke test starts a temporary DuckDB session and shuts it down. Keep its address, temporary database, and local metadata off the public site.
 - Record both [shared release IDs](#shared-financial-and-claims-releases) and verify the original source locks. Review the dashboard, Maine G-2 rows, study under all four editions and the claims coverage exception.

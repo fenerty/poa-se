@@ -6,7 +6,7 @@
   <meta name="description" content="Explore Austin P. Fenerty’s public healthcare warehouse. Inspect tables, follow their lineage, and run read-only SQL in your browser.">
   <title>Catalog &amp; SQL · Present on Admission: Standard Error</title>
   <link rel="icon" href="favicon.svg">
-  <link rel="stylesheet" href="catalog.css?v=workspace1">
+  <link rel="stylesheet" href="catalog.css?v=warehouse2">
   <link rel="stylesheet" href="workspace.css?v=workspace1">
   <!-- The optional loopback server substitutes its own metadata for the
        large browser projection. No SQL endpoint is deployed to Pages. -->
@@ -16,7 +16,7 @@
   <script defer src="workspace-files.js?v=workspace1"></script>
   <script defer src="workspace.js?v=workspace1"></script>
   <script defer src="catalog-metrics.js?v=workspace1"></script>
-  <script defer src="catalog.js?v=workspace1"></script>
+  <script defer src="catalog.js?v=warehouse2"></script>
 </head>
 <body>
   <header>
@@ -29,6 +29,10 @@
   <main>
     <div class="top">
       <h1>Data workspace</h1>
+      <div id="modes" role="group" aria-label="Data source" hidden>
+        <a id="snapshotLink" href="catalog.html">Briefing <span>11 views</span></a>
+        <a id="warehouseLink" href="catalog.html?mode=warehouse">Warehouse <span>44 tables</span></a>
+      </div>
       <div class="connection">
         <span id="connection" role="status">Opening snapshot…</span>
         <button id="about">How it works</button>

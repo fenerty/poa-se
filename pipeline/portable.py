@@ -40,6 +40,7 @@ Open site/observatory.html to trace a wage difference or site/dashboard.html for
 Open site/financial.html to follow the shared financial warehouse from a dashboard to its source rows.
 Open site/claims.html to compare inpatient volume, explore hospitals, and model Medicare reimbursement.
 Open site/catalog.html to browse tables, trace their sources, and run read-only SQL offline.
+Use https://apf.fyi/poa-se/site/catalog.html?mode=warehouse for the public DuckDB warehouse.
 Choose Methods for assumptions or Sources & checks for source editions and checksums.
 Earlier leadership studies and experimental analyses remain searchable in the research archive.
 
@@ -298,7 +299,7 @@ def collect():
     pid=panel["id"]
     paths=["site/"+p+".html" for p in PAGES]+["site/"+p for p in ASSETS]
     companion={"README.md","docs/medicare-lineage.png","workflows/monitor.yml","requirements.txt","requirements-study.txt","requirements-audit.txt","tests/check-site.cjs",
-               "pipeline/pay.py","pipeline/provisional.py"}
+               "tests/warehouse-browser.cjs","pipeline/pay.py","pipeline/provisional.py"}
     paths+=sorted(companion)
     paths+=["config/geisinger.json","config/news.lock.json","config/news-notes.json","data/monitor/news.json",
             "workflows/news.yml"]
@@ -376,6 +377,10 @@ def collect():
             workspace.OUTPUT,"pipeline/workspace.py",
             catalog.OUTPUT,"site/vendor/sql-wasm-inline.js","site/vendor/sql-js-license.md",
             "docs/catalog.md","pipeline/catalog.py","tests/test_catalog.py"]
+    # Include the publication contract for review. The Pages builder alone
+    # supplies the hosting marker, Wasm dependencies, and Parquet files.
+    paths+=["site/duckdb.js","pipeline/pages.py","pipeline/public_warehouse.py","pipeline/duckdb_wasm.py",
+            "tests/test_pages.py","tests/test_public_warehouse.py","docs/public-fields.md"]
     paths+=["pipeline/"+module+".py" for module in
             ("financial","financial_silver","financial_gold","financial_research","financial_view","financial_receipt")]
     paths+=["tests/test_"+module+".py" for module in

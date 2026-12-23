@@ -6,7 +6,7 @@
 
 [Austin P. Fenerty](https://apf.fyi/) · Healthcare data engineering · Python, DuckDB, SQL, and Parquet
 
-[Start the briefing](site/financial.html) · [Follow the Medicare payments](site/claims.html) · [Query the warehouse](https://apf.fyi/poa-se/site/catalog.html) · [Hosted portfolio](https://apf.fyi/poa-se/)
+[Start the briefing](site/financial.html) · [Follow the Medicare payments](site/claims.html) · [Query the warehouse](https://apf.fyi/poa-se/site/catalog.html?mode=warehouse) · [Hosted portfolio](https://apf.fyi/poa-se/)
 
 ## Can we trust the healthcare numbers behind a decision?
 
@@ -16,7 +16,9 @@ The selected local [financial release](docs/financial.md) `594e952b3ec457b4` and
 
 ## Can you reproduce the result?
 
-Try a live query on the landing page, or select a dashboard figure to run its calculation with your filters. [Catalog & SQL](site/catalog.html) exposes 11 reviewed tables, including all 86,212 financial summaries. [Project files](site/catalog.html?panel=files) opens the original DuckDB SQL, dbt model, tests, and Python transformations. The [workspace guide](docs/catalog.md) distinguishes the SQLite replays from the original build.
+Try a live query on the landing page, or open the [DuckDB workspace](https://apf.fyi/poa-se/site/catalog.html?mode=warehouse). Query all 44 tables across the three selected releases. DuckDB-Wasm reads the [public fields](docs/public-fields.md) from Parquet as needed. The 9,909,766 stored rows overlap across analyses.
+
+Select a dashboard figure to replay a filtered calculation. The 11 SQLite views also work in the offline edition. [Project files](site/catalog.html?panel=files) opens the original DuckDB SQL, dbt model, tests, and Python transformations. See the [workspace guide](docs/catalog.md).
 
 With the retained releases, run `python -B -m pipeline.local_workspace --open` for all 44 tables in a private DuckDB session. The [local application](https://github.com/fenerty/poa-se/blob/main/pipeline/local_workspace.py) requires the original build environment. No local service is required to use the public website.
 
