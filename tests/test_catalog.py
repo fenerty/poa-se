@@ -10,7 +10,8 @@ from pipeline import catalog
 class CatalogReview(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        paths = [catalog.OUTPUT, "site/financial-release.js", "site/claims-release.js", "site/inpatient-release.js"]
+        paths = [catalog.OUTPUT, catalog.SCREEN, catalog.RULES, "site/financial-release.js",
+                 "site/claims-release.js", "site/inpatient-release.js"]
         cls.assets = {path: (catalog.ROOT / path).read_bytes() for path in paths}
         cls.release = catalog.verify_public(cls.assets)
         cls.raw = cls.assets[catalog.OUTPUT]
@@ -32,7 +33,7 @@ class CatalogReview(unittest.TestCase):
         self.assertNotIn(b"<", self.raw)
         self.assertEqual(self.data["release"], self.release)
         names = {f"{t['schema']}.{t['name']}" for t in self.data["tables"]}
-        self.assertEqual(len(names), 9)
+        self.assertEqual(len(names), 11)
         for table in self.data["tables"]:
             self.assertTrue(set(table["parents"]) <= names)
             self.assertTrue((catalog.ROOT / "site" / table["href"]).is_file())
@@ -44,6 +45,87 @@ class CatalogReview(unittest.TestCase):
         for path in self.assets:
             with self.subTest(path=path), self.assertRaises(ValueError):
                 catalog.verify_public({**self.assets, path: self.assets[path] + b"!"})
+
+    def test_financial_summary_identity_and_scope(self):
+        # CCNs can have multiple fiscal periods in a file. Summary IDs and
+        # source row numbers are scoped to each edition, never to all years.
+        self.assertEqual(self.db.execute("""SELECT count(*), count(DISTINCT file_year),
+            min(file_year), max(file_year), min(length(ccn)), max(length(ccn)),
+            sum(ccn LIKE '0%'), sum(disposition='Included'), sum(disposition!='Included')
+            FROM silver.financial_reports""").fetchone(),
+            (86212, 14, 2011, 2024, 6, 6, 13303, 61603, 24609))
+        self.assertEqual(self.db.execute("""SELECT count(*) FROM (
+            SELECT file_year FROM silver.financial_reports GROUP BY file_year
+            HAVING count(DISTINCT report_id) != count(*) OR count(DISTINCT csv_row) != count(*)
+                OR min(csv_row) != 2 OR max(csv_row) != count(*)+1
+        )""").fetchone(), (0,))
+        self.assertEqual(self.db.execute("""SELECT count(*), sum(r.revenue), sum(r.service_income)
+            FROM silver.financial_reports r JOIN silver.maine_reports m
+              USING (report_id, ccn, starts, ends, revenue, expense, service_income, csv_row)
+            WHERE r.file_year=2022 AND r.kind='STH' AND r.state='ME' AND r.disposition='Included'
+            """).fetchone(), (17, 6783996949, 67672867))
+
+    def test_every_dashboard_value_from_summary_rows(self):
+        # Reproduce the DuckDB GROUPING SETS independently in SQLite. Group
+        # national results directly from eligible filings so no state subtotal
+        # or precomputed percentage can enter the national denominator.
+        measures = """count(*) AS reports, sum(pairing='same_id') AS same_id,
+            sum(pairing='different_id') AS different_id, sum(service_income<0) AS service_losses,
+            sum(net_income<0) AS net_losses, sum(revenue) AS revenue, sum(expense) AS expense,
+            sum(service_income) AS service_income, sum(net_income) AS net_income,
+            1.0 * sum(service_income) / nullif(sum(revenue),0) AS pooled_margin
+            FROM silver.financial_reports WHERE disposition='Included'"""
+        totals = self.db.execute(f"""
+            SELECT file_year, kind, state AS region, {measures} GROUP BY file_year, kind, state
+            UNION ALL
+            SELECT file_year, kind, 'US' AS region, {measures} GROUP BY file_year, kind
+            ORDER BY file_year, kind, region""")
+        columns = [field[0] for field in totals.description]
+        computed = totals.fetchall()
+        self.assertEqual(len(computed), 1372)
+        self.assertEqual(computed, self.db.execute("""SELECT * FROM gold.financial_dashboard
+            ORDER BY file_year, kind, region""").fetchall())
+        release = catalog.financial_receipt.decode(self.assets["site/financial-release.js"])
+        displayed = sorted(release["view"]["dashboard"], key=lambda r: (r["file_year"], r["kind"], r["region"]))
+        self.assertEqual([dict(zip(columns, row, strict=True)) for row in computed], displayed)
+
+    def test_national_screen_replays_all_dashboard_groups(self):
+        # The original map carries seven controls per selection. Resolve each
+        # independently against the Silver rows. Even after an exclusion, do
+        # not treat a missing worksheet match as a reason to discard a filing.
+        national = json.loads(self.assets[catalog.SCREEN].split(b"window.MOC_NATIONAL = ", 1)[1][:-2])
+        self.assertEqual(self.data["national"], national["id"])
+        self.assertEqual(self.db.execute("""SELECT screen_flag, count(*) FROM silver.financial_reports
+            WHERE disposition='Included' GROUP BY screen_flag ORDER BY screen_flag""").fetchall(),
+            [("focus", 15), ("none", 59719), ("other", 1869)])
+        self.assertEqual(self.db.execute("""SELECT count(*) FROM silver.financial_reports
+            WHERE screen_flag != 'none' AND (disposition!='Included' OR pairing!='same_id')""").fetchone(), (0,))
+        filters = ["1", "screen_flag != 'focus'", "screen_flag = 'none'"]
+        for index, condition in enumerate(filters, start=4):
+            with self.subTest(condition=condition):
+                amounts = f"""count(*), sum(service_income<0), sum(net_income<0),
+                    sum(service_income<0 AND net_income>0), sum(service_income), sum(revenue), sum(net_income)
+                    FROM silver.financial_reports WHERE disposition='Included' AND {condition}"""
+                groups = self.db.execute(f"""
+                    SELECT file_year, kind, state AS region, {amounts} GROUP BY file_year, kind, state
+                    UNION ALL
+                    SELECT file_year, kind, 'US', {amounts} GROUP BY file_year, kind
+                    ORDER BY file_year, kind, region""").fetchall()
+                self.assertEqual(len(groups), 1372)
+                for actual, source in zip(groups, national["map"], strict=True):
+                    self.assertEqual(actual, (*source[:3], *source[index]))
+
+    def test_claims_financial_links_against_all_summaries(self):
+        # Both matching sets must agree on dollars and source rows. Never
+        # join the federal study to the calendar data on year number alone.
+        self.assertEqual(self.db.execute("""SELECT count(*) FROM silver.aligned_reports a
+            JOIN silver.financial_reports f USING(report_id, ccn, starts, ends, revenue, expense, service_income, csv_row)
+            WHERE a.year=f.file_year AND f.kind='STH' AND f.disposition='Included'
+            """).fetchone(), (14825,))
+        self.assertEqual(self.db.execute("""SELECT count(*) FROM silver.inpatient_study
+            JOIN silver.financial_reports f USING(report_id, ccn, state, revenue, service_income, csv_row)
+            WHERE f.file_year=2014 AND starts='2013-10-01' AND ends='2014-09-30'
+              AND f.kind='STH' AND f.disposition='Included'""").fetchone(), (428,))
 
     def test_provider_years_and_missing_payments(self):
         # Keep every stay for volume, then narrow both sides of the payment ratio.

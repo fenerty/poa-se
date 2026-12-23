@@ -19,7 +19,10 @@
   const full = t => t.schema + "." + t.name;
   const editor = $("sql");
   const back = $("return");
-  const catalog = window.POA_CATALOG;
+  // The local server supplies metadata only on loopback. Public parameters
+  // cannot select an endpoint or change the query engine.
+  const local = location.hostname === "127.0.0.1" && !!window.POA_LOCAL;
+  const catalog = local ? window.POA_LOCAL : window.POA_CATALOG;
   $("about").onclick = () => $("helpTitle").closest("dialog").showModal();
 
   // Allow only known destinations, even in a link shared outside the site.
@@ -38,9 +41,28 @@
     if (token && /^[a-z0-9.]{1,96}$/i.test(token)) dest.searchParams.set("resume", token);
     back.href = dest.href;
     back.textContent = from === "claims" ? "← Medicare" : "← Briefing";
+  } else if (from === "national") {
+    const selection = new URLSearchParams({state:params.get("region"),year:params.get("year"),
+      type:params.get("kind"),screen:params.get("screen")});
+    back.href = "dashboard.html?" + selection;
+    back.textContent = "← National dashboard";
   } else if (["guide","tracker","library"].includes(from)) {
     back.href = from + ".html" + (from === "library" ? "?topic=engineering" : "#claims");
     back.textContent = "← " + ({guide:"Methods",tracker:"Sources",library:"Library"})[from];
+  }
+  if (local) {
+    document.body.classList.add("privateMode");
+    document.querySelector("h1").textContent = "Local warehouse";
+    document.querySelector("footer span").textContent = "DuckDB · Full local snapshot · Read-only";
+    $("engine").textContent = "DuckDB · One SELECT or WITH query";
+    back.textContent = "← Public briefing";
+    for (const link of [back,document.querySelector(".brand")]) {
+      link.href = "https://apf.fyi/poa-se/";
+      link.referrerPolicy = "no-referrer";
+    }
+    const help = $("helpTitle").closest("dialog");
+    help.querySelectorAll("p").forEach(p => p.remove());
+    help.querySelector("a").before(make("p","All 44 tables from the selected financial, claims, and inpatient releases are available in a private DuckDB session. Use the warehouse schema. Queries run on this computer. Stopping the local server closes the session and removes the temporary database."));
   }
   if (!catalog?.tables?.length) {
     $("connection").textContent = "Missing snapshot";
@@ -155,6 +177,38 @@ WHERE visible_cases > discharges
 ORDER BY year;`
     }]
   ]);
+  const replay = local ? null : metricQuery(params,tables);
+  if (local) {
+    examples.clear();
+    examples.set("totals", {name:"Where does the diagnosis detail stop?",table:"warehouse.inpatient_year",
+      note:"Compare 12 calendar years in the complete local release. Do not add overlapping counts.",
+      sql:"SELECT year, providers, discharges, disclosed, net_gap\nFROM warehouse.inpatient_year\nORDER BY year DESC;"});
+    examples.set("periods", {name:"Which reports match the same year?",table:"warehouse.inpatient_finance",
+      note:"The all-payer margin includes only exact matches.",
+      sql:`SELECT year, count(*) AS providers,
+       count_if(fiscal_status = 'aligned') AS matched,
+       round(100 * sum(service_income) FILTER (WHERE fiscal_status = 'aligned')
+             / sum(net_patient_revenue) FILTER (WHERE fiscal_status = 'aligned'), 2) AS margin_pct
+FROM warehouse.inpatient_finance
+GROUP BY year ORDER BY year;`});
+    examples.set("hospitals", {name:"What was the reported margin?",table:"warehouse.financial_dashboard",
+      note:"Filter national and regional results separately. The US row already includes the states.",
+      sql:`SELECT file_year, reports, service_losses,
+       round(100 * pooled_margin, 2) AS margin_pct
+FROM warehouse.financial_dashboard
+WHERE region = 'ME' AND kind = 'STH'
+ORDER BY file_year DESC;`});
+  } else {
+    examples.set("finance", {name:"What did hospitals report nationally?",table:"silver.financial_reports",
+      note:"Eligible short-term hospital summaries. Group by CMS file year. Fiscal dates can vary.",
+      sql:`SELECT file_year, COUNT(*) AS reports,
+       SUM(service_income < 0) AS losses,
+       ROUND(100.0 * SUM(service_income) / NULLIF(SUM(revenue), 0), 2) AS margin_pct
+FROM silver.financial_reports
+WHERE disposition = 'Included' AND kind = 'STH'
+GROUP BY file_year ORDER BY file_year DESC;`});
+    if (replay) examples.set("dashboard",replay);
+  }
   for (const [key, ex] of examples) $("examples").add(new Option(ex.name, key));
 
   // Keep the open query independent from the table under inspection. A user
@@ -162,7 +216,7 @@ ORDER BY year;`
   let selected, active, latest;
   const saved = new Map();
   const tabs = document.querySelectorAll("[data-panel]");
-  const layerText = {bronze:"Source cells", silver:"Standardized records", gold:"Analysis tables"};
+  const layerText = local ? {warehouse:"All selected local products"} : {bronze:"Source cells", silver:"Standardized records", gold:"Analysis tables"};
   const openLayers = new Set(Object.keys(layerText));
   function toggleTree(open) {
     $("browse").setAttribute("aria-expanded", String(open));
@@ -217,15 +271,21 @@ ORDER BY year;`
     $("path").replaceChildren(make("span","poa_se"), make("span",t.schema), make("strong",t.name));
     drawTree();
   }
-  function showPanel(name) {
+  function showPanel(name, file, line) {
     for (const tab of tabs) tab.setAttribute("aria-pressed", String(tab.dataset.panel === name));
     $("editor").hidden = name !== "editor";
-    $("inspect").hidden = name === "editor";
+    $("inspect").hidden = name === "editor" || name === "files";
+    $("workfiles").hidden = name !== "files";
+    document.querySelector(".workbench").classList.toggle("filesOpen",name === "files");
+    if (name === "files") {
+      window.openProjectFiles(file,line);
+      return;
+    }
     if (name === "editor") return;
     const t = selected;
     const section = $("inspect");
     section.replaceChildren(make("h2", full(t)), make("p", t.description),
-      make("p", fmt(t.rows.length) + " rows · " + t.columns.length + " columns · " + t.grain, "summary"));
+      make("p", fmt(t.count ?? t.rows.length) + " rows · " + t.columns.length + " columns · " + t.grain, "summary"));
     if (name === "columns") {
       section.append(grid(["Column", "Type", "Description"], t.columns, "dictionary"));
     } else if (name === "sample") {
@@ -251,7 +311,7 @@ ORDER BY year;`
       here.append(make("h3","Selected table"), make("strong",full(t),"node current"));
       flow.append(related("Upstream", t.parents, "See source below"), here,
         related("Downstream", children, "No further published tables"));
-      section.append(flow, make("p","Follow a table to inspect its connections. Arrows include evidence links and cohort filters. Some source tables stay in the local warehouse."));
+      section.append(flow, make("p","Follow a table to inspect its connections. Arrows include evidence links and cohort filters." + (local ? "" : " Some source tables stay in the local warehouse.")));
       section.firstChild.tabIndex = -1;
     }
     const source = make("a","Source notes ↗");
@@ -330,6 +390,17 @@ ORDER BY year;`
     $("find").value = "";
     choose(tables.get(ex.table));
     showPanel("editor");
+    $("sourceRoute").hidden = $("original").hidden = !ex.source;
+    if (ex.source) {
+      const [file,line,first,last] = ex.source;
+      const original = window.POA_WORKSPACE.find(f=>f.path===file);
+      // Preserve the exact production SQL, including DuckDB-specific casts.
+      const python = file.endsWith(".py");
+      $("sourceSQL").textContent = python ? "View original Python ↗" : "View original SQL ↗";
+      $("original").querySelector("h3").textContent = (python ? "Original Python" : "Original DuckDB SQL") + " · " + file + " · Lines " + first + "–" + last;
+      $("original").querySelector("pre").textContent = original.text.split(/\r?\n/).slice(first-1,last).join("\n");
+      $("sourceSQL").onclick = () => showPanel("files",file,line);
+    }
     editor.value = saved.get(key) ?? ex.sql;
     editor.scrollTop = editor.scrollLeft = 0;
     editor.oninput();
@@ -398,6 +469,23 @@ ORDER BY year;`
     submitted = editor.value;
     setBusy(true);
     clearResult("Opening snapshot…");
+    if (local) {
+      // The server independently enforces its own five-second limit. Stop
+      // drops pending responses without waiting for that deadline.
+      const controller = new AbortController();
+      const request = {terminate:()=>controller.abort()};
+      worker = request;
+      $("connection").textContent = "Read-only · Local DuckDB";
+      $("connection").className = "ready";
+      $("metrics").textContent = "Running…";
+      timer = setTimeout(() => stop("Request timed out"),9000);
+      fetch("query",{method:"POST",headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({sql:submitted}),signal:controller.signal,mode:"same-origin"})
+        .then(r=>r.ok ? r.json() : {error:r.status === 429 ? "Previous query still closing. Retry in a moment." : "Local query unavailable."})
+        .then(data=>receive.call(request,{data}))
+        .catch(()=>{ if (request===worker) stop("Local connection unavailable. Check the server."); });
+      return;
+    }
     if (worker) return send();
     try {
       worker = catalogWorker();
@@ -511,5 +599,8 @@ ORDER BY year;`
     setTimeout(() => URL.revokeObjectURL(link.href),1000);
   };
   const initial = params.get("example");
-  openQuery(examples.has(initial) ? initial : "maine");
+  openQuery(replay ? "dashboard" : examples.has(initial) ? initial : examples.keys().next().value);
+  const panel = params.get("panel");
+  if (panel === "dbt") showPanel("files","dbt/tests/maine_worksheet.sql",1);
+  else if (["columns","lineage","sample","files"].includes(panel)) showPanel(panel);
 })();

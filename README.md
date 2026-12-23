@@ -16,7 +16,9 @@ The selected local [financial release](docs/financial.md) `594e952b3ec457b4` and
 
 ## Can you reproduce the result?
 
-[Catalog & SQL](site/catalog.html) offers a searchable Bronze, Silver, and Gold catalog, table previews, and a SQL editor. Start with the Maine ranking, change the sort order, or join Medicare stays to financial reports. The browser runs SQLite on [nine reviewed projections](docs/catalog.md) of the same DuckDB and Parquet releases used in the briefings.
+Try a live query on the landing page, or select a dashboard figure to run its calculation with your filters. [Catalog & SQL](site/catalog.html) exposes 11 reviewed tables, including all 86,212 financial summaries. [Project files](site/catalog.html?panel=files) opens the original DuckDB SQL, dbt model, tests, and Python transformations. The [workspace guide](docs/catalog.md) distinguishes the SQLite replays from the original build.
+
+With the retained releases, run `python -B -m pipeline.local_workspace --open` for all 44 tables in a private DuckDB session. The [local application](https://github.com/fenerty/poa-se/blob/main/pipeline/local_workspace.py) requires the original build environment. No local service is required to use the public website.
 
 ## What changes when each stay gets equal weight?
 

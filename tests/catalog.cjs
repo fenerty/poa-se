@@ -39,7 +39,7 @@ const base = process.env.POA_CATALOG_URL ||
       document.documentElement.scrollWidth <= innerWidth + 1), "Page overflow at " + p.viewportSize().width);
     await p.goto(base+"financial.html#ranking");
     await p.click('[data-set="source"][value="1"]');
-    assert.equal(await p.locator("script[src*=catalog]").count(),0);
+    assert.equal(await p.locator("script[src*='catalog-data.js']").count(),0);
     await p.click("header a.catalog");
     assert.match(await done(),/Maine Medical Center[\s\S]*179,537,098[\s\S]*Eastern Maine[\s\S]*1,179,340,386/);
     await shot("desktop");
@@ -64,7 +64,7 @@ const base = process.env.POA_CATALOG_URL ||
     await p.locator('#story.research [data-choice=weighting][value="1"][aria-pressed=true]').waitFor();
     await p.goto(base+"catalog.html?example=maine");
     await done();
-    assert.equal(await p.locator("#tree [data-table]").count(),9);
+    assert.equal(await p.locator("#tree [data-table]").count(),11);
     for (const [name,expected] of Object.entries({
       cells:/7,399,690[\s\S]*7,399,694/, margin:/67,672,867[\s\S]*-1,111,667,520/,
       volume:/6,904,504[\s\S]*9,880,991/, bridge:/3,044[\s\S]*1,207/,

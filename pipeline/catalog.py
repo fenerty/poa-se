@@ -1,6 +1,6 @@
 """Which numbers in the briefing can a visitor reproduce with SQL?
 
-Build a small, typed, public projection from the selected Parquet releases.
+Build a typed, public projection from the selected Parquet releases.
 Only this module's explicit columns can reach the browser. The full build
 uses DuckDB, while the portable release check needs only the standard library.
 Run python -B -m pipeline.catalog --verify to replay every exported byte.
@@ -18,9 +18,12 @@ else:  # The offline ZIP builder can also run as python pipeline/portable.py.
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = "site/catalog-data.js"
 PREFIX = b"window.POA_CATALOG = "
+SCREEN = "site/national-data.js"
+RULES = "pipeline/national_rules.py"
+SCREEN_SHA256 = "3c29be108478b4a08181df2dae57111fe39f1b39ec1da010e45ccd2ca5fa4ddd"
 # Pin the complete, reviewed projection independently of its own metadata.
 # After a deliberate refresh, compare the replay and tests before repinning.
-REVIEWED_SHA256 = "f65c351ea782c072ac9d3b3ae82ce159dbc73b1620a087f4274a0bf5c2ee0657"
+REVIEWED_SHA256 = "b8ffc6c5234bf8ea89b35d650c276aed992295c217bb54380966870aeeb36af9"
 
 CCN = "Six-character CMS Certification Number. Keep leading zeros."
 REPORT = "CMS summary report ID within its file year."
@@ -34,7 +37,42 @@ CY = "inpatient-history"
 FY = "claims-research"
 
 
-def project(db):
+def national_screen(assets, parents):
+    """Bind the review signals to the same financial and Atlas editions."""
+    raw = assets[SCREEN]
+    if sha256(raw).hexdigest() != SCREEN_SHA256:
+        raise ValueError("Changed national screening data")
+    national = json.loads(raw.split(b"window.MOC_NATIONAL = ", 1)[1][:-2])
+    if (national["id"] != parents["national"] or national["inputs"]["atlas"] != parents["atlas"]
+            or sha256(assets[RULES]).hexdigest() != national["inputs"]["files"][RULES]):
+        raise ValueError("National screening rules or financial parent changed")
+    return national
+
+
+def attach_flags(db, national):
+    """Assign at most one dashboard exclusion tier per eligible report.
+
+    Store a report with multiple hits only once. The focus tier takes
+    precedence. A hit is a reason to test sensitivity, never a correction.
+    The national release already verified exact fiscal dates before marking
+    a statement as Included. Recheck its keys and amounts against this build.
+    """
+    from .national_rules import FOCUS
+    flags = [(year, report, ccn, state, kind, revenue, income, "focus" if FOCUS.intersection(ids) else "other")
+             for ccn, year, report, _, state, kind, status, _, ids, _, revenue, income in national["hits"]
+             if status == "Included"]
+    db.execute("""CREATE TEMP TABLE catalog_flags(
+        file_year INTEGER, report_id VARCHAR, ccn VARCHAR, state VARCHAR, kind VARCHAR,
+        revenue BIGINT, service_income BIGINT, screen_flag VARCHAR, PRIMARY KEY(file_year, report_id))""")
+    db.executemany("INSERT INTO catalog_flags VALUES (?, ?, ?, ?, ?, ?, ?, ?)", flags)
+    matched = db.sql("""SELECT count(*) FROM financial_lineage JOIN catalog_flags
+        USING(file_year, report_id, ccn, state, kind, revenue, service_income)
+        WHERE disposition='Included' AND decision='exact'""").fetchone()[0]
+    if matched != len(flags):
+        raise ValueError("Screening signals disagree with eligible financial summaries")
+
+
+def project(db, national):
     """Describe each projection beside its SELECT so aliases cannot drift.
 
     The browser receives text dates, whole-dollar integers, and REAL values
@@ -74,10 +112,36 @@ def project(db):
           amount="Reported dollars at this coordinate.", member="CSV member of the CMS archive.",
           source_row="Record number in the headerless numeric file, starting at 1.")
 
+    attach_flags(db, national)
+    # The dashboard starts with every public CMS summary, including excluded
+    # filings. financial_lineage adds the reviewed worksheet pairing and CSV
+    # locator without replacing any summary amount. The file year scopes both
+    # the report ID and the row number. It need not equal either fiscal year.
+    table("silver.financial_reports",
+          "CMS hospital summaries for 2011–2024. Filter to Included for the dashboard. Fiscal dates vary.",
+          "One report ID per CMS file year", "CMS cost reports and national screen · financial_lineage",
+          "financial", [], """
+        SELECT file_year, report_id, f.ccn, hospital, f.state, f.kind, starts::VARCHAR AS starts,
+               ends::VARCHAR AS ends, disposition, f.revenue, expense, f.service_income,
+               net_income, pairing, csv_row, coalesce(screen_flag, 'none') AS screen_flag
+        FROM financial_lineage f LEFT JOIN catalog_flags USING(file_year, report_id)
+        ORDER BY file_year, csv_row""",
+          file_year="Year of the CMS summary file. Check starts and ends for exact dates.",
+          report_id=REPORT, ccn=CCN, hospital="Hospital name in this edition. Names can change.",
+          state="State or territory on the summary.",
+          kind="Hospital type. The dashboard covers short-term (STH) and critical access (CAH) hospitals.",
+          starts="First day of the fiscal period.", ends="Last day of the fiscal period.",
+          disposition="Included for dashboard members. Other values give the exclusion reason.",
+          revenue=REVENUE, expense=EXPENSE, service_income=INCOME,
+          net_income="Net income in dollars, including other income and expenses.",
+          pairing="Worksheet comparison by provider and fiscal dates. same_id, different_id, or atlas_only.",
+          csv_row=CSV_ROW,
+          screen_flag="Dashboard sensitivity tier. Only Included rows can be focus or other. All others show none.")
+
     table("silver.maine_reports",
           "All 17 eligible short-term hospital summaries in Maine’s 2022 file. Fiscal dates vary.",
           "One summary per report", "CMS 2022 · financial_lineage", "financial",
-          ["bronze.worksheet_cells"], """
+          ["bronze.worksheet_cells", "silver.financial_reports"], """
         SELECT report_id, ccn, hospital, city, starts::VARCHAR AS starts, ends::VARCHAR AS ends,
                revenue, expense, service_income, decision AS worksheet_status, csv_row
         FROM catalog_maine ORDER BY revenue DESC, report_id""",
@@ -112,7 +176,7 @@ def project(db):
     table("silver.aligned_reports",
           "Short-term hospitals with matching provider, state, and calendar dates. Financials cover all payers.",
           "One eligible cost report per matched provider-year",
-          "CMS cost reports · inpatient_finance", CY, ["silver.inpatient_provider"], """
+          "CMS cost reports · inpatient_finance", CY, ["silver.inpatient_provider", "silver.financial_reports"], """
         SELECT year, report_id, ccn, starts::VARCHAR AS starts, ends::VARCHAR AS ends, title_xviii,
                all_discharges, net_patient_revenue AS revenue, expense, service_income, csv_row
         FROM inpatient_finance WHERE fiscal_status='aligned' ORDER BY year, ccn""",
@@ -123,7 +187,8 @@ def project(db):
 
     table("silver.inpatient_study",
           "Disclosed MS-DRG 470 stays from October 2013 to September 2014. Only 428 reports match those dates.",
-          "One provider in federal FY2014", "CMS inpatient archive · inpatient_study", FY, [], """
+          "One provider in federal FY2014", "CMS inpatient archive · inpatient_study", FY,
+          ["silver.financial_reports"], """
         SELECT ccn, state, discharges, avg_medicare::DOUBLE AS avg_medicare,
                avg_charge::DOUBLE AS avg_charge, report_id, revenue, service_income, source_row, csv_row
         FROM inpatient_study WHERE period='FY' ORDER BY ccn""",
@@ -134,6 +199,27 @@ def project(db):
           report_id="Unique eligible FY2014 report with matching dates. Calendar reports cover a different period.",
           revenue=REVENUE, service_income=INCOME,
           source_row="FY2014 hospital and diagnosis file row, counting the header as row 1.", csv_row=CSV_ROW)
+
+    # Copy the actual Gold values so visitors can independently re-create
+    # each one in SQLite using only the Silver summary columns above.
+    table("gold.financial_dashboard",
+          "Eligible summaries by hospital type and region. US totals already include every state and DC.",
+          "One file year, hospital type, and region", "CMS cost reports · financial_dashboard",
+          "financial", ["silver.financial_reports"], """
+        SELECT file_year, kind, region, reports, same_id, different_id, service_losses, net_losses,
+               revenue, expense, service_income, net_income, pooled_margin
+        FROM financial_dashboard ORDER BY file_year, kind, region""",
+          file_year="Year of the CMS summary file. Fiscal dates can vary across reports.",
+          kind="Short-term hospital (STH) or critical access hospital (CAH).",
+          region="State, DC, or US. Choose one geographic level before summing.",
+          reports="Summary reports included in this group.",
+          same_id="Reports with an exact worksheet match for the provider, dates, and report ID.",
+          different_id="Matches by provider and dates with a different worksheet report ID.",
+          service_losses="Reports with negative patient-service income.",
+          net_losses="Reports with negative net income.",
+          revenue=REVENUE, expense=EXPENSE, service_income=INCOME,
+          net_income="Net income in dollars, including other income and expenses.",
+          pooled_margin="Total service income divided by total net patient revenue, expressed as a fraction.")
 
     table("gold.financial_ranking",
           "Ten published amounts match CMS. State accounts cover the two leaders. The publisher omitted dates.",
@@ -200,7 +286,12 @@ def build():
     from . import inpatient
     with duckdb.connect() as db:
         key, meta = inpatient.attach(db)
-        value = dict(release=key, claims=meta["claims"], financial=meta["financial"], tables=project(db))
+        finance = financial_receipt.decode((ROOT / "site/financial-release.js").read_bytes())
+        if finance["id"] != meta["financial"]:
+            raise ValueError("Different financial parent for the national screen")
+        national = national_screen({k: (ROOT / k).read_bytes() for k in (SCREEN, RULES)}, finance["manifest"]["parents"])
+        value = dict(release=key, claims=meta["claims"], financial=meta["financial"],
+                     national=national["id"], tables=project(db, national))
     return inpatient_receipt.script(PREFIX, value)
 
 
@@ -209,11 +300,13 @@ def verify_public(assets):
     raw = assets[OUTPUT]
     if sha256(raw).hexdigest() != REVIEWED_SHA256:
         raise ValueError("Changed catalog projection")
-    financial = financial_receipt.decode(assets["site/financial-release.js"])["id"]
+    finance = financial_receipt.decode(assets["site/financial-release.js"])
+    financial = finance["id"]
+    national = national_screen(assets, finance["manifest"]["parents"])
     claims = claims_receipt.decode(assets["site/claims-release.js"], financial)["id"]
     history = inpatient_receipt.decode(assets["site/inpatient-release.js"], claims)
     data = json.loads(raw[len(PREFIX):-2])
-    if (data["financial"] != financial or data["claims"] != claims
+    if (data["financial"] != financial or data["claims"] != claims or data["national"] != national["id"]
             or data["release"] != history["id"] or history["manifest"]["financial"] != financial):
         raise ValueError("Catalog uses different releases")
     return data["release"]
@@ -228,7 +321,7 @@ def main():
     if args.verify:
         if candidate != path.read_bytes():
             raise ValueError("Catalog differs from the warehouse replay")
-        assets = {OUTPUT: candidate}
+        assets = {OUTPUT: candidate, SCREEN: (ROOT / SCREEN).read_bytes(), RULES: (ROOT / RULES).read_bytes()}
         for name in ("financial", "claims", "inpatient"):
             selector = f"site/{name}-release.js"
             assets[selector] = (ROOT / selector).read_bytes()

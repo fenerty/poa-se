@@ -583,7 +583,7 @@ const byline="Austin P. Fenerty";
    if(f==="catalog.html"){
     await p.locator("#results tbody tr").first().waitFor();
     assert.match(await p.locator("#results").innerText(),/1,179,340,386/);
-    assert.equal(await p.locator("#tree [data-table]").count(),9);
+    assert.equal(await p.locator("#tree [data-table]").count(),11);
    } else if(f==="claims.html"){
     assert.equal(await p.locator("#steps .next").getAttribute("href"),"#mix");
     assert.match(await p.locator("#story").innerText(),/1,952,023/);

@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="panel.css"><link rel="stylesheet" href="portfolio.css">
 <script defer src="release.js"></script><script defer src="common.js"></script>
 <script defer src="states.js"></script><script defer src="us-map.js"></script>
-<script defer src="national-data.js"></script><script defer src="dashboard.js"></script>
+<script defer src="national-data.js"></script><script defer src="dashboard.js?v=workspace1"></script>
 </head><body data-page="dashboard"><a class="skip" href="#main">Skip to dashboard</a>
 <header id="mast"></header><main class="shell" id="main">
 <div class="deskHead" id="dashboard">
@@ -34,6 +34,7 @@
   <label>Reports to include<select id="dScreen"><option value="4">All eligible as filed</option><option value="5">Omit focused flags</option><option value="6">Omit all flags</option></select></label>
   <button id="dReset" class="textlink">Reset</button>
  </div>
+ <p class="small">Select a figure to run the calculation in SQL with these filters.</p>
  <div class="dMetrics" id="dMetrics" aria-live="polite"></div>
  <div class="dCanvas">
   <div><div class="line"><h3>Hospitals losing money on patient care</h3><span class="small" id="dMapLabel"></span></div>

@@ -95,6 +95,9 @@
   const heading = (label,title) => '<p class="eyebrow">'+label+'</p><h1>'+title+'</h1>';
   const intro = s => '<p class="intro">'+s+'</p>';
   const note = s => '<p class="caption space">'+s+'</p>';
+  const metric = (key,value,year=state.year) =>
+    '<a class="metric" href="catalog.html" data-catalog data-metric="'+key+'" data-year="'+year+
+    '" title="Inspect this value in SQL">'+value+'</a>';
   const line = (label,v) => '<div class="spread"><span>'+label+'</span><b>'+v+'</b></div>';
   const detail = (label,html) => '<details><summary>'+label+'</summary>'+html+'</details>';
   const query = key => detail("Read the tested SQL",'<pre><code>'+esc(view.sql[key])+'</code></pre>');
@@ -140,14 +143,16 @@
       intro("CMS publishes hospital totals and a breakdown by diagnosis. The breakdown leaves out small groups, so adding its rows misses "+pct(totals.net_gap/totals.discharges)+" of reported stays.")+
       '<div class="controls space">'+yearPicker()+'<span class="caption">Original Medicare · Short-term inpatient care</span></div>'+
       '<div class="split block"><div>'+
-      meter("Provider totals",totals.discharges,fmt(totals.discharges),totals.discharges)+
-      meter("Published diagnosis groups",totals.disclosed,fmt(totals.disclosed),totals.discharges,"positive")+
+      meter("Provider totals",totals.discharges,metric("discharges",fmt(totals.discharges)),totals.discharges)+
+      meter("Published diagnosis groups",totals.disclosed,metric("disclosed",fmt(totals.disclosed)),totals.discharges,"positive")+
       note("CMS omits groups with ten or fewer stays at a hospital. "+fmt(totals.no_detail)+" hospitals have no published groups.")+
-      '</div><div class="well"><h2>Gap between the files</h2><p class="major blue">'+fmt(totals.net_gap)+'</p>'+
+      '</div><div class="well"><h2>Gap between the files</h2><p class="major blue">'+metric("net_gap",fmt(totals.net_gap))+'</p>'+
       '<p>Use hospital totals for overall volume. Use diagnosis groups to compare similar stays.</p></div></div>'+
       detail("Compare all 12 calendar years",note("Medicare payment per stay uses only providers reporting payments. Dollars are unadjusted for inflation. Hospital coverage and Medicare enrollment can change.")+
         '<table><thead><tr><th>Year</th><th>Stays</th><th>Visible</th><th>Paid per stay</th></tr></thead><tbody>'+
-        annual.years.map(y=>'<tr><td>'+y.year+'</td><td>'+fmt(y.discharges)+'</td><td>'+pct(y.disclosed/y.discharges)+'</td><td>'+dollars(y.payment_per_discharge)+'</td></tr>').join("")+
+        annual.years.map(y=>'<tr><td>'+y.year+'</td><td>'+metric("discharges",fmt(y.discharges),y.year)+
+          '</td><td>'+metric("visible_pct",pct(y.disclosed/y.discharges),y.year)+'</td><td>'+
+          metric("payment_per_discharge",dollars(y.payment_per_discharge),y.year)+'</td></tr>').join("")+
         '</tbody></table>'+note("The 2011–17 archive uses federal fiscal years. The earliest files include only the 100 most common groups, so I keep that series separate."))+
       issue+detail("Read the tested SQL · 2024",'<pre><code>'+esc(view.sql.coverage)+'</code></pre>')+
       receipts("provider-"+state.year,"service-"+state.year,"service-methodology");
@@ -336,7 +341,7 @@
       line("Difference",dollars(r.gap))+'</div>'+
       note(fmt(r.low_hospitals+r.high_hospitals)+" hospitals · "+fmt(r.low_cases+r.high_cases)+" disclosed stays · "+period+"2014"+(state.subset?" · Exact dates only":""))+
       '</div><div class="well" aria-live="polite"><h2>Hypothetical difference</h2>'+
-      '<p class="major blue">'+dollarsM(r.round_first)+'</p>'+
+      '<p class="major blue">'+(state.period ? dollarsM(r.round_first) : metric("round_first",dollarsM(r.round_first)))+'</p>'+
       '<p>'+fmt(r.low_cases)+' lower-volume stays × '+dollars(r.gap)+'</p>'+
       note(state.weighting?"Hospitals with more stays have more influence.":"A hospital with 20 stays counts as much as one with 500.")+'</div></div>'+
       note("The study used the rounded gap per stay. Neither calculation proves that moving patients would save money.")+
@@ -380,7 +385,19 @@
     // had no exception. Use the displayed year for SQL, then restore both.
     if (example!=="study") params.set("year",step==="lineage"?lineageRecord().year:state.year);
     if (snapshot()!==defaults) params.set("resume",snapshot());
-    for (const link of document.querySelectorAll("[data-catalog]")) link.href="catalog.html?"+params;
+    for (const link of document.querySelectorAll("[data-catalog]")) {
+      const route = new URLSearchParams(params);
+      if (link.dataset.metric) {
+        route.set("metric",link.dataset.metric);
+        route.set("year",link.dataset.year);
+        if (step==="research") {
+          route.set("cutoff",state.cutoff?"99":"100");
+          route.set("cohort",state.subset?"aligned":"all");
+          route.set("weighting",state.weighting?"stay":"hospital");
+        }
+      }
+      link.href="catalog.html?"+route;
+    }
   }
   function resumeBriefing() {
     const token = new URLSearchParams(location.search).get("resume")?.split(".");

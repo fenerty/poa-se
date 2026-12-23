@@ -50,7 +50,7 @@ The portfolio includes [Holy Family](../site/holy-family.html), the [profitabili
 
 ## Delivery model
 
-The optional [catalog workspace](../site/catalog.html) is independent of the briefing payload. Its [release notes](catalog.md) identify the selected warehouse columns, local SQLite runtime, and byte checks. Exercise a real query in the extracted ZIP and under the project URL. The three data releases remain the sources of truth.
+The landing page loads SQLite and ten ranking records from the briefing. Only the [catalog workspace](../site/catalog.html) loads the national extract and source browser. Its [release notes](catalog.md) identify the columns, runtime, and byte checks. Exercise a real query in the extracted ZIP and under the project URL. Check the original DuckDB formula beside the editable SQLite replay. Serve versioned asset URLs for changed styles, scripts, and data to prevent a new layout from using a cached stylesheet. The 44-table local session stays entirely outside the ZIP and Pages builds.
 
 Extract the entire ZIP and open `START.html` in a browser. Keep the folders together so scripts, maps and records can load locally. No server or database is required. The review edition includes the interactive site, documentation, evidence registers, source locks, release manifests and selected code and tests. The original PDFs, returns, workbooks, national input archives and analytical databases remain with the full project. Publisher links need internet access. Full pipeline replays use the original workspace.
 

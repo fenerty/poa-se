@@ -202,3 +202,25 @@ dialog button {float:right; font-size:20px; padding:1px 10px}
   #paint {display:none}
   textarea {color:CanvasText}
 }
+/* Source inspection shares the workbench. Leave the editor mounted so
+   visitors can switch back without losing a draft, results, or scroll state. */
+.filesOpen {grid-template-columns:1fr}
+.filesOpen #sidebar,.filesOpen #browse,.filesOpen .workspace > .bar {display:none!important}
+.filesOpen nav {padding-top:5px}
+#sourceRoute {display:flex; align-items:center; gap:8px 16px; flex-wrap:wrap; justify-content:space-between; font-size:13px; color:var(--quiet); margin:0 0 10px}
+#sourceSQL {color:var(--blue); padding:6px 10px}
+#original {border-top:1px solid var(--rule); margin-top:18px; padding-top:16px}
+#original h3 {overflow-wrap:anywhere}
+#original pre {font:13px/1.55 var(--mono); overflow:auto; margin-top:8px; padding:14px; background:var(--fog); color:#23416e; border-radius:7px}
+.warehouse {--layer:#327769}
+.privateMode #tree {max-height:65vh; overflow:auto; scrollbar-width:thin}
+.privateMode .workbench:not(.filesOpen) {grid-template-columns:305px 1fr}
+@media (max-width:960px) {
+  nav {gap:12px; flex-wrap:wrap; padding-inline:14px}
+}
+@media(max-width:650px) {
+  nav {display:grid; grid-template-columns:repeat(3,1fr); gap:0; padding:2px 7px}
+  nav button {padding:8px 3px}
+  nav button[data-panel=files] {grid-column:span 2}
+  .connection {flex-wrap:wrap}
+}
