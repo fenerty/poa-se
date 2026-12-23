@@ -38,6 +38,20 @@
     total("Net patient revenue","Current dollars",money(n?a[5]:null))+
     total("Losing on patient care",n?fmt(a[1])+" of "+fmt(n)+" hospitals":"No reports",n?percent(a[1]/n):"—")+
     total("Pooled margin",n?money(a[4])+" service income":"No reports",pct(rate(a)));
+   // Preserve all three screen definitions and link to the original Python
+   // aggregation. Empty cohorts must not link to a different query.
+   if (n) {
+     const metrics=["reports","revenue","loss_rate","pooled_margin"];
+     by("dMetrics").querySelectorAll("b").forEach((value,index)=>{
+       const link=document.createElement("a");
+       const params=new URLSearchParams({from:"national",step:"dashboard",metric:metrics[index],
+         region:s,kind:k,year:y,screen:i});
+       link.href="catalog.html?"+params;
+       link.title="Run the calculation in SQL";
+       link.textContent=value.textContent;
+       value.replaceChildren(link);
+     });
+   }
    const values={};
    for(const r of subset)if(r[0]===y&&r[2]!=="US"){
      const [n,count]=r[i];values[r[2]]={n,count,rate:n?count/n:null};

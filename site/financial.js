@@ -36,6 +36,7 @@
   };
   const snapshot = ()=>Object.keys(controls).map(key=>selection[key]).join(".");
   const defaults = snapshot();
+  let closePreview;
   const resume = new URLSearchParams(location.search).get("resume")?.split(".");
   if (resume?.length===Object.keys(controls).length) {
     Object.entries(controls).forEach(([key,options],i)=>{
@@ -46,7 +47,18 @@
     const example = step==="filing" ? "cells" : step==="decision" ? "margin" : "maine";
     const params = new URLSearchParams({from:"financial",step,example});
     if (snapshot()!==defaults) params.set("resume",snapshot());
-    for (const link of document.querySelectorAll("[data-catalog]")) link.href="catalog.html?"+params;
+    for (const link of document.querySelectorAll("[data-catalog]")) {
+      const route = new URLSearchParams(params);
+      if (link.dataset.panel) route.set("panel",link.dataset.panel);
+      if (link.dataset.metric) {
+        route.set("metric",link.dataset.metric);
+        for (const key of ["kind","year","region","report"]) route.set(key,selection[key]);
+        if (step==="decision") route.set("scenario",treatments[selection.scenario]);
+        if (link.dataset.scope) route.set("scope",link.dataset.scope);
+        if (link.dataset.year) route.set("year",link.dataset.year);
+      }
+      link.href="catalog.html?"+route;
+    }
   }
   const whole = n => n.toLocaleString("en-US");
   const sign = n => n < 0 ? "−" : "+";
@@ -86,20 +98,27 @@
       '<option value="'+esc(value)+'" '+(selection[key]===value?'selected':'')+'>'+esc(label)+'</option>'
     ).join("")+'</select></label>';
   }
+  // Carry only constrained selection keys. The editor recreates the query
+  // from its own dictionary and can show the original DuckDB build alongside.
+  const metric = (key,value,label,scope="",year="") =>
+    '<a class="metric" data-catalog data-metric="'+key+'" data-scope="'+scope+'" data-year="'+year+
+    '" href="catalog.html" title="See the SQL for '+esc(label)+'">'+value+'</a>';
   function metrics(row) {
     const values = [["Net patient revenue",compact(row.revenue)],["Operating expenses",compact(row.expense)],
       ["Service income",compact(row.service_income,true),color(row.service_income)],
       ["Combined margin",pct(row.pooled_margin),color(row.pooled_margin)]];
-    return '<div class="kpis" aria-live="polite">'+values.map(([k,v,c])=>
-      '<div><span class="caption">'+k+'</span><b class="'+(c||"")+'">'+v+'</b></div>'
+    const keys = ["revenue","expense","service_income","pooled_margin"];
+    return '<div class="kpis" aria-live="polite">'+values.map(([k,v,c],i)=>
+      '<div><span class="caption">'+k+'</span><b class="'+(c||"")+'">'+metric(keys[i],v,k)+'</b></div>'
     ).join("")+'</div>';
   }
-  function bar(label,amount,signed=true,tone=color(amount)) {
+  function bar(label,amount,signed=true,tone=color(amount),scope="") {
     // Compare the report with the remaining cohort around a shared zero.
     // Ranking figures are nonnegative, with one scale across both sources.
     const width = Math.abs(amount) / (signed ? 2e9 : 2.1e9) * 100;
     const left = signed ? (amount<0 ? 50-width : 50) : 0;
-    return '<div class="spread">'+label+'<b class="'+tone+'">'+compact(amount,signed)+'</b></div>'+
+    const value = compact(amount,signed);
+    return '<div class="spread">'+label+'<b class="'+tone+'">'+(scope?metric("service_income",value,label,scope):value)+'</b></div>'+
       '<div class="ruler '+(signed?'signed':'')+'" aria-hidden="true"><i class="'+tone+
       '" style="width:'+width+'%;left:'+left+'%"></i></div>';
   }
@@ -114,6 +133,7 @@
       });
     }
     main.querySelector("#scale").innerHTML = '<b>'+whole(silver.reports)+'</b> CMS summary reports · 2011–24';
+    closePreview = mountRanking(ranking);
   }
 
   function executive() {
@@ -126,23 +146,29 @@
       picker("year","CMS file year",controls.year.map(y=>[y,y]))+picker("kind","Hospital type",Object.entries(kinds))+
       (local?'':'<button id="reset">Return to Maine</button>')+'</div>';
     if (!d) return html+'<p class="well block" role="status">No reports qualify for this selection. Try another year, region, or hospital type.</p>';
-    html += metrics(d);
+    html += '<p class="metricHint">Select any figure below to see the SQL behind it.</p>'+metrics(d);
     if (local) {
       const r = maine.find(row=>row.report_id===report);
       html += '<div class="split"><div><h2>Which hospital tips the balance?</h2><div class="space">'+
         picker("report","Compare one hospital with the rest",maine.map(a=>[a.report_id,name(a)]))+'</div><div class="space">'+
-        bar("Selected hospital",r.service_income)+bar("Other 16 combined",d.service_income-r.service_income)+'</div></div>'+
+        bar("Selected hospital",r.service_income,true,color(r.service_income),"selected")+
+        bar("Other 16 combined",d.service_income-r.service_income,true,color(d.service_income-r.service_income),"others")+'</div></div>'+
         '<div class="well" aria-live="polite"><h2>'+esc(name(r))+'</h2>'+caption(r.starts+" – "+r.ends+" · Report "+r.report_id)+
-        '<div class="ledger space">'+line("Net patient revenue",money(r.revenue))+line("Operating expenses",money(r.expense))+
-        line("Service income",money(r.service_income))+'</div><a href="#lineage">Trace this report</a></div></div>';
+        '<div class="ledger space">'+line("Net patient revenue",metric("revenue",money(r.revenue),"net patient revenue","selected"))+
+        line("Operating expenses",metric("expense",money(r.expense),"expenses","selected"))+
+        line("Service income",metric("service_income",money(r.service_income),"service income","selected"))+
+        '</div><a href="#lineage">Trace this report</a></div></div>';
       html += caption("Eastern Maine’s reported surplus covers all 16 losses with "+compact(d.service_income)+" to spare.");
     } else {
       const history = dashboard.filter(r=>r.region===region && r.kind===kind).sort((a,b)=>b.file_year-a.file_year);
-      html += '<div class="split"><div>'+number(whole(d.service_losses)+" of "+whole(d.reports))+
+      html += '<div class="split"><div>'+number(metric("service_losses",whole(d.service_losses)+" of "+whole(d.reports),"losses"))+
         '<h2>reported a patient-service loss.</h2></div><div class="well"><h2>With other income and expenses</h2>'+
-        '<p class="space">'+whole(d.net_losses)+' reported a net loss. Combined net income was '+compact(d.net_income)+'.</p></div></div>'+
+        '<p class="space">'+metric("net_losses",whole(d.net_losses),"net losses")+' reported a net loss. Combined net income was '+
+        metric("net_income",compact(d.net_income),"net income")+'.</p></div></div>'+
         detail("Compare available file years",'<table><thead><tr><th>Year</th><th>Reports</th><th>Losses</th><th>Margin</th></tr></thead><tbody>'+
-        history.map(h=>'<tr><td>'+h.file_year+'</td><td>'+h.reports+'</td><td>'+h.service_losses+'</td><td>'+pct(h.pooled_margin)+'</td></tr>').join("")+'</tbody></table>');
+        history.map(h=>'<tr><td>'+h.file_year+'</td><td>'+metric("reports",h.reports,"reports","",h.file_year)+
+          '</td><td>'+metric("service_losses",h.service_losses,"losses","",h.file_year)+'</td><td>'+
+          metric("pooled_margin",pct(h.pooled_margin),"margin","",h.file_year)+'</td></tr>').join("")+'</tbody></table>');
     }
     const count = whole(d.reports);
     const coverage = d.different_id ?
@@ -197,7 +223,7 @@
       detail("Run the same check in dbt",
         '<p>The numbers add up. My dbt test verifies that both entries feed the inpatient total. For all 15 matching reports, gross revenue minus deductions equals net revenue.</p>'+
         '<p>That arithmetic still works if a hospital counts an amount twice. I needed the state accounts to check whether the amount belonged there twice.</p>'+
-        caption('<a href="../dbt/tests/maine_worksheet.sql">Read the dbt test</a> · <a href="../dbt/README.md">Run it with DuckDB</a>'))+
+        caption('<a data-catalog data-panel="dbt" href="catalog.html">Open the dbt test in the workspace</a> · <a href="../dbt/README.md">Run it with DuckDB</a>'))+
       detail("How close are the other figures?",
         '<p>Counting once also matches Maine’s gross patient revenue exactly and comes within $3 of its overall deficit for Eastern Maine. I can’t tell why the amount appeared twice. The original filing stays unchanged.</p>'+
         caption('<a href="../docs/eastern-maine.md">Compare the filing, state accounts, and tax return</a>'))+
@@ -212,7 +238,7 @@
       "Remove Bangor’s revenue and expenses. Only the other 16 hospitals remain."];
     return heading("Back to the dashboard  /  Maine · 2022","Would you still report a surplus?")+
       tabs("scenario",["As filed","Count once","Omit report"],"Scenario")+note(mode,notes)+metrics(r)+
-      '<div class="split"><div>'+number(r.service_losses+" of "+r.reports)+'<h2>hospitals show a loss on patient care.</h2></div>'+
+      '<div class="split"><div>'+number(metric("service_losses",r.service_losses+" of "+r.reports,"losses"))+'<h2>hospitals show a loss on patient care.</h2></div>'+
       '<div class="well"><h2>As filed · '+pct(baseline.pooled_margin)+'</h2><p class="space">Both tests turn the surplus into a loss. I’d verify Bangor’s figures before using this margin in a budget.</p>'+
       caption("These are what-if calculations. The original reports stay unchanged.")+'</div></div>'+code("margin");
   }
@@ -332,6 +358,8 @@
   // under both file and HTTPS URLs. Controls change only the current chapter.
   const views = {dashboard:executive, ranking:compare, filing, decision, lineage, further, research, california};
   function render(changedPage=false) {
+    closePreview?.();
+    closePreview = undefined;
     const hash = location.hash.slice(1);
     const page = Object.hasOwn(views,hash) ? hash : "start";
     const i = chapters.indexOf(page);

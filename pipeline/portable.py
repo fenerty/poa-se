@@ -7,9 +7,9 @@ import zipfile
 import re
 import posixpath
 if __package__:
-    from . import capture, catalog, claims_receipt, financial_receipt, inpatient_receipt, ledger_inputs, portfolio_inputs
+    from . import capture, catalog, claims_receipt, financial_receipt, inpatient_receipt, ledger_inputs, portfolio_inputs, workspace
 else:
-    import capture, catalog, claims_receipt, financial_receipt, inpatient_receipt, ledger_inputs, portfolio_inputs
+    import capture, catalog, claims_receipt, financial_receipt, inpatient_receipt, ledger_inputs, portfolio_inputs, workspace
 
 ROOT=Path(__file__).resolve().parents[1]
 PAGES="library dashboard reconciliation relationships observatory dempsey retirement connecticut federal wage payments ancillary retained arizona staffing labor holy-family profitability california origins trace campus editions news explore proof reversals national profile integrity signals community events index history mission study transitions guide tracker".split()
@@ -368,9 +368,12 @@ def collect():
     paths+=["docs/"+d+".md" for d in DOCS]+["PLAN.md","data/monitor/latest.json"]
     paths+=["site/financial.html","site/financial.js","site/financial.css","site/financial-release.js",
             "docs/financial.md","tests/test_warehouse_readiness.py"]
-    # SQLite and the reviewed extract are available on disk, but only
-    # catalog.html loads them. Keep the byte-for-byte vendor license with it.
+    # The landing page uses ten ranking records from the briefing. Only the
+    # workspace loads the full browser extract. No private DuckDB session,
+    # temporary database, or local service metadata belongs in this list.
     paths+=["site/catalog.html","site/catalog.css","site/catalog.js","site/catalog-engine.js",
+            "site/launchpad.js","site/catalog-metrics.js","site/workspace.js","site/workspace.css",
+            workspace.OUTPUT,"pipeline/workspace.py",
             catalog.OUTPUT,"site/vendor/sql-wasm-inline.js","site/vendor/sql-js-license.md",
             "docs/catalog.md","pipeline/catalog.py","tests/test_catalog.py"]
     paths+=["pipeline/"+module+".py" for module in
@@ -429,6 +432,7 @@ def collect():
     claims_parent=claims_receipt.verify_portable(assets, parent)
     inpatient_receipt.verify_portable(assets, claims_parent)
     catalog.verify_public(assets)
+    workspace.verify_public(assets)
     for path, digest in {
         "site/vendor/sql-wasm-inline.js": "b2e4d04078fbf750e1d8d4b5b1a6e8e704aa770b88ff2a9a424838ba4ae95259",
         "site/vendor/sql-js-license.md": "60a3f6e4d7b29b4321359e683b36cf198d24f58e24582070f56e6fa89d5ee2be"

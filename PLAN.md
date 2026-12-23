@@ -16,7 +16,9 @@ Demonstrate engineering through reuse and reproducibility. Demonstrate healthcar
 
 ## What to build next
 
-**Can a reviewer reproduce a headline?** The [Catalog & SQL workspace](site/catalog.html) opens directly from either briefing. It exposes nine narrow projections of the three selected releases. Reviewers can follow a published result to its inputs, edit a query, and chart or export the results. [Reconcile the extract](docs/catalog.md) against the local warehouse before publishing. Check the hosted manifest separately. Keep richer source archives and unrestricted compute in the build environment.
+**Can a reviewer reproduce a headline?** Choose the presentation or the [SQL workspace](site/catalog.html) from the opening question. The interactive ranking uses the same ten hospitals as the investigation. Select a dashboard measure to rerun the calculation with its filters, then inspect the original source in [Project files](site/catalog.html?panel=files). Keep Back and Next fixed across both paths.
+
+**Warehouse access.** The [public catalog](docs/catalog.md) serves 11 projections, including all 86,212 financial summaries and 1,372 dashboard cohorts. The private, temporary DuckDB session serves all 44 products of the three selected releases. Reconcile both modes locally and compare the staged and hosted manifests separately. To broaden public access, review columns for release, keep suppressed counts missing, and measure an on-demand Parquet pilot using diagnosis detail. Keep originals and the full analytical database out of Pages.
 
 **Selected locally on 22 December 2026.** The [financial release](docs/financial.md) `594e952b3ec457b4` preserves 2,941,625 current financial cells and 156 historical observations. The [claims release](docs/claims.md) `ea7a36c7fa228737` builds on that exact version. Its 20 tables extend the 13 financial tables with inpatient payments, patient origins, fiscal-period links, and a reimbursement model. The local warehouse powers both briefings. Verify the public projections in the [hosted checksums](https://apf.fyi/poa-se/checksums.json) separately.
 

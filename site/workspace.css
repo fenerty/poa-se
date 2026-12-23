@@ -1,0 +1,160 @@
+/* The file browser inherits the catalog's fonts, keyboard focus, and colors.
+   Keep long file names and source lines inside their own scroll regions. */
+#workfiles {
+  display:grid;
+  grid-template-columns:clamp(248px,22vw,286px) minmax(0,1fr);
+  --source-height:clamp(325px,calc(100dvh - 426px),760px);
+}
+#ws-browse {display:none}
+#ws-files {
+  background:#fbfcfe;
+  border-radius:0 0 0 12px;
+  border-right:1px solid var(--rule);
+  padding:17px 12px 14px;
+  display:flex;
+  flex-direction:column;
+  max-height:calc(var(--source-height) + 180px);
+}
+#ws-files h2,.ws-heading,.ws-controls,#ws-jump,.ws-info {
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+#ws-files h2 {padding-inline:6px; justify-content:space-between}
+#ws-count,#ws-status,.ws-info {font-size:13px; font-weight:400; color:var(--quiet)}
+#ws-files .search {margin:12px 2px}
+#ws-tree {position:relative; overflow:auto; padding:3px; overscroll-behavior:contain; --layer:#617faa}
+#ws-tree summary {padding-left:25px}
+#ws-tree summary::after {left:9px}
+#ws-tree button {
+  display:flex;
+  position:relative;
+  gap:5px;
+  width:100%;
+  padding:8px 4px 8px 40px;
+  color:#344860;
+  text-align:left;
+  background:none;
+  font:13px/1.45 var(--mono);
+  border:none;
+  overflow-wrap:anywhere;
+}
+#ws-tree button::before {
+  position:absolute;
+  content:"";
+  left:20px;
+  top:10px;
+  width:9px;
+  height:12px;
+  border:1px solid currentColor;
+  border-radius:2px;
+  background:linear-gradient(currentColor,currentColor) center 39%/60% 1px no-repeat,
+             linear-gradient(currentColor,currentColor) center 64%/60% 1px no-repeat;
+}
+#ws-tree button small {margin-left:auto; font-size:12px}
+#ws-tree button:hover,#ws-tree button[aria-current] {background:var(--wash); color:var(--blue)}
+#ws-tree button[aria-current] {font-weight:700; box-shadow:inset 3px 0 var(--blue)}
+#ws-tree p {padding:10px}
+#ws-reader {padding:14px 20px 10px}
+.ws-heading,.ws-controls,.ws-info {flex-wrap:wrap}
+#ws-name {
+  display:flex;
+  flex-wrap:wrap;
+  gap:3px 9px;
+  font:14px/1.5 var(--mono);
+  color:var(--quiet);
+  overflow-wrap:anywhere;
+  margin-right:auto;
+}
+#ws-name span::after {content:"/"; color:#899bb4; margin-left:9px}
+#ws-name strong {color:var(--ink)}
+#ws-name:focus {outline:none}
+#ws-purpose {margin:6px 0 12px; max-width:100ch}
+#ws-status:empty {display:none}
+#ws-status {color:var(--teal)}
+#ws-reader button,#ws-reader select,#ws-line {font-size:13px; padding:5px 10px; min-height:33px}
+#ws-copy {color:var(--blue)}
+.ws-controls {margin-bottom:10px; font-size:13px; color:var(--quiet)}
+#ws-outline {max-width:min(100%,260px); text-overflow:ellipsis}
+#ws-jump {gap:6px}
+#ws-reader #ws-line {width:85px; padding-inline:6px; font-variant-numeric:tabular-nums}
+#ws-wrap {margin-left:auto}
+#ws-wrap[aria-pressed=true] {color:var(--blue); background:var(--wash); border-color:#b5ccee}
+
+/* Each line has its own sticky, nonselectable number. Wrapping leaves the
+   source text untouched and keeps continuations under the original line. */
+#ws-pane {
+  position:relative;
+  height:var(--source-height);
+  overflow:auto;
+  border:1px solid var(--rule);
+  border-radius:7px;
+  padding-block:10px;
+  tab-size:4;
+  font:14px/22px var(--mono);
+  --gutter:52px;
+}
+#ws-pane:focus-visible {outline:2px solid var(--blue); outline-offset:2px}
+#ws-code {display:block; font:inherit; font-variant-ligatures:none; width:max-content; min-width:100%}
+.ws-line {display:grid; grid-template-columns:var(--gutter) 1fr; min-height:1lh; column-gap:14px; padding-right:14px}
+.ws-line::before {
+  content:attr(data-line);
+  text-align:right;
+  user-select:none;
+  position:sticky;
+  left:0;
+  color:#596c87;
+  background:var(--fog);
+  border-right:1px solid var(--rule);
+  padding-right:12px;
+  font-size:13px;
+}
+.ws-line:hover {background:#f5f8fc}
+.ws-line.ws-target {background:#fff3d8}
+.ws-line.ws-target::before {box-shadow:inset 3px 0 #b86a10; color:#86440b; background:#ffe8b3}
+#ws-reader:has(#ws-wrap[aria-pressed=true]) #ws-code {width:100%; white-space:pre-wrap; overflow-wrap:anywhere}
+.ws-template {color:#7446a2}
+.ws-info {justify-content:space-between; gap:0 8px; padding-top:3px}
+#ws-provenance[open] {width:100%}
+#ws-provenance summary {
+  font:600 13px/1.4 "Segoe UI",Arial,sans-serif;
+  color:var(--blue);
+  width:max-content;
+  margin-left:auto;
+  padding-left:25px;
+}
+#ws-provenance summary::before {display:none}
+.ws-receipt {padding:12px; background:var(--fog); border-radius:6px}
+#ws-digest {display:block; font:13px/1.5 var(--mono); overflow-wrap:anywhere; margin:4px 0 9px}
+@media(max-width:1000px) {
+  #ws-reader {padding-inline:13px}
+  #ws-files {padding-inline:6px}
+  #ws-tree button {font-size:12.5px}
+  #ws-outline {max-width:180px}
+}
+@media(max-width:800px) {
+  #workfiles {display:block; --source-height:clamp(305px,49dvh,580px)}
+  #ws-browse {display:block; width:100%; color:var(--blue); text-align:left; background:var(--fog);
+    border:none; border-bottom:1px solid var(--rule); border-radius:0; min-height:40px}
+  #ws-browse[aria-expanded=false] + #ws-files {display:none}
+  #ws-files {max-height:45dvh; border-width:0 0 1px; border-bottom:1px solid var(--rule); padding:10px}
+  #ws-files input {font-size:16px}
+  #ws-tree button {font-size:14px; min-height:40px}
+  #ws-pane {font-size:13px; line-height:20px; --gutter:37px}
+  .ws-line {padding-right:7px; column-gap:7px}
+  .ws-line::before {padding-right:6px; font-size:12px}
+  #ws-reader button,#ws-reader select,#ws-line {min-height:37px}
+}
+@media(max-width:580px) {
+  #ws-reader {padding:12px 10px}
+  #ws-name {font-size:13px; gap:2px 5px; flex:1}
+  #ws-name span::after {margin-left:5px}
+  #ws-name span:first-child {display:none}
+  #ws-name strong {flex-basis:100%}
+  #ws-purpose {font-size:13px}
+  .ws-controls {gap:7px}
+  #ws-outline {flex-basis:100%; max-width:100%}
+  #ws-reader button {padding-inline:7px}
+  .ws-info {font-size:12px}
+  #ws-reader #ws-line {font-size:16px}
+}

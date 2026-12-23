@@ -233,6 +233,7 @@ python -B -m pipeline.financial --verify
 python -B -m pipeline.claims --verify
 python -B -m pipeline.inpatient --verify
 python -B -m pipeline.catalog --verify
+python -B -m pipeline.workspace --verify
 python -B -m pipeline.ledger_inputs --verify
 python -B -m pipeline.news --verify
 python -B -m pipeline.news_triage --mode replay --suggestion data/monitor/agent-suggestion.json
@@ -299,7 +300,8 @@ Open the [UW comparison](../site/reconciliation.html), toggle both archives and 
 
 ## Tracker upkeep
 
-- Verify the [catalog extract](catalog.md) after its three parents. Check each annual total, all exact-date joins, the two Maine worksheet rows, and both study weightings. Run `node tests/catalog.cjs` with Playwright after an editor or navigation change. Compare the locally staged manifest to the hosted one before calling a build live.
+- Verify the [catalog extract](catalog.md) after its three parents. Check each annual total, all exact-date joins, the two Maine worksheet rows, and both study weightings. Regenerate the source browser with `python -B -m pipeline.workspace` when an included file changes. Update the versioned URLs in the briefing and workspace HTML when their dependencies change. Run `node tests/catalog.cjs` and `node tests/workspace.cjs` with Playwright after an editor or navigation change. Compare the locally staged manifest to the hosted one before calling a build live.
+- In the full build environment, run `node tests/local-workspace.cjs` with `POA_PYTHON` pointing to the project's Python executable. This smoke test starts a temporary DuckDB session and shuts it down. Keep its address, temporary database, and local metadata off the public site.
 - Record both [shared release IDs](#shared-financial-and-claims-releases) and verify the original source locks. Review the dashboard, Maine G-2 rows, study under all four editions and the claims coverage exception.
 - The [coverage review](warehouse-readiness.md) and [comparison SQL](../warehouse/financial_coverage.sql) distinguish matches, ties, and different report IDs. Keep different IDs out of exact worksheet lineage. Check [calendar and fiscal editions](inpatient-history.md) separately.
 - For a proposed source update [core sources](../site/sources.js) or [context sources](../site/opportunities.js). Add a stable ID, publisher link, proposed vintage, record definition, join keys, limitations, question and skill. The tracker and guide both use these files. Keep proposals visibly separate from measured releases.
