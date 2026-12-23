@@ -148,12 +148,11 @@ const address = base+"site/catalog.html?mode=warehouse";
     assert.match(await page.inputValue("#sql"),/WHERE year = 2024/);
     await fits();
     await shot("warehouse-390");
-    await page.click("#snapshotLink");
+    // Legacy bookmarks and the homepage now enter one DuckDB workspace.
+    await page.goto(base+"site/catalog.html");
     assert.match(await ready(),/1179340386/);
-    assert.equal(await page.locator("#tree [data-table]").count(),11);
-    await page.click("#warehouseLink");
-    await page.locator("#inspect table").waitFor();
     assert.equal(await page.locator("#tree [data-table]").count(),44);
+    assert.equal(requests.filter(u=>/catalog-data\.js|catalog-engine\.js|sql-wasm-inline|offline-metrics/.test(u)).length,0);
     if (live) console.log("Parquet requests · encoded bytes",(await Promise.all(sizes)).filter(([n])=>n.endsWith(".parquet")));
     assert.deepEqual(failures,[]);
     console.log(live?"Live":"Staged","warehouse starter queries, bounded access, browsing, and mobile checks passed.");

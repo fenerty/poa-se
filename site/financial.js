@@ -99,8 +99,8 @@
       '<option value="'+esc(value)+'" '+(selection[key]===value?'selected':'')+'>'+esc(label)+'</option>'
     ).join("")+'</select></label>';
   }
-  // Carry only constrained selection keys. The editor recreates the query
-  // from its own dictionary and can show the original DuckDB build alongside.
+  // Carry only selection keys. The hosted editor takes the actual SELECT
+  // from the reviewed DuckDB build and applies these dashboard filters.
   const metric = (key,value,label,scope="",year="") =>
     '<a class="metric" data-catalog data-metric="'+key+'" data-scope="'+scope+'" data-year="'+year+
     '" href="catalog.html" title="See the SQL for '+esc(label)+'">'+value+'</a>';
@@ -147,7 +147,7 @@
       picker("year","CMS file year",controls.year.map(y=>[y,y]))+picker("kind","Hospital type",Object.entries(kinds))+
       (local?'':'<button id="reset">Return to Maine</button>')+'</div>';
     if (!d) return html+'<p class="well block" role="status">No reports qualify for this selection. Try another year, region, or hospital type.</p>';
-    html += '<p class="metricHint">Select any figure below to see the SQL behind it.</p>'+metrics(d);
+    html += '<p class="metricHint">Select a figure to run the SQL behind it.</p>'+metrics(d);
     if (local) {
       const r = maine.find(row=>row.report_id===report);
       html += '<div class="split"><div><h2>Which hospital tips the balance?</h2><div class="space">'+
@@ -159,7 +159,7 @@
         line("Operating expenses",metric("expense",money(r.expense),"expenses","selected"))+
         line("Service income",metric("service_income",money(r.service_income),"service income","selected"))+
         '</div><a href="#lineage">Trace this report</a></div></div>';
-      html += caption("Eastern Maine’s reported surplus covers all 16 losses with "+compact(d.service_income)+" to spare.");
+      html += caption("Eastern Maine’s reported surplus covers all 16 losses with "+metric("service_income",compact(d.service_income),"service income")+" to spare.");
     } else {
       const history = dashboard.filter(r=>r.region===region && r.kind===kind).sort((a,b)=>b.file_year-a.file_year);
       html += '<div class="split"><div>'+number(metric("service_losses",whole(d.service_losses)+" of "+whole(d.reports),"losses"))+

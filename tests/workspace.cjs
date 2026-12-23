@@ -3,13 +3,16 @@
 // Compare the reader with local, reviewed files even during a hosted check.
 const assert = require("node:assert/strict");
 const {readFileSync} = require("node:fs");
-const {resolve} = require("node:path");
+const {resolve,sep} = require("node:path");
 const {pathToFileURL} = require("node:url");
 const {createHash} = require("node:crypto");
 const {chromium} = require("playwright");
 
 const site = resolve(process.env.MOC_SITE || resolve(__dirname, "../site"));
-const base = new URL(process.env.POA_CATALOG_URL || pathToFileURL(site).href + "/");
+const staged = process.env.POA_RELEASE && resolve(process.env.POA_RELEASE);
+const base = new URL(staged ? "https://apf.fyi/poa-se/site/" :
+  process.env.POA_CATALOG_URL || pathToFileURL(site).href + "/");
+const hosted = base.protocol==="https:";
 const url = path => new URL(path, base).href;
 const widths = [1366, 768, 390, 320];
 const viewport = width => ({width, height:width === 320 ? 568 : 850});
@@ -24,7 +27,12 @@ const viewport = width => ({width, height:width === 320 ? 568 : 850});
     page.on("console", message => { if (message.type() === "error") errors.push(message.text()); });
     // A local review must also work with no internet connection.
     await page.route(/^https?:/, route => {
-      if (base.protocol === "https:" && route.request().url().startsWith(base.href)) return route.continue();
+      const href = route.request().url();
+      if (hosted && href.startsWith(base.href)) {
+        if (!staged) return route.continue();
+        const target = resolve(staged,"site",decodeURIComponent(new URL(href).pathname.slice(base.pathname.length)));
+        if (target.startsWith(staged+sep)) return route.fulfill({path:target});
+      }
       errors.push(route.request().url());
       return route.abort();
     });
@@ -40,7 +48,7 @@ const viewport = width => ({width, height:width === 320 ? 568 : 850});
       await fits();
     };
 
-    // The small landing-page database should execute edited SQL even when
+    // The landing-page query should execute edited SQL even when
     // the full catalog has never been requested. Reverse the ranking, then
     // supply a query whose shape differs from either of the two presets.
     await page.goto(url("financial.html#start"));
@@ -50,17 +58,18 @@ const viewport = width => ({width, height:width === 320 ? 568 : 850});
       return output.includes(first) && output.indexOf(first) < output.indexOf(second);
     }, [first, second]);
     await firstLeader("Eastern Maine", "Maine Medical Center");
-    assert.match(await el("#quickSql").inputValue(), /gold\.financial_ranking/i);
+    const ranking=hosted ? "warehouse.financial_ranking" : "gold.financial_ranking";
+    assert.ok((await el("#quickSql").inputValue()).includes(ranking));
     await page.click("#quickSwitch");
     await firstLeader("Maine Medical Center", "Eastern Maine");
     assert.match(await el("#quickSql").inputValue(), /state_revenue/i);
-    await page.fill("#quickSql", "DELETE FROM gold.financial_ranking;");
+    await page.fill("#quickSql", "DELETE FROM "+ranking+";");
     await page.click("#quickRun");
     await el("#quickOutput").filter({hasText:/read-only/i}).waitFor();
-    await page.fill("#quickSql", "SELECT SUM(published_revenue) AS top_ten FROM gold.financial_ranking;");
+    await page.fill("#quickSql", "SELECT SUM(published_revenue) AS top_ten FROM "+ranking+";");
     await page.click("#quickRun");
     await page.waitForFunction(() => document.querySelector("#quickOutput").innerText.replaceAll(",", "").includes("6025809731"));
-    await page.fill("#quickSql", "SELECT COUNT(*) AS matching_rows FROM gold.financial_ranking WHERE state_revenue IS NOT NULL;");
+    await page.fill("#quickSql", "SELECT COUNT(*) AS matching_rows FROM "+ranking+" WHERE state_revenue IS NOT NULL;");
     await page.press("#quickSql", "Control+Enter");
     await page.waitForFunction(() => /matching_rows[\s\S]*2\b/i.test(document.querySelector("#quickOutput").innerText));
     assert.equal(await el("script[src*='catalog-data.js']").count(), 0);
@@ -87,6 +96,12 @@ const viewport = width => ({width, height:width === 320 ? 568 : 850});
       await page.waitForFunction(() => document.querySelector("#run")?.textContent === "Run" &&
         !document.querySelector("#run").disabled);
       const result = await el("#results").innerText();
+      if (hosted) {
+        assert.match(await el("#connection").innerText(),/DuckDB/);
+        assert.equal(await el("#tree [data-table]").count(),44);
+        assert.equal(await el("script[src*='offline-metrics'],script[src*='catalog-data']").count(),0);
+        assert.doesNotMatch(await el("#sourceRoute").innerText(),/SQLite/);
+      }
       assert.ok(await el("#results tbody tr").count() > 0, result);
       assert.equal(await el("#results th:first-child").textContent(), name === "pooled_margin" ? "margin_pct" : name);
       const cell = await el("#results tbody tr:first-child td:first-child").textContent();
@@ -123,15 +138,15 @@ const viewport = width => ({width, height:width === 320 ? 568 : 850});
         const actual = await page.evaluate(() => window.POA_WORKSPACE);
         assert.equal(actual.length, expected.length);
         for (const [i, file] of expected.entries()) assert.deepEqual(actual[i], file, file.path);
-        for (const file of ["dbt/models/maine_revenue.sql", "dbt/tests/maine_worksheet.sql", "pipeline/catalog.py"]) {
+        for (const file of ["dbt/models/maine_revenue.sql", "dbt/tests/maine_worksheet.sql", "pipeline/public_warehouse.py"]) {
           if (!await el("#ws-find").isVisible()) await page.click("#ws-browse");
           await page.fill("#ws-find", file);
           await page.click('#ws-tree button[data-file="' + file + '"]');
           await verifySource(file);
         }
-        const project = await el("#ws-outline option").filter({hasText:/^project\b/}).getAttribute("value");
+        const project = await el("#ws-outline option").filter({hasText:/^projection\b/}).getAttribute("value");
         await page.selectOption("#ws-outline", project);
-        assert.match(await el(".ws-target").textContent(), /def project\(/);
+        assert.match(await el(".ws-target").textContent(), /def projection\(/);
         await page.fill("#ws-line", "1");
         await page.click("#ws-jump button");
         assert.equal(await el(".ws-target").getAttribute("data-line"), "1");
@@ -139,7 +154,7 @@ const viewport = width => ({width, height:width === 320 ? 568 : 850});
         await page.click("#ws-wrap");
         assert.notEqual(await el("#ws-wrap").getAttribute("aria-pressed"), wrap);
         await page.click("#ws-provenance summary");
-        assert.match(await el("#ws-download").getAttribute("href"), /pipeline\/catalog\.py$/);
+        assert.match(await el("#ws-download").getAttribute("href"), /pipeline\/public_warehouse\.py$/);
         await fits();
       }
       await page.click("[data-panel=editor]");
@@ -154,7 +169,37 @@ const viewport = width => ({width, height:width === 320 ? 568 : 850});
     assert.equal(await el(".kpis a[data-metric]").count(), 4);
     await page.selectOption("#report", "791705");
     await metric(kpi("revenue"), "revenue", 6783996949);
-    assert.match(await el("#sql").inputValue(), /silver\.financial_reports/i);
+    assert.match(await el("#sql").inputValue(), hosted ? /GROUP BY GROUPING SETS/i : /silver\.financial_reports/i);
+    // Keep the two primary destinations in place, retain the result, and
+    // make the metric's own model the first file a visitor encounters.
+    const nav = ()=>page.locator("nav [data-panel]").evaluateAll(links=>links.map(link=>{
+      const {x,y,width,height}=link.getBoundingClientRect();
+      return [link.dataset.panel,x,y,width,height];
+    }));
+    const anchors = await nav();
+    await page.click("[data-panel=files]");
+    await verifySource("warehouse/financial_gold.sql");
+    assert.deepEqual(await nav(),anchors);
+    if (process.env.MOC_SCREENSHOTS) await page.screenshot({path:resolve(process.env.MOC_SCREENSHOTS,"model-files.png")});
+    await page.click("[data-panel=editor]");
+    assert.deepEqual(await nav(),anchors);
+    if (process.env.MOC_SCREENSHOTS) await page.screenshot({path:resolve(process.env.MOC_SCREENSHOTS,"model-editor.png")});
+    if (hosted) {
+      assert.equal(await el("#paint.showCalculation").count(),1);
+      const incoming = await el("#sql").inputValue();
+      const edited = incoming.replace("region = 'ME'","region = 'US'");
+      assert.notEqual(edited,incoming);
+      await page.fill("#sql",edited);
+      assert.equal(await el("#paint.showCalculation").count(),0);
+      await page.click("[data-panel=files]");
+      await page.click("[data-panel=editor]");
+      assert.equal(await el("#sql").inputValue(),edited);
+      await page.click("#run");
+      await el("#results td").first().waitFor();
+      assert.notEqual((await el("#results td").first().innerText()).replaceAll(",",""),"6783996949");
+      await page.click("#reset");
+      await el("#results td").first().waitFor();
+    }
     await openSource("warehouse/financial_gold.sql", true);
     await returned("dashboard");
     assert.equal(await el("#report").inputValue(), "791705");
@@ -186,7 +231,7 @@ const viewport = width => ({width, height:width === 320 ? 568 : 850});
     assert.equal(await el("#region").inputValue(), "US");
     await page.goto(url("financial.html#decision"));
     await metric(kpi("pooled_margin"), "pooled_margin", -19.83);
-    assert.match(await el("#sql").inputValue(), /bronze\.worksheet_cells/);
+    assert.match(await el("#sql").inputValue(), hosted ? /warehouse\.financial_cells/ : /bronze\.worksheet_cells/);
     await returned("decision");
     await page.click('[data-set=scenario][value="2"]');
     await metric(kpi("service_income"), "service_income", -918372330);
@@ -223,7 +268,11 @@ const viewport = width => ({width, height:width === 320 ? 568 : 850});
     for (const key of ["cutoff", "subset"]) assert.equal(await el("#" + key).inputValue(), "1");
     if (!await el("#period").isVisible()) await page.click("#study-options summary");
     await page.selectOption("#period", "1");
-    assert.equal(await el(".major a").count(), 0, "A CY figure must not open a fiscal query");
+    if (hosted) {
+      await metric(".major a","round_first",22861942);
+      assert.match(await el("#sql").inputValue(), /period = 'CY'/);
+      await returned("research");
+    } else assert.equal(await el(".major a").count(), 0, "A CY figure must not open a fiscal query");
 
     // Test the hit targets themselves at both ends of the scroll range.
     // Replacing a button in place (ranking and mix) must keep the next

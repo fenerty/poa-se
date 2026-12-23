@@ -23,7 +23,7 @@ MAX_POST = 98_304
 TIMEOUT = 5
 LIMIT = 200
 ASSETS = frozenset("""
-site/catalog.html site/catalog.css site/catalog.js site/catalog-metrics.js
+site/catalog.html site/catalog.css site/catalog.js
 site/workspace.js site/workspace.css
 site/favicon.svg site/mark.svg docs/catalog.md
 """.split())
@@ -276,7 +276,7 @@ class Handler(BaseHTTPRequestHandler):
         if name == "site/catalog.html":
             # This session uses DuckDB. Leave the public data projection,
             # in-browser SQLite runtime, and its Web Worker off the wire.
-            data = re.sub(rb'<script defer src="(?:catalog-data|vendor/sql-wasm-inline|catalog-engine)'
+            data = re.sub(rb'<script defer src="(?:catalog-data|vendor/sql-wasm-inline|catalog-engine|offline-metrics)'
                           rb'\.js(?:\?[^"]*)?"></script>', b"", data)
             data = data.replace(b"<head>", b'<head>\n  <script defer src="local-meta.js"></script>', 1)
         self.send(200, data, MIME[file.suffix])

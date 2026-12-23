@@ -22,8 +22,7 @@
   // Only the Pages builder supplies this capability marker. A file:// ZIP
   // and a private loopback session never depend on public network requests.
   const local = location.hostname === "127.0.0.1" && !!window.POA_LOCAL;
-  const hosted = !local && !!document.querySelector('meta[name="poa-warehouse"]');
-  const warehouse = hosted && params.get("mode")==="warehouse";
+  const warehouse = !local && !!document.querySelector('meta[name="poa-warehouse"]');
   const duck = local || warehouse;
   const size = n => n<1e6 ? Math.ceil(n/1000)+" KB" : (n/1e6).toFixed(1)+" MB";
   $("about").onclick = () => $("helpTitle").closest("dialog").showModal();
@@ -54,46 +53,15 @@
     back.textContent = "← " + ({guide:"Methods",tracker:"Sources",library:"Library"})[from];
   }
   let catalog;
-  if (hosted) {
-    $("modes").hidden = false;
-    for (const [id,full] of [["warehouseLink",true],["snapshotLink",false]]) {
-      const href = new URL(location.href);
-      if (full) href.searchParams.set("mode","warehouse");
-      else href.searchParams.delete("mode");
-      $(id).href = href;
-      if (full===warehouse) $(id).setAttribute("aria-current","page");
-    }
-    // Avoid downloading the SQLite engine and national extract on the
-    // warehouse path. Dashboard replays still use their original snapshot.
+  if (warehouse) {
     try {
-      if (warehouse) {
-        $("connection").textContent = "Opening catalog…";
-        const response = await fetch("warehouse/manifest.json",{mode:"same-origin",credentials:"omit",cache:"no-cache"});
-        if (!response.ok) throw Error();
-        const bytes = await response.arrayBuffer();
-        const hash = new Uint8Array(await crypto.subtle.digest("SHA-256",bytes));
-        if (Array.from(hash,b=>b.toString(16).padStart(2,"0")).join("")!==
-            "59b1284fdfea3e11920e0fc8348e144f10e265b32d416e0390ac2e40ed8e5872") throw Error();
-        catalog = JSON.parse(new TextDecoder().decode(bytes));
-      } else {
-        await Promise.all(Array.from(document.querySelectorAll("script[data-snapshot]"),tag=>
-          new Promise((resolve,reject)=>{
-            const script = document.createElement("script");
-            script.async = false;
-            script.src = tag.dataset.snapshot;
-            script.onload = resolve;
-            script.onerror = reject;
-            document.head.append(script);
-          })));
-      }
-    } catch {
+      $("connection").textContent = "Opening catalog…";
+      catalog = await warehouseClient.catalog();
+    } catch (error) {
       $("connection").textContent = "Download unavailable";
-      $("results").textContent = "Refresh this page to retry, or switch data sources above.";
+      $("results").textContent = "Could not open this warehouse release. Refresh to try again. "+error.message;
       return;
     }
-  }
-  if (!warehouse) catalog = local ? window.POA_LOCAL : window.POA_CATALOG;
-  if (warehouse) {
     document.body.classList.add("publicMode");
     document.querySelector("footer span").textContent = "Public records · Reviewed fields · Read-only";
     $("engine").textContent = "DuckDB-Wasm · SELECT or WITH · 200 rows shown";
@@ -103,13 +71,15 @@
       make("p","Explore all 44 tables from three releases. The financial, claims, and inpatient tables overlap. A discharge counts a stay, and one patient can have several stays."),
       make("p","Search by table or column, inspect the sample, then choose Query table. Use names like warehouse.inpatient_service. The catalog, samples, and lineage open without downloading the full tables."),
       make("p","DuckDB runs on your device. The first query loads the engine. Referenced Parquet files load on demand. A simple year = 2024 filter on inpatient_service reads one year. Joins and more complex filters may read all years."),
-      make("p","Results show up to 200 rows. Query text stays here. Switching data sources resets the editor. Briefing opens the smaller SQLite views used in dashboard replays."),
+      make("p","Results show up to 200 rows. Use SQL editor and Project files to move between a query and its source. Your draft and results stay in this tab. The original SQL runs as read-only SELECT statements."),
       make("p","Free text, street addresses, and the original legacy ZIP field are excluded. Suppressed measures remain missing. A gap between sources cannot reveal a suppressed value.")
     );
     const notices = make("a","Software licenses");
     notices.href = "duckdb/licenses.txt";
     help.append(" · ",notices);
-  } else if (local) {
+  } else catalog = local ? window.POA_LOCAL : window.POA_CATALOG;
+  if (!duck) $("engine").textContent = "SQLite · Offline · 200 rows shown";
+  if (local) {
     document.body.classList.add("privateMode");
     document.querySelector("h1").textContent = "Local warehouse";
     document.querySelector("footer span").textContent = "DuckDB · Full local snapshot · Read-only";
@@ -134,114 +104,29 @@
 
   // Each starter answers one question, leaves the population visible in SQL,
   // and can also be used as the starting point for a completely new query.
-  const examples = new Map([
-    ["maine", {
-      name: "Who ranks first in Maine?", table: "gold.financial_ranking",
-      note: "Compare net patient revenue for the two leaders. Change the last line to ORDER BY published_usd DESC.",
-      sql: `SELECT label AS hospital,
-       published_revenue AS published_usd,
+  const examples = duck ? new Map() : offlineExamples(year);
+  let metric, routeError;
+  // Only reviewed route keys can select a model. A failed edition or
+  // invalid selection must never silently run the unrelated Maine example.
+  if (params.has("metric") && !local) {
+    try {
+      metric = !warehouse ? metricQuery(params,tables) :
+        from==="national" ? await nationalMetric(params) : warehouseMetric(params);
+      if (!metric) routeError = "This metric or filter is unavailable in this edition. Return to the dashboard to choose another.";
+    } catch (error) {
+      routeError = "Could not verify this calculation. "+error.message;
+    }
+  }
+  if (duck) {
+    if (warehouse) examples.set("maine",{
+      name:"Who ranks first in Maine?",table:"warehouse.financial_ranking",
+      note:"Compare net patient revenue for the two leaders. Change the last line to ORDER BY published_usd DESC.",
+      sql:`SELECT label AS hospital, published_revenue AS published_usd,
        state_revenue AS state_usd,
        published_revenue - state_revenue AS gap_usd
-FROM gold.financial_ranking
+FROM warehouse.financial_ranking
 WHERE state_revenue IS NOT NULL
-ORDER BY state_usd DESC;`
-    }],
-    ["cells", {
-      name: "Where does $1.18 billion repeat?", table: "bronze.worksheet_cells",
-      note: "Two inpatient cells carry the same amount in Bangor. Use their source rows to inspect the filing.",
-      sql: `SELECT report_id, worksheet, line, col, amount, source_row
-FROM bronze.worksheet_cells
-WHERE report_id = '800403'
-  AND worksheet = 'G2' AND col = '001'
-  AND line IN ('01800', '02702')
-ORDER BY line;`
-    }],
-    ["margin", {
-      name: "Does Maine still have a surplus?", table: "gold.financial_maine",
-      note: "Only the first row is the filed result. The other two test counting the subtotal once or excluding the filing.",
-      sql: `SELECT scenario, reports, service_losses,
-       service_income AS income_usd,
-       ROUND(100.0 * pooled_margin, 2) AS margin_pct
-FROM gold.financial_maine
-ORDER BY scenario;`
-    }],
-    ["volume", {
-      name: "How many stays are disclosed?", table: "silver.inpatient_provider",
-      note: "Each row below is a calendar year. Published diagnosis groups overlap hospital totals. Never add the two.",
-      sql: `SELECT year, COUNT(*) AS hospitals,
-       SUM(discharges) AS stays,
-       SUM(visible_cases) AS disclosed_stays,
-       COUNT(report_id) AS matched_reports
-FROM silver.inpatient_provider
-WHERE year BETWEEN 2013 AND ${year}
-GROUP BY year
-ORDER BY year DESC;`
-    }],
-    ["bridge", {
-      name: "Which stays line up with cost reports?", table: "silver.aligned_reports",
-      note: "Same provider, state, and dates. Stays are Original Medicare only. The margin covers all payers at matched hospitals.",
-      sql: `SELECT p.year, COUNT(*) AS providers,
-       COUNT(f.report_id) AS matched,
-       SUM(CASE WHEN f.report_id IS NOT NULL
-                THEN p.discharges END) AS matched_stays,
-       ROUND(100.0 * SUM(f.service_income)
-             / NULLIF(SUM(f.revenue), 0), 2) AS margin_pct
-FROM silver.inpatient_provider p
-LEFT JOIN silver.aligned_reports f USING (year, ccn, report_id)
-WHERE p.year = ${year}
-GROUP BY p.year;`
-    }],
-    ["study", {
-      name: "What changes the $70.5M estimate?", table: "gold.inpatient_sensitivity",
-      note: "FY2014 joint replacements. Weight hospitals or stays equally. Try cutoff = 99 to move hospitals with exactly 100 stays.",
-      sql: `SELECT weighting, low_cases,
-       ROUND(gap) AS gap_per_stay_usd,
-       round_first AS hypothetical_usd
-FROM gold.inpatient_sensitivity
-WHERE cohort = 'all' AND cutoff = 100
-ORDER BY weighting;`
-    }],
-    ["rebuild", {
-      name: "Rebuild the study from hospital rows", table: "silver.inpatient_study",
-      note: "Set any volume cutoff for FY2014 joint replacements. Compare average payments per hospital and per stay in each group.",
-      sql: `WITH groups AS (
-  SELECT CASE WHEN discharges <= 100 THEN 'Low' ELSE 'High' END AS volume,
-         discharges, avg_medicare
-  FROM silver.inpatient_study
-)
-SELECT volume, SUM(discharges) AS stays,
-       ROUND(AVG(avg_medicare), 2) AS by_hospital_usd,
-       ROUND(SUM(discharges * avg_medicare)
-             / SUM(discharges), 2) AS by_stay_usd
-FROM groups
-GROUP BY volume;`
-    }],
-    ["provider", {
-      name: "Follow one hospital over time", table: "silver.inpatient_provider",
-      note: "Bangor’s provider name changes. The CMS number connects its calendar years. Try '200009' for Portland.",
-      sql: `SELECT year, hospital, discharges AS stays,
-       ROUND(1.0 * medicare / NULLIF(discharges, 0), 2)
-         AS paid_per_stay_usd
-FROM silver.inpatient_provider
-WHERE ccn = '200033'
-ORDER BY year;`
-    }],
-    ["review", {
-      name: "When does detail exceed the total?", table: "silver.inpatient_provider",
-      note: "These records warrant a closer look. A difference alone cannot tell us which source needs correction.",
-      sql: `SELECT year, ccn, state, discharges, visible_cases,
-       visible_cases - discharges AS excess_stays
-FROM silver.inpatient_provider
-WHERE visible_cases > discharges
-ORDER BY year;`
-    }]
-  ]);
-  const replay = duck ? null : metricQuery(params,tables);
-  if (duck) {
-    const maine = examples.get("maine");
-    examples.clear();
-    if (warehouse) examples.set("maine",{...maine,table:"warehouse.financial_ranking",
-      sql:maine.sql.replace("gold.","warehouse.")});
+ORDER BY state_usd DESC;`});
     examples.set("totals", {name:"Where does the diagnosis detail stop?",table:"warehouse.inpatient_year",
       note:"Compare 12 calendar years of hospital totals and disclosed diagnoses. The counts overlap.",
       sql:"SELECT year, providers, discharges, disclosed, net_gap\nFROM warehouse.inpatient_year\nORDER BY year DESC;"});
@@ -287,18 +172,30 @@ JOIN warehouse.financial_reports f USING (ccn, report_id, state, starts, ends)
 WHERE p.year = f.file_year AND p.fiscal_status = 'aligned'
   AND f.disposition = 'Included' AND f.kind = 'STH'
 GROUP BY p.year ORDER BY p.year DESC;`});
+      // Preserve shared links to earlier examples using the physical tables.
+      examples.set("margin",{name:"Does Maine still have a surplus?",table:"warehouse.financial_maine",
+        note:"Only as_filed is the reported cohort. The other two rows test different assumptions.",
+        sql:`SELECT scenario, reports, service_losses, service_income,
+       round(100 * pooled_margin, 2) AS margin_pct
+FROM warehouse.financial_maine ORDER BY scenario;`});
+      examples.set("study",{name:"What changes the $70.5M estimate?",table:"warehouse.inpatient_sensitivity",
+        note:"FY2014 joint replacements. Change the cutoff to 99 or compare the CY population.",
+        sql:`SELECT weighting, low_cases, round(gap) AS gap_per_stay_usd,
+       round_first AS hypothetical_usd
+FROM warehouse.inpatient_sensitivity
+WHERE period = 'FY' AND cohort = 'all' AND cutoff = 100
+ORDER BY weighting;`});
+      examples.set("bridge",{name:"Which stays line up with cost reports?",table:"warehouse.inpatient_finance",
+        note:"Compare every provider with the subset that has an eligible report for exactly the same dates.",
+        sql:`SELECT year, count(*) AS providers,
+       count_if(fiscal_status = 'aligned') AS matched,
+       sum(discharges) FILTER (WHERE fiscal_status = 'aligned') AS matched_stays
+FROM warehouse.inpatient_finance
+WHERE year = ${year}
+GROUP BY year;`});
     }
-  } else {
-    examples.set("finance", {name:"What did hospitals report nationally?",table:"silver.financial_reports",
-      note:"Eligible short-term hospital summaries. Group by CMS file year. Fiscal dates can vary.",
-      sql:`SELECT file_year, COUNT(*) AS reports,
-       SUM(service_income < 0) AS losses,
-       ROUND(100.0 * SUM(service_income) / NULLIF(SUM(revenue), 0), 2) AS margin_pct
-FROM silver.financial_reports
-WHERE disposition = 'Included' AND kind = 'STH'
-GROUP BY file_year ORDER BY file_year DESC;`});
-    if (replay) examples.set("dashboard",replay);
   }
+  if (metric) examples.set("dashboard",metric);
   for (const [key, ex] of examples) $("examples").add(new Option(ex.name, key));
 
   // Keep the open query independent from the table under inspection. A user
@@ -374,12 +271,18 @@ GROUP BY file_year ORDER BY file_year DESC;`});
     }
   }
   function showPanel(name, file, line) {
+    toggleTree(false);
+    const nav = document.querySelector(".workbench");
+    // Keep the same controls in reach after scrolling a long query or file.
+    if (nav.getBoundingClientRect().top < 0) nav.scrollIntoView({block:"start"});
     for (const tab of tabs) tab.setAttribute("aria-pressed", String(tab.dataset.panel === name));
     $("editor").hidden = name !== "editor";
     $("inspect").hidden = name === "editor" || name === "files";
     $("workfiles").hidden = name !== "files";
     document.querySelector(".workbench").classList.toggle("filesOpen",name === "files");
     if (name === "files") {
+      if (!file && !$("workfiles").dataset.path && examples.get(active)?.source)
+        [file,line] = examples.get(active).source;
       window.openProjectFiles(file,line);
       return;
     }
@@ -471,6 +374,7 @@ GROUP BY file_year ORDER BY file_year DESC;`});
   editor.onscroll = syncScroll;
   editor.oninput = () => {
     paint();
+    $("paint").classList.remove("showCalculation");
     if (!busy) clearResult("Edited · Run to refresh");
     $("context").textContent = editor.value === examples.get(active).sql ? examples.get(active).note :
       "Custom query · Check the dates, units, and scope of each table before combining rows.";
@@ -509,6 +413,12 @@ GROUP BY file_year ORDER BY file_year DESC;`});
       const original = window.POA_WORKSPACE.find(f=>f.path===file);
       // Preserve the exact production SQL, including DuckDB-specific casts.
       const python = file.endsWith(".py");
+      if (warehouse) {
+        $("sourceRoute").querySelector("span").textContent = file.split("/").pop()+" · Line "+line;
+        // The live editor already shows the model SELECT. Keep the original
+        // Python aggregation beside its SQL translation for comparison.
+        $("original").hidden = !python;
+      }
       $("sourceSQL").textContent = python ? "View original Python ↗" : "View original SQL ↗";
       $("original").querySelector("h3").textContent = (python ? "Original Python" : "Original DuckDB SQL") + " · " + file + " · Lines " + first + "–" + last;
       $("original").querySelector("pre").textContent = original.text.split(/\r?\n/).slice(first-1,last).join("\n");
@@ -517,6 +427,22 @@ GROUP BY file_year ORDER BY file_year DESC;`});
     editor.value = saved.get(key) ?? ex.sql;
     editor.scrollTop = editor.scrollLeft = 0;
     editor.oninput();
+    // A model can span several screens. Start on the source expression
+    // that produced the selected value, with its surrounding SQL editable.
+    // Once the draft changes, its line positions no longer match the model.
+    if (warehouse && ex.source && editor.value===ex.sql) {
+      const [path,line] = ex.source;
+      const source = window.POA_WORKSPACE.find(f=>f.path===path).text.split(/\r?\n/)[line-1].trim();
+      const index = ex.sql.split("\n").findIndex(row=>row.trim()===source);
+      if (index>=0) {
+        const style = getComputedStyle(editor);
+        const top = parseFloat(style.paddingTop)+index*parseFloat(style.lineHeight);
+        $("paint").style.setProperty("--expression-top",top+"px");
+        $("paint").classList.add("showCalculation");
+        editor.scrollTop = Math.max(0,top-editor.clientHeight/2);
+        syncScroll();
+      }
+    }
     // Only reviewed examples auto-run. A draft might be incomplete or slow.
     if (!autorun) {
       setBusy(false);
@@ -586,7 +512,11 @@ GROUP BY file_year ORDER BY file_year DESC;`});
     $("metrics").textContent = "Running…";
     const seconds = warehouse ? 60 : 5;
     timer = setTimeout(() => stop("Stopped after "+seconds+" seconds · Narrow your query"),seconds*1000);
-    worker.postMessage({sql: submitted});
+    // Only this verified, unchanged filing model fixes the 2022 edition in
+    // its first CTE. A visitor edit restores ordinary DuckDB scan planning.
+    const maineEdition = warehouse && metric?.table==="warehouse.financial_maine" &&
+      submitted===metric.sql && active==="dashboard";
+    worker.postMessage({sql:submitted, maineEdition});
   }
   function execute() {
     if (busy) return;
@@ -612,11 +542,12 @@ GROUP BY file_year ORDER BY file_year DESC;`});
     }
     if (worker) return send();
     try {
-      worker = warehouse ? new Worker("duckdb.js?v=warehouse2") : catalogWorker();
+      worker = warehouse ? warehouseClient.worker() : catalogWorker();
       worker.onmessage = receive;
       worker.onerror = () => stop("Couldn’t open "+(warehouse ? "DuckDB" : "SQLite")+" · Reload or retry Run");
       timer = setTimeout(() => stop("Load timed out · Retry Run"),warehouse ? 60000 : 20000);
-      worker.postMessage({tables:catalog.tables});
+      worker.postMessage({tables:catalog.tables,
+        marginMacro:warehouse ? warehouseMetric.marginMacro() : undefined});
     } catch {
       stop("This editor needs WebAssembly, workers, and the full review package.");
     }
@@ -722,10 +653,18 @@ GROUP BY file_year ORDER BY file_year DESC;`});
     link.click();
     setTimeout(() => URL.revokeObjectURL(link.href),1000);
   };
-  const initial = params.get("example");
+  const requested = params.get("example");
+  const aliases = new Map([["volume","totals"],["rebuild","study"],["finance","hospitals"]]);
+  const initial = warehouse ? aliases.get(requested) || requested : requested;
   const panel = params.get("panel");
   const inspectOnly = warehouse && ["columns","lineage","sample","files","dbt"].includes(panel);
-  openQuery(replay ? "dashboard" : examples.has(initial) ? initial : examples.keys().next().value,false,!inspectOnly);
+  openQuery(metric ? "dashboard" : examples.has(initial) ? initial : examples.keys().next().value,false,!inspectOnly && !routeError);
+  if (routeError) {
+    editor.value = "";
+    paint();
+    $("context").textContent = "Choose a query above or return to your dashboard.";
+    fail(routeError);
+  }
   if (panel === "dbt") showPanel("files","dbt/tests/maine_worksheet.sql",1);
   else if (["columns","lineage","sample","files"].includes(panel)) showPanel(panel);
 })();

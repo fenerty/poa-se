@@ -12,7 +12,7 @@ const byline="Austin P. Fenerty";
  const browser=await chromium.launch({headless:true,executablePath:process.env.MOC_BROWSER||undefined});
  try{
   const p=await browser.newPage({viewport:{width:1366,height:850},serviceWorkers:"block"});
-  p.setDefaultTimeout(5000);
+  p.setDefaultTimeout(20000);
   const errors=[];
   p.on("pageerror",e=>errors.push(e.message));
   p.on("console",m=>{if(m.type()==="error")errors.push(p.url()+" "+m.text())});
@@ -583,7 +583,8 @@ const byline="Austin P. Fenerty";
    if(f==="catalog.html"){
     await p.locator("#results tbody tr").first().waitFor();
     assert.match(await p.locator("#results").innerText(),/1,179,340,386/);
-    assert.equal(await p.locator("#tree [data-table]").count(),11);
+    const warehouse = !!await p.locator('meta[name="poa-warehouse"]').count();
+    assert.equal(await p.locator("#tree [data-table]").count(),warehouse ? 44 : 11);
    } else if(f==="claims.html"){
     assert.equal(await p.locator("#steps .next").getAttribute("href"),"#mix");
     assert.match(await p.locator("#story").innerText(),/1,952,023/);

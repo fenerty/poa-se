@@ -1,6 +1,6 @@
-/* Routes contain metric identifiers and release keys, never SQL text. Use
-   the actual DuckDB model as the source of record. The editable SQLite
-   replay narrows the same calculation to one selected cohort and metric. */
+/* Offline ZIP only. Pages excludes this file and its SQLite snapshot.
+   The smaller review edition preserves a self-contained dashboard exercise
+   without fetching the warehouse. Never read executable text from a URL. */
 function metricQuery(params, tables) {
   const key = params.get("metric");
   const step = params.get("step");
@@ -27,7 +27,7 @@ function metricQuery(params, tables) {
 FROM silver.inpatient_provider
 WHERE year = ${year};`};
   }
-  if (key === "round_first" && step === "research") {
+  if (key === "round_first" && step === "research" && params.get("period")!=="CY") {
     const cutoff = params.get("cutoff") === "99" ? 99 : 100;
     const stay = params.get("weighting") === "stay";
     const matched = params.get("cohort") === "aligned";
@@ -114,4 +114,119 @@ FROM adjusted;` :
       (scope === "selected" ? " · Report " : " · Excluding report ") + report : ""}. ${key === "pooled_margin" ?
       "Divide total service income by total net patient revenue." : "Includes eligible summaries even when worksheet IDs differ."}`,
     sql:select + "\nFROM silver.financial_reports\nWHERE " + filters.join("\n  AND ") + ";"};
+}
+
+// The offline sample has a separate schema and never needs the network.
+function offlineExamples(year) {
+  const examples = new Map([
+    ["maine", {
+      name: "Who ranks first in Maine?", table: "gold.financial_ranking",
+      note: "Compare net patient revenue for the two leaders. Change the last line to ORDER BY published_usd DESC.",
+      sql: `SELECT label AS hospital,
+       published_revenue AS published_usd,
+       state_revenue AS state_usd,
+       published_revenue - state_revenue AS gap_usd
+FROM gold.financial_ranking
+WHERE state_revenue IS NOT NULL
+ORDER BY state_usd DESC;`
+    }],
+    ["cells", {
+      name: "Where does $1.18 billion repeat?", table: "bronze.worksheet_cells",
+      note: "Two inpatient cells carry the same amount in Bangor. Use their source rows to inspect the filing.",
+      sql: `SELECT report_id, worksheet, line, col, amount, source_row
+FROM bronze.worksheet_cells
+WHERE report_id = '800403'
+  AND worksheet = 'G2' AND col = '001'
+  AND line IN ('01800', '02702')
+ORDER BY line;`
+    }],
+    ["margin", {
+      name: "Does Maine still have a surplus?", table: "gold.financial_maine",
+      note: "Only the first row is the filed result. The other two test counting the subtotal once or excluding the filing.",
+      sql: `SELECT scenario, reports, service_losses,
+       service_income AS income_usd,
+       ROUND(100.0 * pooled_margin, 2) AS margin_pct
+FROM gold.financial_maine
+ORDER BY scenario;`
+    }],
+    ["volume", {
+      name: "How many stays are disclosed?", table: "silver.inpatient_provider",
+      note: "Each row below is a calendar year. Published diagnosis groups overlap hospital totals. Never add the two.",
+      sql: `SELECT year, COUNT(*) AS hospitals,
+       SUM(discharges) AS stays,
+       SUM(visible_cases) AS disclosed_stays,
+       COUNT(report_id) AS matched_reports
+FROM silver.inpatient_provider
+WHERE year BETWEEN 2013 AND ${year}
+GROUP BY year
+ORDER BY year DESC;`
+    }],
+    ["bridge", {
+      name: "Which stays line up with cost reports?", table: "silver.aligned_reports",
+      note: "Same provider, state, and dates. Stays are Original Medicare only. The margin covers all payers at matched hospitals.",
+      sql: `SELECT p.year, COUNT(*) AS providers,
+       COUNT(f.report_id) AS matched,
+       SUM(CASE WHEN f.report_id IS NOT NULL
+                THEN p.discharges END) AS matched_stays,
+       ROUND(100.0 * SUM(f.service_income)
+             / NULLIF(SUM(f.revenue), 0), 2) AS margin_pct
+FROM silver.inpatient_provider p
+LEFT JOIN silver.aligned_reports f USING (year, ccn, report_id)
+WHERE p.year = ${year}
+GROUP BY p.year;`
+    }],
+    ["study", {
+      name: "What changes the $70.5M estimate?", table: "gold.inpatient_sensitivity",
+      note: "FY2014 joint replacements. Weight hospitals or stays equally. Try cutoff = 99 to move hospitals with exactly 100 stays.",
+      sql: `SELECT weighting, low_cases,
+       ROUND(gap) AS gap_per_stay_usd,
+       round_first AS hypothetical_usd
+FROM gold.inpatient_sensitivity
+WHERE cohort = 'all' AND cutoff = 100
+ORDER BY weighting;`
+    }],
+    ["rebuild", {
+      name: "Rebuild the study from hospital rows", table: "silver.inpatient_study",
+      note: "Set any volume cutoff for FY2014 joint replacements. Compare average payments per hospital and per stay in each group.",
+      sql: `WITH groups AS (
+  SELECT CASE WHEN discharges <= 100 THEN 'Low' ELSE 'High' END AS volume,
+         discharges, avg_medicare
+  FROM silver.inpatient_study
+)
+SELECT volume, SUM(discharges) AS stays,
+       ROUND(AVG(avg_medicare), 2) AS by_hospital_usd,
+       ROUND(SUM(discharges * avg_medicare)
+             / SUM(discharges), 2) AS by_stay_usd
+FROM groups
+GROUP BY volume;`
+    }],
+    ["provider", {
+      name: "Follow one hospital over time", table: "silver.inpatient_provider",
+      note: "Bangor’s provider name changes. The CMS number connects its calendar years. Try '200009' for Portland.",
+      sql: `SELECT year, hospital, discharges AS stays,
+       ROUND(1.0 * medicare / NULLIF(discharges, 0), 2)
+         AS paid_per_stay_usd
+FROM silver.inpatient_provider
+WHERE ccn = '200033'
+ORDER BY year;`
+    }],
+    ["review", {
+      name: "When does detail exceed the total?", table: "silver.inpatient_provider",
+      note: "These records warrant a closer look. A difference alone cannot tell us which source needs correction.",
+      sql: `SELECT year, ccn, state, discharges, visible_cases,
+       visible_cases - discharges AS excess_stays
+FROM silver.inpatient_provider
+WHERE visible_cases > discharges
+ORDER BY year;`
+    }]
+  ]);
+    examples.set("finance", {name:"What did hospitals report nationally?",table:"silver.financial_reports",
+      note:"Eligible short-term hospital summaries. Group by CMS file year. Fiscal dates can vary.",
+      sql:`SELECT file_year, COUNT(*) AS reports,
+       SUM(service_income < 0) AS losses,
+       ROUND(100.0 * SUM(service_income) / NULLIF(SUM(revenue), 0), 2) AS margin_pct
+FROM silver.financial_reports
+WHERE disposition = 'Included' AND kind = 'STH'
+GROUP BY file_year ORDER BY file_year DESC;`});
+  return examples;
 }

@@ -2,19 +2,11 @@
    Keep long file names and source lines inside their own scroll regions. */
 #workfiles {
   display:grid;
-  grid-template-columns:clamp(248px,22vw,286px) minmax(0,1fr);
+  grid-template-columns:var(--sidebar) minmax(0,1fr);
   --source-height:clamp(325px,calc(100dvh - 426px),760px);
 }
 #ws-browse {display:none}
-#ws-files {
-  background:#fbfcfe;
-  border-radius:0 0 0 12px;
-  border-right:1px solid var(--rule);
-  padding:17px 12px 14px;
-  display:flex;
-  flex-direction:column;
-  max-height:calc(var(--source-height) + 180px);
-}
+#ws-files {max-height:calc(var(--source-height) + 180px)}
 #ws-files h2,.ws-heading,.ws-controls,#ws-jump,.ws-info {
   display:flex;
   align-items:center;
@@ -22,8 +14,7 @@
 }
 #ws-files h2 {padding-inline:6px; justify-content:space-between}
 #ws-count,#ws-status,.ws-info {font-size:13px; font-weight:400; color:var(--quiet)}
-#ws-files .search {margin:12px 2px}
-#ws-tree {position:relative; overflow:auto; padding:3px; overscroll-behavior:contain; --layer:#617faa}
+#ws-tree {position:relative; overflow:auto; padding:3px; overscroll-behavior:contain; scrollbar-width:thin; --layer:#617faa}
 #ws-tree summary {padding-left:25px}
 #ws-tree summary::after {left:9px}
 #ws-tree button {
@@ -55,7 +46,7 @@
 #ws-tree button:hover,#ws-tree button[aria-current] {background:var(--wash); color:var(--blue)}
 #ws-tree button[aria-current] {font-weight:700; box-shadow:inset 3px 0 var(--blue)}
 #ws-tree p {padding:10px}
-#ws-reader {padding:14px 20px 10px}
+#ws-reader {padding:13px var(--gutter-x) 10px}
 .ws-heading,.ws-controls,.ws-info {flex-wrap:wrap}
 #ws-name {
   display:flex;
@@ -73,7 +64,7 @@
 #ws-status:empty {display:none}
 #ws-status {color:var(--teal)}
 #ws-reader button,#ws-reader select,#ws-line {font-size:13px; padding:5px 10px; min-height:33px}
-#ws-copy {color:var(--blue)}
+#ws-reader #ws-copy {color:var(--blue); padding:7px 11px}
 .ws-controls {margin-bottom:10px; font-size:13px; color:var(--quiet)}
 #ws-outline {max-width:min(100%,260px); text-overflow:ellipsis}
 #ws-jump {gap:6px}
@@ -127,27 +118,21 @@
 .ws-receipt {padding:12px; background:var(--fog); border-radius:6px}
 #ws-digest {display:block; font:13px/1.5 var(--mono); overflow-wrap:anywhere; margin:4px 0 9px}
 @media(max-width:1000px) {
-  #ws-reader {padding-inline:13px}
-  #ws-files {padding-inline:6px}
   #ws-tree button {font-size:12.5px}
   #ws-outline {max-width:180px}
 }
 @media(max-width:800px) {
   #workfiles {display:block; --source-height:clamp(305px,49dvh,580px)}
-  #ws-browse {display:block; width:100%; color:var(--blue); text-align:left; background:var(--fog);
-    border:none; border-bottom:1px solid var(--rule); border-radius:0; min-height:40px}
-  #ws-browse[aria-expanded=false] + #ws-files {display:none}
-  #ws-files {max-height:45dvh; border-width:0 0 1px; border-bottom:1px solid var(--rule); padding:10px}
-  #ws-files input {font-size:16px}
+  #ws-files {max-height:45dvh}
   #ws-tree button {font-size:14px; min-height:40px}
   #ws-pane {font-size:13px; line-height:20px; --gutter:37px}
   .ws-line {padding-right:7px; column-gap:7px}
   .ws-line::before {padding-right:6px; font-size:12px}
   #ws-reader button,#ws-reader select,#ws-line {min-height:37px}
 }
-@media(max-width:580px) {
-  #ws-reader {padding:12px 10px}
-  #ws-name {font-size:13px; gap:2px 5px; flex:1}
+@media(max-width:650px) {
+  #ws-reader {padding-top:10px}
+  #ws-name {font-size:12px; gap:2px 7px; flex:1}
   #ws-name span::after {margin-left:5px}
   #ws-name span:first-child {display:none}
   #ws-name strong {flex-basis:100%}
@@ -155,6 +140,7 @@
   .ws-controls {gap:7px}
   #ws-outline {flex-basis:100%; max-width:100%}
   #ws-reader button {padding-inline:7px}
+  #ws-reader #ws-copy {font-size:12px; padding:7px; min-height:0}
   .ws-info {font-size:12px}
   #ws-reader #ws-line {font-size:16px}
 }

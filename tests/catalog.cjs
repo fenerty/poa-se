@@ -1,11 +1,10 @@
 // Run against a local source or extracted site with external traffic blocked.
-// POA_CATALOG_URL optionally targets the published project directory instead.
+// Only the offline edition ships SQLite. Use warehouse-browser.cjs for Pages.
 const {chromium} = require("playwright");
 const {pathToFileURL} = require("node:url");
 const {resolve} = require("node:path");
 const assert = require("node:assert/strict");
-const base = process.env.POA_CATALOG_URL ||
-  pathToFileURL(resolve(process.env.MOC_SITE || resolve(__dirname,"../site"))).href + "/";
+const base = pathToFileURL(resolve(process.env.MOC_SITE || resolve(__dirname,"../site"))).href + "/";
 (async () => {
   const browser = await chromium.launch({headless:true,executablePath:process.env.MOC_BROWSER || undefined});
   try {
@@ -15,7 +14,6 @@ const base = process.env.POA_CATALOG_URL ||
     p.on("pageerror", e => errors.push(e.message));
     p.on("console", m => { if (m.type()==="error") errors.push(m.text()); });
     await p.route(/^https?:/, r => {
-      if (base.startsWith("https:") && r.request().url().startsWith(base)) return r.continue();
       errors.push(r.request().url());
       return r.abort();
     });
