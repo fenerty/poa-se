@@ -1,0 +1,168 @@
+/* Which source rows produced this number?
+ *
+ * The build materializes tables. In a read-only browser, reuse each exact
+ * SELECT as a common table expression (CTE) and let DuckDB resolve the
+ * input names in the warehouse schema. The last SELECT applies the clicked
+ * filters and the display units. The SQL itself never travels in a URL.
+ */
+const warehouseMetric = (() => {
+  "use strict";
+  const finance = "warehouse/financial_gold.sql";
+  const history = "warehouse/inpatient_history.sql";
+  const study = "warehouse/inpatient_research.sql";
+
+  // Locate both the executable body and the corresponding source lines in
+  // the verified file bundle. Refuse an unexpected definition rather than
+  // quietly substituting another formula or opening the wrong source line.
+  function definition(path, start, stop = /;$/m) {
+    const text = window.POA_WORKSPACE.find(file=>file.path===path)?.text;
+    const marker = text?.match(start);
+    const offset = marker && marker.index + marker[0].length;
+    const rest = marker && text.slice(offset);
+    const end = rest?.search(stop);
+    if (!marker || end<1) throw Error("Missing model definition in "+path);
+    const sql = rest.slice(0,end);
+    const first = text.slice(0,offset).split("\n").length;
+    const lines = sql.split("\n");
+    return {sql, source(needle) {
+      const index = lines.findIndex(line=>line.includes(needle));
+      if (index<0) throw Error("Missing calculation in "+path);
+      return [path,first+index,first,first+lines.length-1];
+    }};
+  }
+  function model(path,name) {
+    // Names here come only from fixed model names below.
+    return definition(path,new RegExp("^CREATE (?:TEMP )?(?:TABLE|VIEW) "+name+" AS\\r?\\n","m"));
+  }
+  const cte = (name,body)=>name+" AS (\n"+body+"\n)";
+  const query = (steps,output)=>"WITH "+steps.join(",\n")+"\n"+output+";";
+
+  const labels = new Map([
+    ["revenue","Net patient revenue"],["expense","Operating expenses"],
+    ["service_income","Service income"],["pooled_margin","Combined margin"],
+    ["reports","Reports"],["service_losses","Patient-service losses"],
+    ["net_losses","Net losses"],["net_income","Net income"]
+  ]);
+  function project(key) {
+    if (key==="pooled_margin") return "round(100 * pooled_margin, 2) AS margin_pct";
+    if (key==="service_losses") return "service_losses, reports";
+    return key;
+  }
+  const cohort = ()=>cte("gold_cohort",model(finance,"gold_cohort").sql);
+
+  function dashboard(params,key) {
+    if (!labels.has(key)) return;
+    const {dashboard,maine} = window.POA_FINANCE.view;
+    // Only release-backed combinations can supply the predicate. Keep
+    // national rows separate from the states already included in them.
+    const match = dashboard.find(row=>String(row.file_year)===params.get("year") &&
+      row.kind===params.get("kind") && row.region===params.get("region"));
+    if (!match) return;
+    const {file_year:year,kind,region} = match;
+    const filter = "file_year = "+year+" AND kind = '"+kind+"' AND region = '"+region+"'";
+    const scope = params.get("scope");
+    const name = labels.get(key);
+    const gold = model(finance,"financial_dashboard");
+    if (!scope) return {
+      name, table:"warehouse.financial_dashboard",source:gold.source("AS "+key),
+      note:region+" · "+year+" · "+(kind==="STH" ? "Short-term" : "Critical access")+
+        " hospitals. All eligible summaries count, including those without an exact worksheet match.",
+      sql:query([cohort(),cte("dashboard",gold.sql)],
+        "SELECT "+project(key)+"\nFROM dashboard\nWHERE "+filter)
+    };
+
+    // The comparison bars and filing details exist only for the guided
+    // Maine cohort. Their input SELECT lives inside the Python publisher.
+    const row = maine.find(r=>r.report_id===params.get("report"));
+    if (!row || region!=="ME" || year!==2022 || kind!=="STH") return;
+    const detail = definition("pipeline/financial_view.py",/^    maine = records\(db, """\r?\n/m,/"""\)/);
+    const rows = [
+      cte("financial_lineage",model("warehouse/financial_views.sql","financial_lineage").sql),
+      cte("maine_reports",detail.sql)
+    ];
+    const report = "report_id = '"+row.report_id+"'";
+    if (scope==="selected" && ["revenue","expense","service_income"].includes(key)) return {
+      name,table:"warehouse.financial_reports",source:detail.source(key),
+      note:"Maine · 2022 · Report "+row.report_id+". This SQL comes from the Python briefing build.",
+      sql:query(rows,"SELECT "+key+"\nFROM maine_reports\nWHERE "+report)
+    };
+    if (scope==="others" && key==="service_income") return {
+      name,table:"warehouse.financial_dashboard",source:gold.source("AS service_income"),
+      note:"Maine · 2022 · The chart subtracts report "+row.report_id+" from the cohort total in JavaScript. The final SELECT repeats that subtraction.",
+      sql:query([cohort(),cte("dashboard",gold.sql),...rows],
+        "-- Reproduce the chart’s subtraction using the two original model outputs.\n"+
+        "SELECT d.service_income - m.service_income AS service_income\n"+
+        "FROM dashboard d CROSS JOIN maine_reports m\nWHERE "+filter+"\n  AND "+report)
+    };
+  }
+
+  function scenario(params,key) {
+    const scenarios = new Map([["as_filed","As filed"],["count_once","Count once"],["omit_report","Omit report"]]);
+    const choice = params.get("scenario");
+    if (!scenarios.has(choice) || !["revenue","expense","service_income","pooled_margin","service_losses"].includes(key)) return;
+    const maine = model(finance,"financial_maine");
+    // This exact filing is in hcris-2022. Read its edition before the
+    // source model checks both worksheet coordinates and archive members.
+    return {
+      name:labels.get(key),table:"warehouse.financial_maine",source:maine.source("AS "+key),
+      note:"Maine · 2022 · "+scenarios.get(choice)+". Both tests leave the filed amounts unchanged.",
+      sql:query([cohort(),
+        cte("financial_cells","SELECT * FROM warehouse.financial_cells WHERE edition = 'hcris-2022'"),
+        cte("gold_subtotal",model(finance,"gold_subtotal").sql),cte("scenarios",maine.sql)],
+        "SELECT "+project(key)+"\nFROM scenarios\nWHERE scenario = '"+choice+"'")
+    };
+  }
+
+  function coverage(params,key) {
+    const metrics = new Map([
+      ["discharges","Provider stays"],["disclosed","Stays in published groups"],
+      ["visible_pct","Share disclosed"],["net_gap","Gap between files"],
+      ["payment_per_discharge","Medicare dollars per stay"]
+    ]);
+    const year = params.get("year");
+    if (!metrics.has(key) || !/^(201[3-9]|202[0-4])$/.test(year)) return;
+    const annual = model(history,"inpatient_year");
+    // The briefing shows the share and the nearest dollar. Preserve the
+    // model's two different denominators for volume and priced stays.
+    const projection = key==="visible_pct" ? "round(100 * disclosed / discharges, 1) AS visible_pct" :
+      key==="payment_per_discharge" ? "round(payment_per_discharge) AS payment_per_discharge" : key;
+    return {
+      name:metrics.get(key),table:"warehouse.inpatient_year",
+      source:annual.source("AS "+(key==="visible_pct" ? "disclosed" : key)),
+      note:"Calendar "+year+" · All reported stays count for volume. The payment average uses only stays with reported payments.",
+      sql:query([cte("annual",annual.sql)],"SELECT "+projection+"\nFROM annual\nWHERE year = "+year)
+    };
+  }
+
+  function research(params,key) {
+    // Historical links predate the CY option and always meant federal FY.
+    const period = params.get("period") ?? "FY", cutoff = params.get("cutoff");
+    const weighting = params.get("weighting"), cohort = params.get("cohort");
+    if (key!=="round_first" || !["FY","CY"].includes(period) || !["99","100"].includes(cutoff) ||
+        !["hospital","stay"].includes(weighting) || !["all","aligned"].includes(cohort)) return;
+    const result = model(study,"inpatient_sensitivity");
+    return {
+      name:"Hypothetical payment difference",table:"warehouse.inpatient_sensitivity",source:result.source("AS round_first"),
+      note:period+"2014 · Equal weight per "+weighting+" · "+(cohort==="all" ? "All disclosed hospitals" : "Exact dates only")+
+        ". The study rounds the gap before multiplying. This is a hypothetical difference.",
+      sql:query([cte("inpatient_results",model(study,"inpatient_results").sql),cte("sensitivity",result.sql)],
+        "SELECT round_first\nFROM sensitivity\nWHERE period = '"+period+"' AND cutoff = "+cutoff+
+        "\n  AND cohort = '"+cohort+"' AND weighting = '"+weighting+"'")
+    };
+  }
+
+  function metric(params) {
+    const key = params.get("metric");
+    if (!key || params.get("from")==="national") return;
+    switch (params.get("step")) {
+      case "dashboard": return dashboard(params,key);
+      case "decision": return scenario(params,key);
+      case "coverage": return coverage(params,key);
+      case "research": return research(params,key);
+    }
+  }
+  // The worker installs this exact, trusted declaration once before
+  // accepting any visitor queries. The editor only issues read-only SQL.
+  metric.marginMacro = ()=>definition(finance,/^(?=CREATE TEMP MACRO gold_margin\()/m).sql+";";
+  return metric;
+})();

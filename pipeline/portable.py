@@ -299,7 +299,7 @@ def collect():
     pid=panel["id"]
     paths=["site/"+p+".html" for p in PAGES]+["site/"+p for p in ASSETS]
     companion={"README.md","docs/medicare-lineage.png","workflows/monitor.yml","requirements.txt","requirements-study.txt","requirements-audit.txt","tests/check-site.cjs",
-               "tests/warehouse-browser.cjs","pipeline/pay.py","pipeline/provisional.py"}
+               "tests/warehouse-browser.cjs","tests/national-metrics.cjs","pipeline/pay.py","pipeline/provisional.py"}
     paths+=sorted(companion)
     paths+=["config/geisinger.json","config/news.lock.json","config/news-notes.json","data/monitor/news.json",
             "workflows/news.yml"]
@@ -373,14 +373,16 @@ def collect():
     # workspace loads the full browser extract. No private DuckDB session,
     # temporary database, or local service metadata belongs in this list.
     paths+=["site/catalog.html","site/catalog.css","site/catalog.js","site/catalog-engine.js",
-            "site/launchpad.js","site/catalog-metrics.js","site/workspace.js","site/workspace.css",
+            "site/launchpad.js","site/offline-metrics.js","site/workspace.js","site/workspace.css",
             workspace.OUTPUT,"pipeline/workspace.py",
             catalog.OUTPUT,"site/vendor/sql-wasm-inline.js","site/vendor/sql-js-license.md",
             "docs/catalog.md","pipeline/catalog.py","tests/test_catalog.py"]
     # Include the publication contract for review. The Pages builder alone
     # supplies the hosting marker, Wasm dependencies, and Parquet files.
-    paths+=["site/duckdb.js","pipeline/pages.py","pipeline/public_warehouse.py","pipeline/duckdb_wasm.py",
-            "tests/test_pages.py","tests/test_public_warehouse.py","docs/public-fields.md"]
+    paths+=["site/duckdb.js","site/warehouse-client.js","site/warehouse-metrics.js","site/national-metrics.js",
+            "pipeline/pages.py","pipeline/public_warehouse.py","pipeline/duckdb_wasm.py",
+            "tests/test_pages.py","tests/test_public_warehouse.py","tests/test_warehouse_metrics.py",
+            "docs/public-fields.md"]
     paths+=["pipeline/"+module+".py" for module in
             ("financial","financial_silver","financial_gold","financial_research","financial_view","financial_receipt")]
     paths+=["tests/test_"+module+".py" for module in

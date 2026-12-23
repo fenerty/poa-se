@@ -21,11 +21,15 @@ class PagesEdition(unittest.TestCase):
                 b'<head><script defer src="catalog-data.js?v=b8ffc6c5"></script>'
                 b'<script defer src="vendor/sql-wasm-inline.js"></script>'
                 b'<script defer src="catalog-engine.js"></script>'
+                b'<script defer src="offline-metrics.js"></script>'
                 b'<script defer src="duckdb.js?v=1"></script></head>'
             ),
-            "site/financial.html": b"<head></head>",
+            "site/financial.html": b'<head><script defer src="catalog-engine.js?v=1"></script></head>',
+            "site/claims.html": b"<head></head>",
+            **{"site/" + name.decode(): b"offline only" for name in pages.SNAPSHOT},
+            "site/vendor/sql-js-license.md": b"license",
             "site/inpatient-release.js": selector,
-            "site/catalog.js": pages.public_warehouse.MANIFEST_SHA256.encode(),
+            "site/warehouse-client.js": pages.public_warehouse.MANIFEST_SHA256.encode(),
             "site/duckdb.js": " ".join(pages.duckdb_wasm.PINS.values()).encode(),
         }
         self.part = "inpatient_service-2014-0123456789abcdef.parquet"
@@ -47,12 +51,18 @@ class PagesEdition(unittest.TestCase):
         self.assertEqual(json.loads(edition.pop("checksums.json")),
                          {path: sha256(data).hexdigest() for path, data in edition.items()})
 
-    def test_only_hosted_snapshot_scripts_are_deferred(self):
+    def test_only_duckdb_is_published(self):
         template = self.portable["site/catalog.html"]
         hosted = pages.hosted_catalog(template)
-        self.assertEqual(hosted.count(b'type="application/json" data-snapshot="'), 3)
-        self.assertEqual(hosted.count(b'<script defer src='), 1)
-        self.assertIn(b'data-snapshot="catalog-data.js?v=b8ffc6c5"', hosted)
+        edition = self.assemble()
+        for name in pages.SNAPSHOT:
+            self.assertNotIn("site/"+name.decode(), edition)
+            self.assertNotIn(name, hosted)
+        for page in ("index.html", "site/financial.html","site/catalog.html"):
+            self.assertIn(pages.CLIENT, edition[page])
+            self.assertNotIn(b"catalog-engine.js", edition[page])
+        self.assertIn(b'warehouse-metrics.js',hosted)
+        self.assertIn(b'national-metrics.js',hosted)
         self.assertIn(b'<script defer src="duckdb.js?v=1"></script>', hosted)
         for change in (b"other.js", b"catalog-data.js"):
             with self.assertRaisesRegex(ValueError, "catalog scripts"):
@@ -100,7 +110,7 @@ class PagesEdition(unittest.TestCase):
                 self.assemble()
 
     def test_browser_and_builder_agree_on_hashes(self):
-        for path in ("site/catalog.js", "site/duckdb.js"):
+        for path in ("site/warehouse-client.js", "site/duckdb.js"):
             with self.subTest(path=path), patch.dict(self.portable, {path: b"stale"}):
                 with self.assertRaisesRegex(ValueError, "digest"):
                     self.assemble()

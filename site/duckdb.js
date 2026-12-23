@@ -22,7 +22,7 @@ async function load(path, sha, decodedHash) {
   return bytes;
 }
 
-async function boot(catalog) {
+async function boot(catalog, marginMacro) {
   note("Starting DuckDB in your browser…");
   for (const t of catalog) {
     tables.set(t.name,t);
@@ -73,6 +73,13 @@ async function boot(catalog) {
     "SET allowed_paths=[" + [...files.keys()].map(literal).join(",") + "]",
     "SET enable_external_access=false", "SET lock_configuration=true"
   ].join("; "));
+  // Only the workspace supplies the reviewed macro from financial_gold.sql.
+  // Editor input never enters this initialization step.
+  if (marginMacro) {
+    if (!/^CREATE TEMP MACRO gold_margin\(income_sum, revenue_sum\) AS\s+\(income_sum \/ nullif\(revenue_sum, 0\)\);$/.test(marginMacro))
+      throw Error("Review the changed financial margin definition before running queries.");
+    connection.query(marginMacro);
+  }
   parse = connection.prepare("SELECT json_serialize_sql(?::VARCHAR, skip_empty:=true, skip_null:=true)::VARCHAR");
   // Typed placeholders make the complete information schema discoverable
   // before any data downloads. Only real Parquet views are used for reads.
@@ -189,9 +196,17 @@ function scalar(value,type) {
   return String(value);
 }
 
-async function execute(input) {
+async function execute(input, maineEdition) {
   const start = performance.now();
   const {sql,reads} = plan(input);
+  // The unchanged Maine model binds both cell references to the same
+  // edition. Never infer this from a visitor's free-form SQL.
+  if (maineEdition) {
+    const cells = tables.get("financial_cells");
+    const parts = cells.files.filter(f=>f.value==="hcris-2022");
+    if (parts.length!==1 || !reads.has(cells)) throw Error("Missing 2022 worksheet edition.");
+    reads.set(cells,parts);
+  }
   let loaded;
   try { loaded = await mount(reads); }
   catch (e) {postMessage({startup:true,error:e.message}); return;}
@@ -216,8 +231,8 @@ async function execute(input) {
 
 self.onmessage = async ({data}) => {
   try {
-    if (data.tables) await boot(data.tables);
-    else await execute(data.sql);
+    if (data.tables) await boot(data.tables,data.marginMacro);
+    else await execute(data.sql,data.maineEdition);
   } catch (err) {
     postMessage({startup:!!data.tables,error:String(err.message || err).slice(0,1200)});
   }

@@ -17,6 +17,8 @@
     return;
   }
   const annual = historyData.view;
+  // The portable review edition carries only the fiscal-year study rows.
+  const warehouse = !!document.querySelector('meta[name="poa-warehouse"]');
   const chapters = ["coverage","mix","hospital","payment","lineage"];
   const onward = ["Compare the Maine hospitals","Explore hospital records","Model reimbursement","Inspect the lineage","Test a published study"];
   const state = {pair:"maine", stage:0, drg:0, ccn:"200033", scope:"all", query:"", rule:0, az:"030024",
@@ -341,7 +343,7 @@
       line("Difference",dollars(r.gap))+'</div>'+
       note(fmt(r.low_hospitals+r.high_hospitals)+" hospitals · "+fmt(r.low_cases+r.high_cases)+" disclosed stays · "+period+"2014"+(state.subset?" · Exact dates only":""))+
       '</div><div class="well" aria-live="polite"><h2>Hypothetical difference</h2>'+
-      '<p class="major blue">'+(state.period ? dollarsM(r.round_first) : metric("round_first",dollarsM(r.round_first)))+'</p>'+
+      '<p class="major blue">'+(state.period && !warehouse ? dollarsM(r.round_first) : metric("round_first",dollarsM(r.round_first)))+'</p>'+
       '<p>'+fmt(r.low_cases)+' lower-volume stays × '+dollars(r.gap)+'</p>'+
       note(state.weighting?"Hospitals with more stays have more influence.":"A hospital with 20 stays counts as much as one with 500.")+'</div></div>'+
       note("The study used the rounded gap per stay. Neither calculation proves that moving patients would save money.")+
@@ -358,7 +360,8 @@
       detail("Two more studies to investigate",'<p>Which hospitals charge the most relative to cost? Bai and Anderson’s ranking gives us a way to test the worksheet definitions behind one published result.</p>'+
         '<p class="space">Park, Kim, and Werner studied how much hospitals charge for the same conditions. The early fiscal-year files give us a starting population.</p>'+
         '<a class="details-link" href="../docs/claims-research.md">See the evidence and missing inputs</a>')+
-      '<div class="usage"><a class="query-link" data-catalog href="catalog.html">Query the FY2014 study in SQL</a>'+
+      '<div class="usage"><a class="query-link" data-catalog '+(warehouse ? 'data-metric="round_first" ' : '')+
+      'href="catalog.html">Query the '+(warehouse ? period : "FY")+'2014 study in SQL</a>'+
       '<a href="library.html">Browse the full archive</a></div>';
   }
 
@@ -389,8 +392,9 @@
       const route = new URLSearchParams(params);
       if (link.dataset.metric) {
         route.set("metric",link.dataset.metric);
-        route.set("year",link.dataset.year);
+        if (link.dataset.year) route.set("year",link.dataset.year);
         if (step==="research") {
+          route.set("period",state.period?"CY":"FY");
           route.set("cutoff",state.cutoff?"99":"100");
           route.set("cohort",state.subset?"aligned":"all");
           route.set("weighting",state.weighting?"stay":"hospital");

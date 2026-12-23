@@ -46,8 +46,10 @@ FILES = {
         "Build one row per eligible Maine report and attach worksheet amounts only for exact filing matches.",
     "dbt/tests/maine_worksheet.sql":
         "Check the Maine population, revenue totals, and repeated Bangor subtotal. Each returned row is a failure.",
-    "pipeline/catalog.py":
-        "Select the public rows and columns, document each field, and verify the browser copy against its releases.",
+    "pipeline/public_warehouse.py":
+        "Review public fields, keep suppressed counts missing, and verify the Parquet files the editor reads.",
+    "pipeline/financial_view.py":
+        "Follow the hospital selection and the dashboard numbers from the Gold tables into the briefing.",
     "pipeline/national.py":
         "Group eligible records and compare the national dashboard before and after each set of exclusions.",
     "pipeline/national_rules.py":
@@ -62,8 +64,8 @@ FILES = {
         "Build Medicare claims summaries and payment models against a specific financial release.",
     "pipeline/inpatient.py":
         "Build the multi-year inpatient tables, reconcile annual totals, and prepare the study comparison.",
-    "tests/test_catalog.py":
-        "Rebuild the public tables in SQLite and independently check the results visitors can query.",
+    "tests/test_public_warehouse.py":
+        "Check the public Parquet tables, test excluded fields, and verify suppression and reconciliation.",
     "tests/test_financial_gold.py":
         "Test the Maine ranking, the two sensitivity calculations, and the checks against false reversals.",
     "tests/test_inpatient.py":

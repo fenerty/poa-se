@@ -21,29 +21,29 @@ WAREHOUSE = "site/warehouse/"
 ENGINE = "site/duckdb/"
 META = b'<meta name="poa-warehouse" content="warehouse/manifest.json">'
 RUNTIME = frozenset(duckdb_wasm.PINS)
-SNAPSHOT = [b"catalog-data.js", b"vendor/sql-wasm-inline.js", b"catalog-engine.js"]
+SNAPSHOT = [b"catalog-data.js", b"vendor/sql-wasm-inline.js", b"catalog-engine.js", b"offline-metrics.js"]
+CLIENT = b'<script defer src="warehouse-client.js?v=workspace3"></script>'
 
 
 def hosted_catalog(template):
-    """Keep both engines available without loading the SQLite data in DuckDB.
-
-    The browser reads data-snapshot URLs in document order only when using
-    the smaller SQLite catalog. Preserve the cache keys from the source HTML.
-    ZIP and loopback sessions retain their original loading strategy.
-    """
+    """Ship one public SQL engine. The local review ZIP keeps its own scripts."""
     if template.count(b"<head>") != 1 or b'poa-warehouse' in template:
         raise ValueError("Unexpected catalog template")
     scripts = re.compile(rb'<script defer src="([^"?]+)(\?[^"]*)?"></script>')
     if [name for name, _ in scripts.findall(template) if name in SNAPSHOT] != SNAPSHOT:
         raise ValueError("Missing, duplicate, or reordered catalog scripts")
 
-    def defer_snapshot(match):
-        if match[1] not in SNAPSHOT:
-            return match[0]
-        url = match[1] + (match[2] or b"")
-        return b'<script type="application/json" data-snapshot="' + url + b'"></script>'
+    def use_warehouse(match):
+        if match[1] == b"catalog-data.js":
+            return CLIENT
+        if match[1] == b"offline-metrics.js":
+            # Bind filters to the same Gold release the dashboard just used.
+            return (b'<script defer src="financial-release.js"></script>\n  '
+                    b'<script defer src="warehouse-metrics.js?v=workspace3"></script>\n  '
+                    b'<script defer src="national-metrics.js?v=workspace3"></script>')
+        return b"" if match[1] in SNAPSHOT else match[0]
 
-    return scripts.sub(defer_snapshot, template).replace(b"<head>", b"<head>\n  " + META, 1)
+    return scripts.sub(use_warehouse, template).replace(b"<head>", b"<head>\n  " + META, 1)
 
 
 def assemble(portable, warehouse, runtime):
@@ -69,7 +69,7 @@ def assemble(portable, warehouse, runtime):
         raise ValueError("Unexpected DuckDB-Wasm filenames")
     # The browser checks the same manifest and Wasm hashes before use. Catch
     # a stale application bundle here instead of failing visitors' downloads.
-    if public_warehouse.MANIFEST_SHA256.encode() not in portable["site/catalog.js"]:
+    if public_warehouse.MANIFEST_SHA256.encode() not in portable["site/warehouse-client.js"]:
         raise ValueError("Update the catalog's public warehouse digest")
     for name, digest in duckdb_wasm.PINS.items():
         if name.endswith((".wasm", ".wasm.gz")) and digest.encode() not in portable["site/duckdb.js"]:
@@ -79,6 +79,15 @@ def assemble(portable, warehouse, runtime):
     files.update({WAREHOUSE + name: data for name, data in warehouse.items()})
     files.update({ENGINE + name: data for name, data in runtime.items()})
     files["site/catalog.html"] = hosted_catalog(portable["site/catalog.html"])
+    # Retire the duplicate catalog, engine, and SQL dictionary from Pages.
+    for name in [*SNAPSHOT, b"vendor/sql-js-license.md"]:
+        files.pop("site/" + name.decode())
+    home = files["site/financial.html"]
+    home, count = re.subn(rb'<script defer src="catalog-engine\.js(?:\?[^"]*)?"></script>', CLIENT, home)
+    if count != 1:
+        raise ValueError("Unexpected financial engine scripts")
+    files["site/financial.html"] = home.replace(b"<head>", b"<head>\n  " + META, 1)
+    files["site/claims.html"] = files["site/claims.html"].replace(b"<head>", b"<head>\n  " + META, 1)
     for private in ('START.html','READ ME.txt'):
         files.pop(private)
     # Relative assets and interactive links keep working at the project URL.

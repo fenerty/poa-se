@@ -7,17 +7,19 @@
   <meta name="description" content="Explore Austin P. Fenerty’s public healthcare warehouse. Inspect tables, follow their lineage, and run read-only SQL in your browser.">
   <title>Catalog &amp; SQL · Present on Admission: Standard Error</title>
   <link rel="icon" href="favicon.svg">
-  <link rel="stylesheet" href="catalog.css?v=warehouse2">
-  <link rel="stylesheet" href="workspace.css?v=workspace1">
+  <link rel="stylesheet" href="catalog.css?v=workspace3">
+  <link rel="stylesheet" href="workspace.css?v=workspace3">
   <!-- The optional loopback server substitutes its own metadata for the
        large browser projection. No SQL endpoint is deployed to Pages. -->
-  <script type="application/json" data-snapshot="catalog-data.js?v=b8ffc6c5"></script>
-  <script type="application/json" data-snapshot="vendor/sql-wasm-inline.js"></script>
-  <script type="application/json" data-snapshot="catalog-engine.js"></script>
-  <script defer src="workspace-files.js?v=workspace1"></script>
-  <script defer src="workspace.js?v=workspace1"></script>
-  <script defer src="catalog-metrics.js?v=workspace1"></script>
-  <script defer src="catalog.js?v=warehouse2"></script>
+  <script defer src="warehouse-client.js?v=workspace3"></script>
+  
+  
+  <script defer src="workspace-files.js?v=workspace3"></script>
+  <script defer src="workspace.js?v=workspace3"></script>
+  <script defer src="financial-release.js"></script>
+  <script defer src="warehouse-metrics.js?v=workspace3"></script>
+  <script defer src="national-metrics.js?v=workspace3"></script>
+  <script defer src="catalog.js?v=workspace3"></script>
 </head>
 <body>
   <header>
@@ -30,16 +32,31 @@
   <main>
     <div class="top">
       <h1>Data workspace</h1>
-      <div id="modes" role="group" aria-label="Data source" hidden>
-        <a id="snapshotLink" href="catalog.html">Briefing <span>11 views</span></a>
-        <a id="warehouseLink" href="catalog.html?mode=warehouse">Warehouse <span>44 tables</span></a>
-      </div>
       <div class="connection">
-        <span id="connection" role="status">Opening snapshot…</span>
+        <span id="connection" role="status">Opening catalog…</span>
         <button id="about">How it works</button>
       </div>
     </div>
     <div class="workbench">
+      <!-- Navigation belongs to the whole workbench. Swapping the table
+           browser for the project tree leaves these controls in place. -->
+      <nav aria-label="Workspace">
+        <div class="workspaceViews">
+          <button data-panel="editor" aria-pressed="true" aria-controls="editor">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1.5" y="2.5" width="17" height="15" rx="2"/><path d="m5 7 3 3-3 3m5 0h5"/></svg>
+            SQL editor
+          </button>
+          <button data-panel="files" aria-pressed="false" aria-controls="workfiles">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1.5 6.5V4a1.5 1.5 0 0 1 1.5-1.5h4l2 2h8A1.5 1.5 0 0 1 18.5 6v9a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2zM1.5 7.5h17"/></svg>
+            Project files
+          </button>
+        </div>
+        <div class="tableViews">
+          <button data-panel="columns" aria-pressed="false" aria-controls="inspect">Columns</button>
+          <button data-panel="sample" aria-pressed="false" aria-controls="inspect">Sample data</button>
+          <button data-panel="lineage" aria-pressed="false" aria-controls="inspect">Lineage</button>
+        </div>
+      </nav>
       <button class="mobile" id="browse" aria-expanded="false" aria-controls="sidebar">Browse tables</button>
       <aside id="sidebar" aria-label="Table browser">
         <h2>Catalog<span id="count"></span></h2>
@@ -55,13 +72,6 @@
           <div id="path"></div>
           <button id="queryTable" title="Start an editable SELECT on this table">Query table</button>
         </div>
-        <nav aria-label="Workspace">
-          <button data-panel="editor" aria-pressed="true">SQL editor</button>
-          <button data-panel="columns" aria-pressed="false">Columns</button>
-          <button data-panel="sample" aria-pressed="false">Sample data</button>
-          <button data-panel="lineage" aria-pressed="false">Lineage</button>
-          <button data-panel="files" aria-pressed="false">Project files</button>
-        </nav>
         <section id="editor">
           <div class="tools">
             <select id="examples" aria-label="Choose a query"></select>
@@ -73,7 +83,7 @@
           </div>
           <p id="context"></p>
           <div id="sourceRoute" hidden>
-            <span>Editable replay in SQLite</span>
+            <span>Offline calculation</span>
             <button id="sourceSQL">View original SQL ↗</button>
           </div>
           <div class="codebox">
@@ -83,7 +93,7 @@
               <textarea id="sql" aria-label="SQL query" maxlength="16000" aria-describedby="context" wrap="off" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off"></textarea>
             </div>
           </div>
-          <div class="hint"><span id="engine">SQLite · One SELECT or WITH query</span><span id="shortcut">Ctrl + Enter to run</span></div>
+          <div class="hint"><span id="engine">One SELECT or WITH query</span><span id="shortcut">Ctrl + Enter to run</span></div>
           <div class="resultsbar">
             <h2>Results</h2><span role="status" id="metrics"></span>
             <div class="buttons" id="resultTools" hidden>
@@ -107,8 +117,8 @@
     <p>These are selected rows and columns from the same warehouse that powers the briefings. The claims tables contain hospital summaries. A stay is a discharge, and one person can have more than one stay.</p>
     <p><b>Project files</b> opens the source behind the warehouse. Read the dbt models and tests, examine the published SQL, or trace the Python build. The editor preserves your query while you browse.</p>
     <p><b>Browse the medallion architecture.</b> Bronze preserves source values, Silver aligns identifiers and dates, and Gold holds analysis results. Choose a table to inspect its columns, sample rows, and lineage. Choose <b>Query table</b> to start editing.</p>
-    <p><b>Run real SQL.</b> The catalog is called <code>poa_se</code>. Use two-part names like <code>silver.inpatient_provider</code> in SQLite. Only the first 200 rows are shown. Edits last until you leave this page. Query text stays on your device.</p>
-    <p><b>Enterprise comparison.</b> This interface follows the browsing and query workflow of Databricks Catalog Explorer. SQLite runs in your browser. Unity Catalog permissions, automatic lineage capture, and Databricks compute would run in an enterprise deployment.</p>
+    <p><b>Run real SQL.</b> The catalog is called <code>poa_se</code>. Use the two-part name shown above the editor. Only the first 200 rows are shown. Edits last until you leave this page. Query text stays on your device.</p>
+    <p><b>Enterprise comparison.</b> This interface follows the browsing and query workflow of Databricks Catalog Explorer. Your browser runs the SQL. Unity Catalog permissions, automatic lineage capture, and Databricks compute would run in an enterprise deployment.</p>
     <a href="../docs/catalog.md">Read the build and validation notes</a>
   </dialog>
 </body>

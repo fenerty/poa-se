@@ -158,7 +158,7 @@
     for (const group of groups.values()) group.firstChild.append(node("span", group.childElementCount - 1));
     list.replaceChildren(...Array.from(groups.keys()).sort().map(folder=>groups.get(folder)));
     if (!matches) list.append(node("p", "No matches. Try a table name, a file, or a line of code."));
-    byId("count").textContent = filter ? matches + " of " + files.size : files.size;
+    byId("count").textContent = (filter ? matches + " of " : "") + files.size + " files";
     const active = list.querySelector("[aria-current]");
     list.scrollTop = !filter && active ? Math.max(active.offsetTop + active.offsetHeight - list.clientHeight, 0) : 0;
   }
@@ -169,7 +169,7 @@
     root.innerHTML = [
       '<button id="ws-browse" aria-expanded="false" aria-controls="ws-files">Browse files</button>',
       '<div id="ws-files" role="region" aria-label="Source file browser">',
-      '<h2>Project files <span id="ws-count" aria-live="polite"></span></h2>',
+      '<h2>Repository <span id="ws-count" aria-live="polite"></span></h2>',
       '<div class="search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M12 12l5 5"/></svg>',
       '<input type="search" id="ws-find" placeholder="Find files or code" aria-label="Find files or code"></div>',
       '<div id="ws-tree"></div></div>',
@@ -226,6 +226,9 @@
       return;
     }
     if (!current) init();
+    // Keep the active file, search, and reading position when returning
+    // from SQL. Close the mobile drawer so both panels open on the content.
+    toggleTree(false);
     const file = files.get(path);
     if (current && !file) return;
     byId("find").value = "";
