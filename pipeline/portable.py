@@ -7,9 +7,9 @@ import zipfile
 import re
 import posixpath
 if __package__:
-    from . import capture, claims_receipt, financial_receipt, inpatient_receipt, ledger_inputs, portfolio_inputs
+    from . import capture, catalog, claims_receipt, financial_receipt, inpatient_receipt, ledger_inputs, portfolio_inputs
 else:
-    import capture, claims_receipt, financial_receipt, inpatient_receipt, ledger_inputs, portfolio_inputs
+    import capture, catalog, claims_receipt, financial_receipt, inpatient_receipt, ledger_inputs, portfolio_inputs
 
 ROOT=Path(__file__).resolve().parents[1]
 PAGES="library dashboard reconciliation relationships observatory dempsey retirement connecticut federal wage payments ancillary retained arizona staffing labor holy-family profitability california origins trace campus editions news explore proof reversals national profile integrity signals community events index history mission study transitions guide tracker".split()
@@ -38,7 +38,8 @@ Compare the ranking with Maine’s accounts, then test an exclusion in the natio
 Open Case studies at site/library.html to choose a question or search the full index.
 Open site/observatory.html to trace a wage difference or site/dashboard.html for state comparisons.
 Open site/financial.html to follow the shared financial warehouse from a dashboard to its source rows.
-Open site/claims.html to compare inpatient volume, explore hospitals and model Medicare reimbursement.
+Open site/claims.html to compare inpatient volume, explore hospitals, and model Medicare reimbursement.
+Open site/catalog.html to browse tables, trace their sources, and run read-only SQL offline.
 Choose Methods for assumptions or Sources & checks for source editions and checksums.
 Earlier leadership studies and experimental analyses remain searchable in the research archive.
 
@@ -367,6 +368,11 @@ def collect():
     paths+=["docs/"+d+".md" for d in DOCS]+["PLAN.md","data/monitor/latest.json"]
     paths+=["site/financial.html","site/financial.js","site/financial.css","site/financial-release.js",
             "docs/financial.md","tests/test_warehouse_readiness.py"]
+    # SQLite and the reviewed extract are available on disk, but only
+    # catalog.html loads them. Keep the byte-for-byte vendor license with it.
+    paths+=["site/catalog.html","site/catalog.css","site/catalog.js","site/catalog-engine.js",
+            catalog.OUTPUT,"site/vendor/sql-wasm-inline.js","site/vendor/sql-js-license.md",
+            "docs/catalog.md","pipeline/catalog.py","tests/test_catalog.py"]
     paths+=["pipeline/"+module+".py" for module in
             ("financial","financial_silver","financial_gold","financial_research","financial_view","financial_receipt")]
     paths+=["tests/test_"+module+".py" for module in
@@ -422,6 +428,13 @@ def collect():
                                                           medicare=assignment("medicare-release.js")["id"]))
     claims_parent=claims_receipt.verify_portable(assets, parent)
     inpatient_receipt.verify_portable(assets, claims_parent)
+    catalog.verify_public(assets)
+    for path, digest in {
+        "site/vendor/sql-wasm-inline.js": "b2e4d04078fbf750e1d8d4b5b1a6e8e704aa770b88ff2a9a424838ba4ae95259",
+        "site/vendor/sql-js-license.md": "60a3f6e4d7b29b4321359e683b36cf198d24f58e24582070f56e6fa89d5ee2be"
+    }.items():
+        if sha256(assets[path]).hexdigest()!=digest:
+            raise ValueError("Unexpected SQLite runtime or license for "+path)
     validate_proof(assets,proof,national)
     verify_additions(assets,national,proof,watch)
     for name,blob in assets.items():

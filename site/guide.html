@@ -70,6 +70,9 @@
  <p>The <a href="claims.html?from=guide">year selector</a> uses January through December, from 2013 through 2024. The older files cover federal fiscal years ending in September. The first three include only the top 100 groups. Adding both series would count overlapping stays twice.</p>
  <p><a href="claims.html?from=guide#research">Test a joint replacement study</a>. The published estimate gives each hospital one vote. Giving each stay one vote changes the hypothetical from $70.5 million to $57.2 million. Neither estimates what a specific patient would save. <a href="../docs/claims-research.md">Check the paper and assumptions</a>.</p>
  <p>In the financial briefing, <a href="financial.html#filing">the dbt check</a> ties 15 summaries to worksheets. The remaining two summaries count toward the margin, but their report numbers differ. The state accounts help assess whether the inputs make sense.</p>
+ <h3>Can you reproduce the numbers in SQL?</h3>
+ <p>Open <a href="catalog.html?from=guide&amp;example=bridge">the claims and finance join</a>. In 2024, 1,207 of 3,044 providers have exactly matching cost reports. Change the year in the editor, run the query, and compare the count with the <a href="../docs/inpatient-history.md">yearly checks</a>.</p>
+ <p>In the catalog, follow <strong>Lineage</strong> from Gold results to Silver records. Bronze contains selected worksheet cells for the Maine investigation. The <a href="../docs/catalog.md">workspace guide</a> explains which relationships you can test here and how this maps to Databricks.</p>
  <div id="claimsSources"></div>
 </section>
 <section class="block" id="reconciliation">

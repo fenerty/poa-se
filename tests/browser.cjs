@@ -583,7 +583,7 @@ const shots=process.env.MOC_SCREENSHOTS;
   await page.click('.allCases');
   await page.waitForLoadState();
   assert.equal(await page.locator(".libEntry:visible").count(),4);
-  assert.equal(await page.locator(".libEntry").count(),39);
+  assert.equal(await page.locator(".libEntry").count(),40);
   assert.equal(await page.locator('.libEntry[href^="claims.html"]').count(),1);
   await page.fill("#libQuery","Geisinger");
   assert.ok(await page.locator('.libEntry[href="labor.html"]').isVisible());
@@ -955,7 +955,7 @@ const shots=process.env.MOC_SCREENSHOTS;
       await page.click('#moreCases a[href*="topic=finance"]');
       await page.locator('#libChoice option[value="finance"]').waitFor({state:"attached"});
       await page.selectOption("#libChoice","all");
-      assert.equal(await page.locator(".libEntry:visible").count(),39);
+      assert.equal(await page.locator(".libEntry:visible").count(),40);
       assert.ok(await page.locator('.libEntry[href^="claims.html"]').isVisible());
       await noOverflow();
     }

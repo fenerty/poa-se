@@ -24,6 +24,30 @@
                   "Trace the numbers","Continue","Explore Medicare claims"];
   const treatments = ["as_filed","count_once","omit_report"];
   const kinds = {STH:"Short-term", CAH:"Critical access"};
+
+  // A short return token keeps the visitor's controls intact across a trip
+  // to the SQL editor, including in an extracted offline edition. Resolve
+  // each token against this release before using it as a key or an index.
+  const controls = {
+    year:[...new Set(dashboard.map(d=>d.file_year))].sort((a,b)=>b-a), kind:Object.keys(kinds),
+    region:[...new Set(dashboard.map(d=>d.region))].sort(), report:maine.map(r=>r.report_id),
+    source:[0,1], scenario:treatments.map((_,i)=>i), layer:[0,1,2],
+    edition:editions.map((_,i)=>i), row:[...new Set(exhibit.map(r=>r.exhibit_row))]
+  };
+  const snapshot = ()=>Object.keys(controls).map(key=>selection[key]).join(".");
+  const defaults = snapshot();
+  const resume = new URLSearchParams(location.search).get("resume")?.split(".");
+  if (resume?.length===Object.keys(controls).length) {
+    Object.entries(controls).forEach(([key,options],i)=>{
+      selection[key] = options.find(value=>String(value)===resume[i]) ?? selection[key];
+    });
+  }
+  function catalogLinks(step) {
+    const example = step==="filing" ? "cells" : step==="decision" ? "margin" : "maine";
+    const params = new URLSearchParams({from:"financial",step,example});
+    if (snapshot()!==defaults) params.set("resume",snapshot());
+    for (const link of document.querySelectorAll("[data-catalog]")) link.href="catalog.html?"+params;
+  }
   const whole = n => n.toLocaleString("en-US");
   const sign = n => n < 0 ? "−" : "+";
   const money = n => (n < 0 ? "−" : "") + "$" + whole(Math.abs(n));
@@ -94,14 +118,12 @@
 
   function executive() {
     const {year,kind,region,report} = selection;
-    const years = [...new Set(dashboard.map(d=>d.file_year))].sort((a,b)=>b-a);
-    const regions = [...new Set(dashboard.map(d=>d.region))].sort();
     const d = dashboard.find(r=>r.file_year===year && r.kind===kind && r.region===region);
     const local = region==="ME" && year===2022 && kind==="STH";
     let html = heading("Executive dashboard  /  Patient services",local ?
       "16 of 17 lost money on care. Why a surplus?" : "Did patient revenue cover operating expenses?");
-    html += '<div class="controls block">'+picker("region","Region",regions.map(s=>[s,s==="US"?"United States":s]))+
-      picker("year","CMS file year",years.map(y=>[y,y]))+picker("kind","Hospital type",Object.entries(kinds))+
+    html += '<div class="controls block">'+picker("region","Region",controls.region.map(s=>[s,s==="US"?"United States":s]))+
+      picker("year","CMS file year",controls.year.map(y=>[y,y]))+picker("kind","Hospital type",Object.entries(kinds))+
       (local?'':'<button id="reset">Return to Maine</button>')+'</div>';
     if (!d) return html+'<p class="well block" role="status">No reports qualify for this selection. Try another year, region, or hospital type.</p>';
     html += metrics(d);
@@ -236,7 +258,8 @@
     return heading("Data lineage  /  Maine · 2022","Follow a number through the warehouse.")+
       '<div class="controls block">'+picker("report","Hospital",maine.map(a=>[a.report_id,name(a)]))+
       '<div><b>'+money(r.revenue)+' net patient revenue</b>'+
-      caption("CCN "+r.ccn+" · Report "+r.report_id+" · "+r.starts+" – "+r.ends)+'</div></div>'+
+      caption("CCN "+r.ccn+" · Report "+r.report_id+" · "+r.starts+" – "+r.ends)+'</div>'+
+      '<a class="query-link" data-catalog href="catalog.html">Query the Maine ranking in SQL</a></div>'+
       '<div class="layers" role="group" aria-label="Medallion layer">'+trace+'</div>'+
       '<div class="split block" aria-live="polite"><div><p class="eyebrow">Local  /  Python · DuckDB · Parquet</p><h2>'+title+'</h2>'+
       '<p class="space">'+description+'</p>'+extra+'</div><div class="well"><p class="eyebrow">Databricks  /  Proposed design</p>'+
@@ -316,6 +339,7 @@
     main.className = page;
     if (!i) start();
     else main.innerHTML = "<section>"+views[page]()+"</section>";
+    catalogLinks(page);
     main.querySelectorAll("details summary").forEach(s=>{
       if (opened.has(s.textContent)) s.parentElement.open=true;
     });

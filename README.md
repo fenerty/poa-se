@@ -6,13 +6,17 @@
 
 [Austin P. Fenerty](https://apf.fyi/) · Healthcare data engineering · Python, DuckDB, SQL, and Parquet
 
-[Start the briefing](site/financial.html) · [Follow the Medicare payments](site/claims.html) · [Hosted portfolio](https://apf.fyi/poa-se/)
+[Start the briefing](site/financial.html) · [Follow the Medicare payments](site/claims.html) · [Query the warehouse](https://apf.fyi/poa-se/site/catalog.html) · [Hosted portfolio](https://apf.fyi/poa-se/)
 
 ## Can we trust the healthcare numbers behind a decision?
 
 I built a warehouse that lets you question a hospital ranking, test the effect on a statewide margin and trace the result to the original filing. Then follow the same two Maine hospitals into Medicare’s inpatient claims data and see how much the mix of services changes a payment comparison.
 
 The selected local [financial release](docs/financial.md) `594e952b3ec457b4` and [claims release](docs/claims.md) `ea7a36c7fa228737` share one set of provider and period checks. The warehouse runs locally. The [Databricks design](docs/financial.md#the-medallion-architecture) describes how the same controls could run in an enterprise stack.
+
+## Can you reproduce the result?
+
+[Catalog & SQL](site/catalog.html) offers a searchable Bronze, Silver, and Gold catalog, table previews, and a SQL editor. Start with the Maine ranking, change the sort order, or join Medicare stays to financial reports. The browser runs SQLite on [nine reviewed projections](docs/catalog.md) of the same DuckDB and Parquet releases used in the briefings.
 
 ## What changes when each stay gets equal weight?
 

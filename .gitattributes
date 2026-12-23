@@ -11,6 +11,7 @@ config/claims-legacy.lock.json whitespace=cr-at-eol
 site/inpatient/** -diff
 site/inpatient-release.js -diff
 site/*-data.js -diff
+site/vendor/sql-wasm-inline.js -diff
 site/data/** -diff
 site/national/** -diff
 site/panel/** -diff

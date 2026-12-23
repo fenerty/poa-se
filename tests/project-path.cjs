@@ -113,7 +113,7 @@ const byline="Austin P. Fenerty";
    await p.click('#steps .next[href="#research"]');
    await p.locator("#story.research").waitFor();
    await p.click('#story a[href="library.html"]');
-   assert.equal(await p.locator(".libEntry").count(),39);
+   assert.equal(await p.locator(".libEntry").count(),40);
    await p.fill("#libQuery","claims");
    await p.click('.libEntry[href^="claims.html"]');
    await p.locator("#steps .next").waitFor();
@@ -578,9 +578,13 @@ const byline="Austin P. Fenerty";
   for(const f of fs.readdirSync(resolve(root,"site")).filter(f=>f.endsWith(".html"))){
    await p.goto(base+"site/"+f);
    assert.ok((await p.title()).includes(project),f);
-   const guided=f==="financial.html"||f==="claims.html";
+   const guided=["financial.html","claims.html","catalog.html"].includes(f);
    assert.ok((await p.locator(guided?"footer":"#foot").innerText()).includes(byline),f+" missing byline");
-   if(f==="claims.html"){
+   if(f==="catalog.html"){
+    await p.locator("#results tbody tr").first().waitFor();
+    assert.match(await p.locator("#results").innerText(),/1,179,340,386/);
+    assert.equal(await p.locator("#tree [data-table]").count(),9);
+   } else if(f==="claims.html"){
     assert.equal(await p.locator("#steps .next").getAttribute("href"),"#mix");
     assert.match(await p.locator("#story").innerText(),/1,952,023/);
    } else if(guided){

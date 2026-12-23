@@ -46,7 +46,7 @@
   // Allow only years with a reviewed local artifact. This works under both
   // file:// and GitHub Pages and never requests a publisher resource.
   let pending=0;
-  function changeYear(year) {
+  function changeYear(year,onReady) {
     const request = ++pending;
     const sha = historyData.manifest.shards[year];
     if (year!==2024 && !sha) return;
@@ -58,8 +58,9 @@
         return;
       }
       useYear(year,data);
+      if (onReady) onReady();
       render();
-      main.querySelector("#year")?.focus({preventScroll:true});
+      if (!onReady) main.querySelector("#year")?.focus({preventScroll:true});
     };
     if (year===2024) return finish(view);
     const key="POA_YEAR_"+year;
@@ -68,7 +69,8 @@
     script.src="inpatient/"+year+"-"+sha.slice(0,16)+".js";
     script.onload=()=>finish(window[key]);
     script.onerror=()=>finish(null);
-    main.querySelector("#year").disabled=true;
+    const control=main.querySelector("#year");
+    if (control) control.disabled=true;
     document.head.append(script);
   }
   const yearPicker = ()=>select("year","Calendar year",annual.years.slice().reverse().map(d=>[d.year,d.year]));
@@ -226,16 +228,22 @@
     return [...hospitals.values()].filter(h=>(state.scope==="all" || cohort(h)===state.scope) &&
       [h.name,h.city,h.ccn,h.state].some(v=>v && v.toLowerCase().includes(needle)));
   }
-  const hospitalOptions = rows => rows.map(h=>[h.ccn,h.ccn+" · "+h.name+" ("+h.state+")"]);
+  function hospitalOptions(rows) {
+    const options = rows.map(h=>[h.ccn,h.ccn+" · "+h.name+" ("+h.state+")"]);
+    if (!state.ccn && rows.length) options.unshift(["","Select a hospital"]);
+    return options;
+  }
   function hospital() {
     const issue = annual.exceptions.find(r=>r.year===state.year);
+    const rows = matches();
     return heading("Hospital explorer  /  "+fmt(totals.providers)+" providers","Do the claims agree with the cost report?")+
       '<div class="lookup block">'+yearPicker()+select("scope","Compare discharge counts",scopeOptions())+
       '<label>Find a hospital<input type="search" id="find" placeholder="Name, city, state, or CCN" value="'+esc(state.query)+'"></label>'+
-      select("ccn","Hospital",hospitalOptions(matches()))+'</div>'+
+      select("ccn","Hospital",hospitalOptions(rows))+'</div>'+
       '<div class="usage"><a data-hospital="200033" href="#hospital">Bangor</a><a data-hospital="200009" href="#hospital">Portland</a>'+
       (issue?'<a data-hospital="'+issue.ccn+'" href="#hospital">Investigate '+fmt(issue.discharges)+' vs. '+fmt(issue.visible_cases)+'</a>':"")+'</div>'+
-      '<div id="facts" aria-live="polite">'+hospitalBody(hospitals.get(state.ccn))+'</div>';
+      '<div id="facts" aria-live="polite">'+(!state.ccn && rows.length ?
+        '<p class="well block">Select a hospital to compare the two sources.</p>' : hospitalBody(hospitals.get(state.ccn)))+'</div>';
   }
 
   function payment() {
@@ -279,9 +287,10 @@
         line("Modeled increase",az.report_base===null?esc(az.disposition):dollars(az.report_base))+'</div>' : "")+
       '</details>'+query("model")+receipts("az","impact","rates","t19","n19");
   }
+  const lineageRecord = ()=>annual.exceptions.find(r=>r.year===state.year) || annual.exceptions.at(-1);
   function lineage() {
     const tables = {...manifest.tables,...historyData.manifest.tables};
-    const row = annual.exceptions.find(r=>r.year===state.year) || annual.exceptions.at(-1);
+    const row = lineageRecord();
     return heading("Medallion architecture  /  DuckDB and Parquet","Can I get back to the source row?")+
       intro("Follow one hospital through the warehouse. I keep each file at its published level of detail until I know what I can safely combine.")+
       '<div class="split block"><div><h2>Bronze · Preserve original files</h2>'+
@@ -294,7 +303,9 @@
       line(row.year+" CMS provider CSV","Row "+fmt(row.source_row))+
       line("inpatient_provider",row.ccn+" · "+fmt(row.discharges)+" stays")+
       line("inpatient_service",row.drgs+" rows · "+fmt(row.visible_cases)+" stays")+
-      line("inpatient_finance","Review · coverage withheld")+'</div><a class="details-link" href="#hospital" data-hospital="'+row.ccn+'" data-year="'+row.year+'">Trace this record</a></div></div>'+
+      line("inpatient_finance","Review · coverage withheld")+'</div><div class="usage">'+
+      '<a href="#hospital" data-hospital="'+row.ccn+'" data-year="'+row.year+'">Trace this record</a>'+
+      '<a class="query-link" data-catalog href="catalog.html">Join claims and cost reports in SQL</a></div></div></div>'+
       detail("Where this fits in Databricks",'<p>On Databricks I would land source files in cloud storage, materialize typed Silver and Gold tables in Delta Lake, and orchestrate the checks with Lakeflow Jobs. Unity Catalog would expose table lineage. Source row numbers and fiscal dates still belong in the tables.</p>'+
         '<a href="financial.html#lineage">Compare the local and enterprise stacks</a>')+
       detail("Inspect all "+Object.keys(tables).length+" local claims tables",note("History "+historyData.id+" · Claims "+id+" · Financial parent "+manifest.financial)+
@@ -342,7 +353,8 @@
       detail("Two more studies to investigate",'<p>Which hospitals charge the most relative to cost? Bai and Anderson’s ranking gives us a way to test the worksheet definitions behind one published result.</p>'+
         '<p class="space">Park, Kim, and Werner studied how much hospitals charge for the same conditions. The early fiscal-year files give us a starting population.</p>'+
         '<a class="details-link" href="../docs/claims-research.md">See the evidence and missing inputs</a>')+
-      '<div class="usage"><a href="library.html">Browse the full archive</a></div>';
+      '<div class="usage"><a class="query-link" data-catalog href="catalog.html">Query the FY2014 study in SQL</a>'+
+      '<a href="library.html">Browse the full archive</a></div>';
   }
 
   // Only known internal destinations can be return links. Direct visitors
@@ -353,11 +365,54 @@
     ["tracker","tracker.html#claims"]]);
   const entry = routes.get(from);
   const pages = [coverage,mix,hospital,payment,lineage];
+
+  // Retain the selected provider, cohort, and controls on the return trip.
+  // Never send text entered into the search box to the catalog or a URL.
+  const keys = ["year","pair","stage","drg","ccn","scope","rule","az","weighting","cutoff","period","subset"];
+  const snapshot = ()=>keys.map(key=>state[key]).join(".");
+  const defaults = snapshot();
+  function catalogLinks() {
+    const step = main.className;
+    const example = step==="research" ? "study" : ["hospital","lineage"].includes(step) ? "bridge" : "volume";
+    const params = new URLSearchParams({from:"claims",step,example});
+    if (entry) params.set("origin",from);
+    // The lineage chapter can show a different year if the selected year
+    // had no exception. Use the displayed year for SQL, then restore both.
+    if (example!=="study") params.set("year",step==="lineage"?lineageRecord().year:state.year);
+    if (snapshot()!==defaults) params.set("resume",snapshot());
+    for (const link of document.querySelectorAll("[data-catalog]")) link.href="catalog.html?"+params;
+  }
+  function resumeBriefing() {
+    const token = new URLSearchParams(location.search).get("resume")?.split(".");
+    if (token?.length!==keys.length) return render();
+    const choice = Object.fromEntries(keys.map((key,i)=>[key,token[i]]));
+    const year = annual.years.find(y=>String(y.year)===choice.year)?.year;
+    if (!year) return render();
+
+    // Only a loaded, verified year can supply valid providers and group
+    // indices. A stale or malformed choice falls back to that year's defaults.
+    changeYear(year,()=>{
+      if (["maine","pennsylvania"].includes(choice.pair)) state.pair=choice.pair;
+      if (/^[0-3]$/.test(choice.stage)) state.stage=Number(choice.stage);
+      const groups = groupsForYear.filter(row=>row.pair===state.pair);
+      if (/^\d+$/.test(choice.drg) && groups[Number(choice.drg)]) state.drg=Number(choice.drg);
+      const hospital = hospitals.get(choice.ccn);
+      // A zero-result search has no selected provider. Do not substitute
+      // Bangor when the visitor returns without a search string.
+      state.ccn = hospital?.ccn ?? "";
+      if (hospital && cohort(hospital)===choice.scope) state.scope=choice.scope;
+      if (view.arizona.some(row=>row.ccn===choice.az)) state.az=choice.az;
+      for (const key of ["rule","weighting","cutoff","period","subset"]) {
+        if (choice[key]==="1") state[key]=1;
+      }
+    });
+  }
   function render(move=false) {
     const isStudy = location.hash==="#research";
     const index = Math.max(0,chapters.indexOf(location.hash.slice(1)));
     main.className = isStudy ? "research" : chapters[index];
     main.innerHTML = '<section>'+(isStudy?research():pages[index]())+'</section>';
+    catalogLinks();
     document.querySelector("#progress").style.width = (isStudy?100:(index+1)*100/chapters.length)+"%";
     const previous = isStudy ? (["cases","guide","tracker"].includes(from)?entry:"#lineage") :
       (index ? "#"+chapters[index-1] : entry || "financial.html");
@@ -384,6 +439,7 @@
     if (!rows.some(h=>h.ccn===state.ccn)) state.ccn = rows[0]?.ccn || "";
     document.querySelector("#ccn").innerHTML = options("ccn",hospitalOptions(rows));
     document.querySelector("#facts").innerHTML = hospitalBody(hospitals.get(state.ccn));
+    catalogLinks();
   });
   main.addEventListener("change",({target})=>{
     if (!target.matches("select")) return;
@@ -421,5 +477,5 @@
   });
   window.addEventListener("hashchange",()=>{pending++; render(true);});
   document.querySelector("#version").textContent = "Claims · "+id+" · History · "+historyData.id;
-  render();
+  resumeBriefing();
 })();
