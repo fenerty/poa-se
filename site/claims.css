@@ -41,3 +41,83 @@ main {align-content:start}
   .spread b {max-width:100%}
   main {align-content:start}
 }
+
+/* The cutoff and its graph share an axis. The track's usable width
+   excludes half a thumb at either end, including on a touch screen. */
+.research {--axis:48px;--thumb:20px}
+.research .intro {max-width:79ch;font-size:clamp(15px,1.6vw,18px);line-height:1.42;margin-top:10px}
+.studyActions,.studyEstimate,.volumeLabel,.gapRow {
+  display:flex;justify-content:space-between;align-items:center;gap:8px
+}
+.studyActions {margin:16px 0 11px;align-items:end;flex-wrap:wrap}
+.studyActions .tabs {display:inline-flex;gap:4px;margin-top:4px}
+.studyActions button,#studyStress {font-size:.88rem;min-height:38px}
+#paperReset {border:0;background:none;color:var(--blue);padding:4px 0;min-height:46px}
+#studyStress {color:var(--blue);margin:10px 0 4px}
+.studyCard {border:1px solid var(--rule);border-radius:12px;background:var(--surface);padding:18px 22px}
+.studyEstimate {align-items:flex-end}
+.research .studyEstimate .major {margin:3px 0;font:600 clamp(27px,4.7vw,42px)/1.18 "Segoe UI",sans-serif;letter-spacing:-.045em}
+.studyBenchmark {text-align:right;padding-bottom:5px;white-space:nowrap}
+.studyBenchmark strong {font-size:clamp(14px,2.4vw,18px)}
+.calculation {font-size:.92rem;color:var(--quiet)}
+.calculation b {color:var(--ink);font-weight:600}
+.volumeLabel {border-top:1px solid var(--rule);margin-top:14px;padding-top:10px;font-weight:600;color:var(--ink)}
+.volumeLabel output {color:var(--blue);font-size:1rem;font-weight:650}
+.sensitivity {position:relative;margin:15px 0 1px}
+.plotArea {height:clamp(70px,11vh,115px);margin:0 calc(var(--thumb)/2) 0 calc(var(--axis) + var(--thumb)/2);position:relative}
+.plotArea svg {height:100%;overflow:visible;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.replayLine,.replayZero {stroke:var(--blue);stroke-width:2.5;vector-effect:non-scaling-stroke;fill:none;stroke-linejoin:round}
+.replayZero {stroke:var(--quiet);stroke-width:1}
+.replayFill {fill:var(--blue);opacity:.09}
+.paperMarker,#studyCursor {position:absolute;top:0;bottom:0;border-left:1px dashed var(--quiet)}
+#studyCursor {border-left:1px solid var(--blue)}
+#studyCursor i {position:absolute;transform:translate(-54%,-50%);width:12px;height:12px;background:var(--blue);
+  border:2px solid var(--surface);border-radius:50%;box-shadow:0 0 0 1px var(--blue)}
+.sensitivity > span {position:absolute;left:0;font-size:.76rem;color:var(--quiet)}
+.scaleTop {top:-8px}
+.scaleBottom {bottom:-8px}
+.volumeScale {margin-left:var(--axis)}
+#volumeLimit {appearance:none;background:transparent;border:none;height:30px;min-height:30px;cursor:ew-resize;margin:0;padding:0}
+#volumeLimit::-webkit-slider-runnable-track {background:var(--track);height:5px;border-radius:6px}
+#volumeLimit::-moz-range-track {background:var(--track);height:5px;border-radius:6px}
+#volumeLimit::-webkit-slider-thumb {appearance:none;background:var(--blue);width:var(--thumb);height:var(--thumb);border:2px solid var(--surface);border-radius:50%;margin-top:-7.5px}
+#volumeLimit::-moz-range-thumb {background:var(--blue);width:16px;height:16px;border:2px solid var(--surface);border-radius:50%}
+.volumeScale > div {display:flex;justify-content:space-between;position:relative;font-size:.77rem;color:var(--quiet);line-height:1.2}
+.volumeScale > div span:nth-child(2) {position:absolute;left:calc(33.333% + 3.33px);transform:translateX(-50%)}
+.studyScope {margin-top:12px}
+.studyTake {margin-top:4px;line-height:1.43}
+.studySettings {display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.studySettings select {width:100%;font-size:.9rem}
+.studyTable {margin:15px 0 8px}
+.studyTable tbody th {font-weight:400}
+.studyTable td,.studyTable th {padding:8px 4px}
+.studyTable td {white-space:nowrap}
+.gapRow {padding:2px 4px;font-size:.93rem}
+.research details p+p {margin-top:10px}
+@media(max-width:760px) {
+  .research .studyCard {padding:13px 15px}
+  .research .studyActions {margin-block:12px 9px}
+  .research .studyActions button {font-size:.83rem;padding-inline:9px}
+  .research #paperReset {padding-inline:0}
+  .studyEstimate .caption,.studyScope {font-size:.8rem}
+  .studyTake {font-size:.93rem}
+  .studySettings select {font-size:.82rem;padding-inline:6px}
+  .studyCard .plotArea {height:75px}
+}
+@media(max-width:510px) {
+  .research {--axis:40px}
+  .research .studySettings {grid-template-columns:1fr}
+  .research .studyEstimate {display:block}
+  .studyBenchmark {display:flex;align-items:baseline;gap:5px 10px;flex-wrap:wrap;text-align:left;padding:3px 0}
+  .studyBenchmark strong {font-size:.81rem}
+  .studyEstimate .major {font-size:1.85rem}
+  .studyTable td,.studyTable th {padding:7px 2px;font-size:.79rem}
+  .studyActions {position:relative}
+  .studyActions > div {width:100%}
+  .research .studyActions .tabs {display:flex;width:100%;margin-top:6px}
+  .research .studyActions button {min-height:36px}
+  .research #paperReset {position:absolute;right:0;top:-8px;font-size:.8rem}
+  .research .studyCard {padding:12px}
+  .calculation {font-size:.83rem}
+  .sensitivity > span {font-size:.7rem}
+}

@@ -35,7 +35,7 @@ header,footer,.brand,.tools,.bar,.buttons,.resultsbar,nav,aside h2,.hint,.source
 }
 /* A full-width utility bar with one workspace search entry point. */
 header {height:56px; padding:0 5px; display:grid; grid-template-columns:1fr minmax(220px,38vw) 1fr}
-.brand {width:fit-content; justify-content:start; gap:.18em; font-size:26px}
+.brand {width:fit-content; justify-content:start; gap:.14em; font-size:26px}
 .utilities {display:flex; align-items:center; gap:5px; justify-content:flex-end}
 .poa {display:flex; align-items:center; padding-left:14px; margin-left:6px; height:22px; border-left:1px solid var(--edge)}
 [data-theme="dark"] .poa img {filter:brightness(0) invert(1)}
@@ -405,7 +405,6 @@ dialog form button {float:right; font-size:20px; padding:1px 10px}
   body {padding:0 8px}
   header {height:50px}
   .brand {font-size:21px}
-  .brand img {width:25px; height:25px}
   #shortcut {display:none}
   #return {order:-1; margin:0 2px; max-width:90px; white-space:normal; font-size:12px; text-align:center}
   .utilities {gap:0}
@@ -473,7 +472,6 @@ dialog form button {float:right; font-size:20px; padding:1px 10px}
   .utilities {flex:none}
   #return {max-width:78px}
   .brand {flex:none}
-  .brand img {width:23px}
   .publicMode .resultsbar span {overflow-wrap:anywhere}
   .publicMode #tree {max-height:44vh}
 }
@@ -483,7 +481,6 @@ dialog form button {float:right; font-size:20px; padding:1px 10px}
 .pairedCatalog :is(#return,.poa,.theme-toggle,footer) {display:none}
 .pairedCatalog header {height:45px}
 .pairedCatalog .brand {font-size:22px}
-.pairedCatalog .brand img {width:26px; height:26px}
 .pairedCatalog .workbench {min-height:calc(100dvh - 53px)}
 #expandCatalog {background:transparent; border:0; padding:6px; color:var(--ink)}
 #expandCatalog:hover {background:var(--wash)}

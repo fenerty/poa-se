@@ -36,9 +36,24 @@
   new MutationObserver(show).observe(steps,{childList:true});
   // The Medicare search updates its roster and facts in place. Read only
   // the resulting provider ID, after the briefing has updated its links.
-  if (family==="claims") story.addEventListener("input",event=>{
-    if (event.target.id==="find") show();
-  });
+  if (family==="claims") {
+    // The curve follows every pointer movement. Run the latest warehouse
+    // comparison after a short pause or on release, without remounting the
+    // input. A click on a specific figure takes priority over the timer.
+    let delay;
+    const cancel=()=>clearTimeout(delay);
+    story.addEventListener("input",event=>{
+      if (event.target.id==="find") show();
+      if (event.target.id==="volumeLimit") {
+        cancel();
+        delay=setTimeout(()=>{ if (event.target.isConnected) show(); },180);
+      }
+    });
+    story.addEventListener("change",event=>{
+      if (event.target.id==="volumeLimit") { cancel(); show(); }
+    });
+    story.addEventListener("click",cancel,true);
+  }
   show();
   window.addEventListener("pageshow",e=>{ if(e.persisted) show(); });
   window.addEventListener("message",({source,origin,data})=>{

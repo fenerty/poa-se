@@ -47,6 +47,7 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
     };
     await page.goto(url);
     await page.locator("#overview").waitFor();
+    assert.equal(await page.locator("header .byline").getAttribute("href"),"https://apf.fyi/");
     assert.match(await page.locator("#overview").innerText(),/vibe coded/);
     assert.match(await page.locator("#overview").innerText(),/present on admission/);
     assert.match(await page.locator("#overview").innerText(),/standard error/);
@@ -59,7 +60,12 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
     await fits();
     await work('#metricCheck[data-state="match"]').filter({hasText:"+1.00%"}).waitFor();
     const catalog = await el("#catalogFrame").boundingBox(), analysis = await el("#reading").boundingBox();
-    assert.ok(catalog.x<analysis.x && catalog.width>analysis.width);
+    assert.ok(analysis.x<catalog.x && catalog.width>analysis.width);
+    const question=await page.locator("#overview h1").boundingBox();
+    const logo=await page.locator(".stackIntro h2").boundingBox();
+    assert.ok(question.x<logo.x && logo.x>catalog.x);
+    assert.equal(await page.locator("header a.byline").getAttribute("href"),"https://apf.fyi/");
+    assert.equal(await el(".titlebar h1").count(),0);
     const initialNav = await el("#next").boundingBox();
     await shot("pair-desktop");
     if (root || live) {
@@ -216,7 +222,53 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
     const provider = await story("[data-hospital][data-year]").getAttribute("data-hospital");
     await result(new RegExp(provider));
     await next("research");
-    await result(/70,5/);
+    // Verify the actual SQL in each edition, in addition to the instant
+    // chart. The signed estimate can reverse in the smaller matched set.
+    const matchesStudy = async (total,label)=>{
+      await result(total);
+      await work('#metricCheck[data-state="match"]').filter({hasText:label}).waitFor();
+    };
+    await matchesStudy(/70,516,410/,"$70.5 million");
+    const initialExamples = await work("#examples option").count();
+    await story('[data-metric="low_mean"]').click();
+    await matchesStudy(/13,289/,"$13,289.37");
+    await story("#paperReset").click();
+    await matchesStudy(/70,516,410/,"$70.5 million");
+    await story('[data-choice="weighting"][value="1"]').click();
+    await matchesStudy(/57,180,405/,"$57.2 million");
+    await story("#study-options summary").click();
+    await story("#studyStress").click();
+    await matchesStudy(/3,234,892/,"−$3.2 million");
+    assert.equal(await story("#volumeLimit").inputValue(),"225");
+    assert.match(await story("#studyInterpretation").innerText(),/428 of 2,702/);
+    await story('[data-metric="low_mean"]').click();
+    await matchesStudy(/12,179/,"$12,179.08");
+    await story("#volumeLimit").fill("164");
+    await matchesStudy(/17,421/,"$17,421");
+    await story("#volumeLimit").press("End");
+    await matchesStudy(/6,486,200/,"−$6.5 million");
+    assert.equal(await work("#examples option").count(),initialExamples);
+    // An edited query must outlive subsequent slider changes.
+    const replayDraft = (await work("#sql").inputValue())+"\n-- my study";
+    await work("#sql").fill(replayDraft);
+    await story("#volumeLimit").fill("225");
+    await matchesStudy(/3,234,892/,"−$3.2 million");
+    await story("#volumeLimit").press("End");
+    await work("#context").filter({hasText:/Draft restored/}).waitFor();
+    assert.equal(await work("#sql").inputValue(),replayDraft);
+    await story("#paperReset").click();
+    await matchesStudy(/70,516,410/,"$70.5 million");
+    if (!await story("#rounding").isVisible()) await story("#study-options summary").click();
+    await story("#rounding").selectOption("1");
+    await matchesStudy(/70,516,037/,"$70.5 million");
+    assert.match(await story(".studyBenchmark").innerText(),/−\$373/);
+    await story("#period").selectOption("1");
+    if (root || live) {
+      await work("#context").filter({hasText:/CY2014/}).waitFor();
+      await work('#metricCheck[data-state="match"]').waitFor();
+      assert.match(await work("#sql").inputValue(),/period = 'CY'/);
+    } else await work('#workfiles[data-path="warehouse/inpatient_research.sql"]').waitFor();
+    console.log("Medicare paper, weighting, sign change, slider, SQL drafts, rounding, and calendar comparison passed.");
     await el("#chapters").selectOption("financial.dashboard");
     await chapter("dashboard");
     await result(/^1(?:\.0+)?$/);
@@ -276,6 +328,11 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
     await treatment(0).click();
     assert.equal(await story(".race").evaluate(el=>el.getAnimations({subtree:true}).length),0);
     await story("details summary").first().click();
+    await fits();
+    await el('[data-topic="claims.research"]').click();
+    await chapter("research");
+    await story("#volumeLimit").fill("99");
+    assert.match(await story("#studyInterpretation").innerText(),/11 hospitals/);
     await fits();
     assert.equal(requests.slice(mobileStart).filter(s=>/\.parquet|\.wasm\.gz/.test(s)).length,0);
     assert.deepEqual(errors,[]);

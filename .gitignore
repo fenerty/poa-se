@@ -16,6 +16,7 @@ __pycache__/
 /site/panel/
 /site/*-data.js
 !/site/catalog-data.js
+!/site/study-replay-data.js
 !/site/investigations-data.js
 !/site/labor-data.js
 !/site/staffing-data.js

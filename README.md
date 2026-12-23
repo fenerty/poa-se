@@ -16,11 +16,13 @@ The selected local [financial release](docs/financial.md) `594e952b3ec457b4` and
 
 ## Can you reproduce the result?
 
+[Replay the Medicare study](https://apf.fyi/poa-se/site/paired.html?demo=medicare). What happens if every discharge gets equal weight? The same 458,259 stays give a hypothetical payment difference of $57.2 million instead of the published $70.5 million. Move the volume cutoff, compare the financial matches, and check the calculation in SQL. Neither estimate establishes what Medicare would save by moving patients.
+
 [Try the Maine simulator](https://apf.fyi/poa-se/site/paired.html?demo=maine). I found the same $1.18 billion on two lines in Bangor’s filing. Switch from **As filed** to **Count once**. Bangor falls from first to second on the published list, and the combined patient-service margin for Maine’s 17 eligible short-term hospitals falls from +1.00% to −19.83%. That’s a reason to ask the hospital about those two lines. The original figures stay intact.
 
 Choose **Query plan** to see where DuckDB spent time during a measured rerun in your browser. Choose **Trace the filing** and **Play trace** to follow the revenue from the original summary row through the worksheet checks to the dashboard.
 
-On wide screens, the [homepage](https://apf.fyi/poa-se/) opens datavibes on the left and the Dashboard on the right. Select **Combined margin** to run the model with your filters. **Matches** means the SQL reproduced the dashboard value. The Maine investigation shows why a filing can still be wrong. Use the chapter picker to jump to the ranking or Medicare claims.
+On wide screens, the [homepage](https://apf.fyi/poa-se/) opens the analysis on the left and a larger datavibes workspace on the right. Select **Combined margin** to run the model with your filters. **Matches** means the SQL reproduced the dashboard value. The Maine investigation shows why a filing can still be wrong. Use the chapter picker to jump to the ranking or Medicare claims.
 
 On a phone, start with the [compact view](site/financial.html?view=compact#start). Switch the source for the Maine ranking, take its SQL into datavibes, or [alternate each chapter with its evidence](site/paired.html).
 

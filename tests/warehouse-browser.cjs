@@ -86,7 +86,8 @@ const address = base+"site/catalog.html?mode=warehouse";
     assert.ok(await page.evaluate(async()=>{
       await document.fonts.ready;
       const face = selector=>getComputedStyle(document.querySelector(selector)).fontFamily.split(",")[0];
-      return document.fonts.check('700 24px "DM Sans"') && document.fonts.check('400 14px "DM Mono"') &&
+      return document.fonts.check('560 24px "DM Sans"') && document.fonts.check('400 14px "DM Mono"') &&
+        getComputedStyle(document.querySelector("header .brand")).fontWeight==="560" &&
         face("header .brand")==='"DM Sans"' && face("#sql")==='"DM Mono"' && face("#paint")===face("#sql");
     }));
     const originalSQL = await page.inputValue("#sql");

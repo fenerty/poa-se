@@ -27,6 +27,7 @@ function metricQuery(params, tables) {
 FROM silver.inpatient_provider
 WHERE year = ${year};`};
   }
+  if (step === "research" && params.has("scope")) return offlineStudyReplay(params,key);
   if (key === "round_first" && step === "research" && params.get("period")!=="CY") {
     const cutoff = params.get("cutoff") === "99" ? 99 : 100;
     const stay = params.get("weighting") === "stay";
@@ -136,6 +137,64 @@ FROM adjusted;` :
       (scope === "selected" ? " · Report " : " · Excluding report ") + report : ""}. ${key === "pooled_margin" ?
       "Divide total service income by total net patient revenue." : "Includes eligible summaries even when worksheet IDs differ."}`,
     sql:select + "\nFROM silver.financial_reports\nWHERE " + filters.join("\n  AND ") + ";"};
+}
+
+// The portable snapshot has FY2014 only. Each provider already has its
+// exact-date report ID or NULL, so filtering this one table preserves the
+// original population and never duplicates stays or all-payer revenue.
+function offlineStudyReplay(params,key) {
+  const measures = new Map([
+    ["round_first",["Hypothetical difference · Round the gap first",50]],
+    ["unrounded",["Hypothetical difference · Round the total last",50]],
+    ["low_mean",["Lower-volume mean payment",43]],
+    ["high_mean",["Higher-volume mean payment",43]],
+    ["gap",["Payment gap per stay",44]],
+    ["low_cases",["Lower-volume stays",42]],
+    ["high_cases",["Higher-volume stays",42]],
+    ["low_hospitals",["Lower-volume hospitals",41]],
+    ["high_hospitals",["Higher-volume hospitals",41]]
+  ]);
+  const cohort = params.get("cohort"), weighting = params.get("weighting");
+  const cutoff = Number(params.get("cutoff"));
+  if (params.get("from")!=="claims" || params.get("scope")!=="replay" || !measures.has(key) ||
+      params.get("period")!=="FY" || !["hospital","stay"].includes(weighting) ||
+      !["all","aligned"].includes(cohort) || !Number.isInteger(cutoff) ||
+      cutoff<25 || cutoff>250 || String(cutoff)!==params.get("cutoff")) return;
+  const [name,line] = measures.get(key);
+  const matched = cohort==="aligned";
+  const mean = weighting==="stay" ? "SUM(discharges * avg_medicare) / SUM(discharges)" : "AVG(avg_medicare)";
+  const margin = matched ? "1.0 * SUM(service_income) / NULLIF(SUM(revenue), 0)" : "NULL";
+  const details = ["low_mean","high_mean","gap","low_cases","high_cases",
+    "low_hospitals","high_hospitals","low_margin","high_margin"];
+  // Keep both payment means at full precision until the final projection.
+  const output = [key,...details.filter(field=>field!==key)].map(field=>{
+    if (field==="round_first") return "ROUND(gap) * low_cases AS round_first";
+    if (field==="unrounded") return "ROUND(gap * low_cases, 2) AS unrounded";
+    if (["low_mean","high_mean","gap"].includes(field)) return "ROUND("+field+", 2) AS "+field;
+    return field;
+  }).join(",\n       ");
+  return {
+    name, table:"silver.inpatient_study", source:["warehouse/inpatient_research.sql",line,39,51],
+    note:"FY2014 · "+cutoff+" stays or fewer · Equal weight per "+weighting+" · "+
+      (matched ? "Exact report dates only. Margins cover all payers." :
+        "All disclosed hospitals. Margins require matching dates.")+" The difference is hypothetical.",
+    sql:`WITH cohorts AS (
+  SELECT discharges <= ${cutoff} AS low, COUNT(*) AS hospitals,
+         SUM(discharges) AS stays, ${mean} AS payment,
+         ${margin} AS service_margin
+  FROM silver.inpatient_study${matched ? "\n  WHERE report_id IS NOT NULL" : ""}
+  GROUP BY low
+), differences AS (
+  SELECT l.payment AS low_mean, h.payment AS high_mean, l.payment - h.payment AS gap,
+         l.stays AS low_cases, h.stays AS high_cases,
+         l.hospitals AS low_hospitals, h.hospitals AS high_hospitals,
+         l.service_margin AS low_margin, h.service_margin AS high_margin
+  FROM cohorts l CROSS JOIN cohorts h
+  WHERE l.low = 1 AND h.low = 0
+)
+SELECT ${output}
+FROM differences;`
+  };
 }
 
 // The offline sample has a separate schema and never needs the network.

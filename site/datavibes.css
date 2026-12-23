@@ -17,8 +17,8 @@
 /* Use the same proportions at every size. The stacked wave is original.
    Its Lava stroke stays the same in both themes. */
 .vibeType {
-  display:inline-flex; align-items:center; gap:.18em; color:var(--word);
-  font-family:var(--ui); font-weight:700; line-height:1; letter-spacing:-.04em;
+  display:inline-flex; align-items:center; gap:.14em; color:var(--word);
+  font-family:var(--ui); font-weight:560; line-height:1; letter-spacing:-.015em;
   font-optical-sizing:none; text-decoration:none;
 }
-.vibeType img {flex:none; width:1.14em; height:1.14em}
+.vibeType img {flex:none; width:1em; height:1em}

@@ -15,6 +15,7 @@
   let previousEvidence = false;
   const modes = document.querySelectorAll("[data-mode]");
   const picker = get("chapters");
+  const topics = document.querySelectorAll("[data-topic]");
   const first = ()=>embedded && !narrow.matches && slide?.family==="financial" && slide.step==="dashboard";
   const showIntro = visible=>notify({type:"poa:intro",visible});
   if (embedded) {
@@ -53,7 +54,12 @@
     const part = slide.family==="claims" ? "Medicare" : "Finance";
     picker.value = slide.family+"."+slide.step;
     picker.disabled = false;
-    get("part").textContent = slide.family==="claims" ? "Medicare claims" : "Hospital finance";
+    const topic = slide.family==="financial" ? "financial.dashboard" :
+      slide.step==="research" ? "claims.research" : "claims.coverage";
+    for (const tab of topics) {
+      if (tab.dataset.topic===topic) tab.setAttribute("aria-current","true");
+      else tab.removeAttribute("aria-current");
+    }
     get("status").textContent = alternate() ? (phase==="story" ? "Dashboard" : evidence)+" · "+slide.number :
       mode==="sql" ? part+" · "+slide.number : slide.number;
     get("next").textContent = (alternate() && phase==="story" ? (files ? "View source" : "View SQL") : slide.next)+" →";
@@ -100,6 +106,10 @@
     else left.src = (family==="financial" ? "financial.html?paired=1" : "claims.html?from=further&paired=1")+"#"+step;
   }
   picker.onchange=jump;
+  for (const tab of topics) tab.onclick=()=>{
+    picker.value=tab.dataset.topic;
+    jump();
+  };
 
   // The intro links directly to a standalone player on small screens. On
   // desktop reuse the live editor, including any drafts or cached Parquet.
@@ -161,7 +171,10 @@
     if (data.type==="poa:slide") {
       const changed = !slide || slide.family!==data.family || slide.step!==data.step;
       if (slide && changed && data.step!=="dashboard") showIntro(false);
-      if (changed || previousEvidence || slide.route!==data.route) {
+      // Resetting the study can restore the same assumptions after the
+      // visitor inspected a group mean. Follow the highlighted total again.
+      const replay = data.family==="claims" && data.step==="research";
+      if (changed || previousEvidence || slide.route!==data.route || (replay && route!==data.route)) {
         phase=previousEvidence ? "sql" : "story";
         previousEvidence=false;
         route=data.route;
@@ -183,8 +196,9 @@
   });
   refresh();
   // Install the listeners first, so cached pages cannot miss their handshake.
-  const demo=new URLSearchParams(location.search).get("demo")==="maine";
-  left.src="financial.html?paired=1#"+(demo ? "decision" : "dashboard");
+  const demo=new URLSearchParams(location.search).get("demo");
+  left.src=demo==="medicare" ? "claims.html?paired=1#research" :
+    "financial.html?paired=1#"+(demo==="maine" ? "decision" : "dashboard");
   right.src="catalog.html?paired=1&panel=columns";
   notify({type:"poa:player-ready"});
 })();

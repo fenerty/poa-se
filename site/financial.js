@@ -483,7 +483,7 @@
       '<div class="block"><h2>More investigations</h2><div class="space">'+
       '<a class="route" href="#research">Why did three published profit figures stop matching?</a>'+
       '<a class="route" href="#california">How did one filing turn California’s surplus into a loss?</a>'+
-      '<a class="route" href="claims.html?from=cases#research">How does a $70.5 million estimate become $57.2 million?</a></div></div>'+
+      '<a class="route" href="claims.html?from=cases#research">Would you budget for $70.5 million in Medicare savings?</a></div></div>'+
       detail("Archive and source notes",'<p>These links open the earlier site.</p>'+
         caption('<a href="library.html">Study archive</a> · <a href="tracker.html#milestones">Source checks</a>'));
   }

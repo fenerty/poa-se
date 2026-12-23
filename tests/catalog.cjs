@@ -54,12 +54,22 @@ const base = pathToFileURL(resolve(process.env.MOC_SITE || resolve(__dirname,"..
     await p.goto(base+"claims.html?from=cases#research");
     await p.click('[data-choice=weighting][value="1"]');
     await p.click("main .query-link");
+    // The replay follows the selected assumptions. The starter still
+    // compares both weights and supports charting them together.
+    assert.match(await done(),/57,180,405[\s\S]*13,025.96[\s\S]*60,895/);
+    assert.equal(await p.locator("#results tbody tr").count(),1);
+    await p.selectOption("#examples","study");
     assert.match(await done(),/70,516,410[\s\S]*57,180,405/);
     await p.click("#chart");
     assert.equal(await p.locator(".measure select option:checked").innerText(),"hypothetical_usd");
     assert.equal(await p.locator(".bars .bar").count(),2);
     await p.click("#return");
     await p.locator('#story.research [data-choice=weighting][value="1"][aria-pressed=true]').waitFor();
+    await p.click("#study-options summary");
+    await p.selectOption("#period","1");
+    await p.click("header a.catalog");
+    await p.locator('#workfiles[data-path="warehouse/inpatient_research.sql"]').waitFor();
+    assert.equal(await p.locator("#results tbody tr").count(),0);
     await p.goto(base+"catalog.html?example=maine");
     await done();
     assert.equal(await p.locator("#tree [data-table]").count(),11);

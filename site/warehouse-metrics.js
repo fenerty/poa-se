@@ -193,6 +193,56 @@ FROM selected_case CROSS JOIN ranking_summary`;
     };
   }
 
+  // The replay starts with provider-level records, not the 16 precomputed
+  // results. Keep the two published cutoffs intact and add one distinct
+  // slider value to the original Gold model when a reviewer requests it.
+  function replay(params,key) {
+    const measures = new Map([
+      ["round_first",["Hypothetical difference · Round the gap first","AS round_first"]],
+      ["unrounded",["Hypothetical difference · Round the total last","AS unrounded"]],
+      ["low_mean",["Lower-volume mean payment","w.low_mean, w.high_mean"]],
+      ["high_mean",["Higher-volume mean payment","w.low_mean, w.high_mean"]],
+      ["gap",["Payment gap per stay","AS gap"]],
+      ["low_cases",["Lower-volume stays","AS low_cases"]],
+      ["high_cases",["Higher-volume stays","AS high_cases"]],
+      ["low_hospitals",["Lower-volume hospitals","AS low_hospitals"]],
+      ["high_hospitals",["Higher-volume hospitals","AS high_hospitals"]]
+    ]);
+    const period = params.get("period"), cutoff = Number(params.get("cutoff"));
+    const weighting = params.get("weighting"), cohort = params.get("cohort");
+    if (params.get("from")!=="claims" || params.get("scope")!=="replay" || !measures.has(key) ||
+        !["FY","CY"].includes(period) || !["hospital","stay"].includes(weighting) ||
+        !["all","aligned"].includes(cohort) || !Number.isInteger(cutoff) ||
+        cutoff<25 || cutoff>250 || String(cutoff)!==params.get("cutoff")) return;
+    const [name,needle] = measures.get(key);
+    const grouped = model(study,"inpatient_results"), result = model(study,"inpatient_sensitivity");
+    const published = "VALUES (99),(100)";
+    if (!grouped.sql.includes(published)) throw Error("Review the published study thresholds.");
+    const custom = cutoff!==99 && cutoff!==100;
+    const groups = custom ? grouped.sql.replace(published,published+",("+cutoff+")") : grouped.sql;
+
+    // Round for display only after the model has multiplied by the lower
+    // group's cases. Return its two denominators beside the selected value.
+    // The matched margins stay fractions. Gold leaves both NULL for 'all'.
+    const details = ["low_mean","high_mean","gap","low_cases","high_cases",
+      "low_hospitals","high_hospitals","low_margin","high_margin"];
+    const project = field => ["unrounded","low_mean","high_mean","gap"].includes(field) ?
+      "round("+field+", 2) AS "+field : field;
+    const output = [key,...details.filter(field=>field!==key)].map(project).join(",\n       ");
+    return {
+      name,table:"warehouse.inpatient_study",source:result.source(needle),
+      note:period+"2014 · "+cutoff+" stays or fewer · Equal weight per "+weighting+" · "+
+        (cohort==="aligned" ? "Exact report dates only. Margins cover all payers." :
+          "All disclosed hospitals. Margins require matching dates.")+" The difference is hypothetical.",
+      sql:query([
+        cte("inpatient_study","SELECT * FROM warehouse.inpatient_study"),
+        cte("inpatient_results",(custom ? "-- Add the selected cutoff alongside 99 and 100.\n" : "")+groups),
+        cte("sensitivity",result.sql)
+      ],"SELECT "+output+"\nFROM sensitivity\nWHERE period = '"+period+"' AND cutoff = "+cutoff+
+        "\n  AND cohort = '"+cohort+"' AND weighting = '"+weighting+"'")
+    };
+  }
+
   function metric(params) {
     const key = params.get("metric");
     if (!key || params.get("from")==="national") return;
@@ -200,7 +250,7 @@ FROM selected_case CROSS JOIN ranking_summary`;
       case "dashboard": return dashboard(params,key);
       case "decision": return scenario(params,key);
       case "coverage": return coverage(params,key);
-      case "research": return research(params,key);
+      case "research": return params.has("scope") ? replay(params,key) : research(params,key);
     }
   }
   // The worker installs this exact, trusted declaration once before

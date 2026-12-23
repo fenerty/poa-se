@@ -949,7 +949,11 @@ GROUP BY year;`});
   const aliases = new Map([["volume","totals"],["rebuild","study"],["finance","hospitals"]]);
   const initial = warehouse ? aliases.get(requested) || requested : requested;
   const panel = params.get("panel");
-  const inspectOnly = (warehouse || paired) && ["columns","lineage","sample","files","dbt"].includes(panel);
+  // The ZIP has no CY study rows. Its standalone replay can still open
+  // the model at the comparison without executing an unrelated FY query.
+  const calendarSource = !warehouse && panel==="files" && params.get("from")==="claims" &&
+    params.get("step")==="research" && params.get("file")==="warehouse/inpatient_research.sql";
+  const inspectOnly = calendarSource || (warehouse || paired) && ["columns","lineage","sample","files","dbt"].includes(panel);
   const firstQuery = preview ? "preview" : metric ? "dashboard" : examples.has(initial) ? initial : examples.keys().next().value;
   openQuery(firstQuery,false,!inspectOnly && !routeError && !preview?.draft);
   $("stackLineage").disabled = $("stackDbt").disabled = false;
@@ -963,6 +967,7 @@ GROUP BY year;`});
     fail(routeError);
   }
   if (panel === "dbt") showPanel("files","dbt/tests/maine_worksheet.sql",1);
+  else if (calendarSource) showPanel("files","warehouse/inpatient_research.sql",39);
   else if (["columns","lineage","sample","files"].includes(panel)) showPanel(panel);
 
   if (!paired) return;
@@ -1023,7 +1028,9 @@ WHERE p.year = ${year} AND p.ccn = '${ccn}';`
     } else if (route.has("metric")) {
       query = await resolveMetric(route);
       if (!query) return;
-      if (sourcePage==="financial" && ["dashboard","decision","lineage"].includes(route.get("step")) &&
+      const financeCheck = sourcePage==="financial" && ["dashboard","decision","lineage"].includes(route.get("step"));
+      const studyCheck = sourcePage==="claims" && route.get("step")==="research" && route.get("scope")==="replay";
+      if ((financeCheck || studyCheck) &&
           panel==="editor" && Number.isFinite(expected?.value) &&
           typeof expected.label==="string" && expected.label.trim() && expected.label.length<=40) {
         const key = route.get("metric");
@@ -1045,12 +1052,13 @@ WHERE p.year = ${year} AND p.ccn = '${ccn}';`
         note:"The published revenue puts Eastern Maine first. Order by state_usd to compare the state accounts.",
         sql:query.sql.replace("ORDER BY state_usd DESC","ORDER BY published_usd DESC")};
     } else if (!route.has("panel")) return;
-    return {query,panel,file,line,group,check};
+    return {query,panel,file,line,group,check,replay:route.get("scope")==="replay"};
   }
 
   // Distinct filters may select the same measure. Use the verified model
   // text to give each query its own draft, independent of a card's label.
   const evidenceKeys = new Map(Array.from(examples,([id,ex])=>[ex.sql,id]));
+  let nextEvidence = 0, previousReplay;
   function showEvidence(selection) {
     window.scrollTo(0,0);
     if (!selection) {
@@ -1063,13 +1071,26 @@ WHERE p.year = ${year} AND p.ccn = '${ccn}';`
     if (query) {
       let id = evidenceKeys.get(query.sql);
       if (!id) {
-        id = "evidence-"+evidenceKeys.size;
+        id = "evidence-"+nextEvidence++;
         evidenceKeys.set(query.sql,id);
         examples.set(id,query);
         $("examples").add(new Option(query.name,id));
       }
       if (selection.check) comparison = {...selection.check,id};
       openQuery(id,false,panel==="editor");
+      // A slider can generate hundreds of comparisons. Keep the latest
+      // one and any edited drafts. openQuery has just saved the prior text.
+      if (selection.replay) {
+        const prior = examples.get(previousReplay);
+        if (prior && previousReplay!==id && !starterKeys.has(previousReplay) &&
+            saved.get(previousReplay)===prior.sql) {
+          evidenceKeys.delete(prior.sql);
+          examples.delete(previousReplay);
+          saved.delete(previousReplay);
+          $("examples").querySelector('option[value="'+previousReplay+'"]')?.remove();
+        }
+        previousReplay = id;
+      }
       if (panel==="editor" && editor.value!==query.sql)
         $("context").textContent = "Draft restored. Run your edits or select Reset to run the original calculation.";
     }

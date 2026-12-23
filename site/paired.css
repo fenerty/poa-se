@@ -34,9 +34,11 @@ svg {width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.6;strok
 main {display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);min-height:0;gap:10px;padding-inline:12px}
 #reading,#catalogFrame {background:var(--paper);border:1px solid var(--rule);border-radius:11px;overflow:hidden}
 #reading {display:grid;grid-template-rows:auto minmax(0,1fr)}
-.titlebar {min-height:56px;padding:0 14px 0 22px;gap:14px}
-h1 {font:400 25px/1.1 Georgia,serif;letter-spacing:-.04em;margin:0}
-#part,#status {color:var(--quiet);font-size:13px}
+.titlebar {padding:0 8px 0 12px;gap:6px}
+.topics {display:flex; gap:1px}
+.topics button {font-size:13px; font-weight:500; padding:6px 10px; min-height:38px}
+.topics [aria-current] {color:var(--blue); font-weight:650}
+#status {color:var(--quiet);font-size:13px}
 #expandStory {margin-left:auto;padding:7px}
 body[data-mode="story"] .expand,body:not([data-mode="story"]) .restore {display:none}
 iframe {border:0;display:block;width:100%;height:100%;min-height:0}
@@ -58,12 +60,11 @@ nav button {min-height:42px}
   #next {justify-self:end}
 }
 @media(min-width:1100px) {
-  body[data-mode="both"] main {grid-template-columns:minmax(0,1.32fr) minmax(0,1fr)}
+  body[data-mode="both"] main {grid-template-columns:minmax(0,1fr) minmax(0,1.32fr)}
   /* The homepage supplies the masthead, mode selector, and theme switch.
      Keep both frames mounted while the intro opens and closes above. */
   body.embedded {grid-template-rows:minmax(0,1fr) auto;padding-top:10px}
   .embedded > header {display:none}
-  .embedded .titlebar {min-height:48px}
   .embedded nav {padding-block:8px}
 }
 @media(max-width:720px) {
@@ -74,8 +75,7 @@ nav button {min-height:42px}
   .home span,#expandStory {display:none}
   .modes svg {transform:rotate(90deg)}
   main {padding-inline:7px}
-  .titlebar {min-height:46px;justify-content:space-between}
-  h1 {font-size:22px}
+  .titlebar {justify-content:center;padding:0 4px}
 }
 @media(max-width:640px) {
   header,nav {padding:7px 8px;gap:4px}
@@ -90,6 +90,7 @@ nav button {min-height:42px}
   nav {padding-bottom:calc(7px + env(safe-area-inset-bottom))}
 }
 @media(max-width:365px) {
+  .topics button {font-size:12px; padding-inline:4px}
   .modes button {padding-inline:6px;font-size:12px}
   .home img {width:39px}
   #next {font-size:12px}

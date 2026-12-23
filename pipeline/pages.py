@@ -39,7 +39,7 @@ def hosted_catalog(template):
         if match[1] == b"offline-metrics.js":
             # Bind filters to the same Gold release the dashboard just used.
             return (b'<script defer src="financial-release.js"></script>\n  '
-                    b'<script defer src="warehouse-metrics.js?v=lab1"></script>\n  '
+                    b'<script defer src="warehouse-metrics.js?v=study1"></script>\n  '
                     b'<script defer src="national-metrics.js?v=workspace3"></script>')
         return b"" if match[1] in SNAPSHOT else match[0]
 

@@ -77,7 +77,7 @@ function pairedEvidence() {
       case "research":
         // Only the live warehouse has both FY and CY study rows. With the
         // offline calendar option, show the model instead of an FY result.
-        return metric('.major [data-metric="round_first"]') || model("inpatient_research",39);
+        return metric('.major [data-metric]') || model("inpatient_research",39);
     }
   }
   // An unmapped chapter must not silently launch the default ranking.
