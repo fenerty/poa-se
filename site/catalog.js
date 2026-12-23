@@ -107,6 +107,12 @@
     notices.href = "duckdb/licenses.txt";
     help.append(" · ",notices);
   } else catalog = local ? window.POA_LOCAL : window.POA_CATALOG;
+  // Opening documentation inside the paired frame would replace the
+  // running editor and disconnect it from the presentation controls.
+  if (paired) for (const link of document.querySelectorAll("dialog a[href]")) {
+    link.target = "_blank";
+    link.rel = "noopener";
+  }
   if (!duck) $("engine").textContent = "SQLite · Offline · 200 rows shown";
   if (local) {
     document.body.classList.add("privateMode");

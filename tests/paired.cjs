@@ -50,6 +50,8 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
     await shot("pair-initial");
     await result(/^1(?:\.0+)?$/);
     await story('.metric[aria-current][data-metric="pooled_margin"]').waitFor();
+    assert.ok(await work("dialog a[href]").evaluateAll(links=>
+      links.length>0 && links.every(link=>link.target==="_blank" && link.relList.contains("noopener"))));
     await fits();
     await shot("pair-desktop");
     const original = await work("#sql").inputValue();
