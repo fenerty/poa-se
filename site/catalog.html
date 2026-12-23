@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore Austin P. Fenerty’s public healthcare warehouse. Inspect tables, follow their lineage, and run read-only SQL in your browser.">
+  <title>Catalog &amp; SQL · Present on Admission: Standard Error</title>
+  <link rel="icon" href="favicon.svg">
+  <link rel="stylesheet" href="catalog.css">
+  <!-- Only this workspace loads the analyst extract and the embedded SQLite engine. -->
+  <script defer src="catalog-data.js"></script>
+  <script defer src="vendor/sql-wasm-inline.js"></script>
+  <script defer src="catalog-engine.js"></script>
+  <script defer src="catalog.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="financial.html">
+      <img src="mark.svg" width="76" height="27" alt="">
+      <span>Present on Admission: Standard Error<small>A second opinion on U.S. healthcare data.</small></span>
+    </a>
+    <a id="return" href="financial.html">← Warehouse</a>
+  </header>
+  <main>
+    <div class="top">
+      <h1>Catalog &amp; SQL</h1>
+      <div class="connection">
+        <span id="connection" role="status">Opening snapshot…</span>
+        <button id="about">How it works</button>
+      </div>
+    </div>
+    <div class="workbench">
+      <button class="mobile" id="browse" aria-expanded="false" aria-controls="sidebar">Browse tables</button>
+      <aside id="sidebar" aria-label="Table browser">
+        <h2>Catalog<span id="count"></span></h2>
+        <div class="search">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M12 12l5 5"/></svg>
+          <input type="search" id="find" placeholder="Find tables or columns" aria-label="Find tables or columns">
+        </div>
+        <div id="tree"></div>
+        <p class="footnote" id="release"></p>
+      </aside>
+      <section class="workspace" aria-label="Query workspace">
+        <div class="bar">
+          <div id="path"></div>
+          <button id="queryTable" title="Start an editable SELECT on this table">Query table</button>
+        </div>
+        <nav aria-label="Workspace">
+          <button data-panel="editor" aria-pressed="true">SQL editor</button>
+          <button data-panel="columns" aria-pressed="false">Columns</button>
+          <button data-panel="sample" aria-pressed="false">Sample data</button>
+          <button data-panel="lineage" aria-pressed="false">Lineage</button>
+        </nav>
+        <section id="editor">
+          <div class="tools">
+            <select id="examples" aria-label="Choose a query"></select>
+            <div class="buttons">
+              <button id="reset" title="Restore the original query">Reset</button>
+              <button id="copy">Copy SQL</button>
+              <button class="primary" id="run" aria-keyshortcuts="Control+Enter Meta+Enter" title="Ctrl or Command + Enter" disabled>Run</button>
+            </div>
+          </div>
+          <p id="context"></p>
+          <div class="codebox">
+            <pre id="lines" aria-hidden="true"></pre>
+            <div class="code">
+              <pre id="paint" aria-hidden="true"></pre>
+              <textarea id="sql" aria-label="SQL query" maxlength="16000" aria-describedby="context" wrap="off" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off"></textarea>
+            </div>
+          </div>
+          <div class="hint"><span>SQLite · One SELECT or WITH query</span><span id="shortcut">Ctrl + Enter to run</span></div>
+          <div class="resultsbar">
+            <h2>Results</h2><span role="status" id="metrics"></span>
+            <div class="buttons" id="resultTools" hidden>
+              <button id="chart" aria-pressed="false">Chart</button>
+              <button id="download" title="Download the displayed rows as CSV">↓ CSV</button>
+            </div>
+          </div>
+          <div id="results"><p>Loading the public tables…</p></div>
+        </section>
+        <section id="inspect" hidden aria-label="Selected table"></section>
+      </section>
+    </div>
+    <noscript>Enable JavaScript to run SQL, or read the <a href="../docs/catalog.md">catalog notes</a>.</noscript>
+  </main>
+  <footer>Austin P. Fenerty <span>Public records · Selected columns · Read-only</span></footer>
+  <dialog aria-labelledby="helpTitle">
+    <form method="dialog"><button aria-label="Close">×</button></form>
+    <h2 id="helpTitle">What am I querying?</h2>
+    <p>These are selected rows and columns from the same warehouse that powers the briefings. The claims tables contain hospital summaries. A stay is a discharge, and one person can have more than one stay.</p>
+    <p><b>Browse the medallion architecture.</b> Bronze preserves source values, Silver aligns identifiers and dates, and Gold holds analysis results. Choose a table to inspect its columns, sample rows, and lineage. Choose <b>Query table</b> to start editing.</p>
+    <p><b>Run real SQL.</b> The catalog is called <code>poa_se</code>. Use two-part names like <code>silver.inpatient_provider</code> in SQLite. Only the first 200 rows are shown. Edits last until you leave this page. Query text stays on your device.</p>
+    <p><b>Enterprise comparison.</b> This interface follows the browsing and query workflow of Databricks Catalog Explorer. SQLite runs in your browser. Unity Catalog permissions, automatic lineage capture, and Databricks compute would run in an enterprise deployment.</p>
+    <a href="../docs/catalog.md">Read the build and validation notes</a>
+  </dialog>
+</body>
+</html>

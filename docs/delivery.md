@@ -50,6 +50,8 @@ The portfolio includes [Holy Family](../site/holy-family.html), the [profitabili
 
 ## Delivery model
 
+The optional [catalog workspace](../site/catalog.html) is independent of the briefing payload. Its [release notes](catalog.md) identify the selected warehouse columns, local SQLite runtime, and byte checks. Exercise a real query in the extracted ZIP and under the project URL. The three data releases remain the sources of truth.
+
 Extract the entire ZIP and open `START.html` in a browser. Keep the folders together so scripts, maps and records can load locally. No server or database is required. The review edition includes the interactive site, documentation, evidence registers, source locks, release manifests and selected code and tests. The original PDFs, returns, workbooks, national input archives and analytical databases remain with the full project. Publisher links need internet access. Full pipeline replays use the original workspace.
 
 The package includes the selected proof manifest and `drivers.csv` together under `data/proof/<id>/`. The CSV lists each omitted report in the 46 groups that changed sign. Import provider numbers and report IDs as text to preserve leading zeros. The summary for a group repeats on each member row. Count each group once when reporting group totals. The larger national source export stays with the full project.

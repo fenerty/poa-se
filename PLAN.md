@@ -16,6 +16,8 @@ Demonstrate engineering through reuse and reproducibility. Demonstrate healthcar
 
 ## What to build next
 
+**Can a reviewer reproduce a headline?** The [Catalog & SQL workspace](site/catalog.html) opens directly from either briefing. It exposes nine narrow projections of the three selected releases. Reviewers can follow a published result to its inputs, edit a query, and chart or export the results. [Reconcile the extract](docs/catalog.md) against the local warehouse before publishing. Check the hosted manifest separately. Keep richer source archives and unrestricted compute in the build environment.
+
 **Selected locally on 22 December 2026.** The [financial release](docs/financial.md) `594e952b3ec457b4` preserves 2,941,625 current financial cells and 156 historical observations. The [claims release](docs/claims.md) `ea7a36c7fa228737` builds on that exact version. Its 20 tables extend the 13 financial tables with inpatient payments, patient origins, fiscal-period links, and a reimbursement model. The local warehouse powers both briefings. Verify the public projections in the [hosted checksums](https://apf.fyi/poa-se/checksums.json) separately.
 
 **Inpatient history** `fe51b73094277b21` builds on `ea7a36c7fa228737`. Its [eleven tables](docs/inpatient-history.md) keep CY2013–24 and FY2011–17 separate. The [joint replacement replay](site/claims.html#research) reproduces the published $70.5 million hypothetical and shows how discharge weighting changes it to $57.2 million. The [Maine dbt test](dbt/README.md) checks arithmetic across the 15 exact worksheet links. Slides 2–4 explain the remaining uncertainty, and the final chapters keep optional investigations inside the briefing. Use Oxford commas in project prose.

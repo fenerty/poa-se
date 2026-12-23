@@ -1,0 +1,204 @@
+/* A compact, self-contained analyst workspace within the briefing identity. */
+:root {
+  --ink:#16243e; --quiet:#50647b; --blue:#144fb7; --teal:#007367; --rust:#a93824;
+  --rule:#d8e1ec; --wash:#edf4ff; --fog:#f7f9fc;
+  --mono:"Cascadia Mono",Consolas,"Liberation Mono",monospace;
+  font:14px/1.45 "Segoe UI",Arial,sans-serif; color:var(--ink); background:#f6f8fc;
+}
+* {box-sizing:border-box; min-width:0}
+body {margin:auto; max-width:1500px; padding:0 clamp(16px,3.6vw,60px); font-variant-numeric:tabular-nums}
+h1,h2,h3,p,pre {margin:0}
+button,select,input {font:inherit; color:inherit; background:white; border:1px solid #bdcbde; border-radius:6px; padding:7px 11px}
+button,select {font-weight:600}
+button,select,summary {cursor:pointer}
+button:disabled {opacity:.6; cursor:wait}
+button:hover,select:hover {border-color:#889dbb; background:var(--fog)}
+button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,.grid:focus-visible {
+  outline:3px solid #b15a0a; outline-offset:1px
+}
+a {color:var(--blue); text-underline-offset:3px}
+[hidden],.mobile {display:none!important}
+header,footer,.top,.brand,.tools,.bar,.buttons,.resultsbar,.connection,nav,aside h2,.hint,.source,.measure {
+  display:flex; align-items:center; justify-content:space-between; gap:12px
+}
+header {padding:19px 0; border-bottom:1px solid var(--rule)}
+.brand {text-decoration:none; color:var(--ink); font-size:16px; font-weight:650; line-height:1.3}
+.brand img {width:90px; padding-right:14px; border-right:1px solid #cad5e3; flex:none}
+.brand small {display:block; font-weight:400; color:var(--quiet); margin-top:2px}
+#return {flex:none; white-space:nowrap; text-decoration:none; font-weight:600}
+#return:hover,#about:hover {text-decoration:underline}
+.top {padding:18px 0}
+h1 {font:400 32px/1.1 Georgia,serif; letter-spacing:-.03em}
+h2 {font-size:16px}
+h3 {font-size:14px}
+.connection,.hint,.resultsbar span,footer,.footnote,#count,.source {color:var(--quiet); font-size:13px}
+.connection,#about {gap:15px}
+#about {padding:3px 0; border:none; color:var(--blue); background:none}
+#connection::before {content:""; display:inline-block; background:#b67e20; width:8px; height:8px; border-radius:50%; margin-right:6px}
+#connection.ready::before {background:var(--teal)}
+.workbench {display:grid; grid-template-columns:255px 1fr; border-radius:12px; background:white; border:1px solid #cbd7e6; box-shadow:0 4px 15px #12264c06}
+aside {display:flex; flex-direction:column; padding:18px 12px; border-right:1px solid var(--rule); border-radius:12px 0 0 12px; background:#fbfcfe}
+aside h2,.footnote {padding:0 6px}
+#count {font-weight:400}
+.footnote {margin-top:auto; padding-top:28px; font:12px var(--mono)}
+.search {position:relative; margin:14px 2px 18px}
+.search svg {position:absolute; width:17px; left:10px; top:10px; stroke:#647693; stroke-width:1.7; fill:none}
+input {width:100%; padding-left:33px}
+input::placeholder {color:var(--quiet)}
+.catalogName,summary,#tree button {position:relative; display:flex; align-items:center; gap:8px; min-height:34px; padding-left:7px}
+.catalogName,summary {font:600 14px var(--mono)}
+.catalogName::before,summary::before,#tree button::before {content:""; flex:none; width:16px; height:16px; background:var(--quiet)}
+.catalogName::before {background:none; height:13px; border-radius:50%/25%; border:1.5px solid var(--blue); box-shadow:inset 0 -3px 0 #c8dff7,inset 0 -5px 0 white,inset 0 -7px 0 #c8dff7}
+summary {padding:0 8px 0 29px; list-style:none; gap:9px}
+summary::-webkit-details-marker {display:none}
+summary::before {background:var(--layer); height:12px; width:14px; clip-path:polygon(0 0,40% 0,55% 20%,100% 20%,100% 100%,0 100%)}
+summary::after {content:""; position:absolute; left:12px; height:5px; width:5px; border:solid var(--quiet); border-width:0 1.5px 1.5px 0; transform:rotate(-45deg)}
+details[open] summary::after {transform:rotate(45deg)}
+summary span {font:12px "Segoe UI",sans-serif; margin-left:auto; color:var(--quiet)}
+.bronze {--layer:#ad663a}
+.silver {--layer:#7388a8}
+.gold {--layer:#cc931d}
+#tree button {display:block; width:100%; padding:7px 2px 7px 56px; color:#344860; text-align:left; background:none; font:13px/1.45 var(--mono); border:0; overflow-wrap:anywhere}
+#tree button::before {position:absolute; top:11px; left:34px; width:12px; height:11px; border:1px solid currentColor; border-radius:2px; background:linear-gradient(currentColor,currentColor) center 33%/100% 1px no-repeat,linear-gradient(currentColor,currentColor) 42% 100%/1px 66% no-repeat}
+#tree button small {display:block; color:var(--quiet); font-size:12px}
+#tree button[aria-current],#tree button:hover,summary:hover {background:var(--wash); color:var(--blue)}
+#tree button[aria-current] {font-weight:700; box-shadow:inset 3px 0 var(--blue)}
+#tree p {padding:9px}
+.bar {padding:13px 21px 4px}
+#path {display:flex; align-items:center; flex-wrap:wrap; gap:8px; font:14px/1.45 var(--mono); color:var(--quiet); overflow-wrap:anywhere}
+#path span::after {content:"/"; color:#899bb4; margin-left:8px}
+#path strong {color:var(--ink)}
+#queryTable {color:var(--blue); font-size:13px; flex:none}
+nav {justify-content:start; padding:0 21px; gap:23px; border-bottom:1px solid var(--rule)}
+nav button {border:0; padding:11px 0; border-radius:0; color:var(--quiet); border-bottom:2px solid transparent}
+nav button:hover {color:var(--blue); background:none}
+nav button[aria-pressed=true] {border-bottom-color:var(--blue); color:var(--blue)}
+#editor,#inspect {padding:18px 21px 22px}
+.buttons {gap:8px}
+#examples {font-size:16px; flex:1; max-width:415px; border-color:var(--rule); padding:6px 9px}
+#reset {border:0; color:var(--quiet)}
+.primary {background:var(--blue); border-color:var(--blue); color:white; min-width:84px}
+.primary::before {content:"▶"; font-size:12px; margin-right:9px}
+.primary:hover {background:#103f91}
+.primary.stop {background:var(--rust); border-color:var(--rust)}
+.primary.stop::before {content:"■"}
+p {color:var(--quiet)}
+#context {margin:9px 0 13px}
+.codebox {display:flex; height:clamp(178px,24vh,265px); border:1px solid var(--rule); border-radius:7px; overflow:hidden}
+.codebox:focus-within {border-color:#5183ca; box-shadow:0 0 0 2px #dceaff}
+.code {flex:1; position:relative}
+.codebox pre,textarea {margin:0; white-space:pre; font:14px/21px var(--mono); tab-size:2; padding:11px 14px; letter-spacing:0; font-variant-ligatures:none}
+.codebox pre {overflow:hidden; pointer-events:none}
+#lines {text-align:right; color:#62738d; background:var(--fog); border-right:1px solid #e2e9f2; min-width:44px}
+#paint,textarea {width:100%; height:100%; position:absolute; inset:0; overflow:auto}
+#paint {scrollbar-color:transparent transparent}
+textarea {background:transparent; resize:none; color:transparent; caret-color:var(--ink); border:none; outline:none}
+textarea::selection {background:#a5cafd80; color:transparent}
+.keyword {color:#114fbe}
+.number {color:#ab3c08}
+.literal {color:#006454}
+.comment {color:#61708a}
+.hint {font-size:12px; margin-top:6px}
+.resultsbar {justify-content:flex-start; border-top:1px solid var(--rule); margin-top:15px; padding:11px 0; min-height:55px}
+#resultTools {margin-left:auto}
+#resultTools button {font-size:13px; padding:5px 10px; color:var(--blue)}
+.warning {color:var(--rust); white-space:pre-wrap; overflow-wrap:anywhere}
+.grid,.bars {overflow:auto; max-height:390px; border:1px solid var(--rule); border-radius:7px}
+table {width:100%; border-spacing:0; font-size:14px; text-align:left}
+th,td {padding:9px 12px; vertical-align:top; white-space:pre; border-left:1px solid #e6ecf4}
+th {position:sticky; z-index:1; top:0; background:var(--fog); font:600 13px/1.55 var(--mono); color:#425774}
+td {border-top:1px solid #e6ecf4}
+td:first-child,th:first-child {border-left:0}
+tr:hover td {background:#f2f7ff}
+.numeric {text-align:right}
+.null {font:italic 13px/1.55 var(--mono); color:var(--quiet)}
+#results > p {padding:10px 0}
+.measure {justify-content:start; font-weight:600; margin-bottom:10px; overflow-wrap:anywhere}
+.measure select {max-width:50%}
+.bar .loss {background:var(--rust)}
+.bars {padding:8px 15px}
+.bars .bar {display:grid; grid-template-columns:minmax(7em,24%) 1fr minmax(7em,18%); padding:7px 0; overflow-wrap:anywhere}
+.bars b {text-align:right}
+.bars span:nth-child(2) {height:15px; position:relative; background:var(--fog)}
+.bars i {position:absolute; height:100%; background:var(--blue); border-radius:2px}
+#inspect h2 {font:600 18px var(--mono); overflow-wrap:anywhere}
+#inspect p {margin:9px 0}
+#inspect h3 {margin-bottom:10px}
+#inspect .summary {font-weight:600; margin:18px 0}
+.dictionary td {font:13px/1.55 var(--mono)}
+.dictionary td:last-child {font:14px/1.45 "Segoe UI",sans-serif; white-space:normal; min-width:210px}
+.dictionary td:nth-child(2) {color:var(--teal)}
+.source {margin-top:18px; flex-wrap:wrap}
+.flow {display:grid; grid-template-columns:repeat(3,1fr); gap:32px; padding:24px 0; text-align:center; border-block:1px solid var(--rule)}
+.flow > div {position:relative}
+.flow > div + div::before {content:"→"; position:absolute; top:35px; left:-26px; font-size:22px; color:#627895}
+.node {display:block; width:100%; font:13px/1.45 var(--mono); overflow-wrap:anywhere; padding:12px 8px; border-radius:6px; color:var(--blue); margin-bottom:8px}
+.current {background:var(--blue); color:white}
+footer {padding:17px 0}
+dialog {border:1px solid var(--rule); width:min(550px,93vw); padding:26px; color:var(--ink); border-radius:12px; font-size:15px}
+dialog::backdrop {background:#10264461}
+dialog p {margin:14px 0}
+dialog button {float:right; font-size:20px; padding:1px 10px}
+@media(max-width:1000px) {
+  body {padding:0 16px}
+  .workbench {grid-template-columns:234px 1fr}
+  aside {padding:15px 7px}
+  #tree button {padding-left:48px; font-size:12.5px}
+  #tree button::before {left:27px}
+  #editor,#inspect {padding:15px}
+  .bar {padding-inline:15px}
+  .tools {flex-wrap:wrap}
+  #examples {font-size:14px}
+}
+@media(max-width:800px) {
+  .workbench {display:block}
+  #browse {display:block!important; border:none; width:100%; text-align:left; color:var(--blue); border-radius:12px 12px 0 0; background:var(--wash)}
+  #browse::before {content:"☰"; margin-right:8px}
+  #browse[aria-expanded=false]+aside {display:none}
+  aside {border-width:0 0 1px; border-style:solid; border-color:var(--rule); padding:12px}
+  #tree button {font-size:14px}
+  .footnote {padding-top:10px}
+}
+@media(max-width:650px) {
+  body {padding:0 10px}
+  header {padding:14px 0}
+  .brand {font-size:13px; gap:9px}
+  .brand img {width:62px; padding-right:8px}
+  .brand small,#shortcut {display:none}
+  .top {padding:12px 0; flex-wrap:wrap; gap:6px}
+  h1 {font-size:24px}
+  .connection {font-size:12px; gap:10px}
+  #editor,#inspect {padding:12px}
+  #examples {flex-basis:100%; max-width:none; font-size:15px}
+  .tools {gap:8px}
+  .buttons {margin-left:auto}
+  nav {padding:0 10px; justify-content:space-between; gap:6px}
+  nav button {font-size:13px; padding:10px 0}
+  .bar {padding:10px 11px 0}
+  #path {gap:2px 7px; font-size:12px}
+  #path strong {flex-basis:100%}
+  #queryTable {padding:7px; font-size:12px}
+  .hint,.resultsbar span {font-size:12px}
+  .bars {padding-inline:7px}
+  .bars .bar {grid-template-columns:27% 1fr 33%; gap:6px; font-size:12px}
+  .resultsbar {flex-wrap:wrap; gap:8px}
+  #context {font-size:13px}
+  .codebox pre,textarea {font-size:13px; padding:10px 8px}
+  #lines {min-width:28px}
+  .flow {grid-template-columns:1fr; gap:25px; padding:15px 0}
+  .flow > div + div::before {content:"↓"; top:-31px; left:48%}
+  footer {flex-wrap:wrap; gap:4px; font-size:12px}
+  th,td {padding:8px}
+}
+@media(max-width:520px) {
+  .short thead {position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden}
+  .short table,.short tbody,.short tr {display:block}
+  .short td {display:flex; gap:8px; justify-content:space-between; text-align:right; white-space:normal;
+    border:none; padding:5px 9px; font-size:13px; overflow-wrap:anywhere}
+  .short td::before {content:attr(data-field); text-align:left; font:12px/1.55 var(--mono); color:var(--quiet)}
+  .short td:first-child {font-weight:600; background:var(--wash)}
+}
+@media (forced-colors:active) {
+  #paint {display:none}
+  textarea {color:CanvasText}
+}
