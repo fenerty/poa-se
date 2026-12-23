@@ -951,9 +951,9 @@ GROUP BY year;`});
   const panel = params.get("panel");
   // The ZIP has no CY study rows. Its standalone replay can still open
   // the model at the comparison without executing an unrelated FY query.
-  const calendarSource = !warehouse && panel==="files" && params.get("from")==="claims" &&
-    params.get("step")==="research" && params.get("file")==="warehouse/inpatient_research.sql";
-  const inspectOnly = calendarSource || (warehouse || paired) && ["columns","lineage","sample","files","dbt"].includes(panel);
+  const studySource = !warehouse && panel==="files" && params.get("from")==="claims" &&
+    params.get("step")==="research" && ["warehouse/inpatient_research.sql","pipeline/study_years.py"].includes(params.get("file"));
+  const inspectOnly = studySource || (warehouse || paired) && ["columns","lineage","sample","files","dbt"].includes(panel);
   const firstQuery = preview ? "preview" : metric ? "dashboard" : examples.has(initial) ? initial : examples.keys().next().value;
   openQuery(firstQuery,false,!inspectOnly && !routeError && !preview?.draft);
   $("stackLineage").disabled = $("stackDbt").disabled = false;
@@ -967,7 +967,7 @@ GROUP BY year;`});
     fail(routeError);
   }
   if (panel === "dbt") showPanel("files","dbt/tests/maine_worksheet.sql",1);
-  else if (calendarSource) showPanel("files","warehouse/inpatient_research.sql",39);
+  else if (studySource) showPanel("files",params.get("file"),params.get("file")==="pipeline/study_years.py"?55:39);
   else if (["columns","lineage","sample","files"].includes(panel)) showPanel(panel);
 
   if (!paired) return;
@@ -1029,7 +1029,7 @@ WHERE p.year = ${year} AND p.ccn = '${ccn}';`
       query = await resolveMetric(route);
       if (!query) return;
       const financeCheck = sourcePage==="financial" && ["dashboard","decision","lineage"].includes(route.get("step"));
-      const studyCheck = sourcePage==="claims" && route.get("step")==="research" && route.get("scope")==="replay";
+      const studyCheck = sourcePage==="claims" && route.get("step")==="research" && ["replay","years"].includes(route.get("scope"));
       if ((financeCheck || studyCheck) &&
           panel==="editor" && Number.isFinite(expected?.value) &&
           typeof expected.label==="string" && expected.label.trim() && expected.label.length<=40) {
@@ -1052,7 +1052,7 @@ WHERE p.year = ${year} AND p.ccn = '${ccn}';`
         note:"The published revenue puts Eastern Maine first. Order by state_usd to compare the state accounts.",
         sql:query.sql.replace("ORDER BY state_usd DESC","ORDER BY published_usd DESC")};
     } else if (!route.has("panel")) return;
-    return {query,panel,file,line,group,check,replay:route.get("scope")==="replay"};
+    return {query,panel,file,line,group,check,replay:["replay","years"].includes(route.get("scope"))};
   }
 
   // Distinct filters may select the same measure. Use the verified model

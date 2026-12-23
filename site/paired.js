@@ -209,7 +209,8 @@
   refresh();
   // Install the listeners first, so cached pages cannot miss their handshake.
   const demo=new URLSearchParams(location.search).get("demo");
-  left.src=presentationURL(demo==="medicare" ? "claims.html?paired=1#research" :
+  left.src=presentationURL(demo==="years" ? "claims.html?paired=1&study=years#research" :
+    demo==="medicare" ? "claims.html?paired=1#research" :
     "financial.html?paired=1#"+(demo==="maine" ? "decision" : "dashboard"));
   right.src=presentationURL("catalog.html?paired=1&panel=columns");
   notify({type:"poa:player-ready"});

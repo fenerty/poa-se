@@ -22,7 +22,8 @@
   const chapters = ["coverage","mix","hospital","payment","lineage"];
   const onward = ["Compare the Maine hospitals","Explore hospital records","Model reimbursement","Inspect the lineage","Test a published study"];
   const state = {pair:"maine", stage:0, drg:0, ccn:"200033", scope:"all", query:"", rule:0, az:"030024",
-    year:2024, ...studyReplay.paper};
+    year:2024, ...studyReplay.paper, studyMode:0, edition:"FY2014", seriesUnit:1,
+    get seriesClock() { return this.edition.startsWith("CY") ? 1 : 0; }};
   let totals, hospitals, groupsForYear;
   function useYear(year,source) {
     // Replace the entire analytical context together. Never show the old
@@ -443,11 +444,15 @@
 
   function research() {
     if (!studyReplay.ready) return '<p role="alert">The study and warehouse releases differ. Refresh to load a matching edition.</p>';
+    const modes='<div class="studyViews">'+choose("studyMode",["2014 replay","Across years"],"Study view")+'</div>';
+    if (state.studyMode) return modes+studyYears.render(state,{
+      heading,choose,detail,fmt,cents,signedGap,studyMetric,warehouse
+    });
     const r=studyReplay.current(state);
     const label = state.cutoff===100 ? 0 : state.cutoff===99 ? 1 : "custom";
     const preset = [[0,"100 or fewer · Table 2"],[1,"Fewer than 100 · abstract"],["custom","Custom · slider"]];
     const period=studyReplay.period(state);
-    return heading("Medicare study replay  /  Joint replacement","Would you budget for $70.5 million in savings?")+
+    return modes+heading("Medicare study replay  /  Joint replacement","Would you budget for $70.5 million in savings?")+
       intro("Courtney and colleagues asked what Medicare might save if lower-volume hospitals received the same average payment as busier hospitals. I rebuilt their 2014 comparison.")+
       '<div class="studyActions"><div><span class="caption">What gets equal weight?</span>'+
       choose("weighting",["Each hospital","Each discharge"],"What gets equal weight?")+'</div>'+
@@ -505,7 +510,10 @@
 
   // Retain the selected provider, cohort, and controls on the return trip.
   // Never send text entered into the search box to the catalog or a URL.
-  const keys = ["year","pair","stage","drg","ccn","scope","rule","az","weighting","cutoff","period","subset","rounding"];
+  // The year browser follows a separate series from both the claims roster
+  // year and the editable 2014 assumptions. Returning restores all three.
+  const keys = ["year","pair","stage","drg","ccn","scope","rule","az","weighting","cutoff","period","subset","rounding",
+    "studyMode","edition","seriesUnit"];
   const snapshot = ()=>keys.map(key=>state[key]).join(".");
   const defaults = snapshot();
   function catalogLinks() {
@@ -519,7 +527,21 @@
     if (snapshot()!==defaults) params.set("resume",snapshot());
     for (const link of document.querySelectorAll("[data-catalog]")) {
       const route = new URLSearchParams(params);
-      if (step==="research" && state.period && !warehouse) {
+      if (step==="research" && state.studyMode) {
+        const row=studyYears.lookup(state.edition);
+        route.delete("example");
+        if (warehouse && row) {
+          route.set("scope","years");
+          route.set("period",row.period);
+          route.set("year",row.year);
+          route.set("cutoff","100");
+          route.set("metric",link.dataset.metric || studyYears.metric(state));
+        } else {
+          route.set("panel","files");
+          route.set("file","pipeline/study_years.py");
+          route.set("line","55");
+        }
+      } else if (step==="research" && state.period && !warehouse) {
         route.delete("example");
         route.set("panel","files");
         route.set("file","warehouse/inpatient_research.sql");
@@ -534,16 +556,20 @@
           route.set("weighting",state.weighting?"stay":"hospital");
         }
       }
+      if (step==="research" && window===parent) route.set("v","years1");
       link.href="catalog.html?"+route;
     }
   }
   function resumeBriefing() {
-    const token = new URLSearchParams(location.search).get("resume")?.split(".");
+    const params = new URLSearchParams(location.search);
+    const token = params.get("resume")?.split(".");
+    if (!token && params.get("study")==="years") state.studyMode=1;
     // Earlier return links used a binary cutoff index and no rounding key.
-    if (token?.length===keys.length-1) {
+    if (token?.length===12) {
       token[9]=token[9]==="1"?"99":"100";
       token.push("0");
     }
+    if (token?.length===13) token.push("0","FY2014","1");
     if (token?.length!==keys.length) return render();
     const choice = Object.fromEntries(keys.map((key,i)=>[key,token[i]]));
     const year = annual.years.find(y=>String(y.year)===choice.year)?.year;
@@ -564,6 +590,11 @@
       if (view.arizona.some(row=>row.ccn===choice.az)) state.az=choice.az;
       const cutoff=Number(choice.cutoff);
       if (Number.isInteger(cutoff) && cutoff>=25 && cutoff<=250) state.cutoff=cutoff;
+      if (studyYears.lookup(choice.edition)) {
+        state.edition=choice.edition;
+        state.seriesUnit=choice.seriesUnit==="0"?0:1;
+        state.studyMode=choice.studyMode==="1"?1:0;
+      }
       for (const key of ["rule","weighting","period","subset","rounding"]) {
         if (choice[key]==="1") state[key]=1;
       }
@@ -575,7 +606,7 @@
     const exploring = isStudy && main.querySelector("#study-options")?.open;
     main.className = isStudy ? "research" : chapters[index];
     main.innerHTML = '<section>'+(isStudy?research():pages[index]())+'</section>';
-    if (isStudy && studyReplay.ready) {
+    if (isStudy && !state.studyMode && studyReplay.ready) {
       studyReplay.position(state);
       if (exploring) main.querySelector("#study-options").open=true;
     }
@@ -631,6 +662,13 @@
     control.focus({preventScroll:true});
   });
   document.addEventListener("click",event=>{
+    const year=event.target.closest("[data-edition]");
+    if (year && studyYears.lookup(year.dataset.edition)) {
+      state.edition=year.dataset.edition;
+      render();
+      main.querySelector('.yearPlot [aria-pressed="true"]').focus({preventScroll:true});
+      return;
+    }
     const preset = event.target.closest("#paperReset,#studyMatched,#studyStress");
     if (preset) {
       Object.assign(state,studyReplay.paper);
@@ -644,7 +682,12 @@
     const button = event.target.closest("[data-choice]");
     if (button) {
       const key = button.dataset.choice;
-      state[key] = Number(button.value);
+      // Each calendar has its own anchor. Never infer an overlapping
+      // fiscal year from a calendar selection with the same printed date.
+      if (key==="seriesClock") {
+        const calendar=button.value==="1"?"CY":"FY";
+        if (!state.edition.startsWith(calendar)) state.edition=calendar==="CY"?"CY2024":"FY2014";
+      } else state[key] = Number(button.value);
       render();
       main.querySelector('[data-choice="'+key+'"][aria-pressed="true"]').focus({preventScroll:true});
     }

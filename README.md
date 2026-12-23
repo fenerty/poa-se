@@ -16,6 +16,8 @@ The selected local [financial release](docs/financial.md) `594e952b3ec457b4` and
 
 ## Can you reproduce the result?
 
+[Does the payment gap hold up over time?](https://apf.fyi/poa-se/site/paired.html?demo=years&v=years1) At the same 100-stay cutoff, the FY2014 gap survives a geographic adjustment. By calendar 2024, the observed gap and the comparison using equal state shares point in opposite directions. Explore each year and [check the populations and methods](docs/claims-research.md#does-the-payment-gap-hold-up-over-time).
+
 [Replay the Medicare study](https://apf.fyi/poa-se/site/paired.html?demo=medicare). What happens if every discharge gets equal weight? The same 458,259 stays give a hypothetical payment difference of $57.2 million instead of the published $70.5 million. Move the volume cutoff, compare the financial matches, and check the calculation in SQL. Neither estimate establishes what Medicare would save by moving patients.
 
 [Try the Maine simulator](https://apf.fyi/poa-se/site/paired.html?demo=maine). I found the same $1.18 billion on two lines in Bangor’s filing. Switch from **As filed** to **Count once**. Bangor falls from first to second on the published list, and the combined patient-service margin for Maine’s 17 eligible short-term hospitals falls from +1.00% to −19.83%. That’s a reason to ask the hospital about those two lines. The original figures stay intact.
