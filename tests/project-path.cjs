@@ -40,9 +40,12 @@ const byline="Austin P. Fenerty";
   assert.match(await p.locator(".brand small").innerText(),/A second opinion on\s+U\.S\. healthcare data\./);
   assert.equal(await p.locator(".byline").innerText(),byline);
   assert.match(await p.locator("#story").innerText(),/warehouse/i);
-  await p.click("#steps .next");
+  assert.equal(await p.locator("#steps").isVisible(),false);
+  await p.click(".primaryRoute");
   await p.waitForURL(base+"site/financial.html#dashboard");
   await p.locator("#story.dashboard").waitFor();
+  assert.equal(await p.locator("#steps .caption").innerText(),"01 / 06");
+  assert.equal(await p.locator("#steps a:first-child").getAttribute("href"),"#start");
   assert.match(await p.locator("#story").innerText(),/\+1\.00%/);
   await p.goto(base+"site/explore.html");
   assert.match(await p.locator(".gMotto").innerText(),/A second opinion on\s+U\.S\. healthcare data\./);
@@ -119,7 +122,8 @@ const byline="Austin P. Fenerty";
    await p.click('#steps .next[href="#research"]');
    await p.locator("#story.research").waitFor();
    await p.click('#story a[href="library.html"]');
-   assert.equal(await p.locator(".libEntry").count(),40);
+   assert.equal(await p.locator(".libEntry").count(),41);
+   assert.equal(await p.locator('.libEntry[href="paired.html"]').count(),1);
    await p.fill("#libQuery","claims");
    await p.click('.libEntry[href^="claims.html"]');
    await p.locator("#steps .next").waitFor();
@@ -585,6 +589,11 @@ const byline="Austin P. Fenerty";
    await p.goto(base+"site/"+f);
    assert.equal(await p.locator("header .theme-toggle svg:visible").count(),1,f+" theme switch");
    assert.ok((await p.title()).includes(project),f);
+   if(f==="paired.html"){
+    // Both documents bring their own navigation and footer to this shell.
+    for(const id of ["storyFrame","catalogFrame"])assert.equal(await p.locator("iframe#"+id).count(),1);
+    continue;
+   }
    const guided=["financial.html","claims.html","catalog.html"].includes(f);
    assert.ok((await p.locator(guided?"footer":"#foot").innerText()).includes(byline),f+" missing byline");
    if(f==="catalog.html"){
@@ -596,10 +605,13 @@ const byline="Austin P. Fenerty";
     assert.equal(await p.locator("#steps .next").getAttribute("href"),"#mix");
     assert.match(await p.locator("#story").innerText(),/1,952,023/);
    } else if(guided){
-    // In the briefing the reader sees one next step. The full library
-    // follows the investigation, and the evidence links live with the SQL.
-    assert.equal(await p.locator("#steps a:visible").count(),1);
-    assert.equal(await p.locator("#steps .next").getAttribute("href"),"#dashboard");
+    // The two routes share the opening question. Only the guided
+    // presentation uses the fixed navigation and numbered chapters.
+    assert.equal(await p.locator("#steps").isVisible(),false);
+    assert.equal(await p.locator(".primaryRoute").getAttribute("href"),"#dashboard");
+    const launch = new URL(await p.locator(".openRoute").getAttribute("href"),p.url());
+    assert.equal(launch.pathname,"/poa-se/site/catalog.html");
+    assert.equal(launch.searchParams.get("preview"),"published");
     await p.goto(base+"site/financial.html#further");
     await p.locator('#story a[href="library.html"]').waitFor({state:"attached"});
     await p.goto(base+"site/financial.html#lineage");

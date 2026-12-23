@@ -20,7 +20,7 @@
   const first = {year:2022, kind:"STH", region:"ME"};
   const selection = {...first, report:bangor.report_id, source:0, scenario:1, layer:0, edition:3, row:1};
   const chapters = ["start","dashboard","ranking","filing","decision","lineage","further"];
-  const labels = ["See it at work","Check the ranking","Inspect the filing","Test the dashboard",
+  const labels = [null,"Check the ranking","Inspect the filing","Test the dashboard",
                   "Trace the numbers","Continue","Explore Medicare claims"];
   const treatments = ["as_filed","count_once","omit_report"];
   const kinds = {STH:"Short-term", CAH:"Critical access"};
@@ -372,15 +372,19 @@
     main.querySelectorAll("details summary").forEach(s=>{
       if (opened.has(s.textContent)) s.parentElement.open=true;
     });
-    document.querySelector("#progress").style.width = (i<0 ? 100 : (i+1)*100/chapters.length)+"%";
+    // The front page belongs to both paths. Count only the guided screens,
+    // keeping #start as a real destination for Back and shared links.
+    const total = chapters.length - 1;
+    nav.hidden = i===0;
+    document.querySelector("#progress").style.width = (i<0 ? 100 : i*100/total)+"%";
 
     const back = i>0 ? '<a href="#'+chapters[i-1]+'">← Back</a>' : "";
     const compareNext = page==="ranking" && selection.source===0;
     const next = i<0 ? "#further" : chapters[i+1] ? "#"+chapters[i+1] : "claims.html?from=further";
     const forward = compareNext ? '<button class="next" data-set="source" value="1">Compare sources</button>' :
       '<a class="next" href="'+next+'">'+(i<0?"Back to the briefing":labels[i])+'</a>';
-    nav.innerHTML = back+'<span class="caption">'+(i<0 ? (page==="research"?"Research replication":"California comparison") :
-      "0"+(i+1)+" / 0"+chapters.length)+'</span>'+forward;
+    nav.innerHTML = i===0 ? "" : back+'<span class="caption">'+(i<0 ? (page==="research"?"Research replication":"California comparison") :
+      "0"+i+" / 0"+total)+'</span>'+forward;
     if (changedPage) {
       const headline = main.querySelector("h1");
       headline.tabIndex = -1;

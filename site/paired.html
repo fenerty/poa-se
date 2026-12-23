@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Briefing and datavibes · Present on Admission: Standard Error</title>
+  <meta name="description" content="Follow Austin P. Fenerty’s Maine investigation alongside its warehouse queries and source files.">
+  <link rel="icon" href="favicon.svg">
+  <script src="theme.js?v=vibes1"></script>
+  <link rel="stylesheet" href="paired.css?v=routes1">
+  <link rel="stylesheet" href="theme.css?v=vibes1">
+  <script defer src="paired.js?v=routes1"></script>
+</head>
+<body>
+  <header>
+    <a class="home" href="financial.html#start" aria-label="Present on Admission: Standard Error home">
+      <img src="mark.svg" width="60" height="22" alt="">
+      <span>Present on Admission: Standard Error</span>
+    </a>
+    <div class="modes" role="group" aria-label="Presentation view">
+      <button data-mode="story" aria-pressed="false">Briefing</button>
+      <button data-mode="both" aria-pressed="true">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1.5" y="3" width="17" height="14" rx="2"/><path d="M10 3v14"/></svg>
+        <span id="bothLabel">Side by side</span>
+      </button>
+      <button data-mode="sql" aria-pressed="false">datavibes</button>
+    </div>
+    <div class="utilities">
+      <a href="financial.html#start">Exit</a>
+      <button type="button" class="theme-toggle" aria-label="Toggle dark mode" aria-pressed="false"></button>
+    </div>
+  </header>
+  <main>
+    <section id="reading" aria-label="Analysis">
+      <div class="titlebar">
+        <h1>The Briefing</h1>
+        <span id="part"></span>
+        <button id="expandStory" aria-label="Expand briefing" title="Expand briefing">
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <path class="expand" d="M12 3h5v5m0-5-5 5m-9 4v5h5m-5 0 5-5"/>
+            <path class="restore" d="M17 8h-5V3m0 5 5-5m-9 14v-5H3m5 0-5 5"/>
+          </svg>
+        </button>
+      </div>
+      <iframe id="storyFrame" title="The Briefing · Hospital analysis"></iframe>
+    </section>
+    <iframe id="catalogFrame" title="datavibes · SQL and project files"></iframe>
+  </main>
+  <nav aria-label="Paired presentation">
+    <button id="back" disabled>← Back</button>
+    <span id="status" role="status">Opening the briefing…</span>
+    <button id="next" disabled>Next →</button>
+  </nav>
+  <noscript><a href="financial.html">Return to the warehouse</a></noscript>
+</body>
+</html>

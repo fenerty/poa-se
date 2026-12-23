@@ -51,13 +51,10 @@ small {margin-top:4px}
 main {display:grid; align-content:start; min-height:clamp(440px,64vh,630px); padding:clamp(25px,4vw,45px) 0}
 h1 {font:400 clamp(33px,4vw,47px)/1.09 var(--display); letter-spacing:-.035em; text-wrap:balance}
 h1:focus {outline:none}
-#story.start h1 {font-size:clamp(40px,5.2vw,63px); line-height:1.03}
 h1 em,a,summary {color:var(--blue)}
 h2 {font:600 1.13rem/1.3 "Segoe UI",Arial,sans-serif}
 .eyebrow {font-size:.75rem; font-weight:700; letter-spacing:.145em; text-transform:uppercase; color:var(--blue); margin-bottom:14px}
 .intro {font-size:clamp(17px,1.65vw,20px); line-height:1.47; color:var(--quiet); max-width:70ch; margin-top:15px}
-#scale {margin-top:26px; color:var(--quiet); font-size:.95rem}
-#scale b {font:400 24px var(--display); color:var(--ink)}
 .split {display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:clamp(20px,5vw,56px)}
 .ends {display:grid; grid-template-columns:repeat(3,1fr); text-align:center; font-weight:600; line-height:1.34; font-size:.94rem}
 .ends:first-child {color:var(--quiet); font-weight:500}
@@ -170,8 +167,6 @@ th,td {text-align:right; padding:7px 4px; border-bottom:1px solid var(--rule)}
   .layers button span {font-size:.75rem}
   .layers b {display:none}
   .major {font-size:clamp(28px,8.8vw,40px)}
-  #scale {font-size:.85rem; margin-top:14px}
-  #scale b {font-size:20px}
   main {min-height:0; padding:25px 0}
 }
 @media (max-width:510px) {
@@ -196,78 +191,12 @@ body {padding-bottom:calc(var(--rail) + 6px + env(safe-area-inset-bottom))}
 #steps .next {grid-column:3; grid-row:1; width:100%; height:48px; min-width:0; display:flex; align-items:center; justify-content:center; padding:6px 11px}
 #steps .next::after {margin-left:10px}
 .catalog {color:var(--blue); font-weight:650; display:inline-flex; white-space:nowrap}
-.catalog:hover,.openRoute:hover {background:var(--wash); border-color:var(--blue); text-decoration:none}
+.catalog:hover {background:var(--wash); border-color:var(--blue); text-decoration:none}
 .metric {color:inherit; text-decoration:underline dotted #94a8c8; text-underline-offset:.14em; text-decoration-thickness:1.5px}
 .metric:hover,.metric:focus-visible {color:var(--blue); text-decoration:underline; text-decoration-thickness:2px}
 .metricHint {margin-top:16px; font-size:.85rem; color:var(--quiet)}
 .metricHint + .kpis {margin-top:6px}
-body:has(.start) header {padding-block:16px}
-body:has(.start) header .catalog {display:none}
-#story.start {padding:clamp(20px,3.8vh,44px) 0 20px; min-height:0}
-#story.start .split {grid-template-columns:1.4fr 1fr; gap:clamp(20px,4vw,52px)}
-#story.start h1 {font-size:clamp(37px,4.3vw,52px); line-height:1.03}
-#story.start .eyebrow {margin-bottom:11px}
-#story.start .intro {font-size:clamp(16px,1.44vw,18px); margin-top:13px}
-#story.start .ends {font-size:.84rem}
-#story.start figure {max-width:360px; justify-self:center}
-#story.start #scale {margin-top:11px; color:var(--quiet); font-size:.87rem}
-#scale b {font-family:inherit; font-size:inherit; font-weight:650}
-.heroChoices,.workspaceStrip,.workspaceStrip div,.quickTitle {display:flex; align-items:center; gap:12px}
-.heroChoices {margin-top:20px; flex-wrap:wrap; gap:10px}
-.heroChoices a {display:inline-flex; align-items:center; justify-content:center; gap:12px; min-height:45px; padding:10px 16px; text-decoration:none; border-radius:8px; font-size:.95rem; font-weight:650}
-.primaryRoute {background:var(--action); color:white}
-.primaryRoute:hover {background:var(--action-hover); text-decoration:none}
-.openRoute {border:1px solid var(--control); background:var(--surface)}
-.launchpad {margin-top:clamp(20px,3.6vh,42px); border:1px solid var(--rule); border-radius:12px; background:var(--surface); overflow:hidden; box-shadow:0 7px 23px #12264c08}
-.workspaceStrip,.quickTitle {justify-content:space-between}
-.workspaceStrip {background:var(--inverse); color:white; padding:11px 20px}
-.workspaceStrip h2,.workspaceBrand {display:flex; align-items:center; gap:12px}
-.workspaceStrip h2 span {padding-left:12px; border-left:1px solid #8192ab; font-size:.88rem; font-weight:500}
-.workspaceStrip .workspaceBrand {font:700 1.12rem/1 "DM Sans","Segoe UI",sans-serif; letter-spacing:-.025em; gap:6px; color:white}
-.workspaceStrip div {gap:22px}
-.workspaceStrip a {font-size:.85rem; font-weight:600; color:#f0f5ff; text-decoration:none}
-.workspaceStrip a:hover {text-decoration:underline}
-.quickPanels {display:grid; grid-template-columns:1fr 1fr}
-.quickQuery,.quickResults {padding:14px 20px 15px}
-.quickQuery {background:var(--editor); border-right:1px solid var(--rule)}
-.quickTitle label,.quickTitle h3 {font-size:.98rem; font-weight:650; color:var(--ink)}
-.quickTitle button {font-size:.83rem; font-weight:600; padding:6px 12px; min-height:33px; color:var(--blue)}
-.quickTitle button:disabled {cursor:progress; opacity:.75}
-#quickRun {background:var(--action); color:white; border-color:var(--action); min-width:75px}
-#quickRun:hover {background:var(--action-hover)}
-#quickSql {display:block; font:14px/21px Consolas,monospace; padding:5px 0; margin:6px 0; width:100%; height:98px; color:var(--statement); background:none; border:none; resize:vertical; tab-size:2}
-#quickSql:focus-visible {outline:2px solid var(--blue); outline-offset:3px}
-#quickHelp,#quickOutput p,.claimsEntry {font-size:.805rem; color:var(--quiet); line-height:1.45}
-#quickOutput {margin-top:13px; font-size:.9rem; overflow:auto; max-height:174px; overflow-wrap:anywhere}
-#quickOutput .track {height:8px; margin:5px 0 13px; border-radius:3px; overflow:hidden; background:var(--wash)}
-#quickOutput i {display:block; height:100%; background:currentColor}
-#quickOutput .negative {color:var(--rust)}
-#quickOutput table {white-space:nowrap; margin-bottom:8px}
-.claimsEntry {text-align:right; margin-top:11px}
-.claimsEntry a {display:inline-block; font-weight:600; padding:5px 0; text-decoration:none}
-.claimsEntry a:hover {text-decoration:underline}
-@media (min-width:761px) and (max-height:820px) {
-  body:has(.start) header {padding-block:12px}
-  #story.start {padding-top:20px}
-  #story.start h1 {font-size:clamp(35px,4vw,46px)}
-  #story.start figure {max-width:310px}
-  #story.start .intro {margin-top:10px; font-size:1.03rem}
-  .heroChoices {margin-top:14px}
-  .launchpad {margin-top:17px}
-  .workspaceStrip {padding-block:9px}
-  .quickQuery,.quickResults {padding-block:10px}
-}
-@media(max-width:920px){
-  .heroChoices a {font-size:.85rem; padding:9px 11px; gap:6px}
-  .quickTitle {gap:7px}
-  .quickTitle h3 {font-size:.9rem}
-  .quickTitle button {padding:6px 8px; flex:none}
-  .quickQuery,.quickResults {padding:12px 13px}
-}
 @media(max-width:760px) {
-  #story.start .split,.quickPanels {grid-template-columns:1fr}
-  #story.start figure {max-width:300px}
-  .quickQuery {border-right:none; border-bottom:1px solid var(--rule)}
   #steps {grid-template-columns:86px 1fr 208px}
   #steps .next {font-size:.88rem}
 }
@@ -282,19 +211,170 @@ body:has(.start) header .catalog {display:none}
   #steps .next {padding:5px 9px}
   #steps .next::after {margin-left:5px}
   #story:is(.california,.research) + #steps .caption {font-size:.66rem; overflow-wrap:anywhere}
-  #story.start .split {gap:20px}
-  #story.start h1 {font-size:clamp(34px,9.9vw,44px)}
-  #story.start .intro {font-size:1rem}
-  #story.start figure {max-width:265px}
-  #story.start .ends {font-size:.73rem}
-  .workspaceStrip {padding:10px 12px; flex-wrap:wrap; gap:6px}
-  .workspaceStrip h2 span {display:none}
-  .workspaceStrip div {gap:13px}
-  .workspaceStrip a {font-size:.79rem}
-  #quickSql {font-size:13px}
-  .heroChoices {display:grid; grid-template-columns:1fr 1fr; gap:7px}
-  .heroChoices a {font-size:.81rem; line-height:1.25; padding:9px 7px; height:53px; text-align:center}
-  .heroChoices span {display:none}
-  .quickTitle button {font-size:.77rem}
   .kpis b {font-size:clamp(20px,5.7vw,27px)}
+}
+
+/* The opening question introduces both paths. The fixed navigation and
+   its bottom gutter belong to the guided screens only. */
+#steps[hidden],body:has(.start) header .catalog {display:none}
+body:has(.start) {padding-bottom:env(safe-area-inset-bottom)}
+body:has(.start) header {padding-block:16px}
+#story.start {padding:clamp(22px,3.55vh,48px) 0 19px; min-height:0}
+#story.start .split {grid-template-columns:1.42fr 1fr; gap:clamp(20px,4vw,52px)}
+#story.start h1 {font-size:clamp(37px,4.3vw,52px); line-height:1.03}
+#story.start .eyebrow {margin-bottom:11px}
+#story.start .intro {font-size:clamp(16px,1.44vw,18px); margin-top:13px; max-width:55ch; text-wrap:pretty}
+#story.start .ends {font-size:.84rem}
+#story.start figure {max-width:365px; justify-self:center}
+#scale {margin-top:12px; color:var(--quiet); font-size:.875rem}
+#scale b {color:var(--ink); font-weight:650}
+
+/* Two equally sized routes, one example. The left column is the result
+   of the right column's query. Neither starts the full tour on page load. */
+.launchpad {
+  --inset:clamp(15px,2vw,24px);
+  margin-top:clamp(21px,3.55vh,44px); border:1px solid var(--rule); border-radius:12px;
+  background:var(--surface); overflow:hidden; box-shadow:0 7px 23px #12264c08;
+}
+.routes,.quickPanels,.workspaceStrip {display:grid;grid-template-columns:1fr 1fr}
+.pairedRoute {
+  position:relative; display:flex; gap:8px; justify-content:center; align-items:center;
+  text-decoration:none; font-size:.86rem; font-weight:650; min-height:40px; margin:0 0 4px;
+}
+.pairedRoute::before,.pairedRoute::after {content:""; height:1px; background:var(--rule);flex:1}
+.pairedRoute::before {margin-right:8px}
+.pairedRoute::after {margin-left:8px}
+.pairedRoute svg {width:18px}
+.pairedRoute:focus-visible {outline-offset:-4px}
+.smallPair {display:none}
+@media(max-width:1099px) {
+  .widePair {display:none}
+  .smallPair {display:inline}
+  .pairedRoute svg {transform:rotate(90deg)}
+}
+.entryPath {display:grid;grid-template-columns:1fr auto;align-items:center;gap:9px;
+  padding:20px var(--inset) 7px}
+.entryPath + .entryPath,.quickQuery,.workspaceStrip div {border-left:1px solid var(--rule)}
+.routeKind {font-size:.7rem;line-height:1.25;text-transform:uppercase;font-weight:700;letter-spacing:.14em;color:var(--blue);margin:0 0 4px}
+.entryPath h2 {font:400 1.95rem/1.1 var(--display); letter-spacing:-.035em}
+.entryPath .workspaceBrand {display:flex;align-items:center;gap:5px;
+  font:700 1.78rem/1.2 "DM Sans","Segoe UI",sans-serif;letter-spacing:-.055em}
+.workspaceBrand img {flex:none}
+.entryPath > p {grid-column:1/-1; color:var(--quiet); font-size:.945rem; line-height:1.4; text-wrap:pretty}
+.entryPath > a {
+  display:inline-flex; align-items:center; justify-content:center; gap:10px;
+  min-height:45px; width:177px; border-radius:7px; background:var(--action); color:white;
+  padding:9px 10px; font:650 .93rem/1.3 "Segoe UI",sans-serif; text-align:center; text-decoration:none;
+}
+.entryPath > a:hover {background:var(--action-hover)}
+.entryPath a span {font-size:1.13em}
+.quickPanels {background:var(--editor)}
+.quickQuery,.quickResults {padding:15px var(--inset) 14px}
+.quickTitle {display:flex; align-items:center; gap:8px; justify-content:space-between}
+.quickTitle label,.quickTitle h3 {font:650 .98rem/1.3 "Segoe UI",sans-serif;color:var(--ink)}
+.quickTitle button {font-size:.83rem; font-weight:600; padding:6px 12px; min-height:34px; color:var(--blue)}
+.quickTitle button:disabled {cursor:progress; opacity:.75}
+#quickRun {min-width:78px}
+#quickRun span {font-size:.87em; margin-right:4px}
+#quickSql {display:block; font:14px/21px Consolas,monospace; padding:5px 0; margin:6px 0; width:100%; height:98px; color:var(--statement); background:none; border:none; resize:vertical; tab-size:2}
+#quickSql:focus-visible {outline:2px solid var(--blue); outline-offset:3px}
+#quickHelp,#quickOutput p {font-size:.805rem; color:var(--quiet); line-height:1.45}
+#quickOutput {margin-top:13px; font-size:.9rem; overflow:auto; max-height:174px; overflow-wrap:anywhere}
+#quickOutput .track {height:8px; margin:5px 0 13px; border-radius:3px; overflow:hidden; background:var(--track)}
+#quickOutput i {display:block; height:100%; background:currentColor}
+#quickOutput .negative {color:var(--rust)}
+#quickOutput table {white-space:nowrap; margin-bottom:8px}
+.workspaceStrip {border-top:1px solid var(--rule)}
+.workspaceStrip div {display:flex;gap:22px}
+.workspaceStrip > * {padding:12px var(--inset)}
+.workspaceStrip a {font-size:.86rem;font-weight:600;text-decoration:none}
+.workspaceStrip a:hover {text-decoration:underline}
+@media (min-width:761px) and (max-height:820px) {
+  body:has(.start) header {padding-block:12px}
+  #story.start {padding-block:18px 12px}
+  #story.start h1 {font-size:clamp(35px,4vw,46px)}
+  #story.start figure {max-width:300px}
+  #story.start .intro {margin-top:10px; font-size:1.03rem}
+  #scale {margin-top:8px}
+  .launchpad {margin-top:18px}
+  .entryPath {padding-block:13px 5px;row-gap:6px}
+  .workspaceStrip > * {padding-block:9px}
+  .quickQuery,.quickResults {padding-block:10px}
+}
+@media(max-width:960px) {
+  .entryPath h2 {font-size:1.63rem}
+  .entryPath .workspaceBrand {font-size:1.45rem}
+  .workspaceBrand img {width:25px;height:25px}
+  .entryPath > a {font-size:.85rem; width:144px; gap:5px; padding-inline:5px}
+  .entryPath > p {font-size:.87rem;min-height:2.8em}
+  .quickTitle h3,.quickTitle label {font-size:.91rem}
+  .quickTitle button {padding:6px 8px; flex:none}
+}
+@media(max-width:760px) {
+  /* Keep the choices side by side. Only the large previews stack. */
+  #story.start {padding-top:21px}
+  #story.start .split {display:contents}
+  #story.start figure {grid-row:3; margin:30px auto 8px; max-width:300px}
+  #story.start .intro {max-width:62ch}
+  .launchpad {margin-top:20px; --inset:15px}
+  .entryPath {display:flex; flex-direction:column; align-items:stretch;gap:7px;padding:15px var(--inset) 6px}
+  .entryPath > a {width:100%; min-height:44px;order:1;margin-top:auto}
+  .entryPath > p {min-height:0;margin-bottom:5px}
+  .quickPanels {grid-template-columns:1fr}
+  .quickQuery {border:0;border-top:1px solid var(--rule)}
+  .quickTitle h3,.quickTitle label {font-size:1rem}
+  .workspaceStrip {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:7px var(--inset)}
+  .workspaceStrip > * {padding:6px 0}
+  .workspaceStrip div {border:0;gap:16px}
+}
+@media(max-width:560px) {
+  #story.start h1 {font-size:clamp(33px,9.3vw,43px)}
+  #story.start .intro {font-size:1rem}
+  #story.start .ends {font-size:.78rem}
+  #story.start .eyebrow,.routeKind {font-size:.665rem;letter-spacing:.105em}
+  #scale {font-size:.82rem}
+  .launchpad {--inset:12px}
+  .entryPath h2 {font-size:clamp(1.22rem,5.8vw,1.63rem)}
+  .entryPath .workspaceBrand {font-size:clamp(1.1rem,5.3vw,1.47rem); gap:3px}
+  .workspaceBrand img {width:1.08em;height:1.08em}
+  .entryPath > p {font-size:.825rem}
+  .entryPath > a {font-size:.82rem}
+  .workspaceStrip a {font-size:.81rem}
+  #quickSql {font-size:13px}
+  .quickTitle button {font-size:.77rem}
+  .quickTitle h3,.quickTitle label {font-size:.9rem}
+}
+@media(max-width:380px) {
+  body:has(.start) header {padding-block:10px}
+  #story.start {padding-top:15px}
+  #story.start .intro {font-size:.94rem; margin-top:10px}
+  #story.start .eyebrow {margin-bottom:8px}
+  #scale {margin-top:8px}
+  .launchpad {--inset:9px}
+  .entryPath {padding-block:12px 5px}
+  .entryPath > a {font-size:.765rem}
+  .entryPath a span {display:none}
+  .quickTitle button {padding-inline:6px}
+  #quickSql {font-size:12px}
+}
+
+/* The paired player owns slide navigation and theme controls. Its two
+   panes keep independent scroll positions and retain the real controls. */
+body.pairedStory {padding:0 clamp(14px,3.3vw,42px) 12px}
+.pairedStory > :is(header,footer,#steps) {display:none}
+.pairedStory #story:not(.start) {padding-block:20px; min-height:0}
+.pairedStory .track {margin:0}
+.pairedStory .metric[aria-current] {
+  background:var(--wash); box-shadow:0 0 0 3px var(--wash); border-radius:3px;
+  text-decoration:underline solid var(--blue); text-decoration-thickness:2px;
+}
+.pairedStory #story h1 {font-size:clamp(28px,5.6vw,43px)}
+@media(max-width:760px) {
+  .pairedStory .intro {font-size:1rem}
+  .pairedStory .split {gap:16px}
+  .pairedStory .eyebrow {margin-bottom:9px}
+}
+@media(min-width:520px) and (max-width:760px) {
+  .pairedStory .kpis {grid-template-columns:repeat(2,1fr)}
+  .pairedStory .kpis b {font-size:1.55rem}
 }

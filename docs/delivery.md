@@ -1,6 +1,6 @@
 # Reader experience and delivery
 
-The [opening briefing](../site/financial.html) introduces the shared warehouse, dashboard and Maine investigation. The [Medicare extension](../site/claims.html) follows inpatient volume, diagnosis groups, cost-report comparisons and a payment simulation. Each briefing loads one verified, read-only projection. The source registers and SQL remain accessible behind the results.
+The [homepage](../site/financial.html) introduces the shared warehouse, The Briefing, and datavibes with a single interactive Maine example. The [six finance chapters](../site/financial.html#dashboard) lead into [Medicare](../site/claims.html), covering inpatient volume, diagnosis groups, cost-report comparisons, and a payment simulation. Each briefing loads a verified, read-only projection. The source registers and SQL remain accessible behind the results.
 
 The [earlier investigation](../site/explore.html) compares a published Maine ranking with state accounts. Follow the [two hospitals](../site/trace.html#pair) or [replay the ten matches](../site/observatory.html#maineMatch). The earlier overview’s map passes the selected state, year, hospital type and exclusion rule to the full dashboard. A second comparison links to [Geisinger’s patient origins](../site/origins.html). The [labor investigation](../site/labor.html) checks 20 published figures in two editions. Verify the [release register](../site/tracker.html#research-trace) separately on each deployment.
 
@@ -11,6 +11,8 @@ The [state comparisons](../site/reversals.html) isolate the 46 state, hospital t
 The [national investigation](../site/national.html) connects the screening rules to a searchable report list and a comparison of file editions. The [provider profile](../site/profile.html) loads the selected provider’s records from disk. The [financial cases](../site/integrity.html) show the filed result, the effect of omission and a specific accounting scenario. The [atlas](../site/index.html) retains its original report links and eligibility rules.
 
 ## How to choose a path
+
+Use the [paired presentation](../site/paired.html) to read the dashboard beside the working editor. Its controls keep the same two documents open when either pane expands. Narrow screens can alternate the briefing with the matching SQL or source, one chapter at a time. Open either path directly from the homepage to use it independently.
 
 The [case library](../site/library.html) presents four worked examples. [Engineering](../site/observatory.html) connects worksheet records to filings, provider relationships, SQL and checks. It loads the FY2022 summary only when a visitor requests a Maine replay. Search the [full index](../site/library.html?topic=all) for every study and tool. The URL preserves search and topic.
 
@@ -52,7 +54,7 @@ The portfolio includes [Holy Family](../site/holy-family.html), the [profitabili
 
 ## Delivery model
 
-The landing page previews the two Maine leaders. On Pages, changing the ranking or running an edit queries Parquet with DuckDB-Wasm. On the executive dashboard, select **Combined margin** and compare the editable calculation with the highlighted line under **Project files**. Return to **SQL editor** and confirm the draft and result remain. Exercise the [workspace](../site/catalog.html) with both delivery formats. Version changed styles, scripts, and data to avoid mixed releases.
+The landing page previews the two Maine leaders. On Pages, changing the ranking or running an edit queries Parquet with DuckDB-Wasm. Verify that **Open workspace** keeps the selected ordering and asks for **Run** before executing a transferred edit. On the executive dashboard, select **Combined margin** and compare the calculation with the highlighted line under **Project files**. Return to **SQL editor** and confirm the draft and result remain. Exercise the [workspace](../site/catalog.html) and paired view with both delivery formats. Version changed styles, scripts, and data to avoid mixed releases.
 
 ### Which files can a visitor query?
 
