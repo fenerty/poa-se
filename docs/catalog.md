@@ -18,6 +18,28 @@ Use the search bar or **Ctrl+K** (**⌘K** on a Mac) to find a table, column, or
 
 ## Follow a number
 
+Try the [Maine simulator](../site/paired.html?demo=maine). I’d start with **As filed**, then ask what changes if Bangor counts the repeated $1,179,340,387 only once. The original report is 800403. Both G-2 entries feed inpatient revenue, on lines 18 and 27.02 in column 1. The two sources come within a dollar under that assumption. Only the hospital can explain why both entries are there.
+
+| Treatment | Bangor net patient revenue | Position on the published list | Maine short-term reports | Combined margin |
+| --- | ---: | --- | ---: | ---: |
+| As filed | $2,049,507,129 | First of 10 | 17 | +1.00% |
+| Count once | $870,166,742 | Second of 10 | 17 | −19.83% |
+| Omit report | Excluded | Nine remain | 16 | −19.40% |
+
+The two panels use different populations. The rank starts with Definitive Healthcare’s ten published amounts. Only the matched Bangor report can change. The state accounts provide an independent check and never replace Portland’s published value. The statewide margin divides total patient service income by total net patient revenue for eligible Maine short-term reports in the 2022 CMS file. Fiscal dates vary. **Count once** holds expenses and deductions fixed. **Omit report** drops Bangor’s revenue and expenses.
+
+The charts update immediately from the released scenarios and ranking. On Pages, DuckDB independently runs the Gold model, then applies the scenario to the published list. The SQL reduces each answer to one row before combining them. Select a ranked dollar amount to run the window calculation and inspect that hospital’s original and simulated positions. Filtering before ranking would give every hospital first place. In the ZIP, SQLite checks the margin and individual ranked hospitals separately.
+
+**Trace the filing** returns to the original revenue. Use **Play trace** or select Bronze, Silver, and Gold in any order. Bronze shows the summary CSV row. Silver checks the hospital, dates, and report ID before showing G-3. Bangor has two additional G-2 locators. Gold shows the hospital’s share of the filed cohort’s revenue. Two of the 17 summaries have a different worksheet report ID. Their revenue still counts, and the uncertain links stay closed.
+
+## Where did the query spend time?
+
+After **Run** on Pages, choose **Query plan**. DuckDB-Wasm profiles a fresh execution with `EXPLAIN (ANALYZE, FORMAT JSON)` inside the worker. It reuses the last successful statement, the same input selection, and the preview limit of 201 rows. Row 201 tells the grid when to cap the preview at 200. A query with a limit may stop reading early.
+
+Start at **Longest step**, then follow the branches down to the inputs. Each step reports rows out and operator time. Some scans also report rows read. **Query details** describes the loaded Parquet files, which can contain more rows than DuckDB scanned. The elapsed time here measures the rerun with files in memory. A short step can register 0 ms. Individual timings needn’t sum to elapsed time. Editing pauses profiling until a successful run. Both the ZIP and the private local workspace omit this hosted feature.
+
+## What does a match establish?
+
 In the [paired presentation](../site/paired.html), select a financial dashboard value. The SQL editor highlights the expression and runs the model with your region, CMS file year, and hospital type. **Matches** compares the unedited query’s numeric result with the release. Dollar amounts and counts must agree exactly. Margin percentages must agree to two decimal places. For hospitals reporting losses, the check covers the loss count. Editing the query pauses the comparison.
 
 A match confirms consistency with the dashboard. An error in the source filing can reach both results. Open **Project files** to inspect the original expression. Switch back to **SQL editor** to keep working with your draft and result.
@@ -102,7 +124,7 @@ In [datavibes](../site/catalog.html?group=medallion&panel=lineage), select **Med
 
 Bronze preserves original source files and capture receipts locally. The typed worksheet mirror `warehouse.financial_cells` belongs to Silver. Gold includes `warehouse.financial_ranking`. The offline ZIP separately labels 459 selected worksheet values `bronze.worksheet_cells`. Its three schema names describe that smaller projection.
 
-The name datavibes is a nod to vibe coding and the [Databricks SQL editor](https://docs.databricks.com/aws/en/sql/user/sql-editor/). The wave mark is original. The workspace bundles [DM Sans](../site/vendor/dm-sans-license.md) locally. Austin P. Fenerty built this independent portfolio project.
+I vibe coded datavibes so you could try a [Databricks SQL editor](https://docs.databricks.com/aws/en/sql/user/sql-editor/) workflow in a browser. The wave mark and layout belong to this independent project. The workspace follows the [Databricks typography guide](https://brand.databricks.com/) and uses the fonts, control sizes, and theme colors from [design system 2.0.21](https://www.npmjs.com/package/@databricks/design-system/v/2.0.21). We bundle [DM Sans](../site/vendor/dm-sans-license.md) and [DM Mono](../site/vendor/dm-mono-license.md) locally. The build verifies both font files and their licenses.
 
 | Here | Enterprise counterpart |
 | --- | --- |

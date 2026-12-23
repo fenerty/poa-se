@@ -1,35 +1,32 @@
-/* datavibes uses a local font and semantic colors in the live, private,
-   and offline workspaces. Keep the source editor on a fixed-width face. */
-@font-face {
-  font-family:"DM Sans"; font-weight:400 800; font-style:normal; font-display:swap;
-  src:url("vendor/dm-sans-latin.woff2") format("woff2");
-}
+/* Databricks design system 2.0.21 system colors and base control sizes.
+   datavibes.css owns the local fonts. Syntax and medallion accents stay
+   legible on top of the selected row and highlighted calculation. */
 :root {
-  --word:#0b2026; --ink:#1f2933; --quiet:#536475; --blue:#115eae; --teal:#007563; --rust:#b43b26;
-  --rule:#dfe4e9; --edge:#c9d1da; --wash:#dfedff; --fog:#f6f8fa; --surface:#fff; --shell:#f0f3f6;
-  --hover:#e3e9ef; --action:#186bc3; --highlight:#fff3d8; --number:#a63d10; --comment:#5b6d80;
+  --ink:#161616; --quiet:#6f6f6f; --blue:#0e538b; --teal:#277c43; --rust:#c82d4c;
+  --rule:#ebebeb; --edge:#cbcbcb; --wash:rgb(82 82 82 / .08); --fog:#f7f7f7; --surface:#fff; --shell:var(--fog);
+  --action:#2272b4; --on-action:#fff; --action-hover:#0e538b; --pressed:#04355d; --focus:#2272b4;
+  --hover:rgb(82 82 82 / .04); --highlight:#fff3d8; --number:#a63d10; --comment:#5b6d80;
   --bronze:#8e4516; --silver:#445870; --gold:#805500; --purple:#7446a2;
-  --ui:"DM Sans","Segoe UI",Arial,sans-serif;
-  --mono:"Cascadia Mono",Consolas,"Liberation Mono",monospace;
-  font:14px/1.45 var(--ui); color:var(--ink); background:var(--shell);
+  font:13px/20px var(--ui); color:var(--ink); background:var(--shell);
 }
 :root[data-theme="dark"] {
-  --word:#fafafa; --ink:#e3e9ef; --quiet:#adbccc; --blue:#85bbff; --teal:#6bdcc0; --rust:#ff9785;
-  --rule:#353e48; --edge:#485360; --wash:#193959; --fog:#232b34; --surface:#1c222b; --shell:#12171e;
-  --hover:#26303a; --action:#186bc3; --highlight:#48391e; --number:#ffac82; --comment:#9caebd;
+  --ink:#e8ecf0; --quiet:#92a4b3; --blue:#8acaff; --teal:#3ba65e; --rust:#e65b77;
+  --rule:#1f272d; --edge:#37444f; --wash:rgb(189 205 219 / .08); --fog:#1f272d; --surface:#11171c; --shell:var(--fog);
+  --action:#4299e0; --on-action:#11171c; --action-hover:#8acaff; --pressed:#bae1fc; --focus:#8acaff;
+  --hover:rgb(189 205 219 / .04); --highlight:#48391e; --number:#ffac82; --comment:#9caebd;
   --bronze:#f5b380; --silver:#c6d5e7; --gold:#ffcf65; --purple:#dcb5ff;
 }
 * {box-sizing:border-box; min-width:0}
 html {scrollbar-gutter:stable}
 body {margin:0; padding:0 12px; font-variant-numeric:tabular-nums}
 h1,h2,h3,p,pre {margin:0}
-button,select,input {font:inherit; color:inherit; background:var(--surface); border:1px solid var(--edge); border-radius:6px; padding:7px 11px}
+button,select,input {font:inherit; color:inherit; background:var(--surface); border:1px solid var(--edge); border-radius:4px; padding:5px 11px}
 button,select {font-weight:600}
 button,select,summary {cursor:pointer}
 button:disabled {opacity:.6; cursor:wait}
 button:hover,select:hover {border-color:#889dbb; background:var(--fog)}
 button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,.grid:focus-visible {
-  outline:3px solid #b15a0a; outline-offset:1px
+  outline:2px solid var(--focus); outline-offset:1px
 }
 a {color:var(--blue); text-underline-offset:3px}
 [hidden],.mobile {display:none!important}
@@ -38,9 +35,7 @@ header,footer,.brand,.tools,.bar,.buttons,.resultsbar,nav,aside h2,.hint,.source
 }
 /* A full-width utility bar with one workspace search entry point. */
 header {height:56px; padding:0 5px; display:grid; grid-template-columns:1fr minmax(220px,38vw) 1fr}
-.brand {display:inline-flex; width:fit-content; justify-content:start; gap:5px; color:var(--word);
-  font-size:26px; font-weight:700; line-height:1; letter-spacing:-1.35px; text-decoration:none}
-.brand img {flex:none}
+.brand {width:fit-content; justify-content:start; gap:.18em; font-size:26px}
 .utilities {display:flex; align-items:center; gap:5px; justify-content:flex-end}
 .poa {display:flex; align-items:center; padding-left:14px; margin-left:6px; height:22px; border-left:1px solid var(--edge)}
 [data-theme="dark"] .poa img {filter:brightness(0) invert(1)}
@@ -69,6 +64,22 @@ h3 {font-size:14px}
 #connection.ready::before {background:var(--teal)}
 #queryDetails {font:600 13px var(--ui);min-height:30px;padding:4px 8px;margin-left:auto;color:var(--blue);background:var(--wash);border:none}
 #queryDetails:hover {text-decoration:underline}
+#queryPlan {display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:5px 9px;color:var(--blue);font-size:13px}
+#queryPlan svg {width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linejoin:round}
+#queryPlan:disabled {cursor:default;color:var(--quiet)}
+/* Budget space against the actual SQL pane, including split presentations.
+   The hint under the editor already names DuckDB-Wasm. Preserve the live
+   connection messages during startup, transfers, and recovery. */
+.publicMode #editor {container-type:inline-size}
+@container (max-width:720px) {
+  .compute:has(#queryDetails:not([hidden])) #connection.ready {display:none}
+  .publicMode .compute {gap:6px}
+  .publicMode #queryDetails {font-size:12px}
+}
+@container (max-width:515px) {
+  #queryPlan svg {display:none}
+  #run.primary {min-width:70px}
+}
 #queryGuide {width:min(600px,95vw);font-size:14px;overflow-wrap:anywhere;max-height:92dvh}
 #queryGuide h2 {font-size:20px}
 #runSummary {color:var(--teal);font-weight:600}
@@ -149,10 +160,11 @@ nav button:focus-visible {outline-offset:-3px}
 .buttons {gap:8px}
 #examples {font-size:15px; flex:1; max-width:460px; border-color:var(--rule); padding:6px 9px}
 #reset {border:0; color:var(--quiet)}
-.primary {background:var(--action); border-color:var(--action); color:white; min-width:84px}
+.primary {background:var(--action); border-color:var(--action); color:var(--on-action); min-width:84px}
 .primary::before {content:"▶"; font-size:12px; margin-right:9px}
-.primary:hover {background:#103f91}
-.primary.stop {background:#b52e20; border-color:#b52e20}
+.primary:hover,.current:hover {background:var(--action-hover);border-color:var(--action-hover)}
+.primary:active {background:var(--pressed);border-color:var(--pressed)}
+.primary.stop {background:var(--rust);border-color:var(--rust)}
 .primary.stop::before {content:"■"}
 p {color:var(--quiet)}
 #context {margin:9px 0 13px}
@@ -208,12 +220,96 @@ tr:hover td {background:var(--wash)}
 .flow > div {position:relative}
 .flow > div + div::before {content:"→"; position:absolute; top:35px; left:-26px; font-size:22px; color:#627895}
 .node {display:block; width:100%; font:13px/1.45 var(--mono); overflow-wrap:anywhere; padding:12px 8px; border-radius:6px; color:var(--blue); margin-bottom:8px}
-.current {background:var(--action); color:white}
+.current {background:var(--action); color:var(--on-action)}
 footer {padding:8px 4px;font-size:12px}
 dialog {background:var(--surface); border:1px solid var(--rule); width:min(550px,93vw); padding:26px; color:var(--ink); border-radius:12px; font-size:15px}
 dialog::backdrop {background:#10264461}
 dialog p {margin:14px 0}
 dialog form button {float:right; font-size:20px; padding:1px 10px}
+/* Profiles stay inside the SQL pane, including when embedded in the briefing.
+   Both scroll areas have a fixed maximum height so changing the selected
+   operator leaves its position in the tree intact. */
+#planGuide {width:min(930px,96vw);max-height:95dvh;padding:0;font-size:14px;overflow-wrap:anywhere}
+#planGuide form,#planSummary,.planSteps h3 {display:flex;align-items:center;gap:9px}
+#planGuide form {position:sticky;top:0;z-index:1;background:var(--surface);padding:14px 18px;border-bottom:1px solid var(--rule)}
+#planTitle {font-size:20px;line-height:1.15}
+#planGuide form span {font:12px var(--mono);color:var(--quiet)}
+#closePlan {margin-left:auto;width:33px;height:33px;flex:none;padding:0}
+#planStatus {margin:20px}
+#planSummary {flex-wrap:wrap;margin:0;padding:10px 18px;gap:5px;color:var(--quiet);min-height:48px}
+#planSummary strong {color:var(--teal)}
+#planSummary button {margin-left:auto;color:var(--blue);font-size:13px;padding:4px 9px}
+.planLayout {display:grid;grid-template-columns:1.36fr 1fr;border-block:1px solid var(--rule);
+  height:clamp(230px,calc(95dvh - 192px),555px)}
+.planSteps {display:flex;flex-direction:column;min-height:0;background:var(--fog)}
+.planSteps h3 {justify-content:space-between;flex-wrap:wrap;padding:10px 16px 4px}
+.planSteps h3 span {color:var(--quiet);font-weight:500;font-size:12px}
+#planTree,#planTree ol {list-style:none;padding:0;margin:0}
+#planTree {overflow:auto;padding:0 14px 14px;scrollbar-width:thin;scroll-padding:6px;container-type:inline-size}
+/* Share the available indentation across all levels so a deep join still
+   has two visible branches, even in the narrow presentation pane. */
+#planTree ol {--indent:clamp(0px,(100cqw - 288px)/var(--levels),18px);padding-left:var(--indent)}
+#planTree li {padding-top:6px;position:relative}
+#planTree ol li::before,#planTree ol li::after {
+  content:"";position:absolute;left:calc(-.65 * var(--indent));border-left:1px solid var(--edge);top:0
+}
+#planTree ol li::before {height:26px;border-bottom:1px solid var(--edge);width:calc(.65 * var(--indent));border-bottom-left-radius:5px}
+#planTree ol li:not(:last-child)::after {bottom:0}
+.planNode {--tone:var(--quiet);display:grid;width:100%;grid-template-columns:1fr auto minmax(71px,auto);
+  text-align:left;align-items:center;gap:5px 10px;padding:9px 10px;font-size:13px;font-weight:450;
+  position:relative;overflow:hidden;border-color:var(--edge);box-shadow:inset 3px 0 var(--tone)}
+.planNode[data-kind=scan] {--tone:var(--teal)}
+.planNode[data-kind=join] {--tone:var(--purple)}
+.planNode[data-kind=aggregate] {--tone:var(--gold)}
+.planNode[data-kind=filter] {--tone:var(--blue)}
+.planNode[data-kind=sort] {--tone:var(--rust)}
+.planNode:hover {background:var(--hover)}
+.planNode[aria-pressed=true] {background:var(--wash);border-color:var(--blue)}
+.planNode strong {font-weight:650}
+.planNode span {font-variant-numeric:tabular-nums;text-align:right}
+.planTime {font-weight:650;color:var(--tone);position:relative}
+.planTime::after {content:"";position:absolute;bottom:-5px;right:0;height:3px;border-radius:3px;
+  background:currentColor;width:var(--duration,0%)}
+#planDetail {overflow:auto;scrollbar-width:thin;border-left:1px solid var(--rule);padding:16px 18px}
+#planDetail h3 {font-size:18px;letter-spacing:-.025em}
+#planDetail code {font:12px var(--mono);color:var(--blue)}
+#planDetail p {margin:9px 0;color:var(--quiet)}
+#planDetail dl {margin:14px 0 0}
+#planDetail dt {border-top:1px solid var(--rule);padding-top:8px;font-size:12px;color:var(--quiet);font-weight:600}
+#planDetail dd {margin:3px 0 9px;font:13px/1.55 var(--mono);white-space:pre-wrap}
+#planGuide .planNote {font-size:12px;line-height:1.5;color:var(--quiet);margin:11px 18px}
+@media(max-width:900px) {
+  #planTree ol {--indent:clamp(0px,(100cqw - 172px)/var(--levels),14px)}
+  .planNode {font-size:12px;grid-template-columns:1fr auto;gap:2px 6px;padding:6px 9px 8px}
+  .planNode strong {grid-column:1/-1;font-size:13px}
+  .planNode span:first-of-type {text-align:left}
+  .planTime {min-width:68px}
+}
+@media(max-width:680px) {
+  #planGuide form {padding:8px 12px}
+  #planTitle {font-size:17px}
+  #planGuide form span {font-size:11px}
+  #planSummary {font-size:12px;padding:6px 12px;min-height:37px}
+  #planSummary button {font-size:12px}
+  .planLayout {grid-template-columns:1fr;grid-template-rows:1.2fr 1fr;height:clamp(328px,calc(95dvh - 190px),650px)}
+  .planSteps h3 {font-size:13px;padding:7px 11px 2px}
+  #planTree {padding:0 10px 10px}
+  #planDetail {border:0;border-top:1px solid var(--rule);padding:9px 12px;font-size:13px}
+  #planDetail h3 {display:inline;font-size:15px;margin-right:8px}
+  #planDetail p {margin:5px 0}
+  #planDetail dl {display:grid;grid-template-columns:32% 1fr;margin:7px 0}
+  #planDetail dt,#planDetail dd {border-top:1px solid var(--rule);padding:5px 6px 5px 0;margin:0;font-size:12px}
+  #planGuide .planNote {margin:8px 12px}
+}
+@media(min-width:480px) and (max-width:680px) {
+  .planNode {grid-template-columns:1fr auto minmax(69px,auto);align-items:center;padding:7px 9px;gap:9px}
+  .planNode strong {grid-column:auto}
+  .planNode span:first-of-type {text-align:right}
+}
+@media(max-width:470px) {
+  #planGuide form span {display:none}
+  #planSummary button {margin-left:0}
+}
 /* Both columns stay together, including inside the narrower paired pane.
    Keep the close control reachable as the optional query notes expand. */
 #stackGuide {--inset:clamp(12px,3vw,22px); width:min(680px,95vw); max-height:93dvh;
@@ -308,7 +404,7 @@ dialog form button {float:right; font-size:20px; padding:1px 10px}
   .workbench {--gutter-x:12px}
   body {padding:0 8px}
   header {height:50px}
-  .brand {font-size:21px; gap:3px; letter-spacing:-1px}
+  .brand {font-size:21px}
   .brand img {width:25px; height:25px}
   #shortcut {display:none}
   #return {order:-1; margin:0 2px; max-width:90px; white-space:normal; font-size:12px; text-align:center}
@@ -386,7 +482,7 @@ dialog form button {float:right; font-size:20px; padding:1px 10px}
    Keep the SQL controls and their focus order identical in both widths. */
 .pairedCatalog :is(#return,.poa,.theme-toggle,footer) {display:none}
 .pairedCatalog header {height:45px}
-.pairedCatalog .brand {font-size:22px; letter-spacing:-1px}
+.pairedCatalog .brand {font-size:22px}
 .pairedCatalog .brand img {width:26px; height:26px}
 .pairedCatalog .workbench {min-height:calc(100dvh - 53px)}
 #expandCatalog {background:transparent; border:0; padding:6px; color:var(--ink)}

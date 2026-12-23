@@ -55,6 +55,7 @@
     const guide = $("stackGuide");
     $("finder").close();
     $("queryGuide").close();
+    $("planGuide").close();
     if (!guide.open) guide.showModal();
     guide.scrollTop = 0;
   }
@@ -149,6 +150,13 @@
   // and can also be used as the starting point for a completely new query.
   const examples = duck ? new Map() : offlineExamples(year);
   function resolveMetric(route) {
+    // Reuse the selected-report model, leaving the original route intact
+    // so Back returns to this exact filing and medallion layer.
+    if (route.get("from")==="financial" && route.get("step")==="lineage") {
+      if (route.get("metric")!=="revenue" || route.get("scope")!=="selected") return;
+      route=new URLSearchParams(route);
+      route.set("step","dashboard");
+    }
     return !warehouse ? metricQuery(route,tables) :
       route.get("from")==="national" ? nationalMetric(route) : warehouseMetric(route);
   }
@@ -622,6 +630,30 @@ GROUP BY year;`});
   // The console never needs a server. Stop cancels even a recursive CTE by
   // discarding this worker. A subsequent Run rebuilds the clean snapshot.
   let worker, busy = false, timer, submitted, waitingEvidence;
+  // A profile is a second, explicit execution. Keep its completion path
+  // separate so it can never overwrite the result, chart, or input receipt.
+  const planButton = $("queryPlan");
+  const planView = warehouse ? createQueryPlan() : null;
+  let analyzing = false;
+  function syncPlanButton() {
+    if (!warehouse) return;
+    planButton.hidden = false;
+    planButton.disabled = busy || !worker || !latest || submitted!==editor.value;
+    planButton.title = planButton.disabled ? "Run the query first to enable profiling" :
+      "Rerun this query in DuckDB to measure each step";
+  }
+  planButton.onclick = () => {
+    if (!planView || busy || !worker || !latest || submitted!==editor.value) return;
+    planView.open();
+    analyzing = true;
+    setBusy(true);
+    send();
+  };
+  $("planGuide").onclose = () => {
+    if ($("planGuide").open) return;
+    if (analyzing) stop("Query plan stopped");
+    planView?.clear();
+  };
   // The briefing supplies its displayed figure independently of this SQL.
   // Check the returned scalar only for that exact, unedited model. Equality
   // means the two outputs agree, not that the source filing was correct.
@@ -649,6 +681,8 @@ GROUP BY year;`});
   }
   function clearResult(message) {
     latest = null;
+    $("planGuide").close();
+    syncPlanButton();
     $("queryDetails").hidden=true;
     updateMetricCheck();
     $("metrics").textContent = message;
@@ -657,6 +691,7 @@ GROUP BY year;`});
   }
   function setBusy(value) {
     busy = value;
+    syncPlanButton();
     $("run").disabled = false;
     $("run").textContent = value ? "Stop" : "Run";
     $("run").classList.toggle("stop", value);
@@ -675,7 +710,11 @@ GROUP BY year;`});
     setBusy(false);
     $("connection").textContent = "Reconnect on Run";
     $("connection").className = "";
-    clearResult(message);
+    if (analyzing) {
+      analyzing = false;
+      if (submitted!==editor.value) return clearResult("Edited · Run to refresh");
+      planView.error(message+". Run the SQL again before opening another plan.");
+    } else clearResult(message);
   }
   function fail(message) {
     clearResult("Query error");
@@ -720,6 +759,16 @@ GROUP BY year;`});
   };
   function receive({data}) {
     if (this !== worker) return;
+    if (analyzing) {
+      if (data.progress) return planView.progress(data.progress);
+      if (data.startup) return stop(data.error);
+      clearTimeout(timer);
+      analyzing = false;
+      setBusy(false);
+      if (submitted!==editor.value) return clearResult("Edited · Run to refresh");
+      if (data.error) return planView.error(data.error);
+      return planView.render(data);
+    }
     if (data.progress) {
       $("metrics").textContent = data.progress;
       if (warehouse) $("connection").textContent=data.progress;
@@ -740,6 +789,7 @@ GROUP BY year;`});
     if (submitted !== editor.value) return clearResult("Edited · Run to refresh");
     if (data.error) return fail(data.error);
     latest = data;
+    syncPlanButton();
     queryDetails(data);
     updateMetricCheck();
     const n = data.rows.length;
@@ -750,7 +800,7 @@ GROUP BY year;`});
     showTable();
   }
   function send() {
-    $("metrics").textContent = "Running…";
+    if (!analyzing) $("metrics").textContent = "Running…";
     const seconds = warehouse ? 60 : 5;
     timer = setTimeout(() => stop("Stopped after "+seconds+" seconds · Narrow your query"),seconds*1000);
     // Only this verified, unchanged filing model fixes the 2022 edition in
@@ -758,7 +808,7 @@ GROUP BY year;`});
     const model = examples.get(active);
     const maineEdition = warehouse && model.table==="warehouse.financial_maine" &&
       !!model.source && submitted===model.sql;
-    worker.postMessage({sql:submitted, maineEdition});
+    worker.postMessage({sql:submitted, maineEdition, analyze:analyzing});
   }
   function execute() {
     if (busy) return;
@@ -973,7 +1023,7 @@ WHERE p.year = ${year} AND p.ccn = '${ccn}';`
     } else if (route.has("metric")) {
       query = await resolveMetric(route);
       if (!query) return;
-      if (sourcePage==="financial" && ["dashboard","decision"].includes(route.get("step")) &&
+      if (sourcePage==="financial" && ["dashboard","decision","lineage"].includes(route.get("step")) &&
           panel==="editor" && Number.isFinite(expected?.value) &&
           typeof expected.label==="string" && expected.label.trim() && expected.label.length<=40) {
         const key = route.get("metric");

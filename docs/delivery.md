@@ -12,6 +12,10 @@ The [national investigation](../site/national.html) connects the screening rules
 
 ## How to choose a path
 
+The [Maine simulator](../site/paired.html?demo=maine) opens the fourth finance chapter directly. The intro link reuses the current datavibes session on desktop. A phone starts with the dashboard and waits for **View SQL**. The charts use the released figures immediately, even offline. The hosted editor independently reproduces both answers from the warehouse. In the ZIP, SQLite verifies the margin and the chart reorders the published list from the release.
+
+The [filing trace](../site/financial.html#lineage) starts with the original report in every scenario. Play, pause, or select any medallion layer manually. The hosted **Query plan** measures a second run of the latest successful SQL. The ZIP and the optional private workspace omit that control.
+
 The desktop homepage embeds the [paired presentation](../site/paired.html) in `iframe#presentation`. **Hide intro** and the three view controls preserve the working documents, filters, and drafts. The chapter picker jumps directly to a dashboard, investigation, or lineage example. The introduction’s stack comparison opens the same guide as Help in datavibes.
 
 Narrow screens use the [compact homepage](../site/financial.html?view=compact#start). Open datavibes or the Dashboard independently, alternate chapters with SQL or source files, or try the Maine ranking preview. The same compact route lets desktop reviewers transfer a ranking query to the standalone workspace.

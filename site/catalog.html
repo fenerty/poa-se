@@ -8,26 +8,28 @@
   <title>datavibes · Catalog &amp; SQL · Present on Admission: Standard Error</title>
   <script src="theme.js?v=vibes1"></script>
   <link rel="icon" href="datavibes.svg?v=routes1">
-  <link rel="stylesheet" href="catalog.css?v=stage1">
+  <link rel="stylesheet" href="datavibes.css?v=lab1">
+  <link rel="stylesheet" href="catalog.css?v=lab1">
   <link rel="stylesheet" href="workspace.css?v=vibes1">
   <link rel="stylesheet" href="theme.css?v=vibes1">
   <!-- The optional loopback server substitutes its own metadata for the
        large browser projection. No SQL endpoint is deployed to Pages. -->
-  <script defer src="warehouse-client.js?v=stage1"></script>
+  <script defer src="warehouse-client.js?v=lab1"></script>
   
   
   <script defer src="workspace-files.js?v=workspace3"></script>
   <script defer src="workspace.js?v=workspace3"></script>
   <script defer src="financial-release.js"></script>
-  <script defer src="warehouse-metrics.js?v=workspace3"></script>
+  <script defer src="warehouse-metrics.js?v=lab1"></script>
   <script defer src="national-metrics.js?v=workspace3"></script>
   <script defer src="medallion.js?v=vibes1"></script>
   <script defer src="launchpad.js?v=stage1"></script>
-  <script defer src="catalog.js?v=stage1"></script>
+  <script defer src="query-plan.js?v=lab1"></script>
+  <script defer src="catalog.js?v=lab1"></script>
 </head>
 <body>
   <header>
-    <a class="brand" href="financial.html" aria-label="datavibes · Return to the warehouse">
+    <a class="brand vibeType" href="financial.html" aria-label="datavibes · Return to the warehouse">
       <img src="datavibes.svg?v=routes1" width="32" height="32" alt="">datavibes
     </a>
     <button type="button" id="searchAll" aria-label="Search tables and project files" aria-haspopup="dialog" disabled>
@@ -114,6 +116,10 @@
           </div>
           <div class="compute">
             <button class="primary" id="run" aria-keyshortcuts="Control+Enter Meta+Enter" title="Ctrl or Command + Enter" disabled>Run</button>
+            <button type="button" id="queryPlan" aria-haspopup="dialog" aria-controls="planGuide" hidden disabled>
+              <svg viewBox="0 0 18 18" aria-hidden="true"><rect x="6" y="1.5" width="6" height="4" rx="1"/><path d="M9 5.5V9M4 12.5V9h10v3.5"/><rect x="1" y="12.5" width="6" height="4" rx="1"/><rect x="11" y="12.5" width="6" height="4" rx="1"/></svg>
+              Query plan
+            </button>
             <span id="metricCheck" role="status" hidden></span>
             <span id="connection" role="status">Opening catalog…</span>
             <button id="queryDetails" aria-label="Query details" aria-haspopup="dialog" hidden></button>
@@ -156,6 +162,25 @@
     <div id="inputFiles"></div>
     <p id="runNote"></p>
     <p class="queryFoot">DuckDB-Wasm executes the SQL on your device. The site serves the files. Your query stays in the browser.</p>
+  </dialog>
+  <dialog id="planGuide" aria-labelledby="planTitle" aria-describedby="planSummary">
+    <form method="dialog">
+      <h2 id="planTitle">Query plan</h2>
+      <span>DuckDB · EXPLAIN ANALYZE</span>
+      <button id="closePlan" aria-label="Close query plan">×</button>
+    </form>
+    <p id="planStatus" role="status"></p>
+    <div id="planBody" hidden>
+      <p id="planSummary"></p>
+      <div class="planLayout">
+        <section class="planSteps" aria-label="Execution steps">
+          <h3>Result and its inputs <span>Rows out · Time</span></h3>
+          <ol id="planTree" aria-label="DuckDB operators"></ol>
+        </section>
+        <section id="planDetail" aria-label="Selected operator" aria-live="polite" tabindex="0"></section>
+      </div>
+      <p class="planNote">Pick a step to see what it did. Each branch feeds the step above it. This rerun uses files already in memory and checks for a 201st row beyond the preview. Fast steps can show 0 ms.</p>
+    </div>
   </dialog>
   <dialog id="stackGuide" aria-labelledby="helpTitle" aria-describedby="stackSession">
     <form method="dialog">
@@ -202,10 +227,11 @@
         <summary>What can I query here?</summary>
         <p id="stackScope">This snapshot includes selected rows and columns. Its Bronze view keeps worksheet values and source coordinates.</p>
         <p>Choose a table, inspect its sample, and select <b>Query table</b>. Run one read-only <code>SELECT</code> or <code>WITH</code> statement. The grid shows up to 200 rows. SQL stays on your device.</p>
+        <p>On the public site, <b>Query plan</b> reruns your last successful query to measure how DuckDB scans, joins, and groups rows. Run any edits first. The offline ZIP and private local session omit profiling.</p>
         <p>Open <b>Project files</b> to read the source. Return to <b>SQL editor</b> for your draft and results. Closing the workspace clears your edits.</p>
         <p>The Medicare tables count discharges. One patient can have several stays. Suppressed values remain missing.</p>
       </details>
-      <p class="credit">I vibe coded datavibes as a nod to Databricks. This is an independent project by Austin P. Fenerty.</p>
+      <p class="credit">I wanted you to try the warehouse without setting up a cluster, so I vibe coded datavibes. An independent project by Austin P. Fenerty.</p>
       <div id="stackNotes"><a href="../docs/catalog.md">Build and validation notes</a><a href="vendor/dm-sans-license.md">Font license</a></div>
     </div>
   </dialog>

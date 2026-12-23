@@ -83,7 +83,12 @@ const address = base+"site/catalog.html?mode=warehouse";
     // Browsing the medallion architecture changes labels, never physical
     // SQL names, draft text, or the result set. Bronze is a local archive.
     assert.equal(await text("header .brand"),"datavibes");
-    assert.ok(await page.evaluate(async()=>{await document.fonts.ready;return document.fonts.check('700 24px "DM Sans"');}));
+    assert.ok(await page.evaluate(async()=>{
+      await document.fonts.ready;
+      const face = selector=>getComputedStyle(document.querySelector(selector)).fontFamily.split(",")[0];
+      return document.fonts.check('700 24px "DM Sans"') && document.fonts.check('400 14px "DM Mono"') &&
+        face("header .brand")==='"DM Sans"' && face("#sql")==='"DM Mono"' && face("#paint")===face("#sql");
+    }));
     const originalSQL = await page.inputValue("#sql");
     await page.click(".theme-toggle");
     assert.equal(await page.getAttribute("html","data-theme"),"dark");

@@ -300,7 +300,8 @@ def collect():
     paths=["site/"+p+".html" for p in PAGES]+["site/"+p for p in ASSETS]
     companion={"README.md","docs/medicare-lineage.png","workflows/monitor.yml","requirements.txt","requirements-study.txt","requirements-audit.txt","tests/check-site.cjs",
                "tests/warehouse-browser.cjs","tests/national-metrics.cjs","tests/medallion.cjs",
-               "site/vendor/dm-sans-latin.woff2","pipeline/pay.py","pipeline/provisional.py"}
+               "site/vendor/dm-sans-latin.woff2","site/vendor/dm-mono-latin.woff2",
+               "pipeline/pay.py","pipeline/provisional.py"}
     paths+=sorted(companion)
     paths+=["config/geisinger.json","config/news.lock.json","config/news-notes.json","data/monitor/news.json",
             "workflows/news.yml"]
@@ -369,13 +370,14 @@ def collect():
     paths+=["site/panel/"+pid+"/"+name+".js" for name in ["issuers",*"0123456789abcdef"]]
     paths+=["docs/"+d+".md" for d in DOCS]+["PLAN.md","data/monitor/latest.json"]
     paths+=["site/paired.html","site/paired.css","site/paired.js","site/paired-story.js","site/paired-evidence.js"]
+    paths+=["site/filing-trace.js","site/filing-trace.css","site/query-plan.js","site/datavibes.css"]
     paths+=["site/financial.html","site/financial.js","site/financial.css","site/financial-release.js",
             "docs/financial.md","tests/test_warehouse_readiness.py"]
     # The landing page uses ten ranking records from the briefing. Only the
     # workspace loads the full browser extract. No private DuckDB session,
     # temporary database, or local service metadata belongs in this list.
     paths+=["site/theme.js","site/theme.css","site/archive-theme.css","site/datavibes.svg",
-            "site/medallion.js","site/vendor/dm-sans-license.md",
+            "site/medallion.js","site/vendor/dm-sans-license.md","site/vendor/dm-mono-license.md",
             "site/catalog.html","site/catalog.css","site/catalog.js","site/catalog-engine.js",
             "site/launchpad.js","site/offline-metrics.js","site/workspace.js","site/workspace.css",
             workspace.OUTPUT,"pipeline/workspace.py",
@@ -445,8 +447,15 @@ def collect():
     catalog.verify_public(assets)
     workspace.verify_public(assets)
     for path, digest in {
-        "site/vendor/dm-sans-latin.woff2": "9fea608a947e67020c33cad9a6fe3d60c54119dfb8cff87768a8117a15ed7543",
+        # @databricks/design-system 2.0.21, dist/assets/fonts/dm-sans/
+        # DMSans-variable.woff2. Its embedded copyright and OFL link match
+        # the Google Fonts license at ofl/dmsans/OFL.txt included below.
+        "site/vendor/dm-sans-latin.woff2": "177628e7287755e9c42cb9adcee0d7b59183e2c1c9480a047005b39d806089c2",
         "site/vendor/dm-sans-license.md": "7ec15e79c59bc14b86436a17e5eb7926b46cbcaeb08e1a7e6c110b415e6eb2a2",
+        # @fontsource/dm-mono 5.3.1, files/dm-mono-latin-400-normal.woff2
+        # and its OFL 1.1 LICENSE. Ship both original files in every edition.
+        "site/vendor/dm-mono-latin.woff2": "e1896b13b2b1bb112fac2f9571bd6c40e118746e77a4511edbf43fbb41bf3e1e",
+        "site/vendor/dm-mono-license.md": "d2766c396a8534cba53340f8af2037749b6a0a1dd3587348c917a70e779d2e32",
         "site/vendor/sql-wasm-inline.js": "b2e4d04078fbf750e1d8d4b5b1a6e8e704aa770b88ff2a9a424838ba4ae95259",
         "site/vendor/sql-js-license.md": "60a3f6e4d7b29b4321359e683b36cf198d24f58e24582070f56e6fa89d5ee2be"
     }.items():
