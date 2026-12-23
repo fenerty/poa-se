@@ -4,7 +4,7 @@ Austin P. Fenerty · Present on Admission: Standard Error
 
 **Start with the joint replacement study.** Its published Medicare payment comparison holds up. The size of its hypothetical savings depends on what gets equal weight. Counting each hospital equally reproduces **$70.5 million**. Counting each discharge equally gives **$57.2 million** for the same hospitals and stays. Neither calculation establishes what Medicare would save by redirecting patients.
 
-[Change the comparison in the Medicare briefing](../site/claims.html#research) or [inspect the SQL](../warehouse/inpatient_research.sql).
+[Replay the paper alongside the SQL](../site/paired.html?demo=medicare) or [inspect the model](../warehouse/inpatient_research.sql).
 
 ## Which studies are worth rebuilding?
 
@@ -52,11 +52,17 @@ Under the paper’s rounding convention, the illustration falls by **$13,336,005
 
 Of 2,679 provider numbers present in both editions, 60 switch sides of the cutoff. For example, CCN `010016` has 101 discharges on fiscal record 132,403 and 99 on calendar record 572. Another 23 numbers appear only in the fiscal file, and 24 only in the calendar file. Release revisions could also contribute to the differences. Keep the two versions separate.
 
+### Can the direction change?
+
+Select **Each discharge**, then open **Test the cutoff, dates, financial match, and rounding**. Limit the sample to exact report dates. The FY2014 cohort shrinks from 2,702 hospitals to 428. A match requires the same provider, state, and dates and a single eligible short-term hospital report. The calendar file has 1,061 such matches. Keep these overlapping editions separate.
+
+With the fiscal matches and the paper’s cutoff, the discharge-weighted illustration is **+$4,597,658**. Try **225** stays instead. The 308 lower-volume hospitals account for 27,887 stays averaging $12,179.08, and the 120 higher-volume hospitals account for 51,273 stays averaging $12,294.86. The unrounded means give a gap of about −$115.79. Multiplying the whole-dollar gap of −$116 by 27,887 gives **−$3,234,892**.
+
+I picked 225 to illustrate a reversal within this small subset. Across all 2,702 hospitals, the discharge-weighted difference stays positive throughout the tested range of 25 to 250. Matching dates changes which hospitals we compare. The accompanying all-payer service margins divide total service income by total net patient revenue in each group. They cover all patient services and cannot establish profitability for these operations.
+
 ### What remains untested
 
 The agreement covers the final cohort counts, Medicare payment means, and arithmetic. A count match cannot verify every Hospital Compare linkage. Reproducing the outcome models requires the study’s historical quality extracts, demographic inputs, geographic definitions, and exclusion decisions. The [authors discuss coding, selection, and limits of risk adjustment on page 5](https://www.nickfrischmd.com/pdf/improving-value-in-total-hip-and-knee-arthroplasty.pdf#page=5). These summaries cannot establish the clinical effects, transfer capacity, or reimbursement consequences of moving a patient.
-
-For a financial extension, match each CCN to a unique short-term hospital filing with exactly the study period’s start and end dates. Show unmatched, ambiguous, and offset periods separately. Recalculate the original payment comparison on the matched subset before introducing any financial measure. A change at this step can arise from hospital selection alone.
 
 ## 2. Which column goes on top?
 

@@ -7,9 +7,9 @@ import zipfile
 import re
 import posixpath
 if __package__:
-    from . import capture, catalog, claims_receipt, financial_receipt, inpatient_receipt, ledger_inputs, portfolio_inputs, workspace
+    from . import capture, catalog, claims_receipt, financial_receipt, inpatient_receipt, ledger_inputs, portfolio_inputs, study_replay, workspace
 else:
-    import capture, catalog, claims_receipt, financial_receipt, inpatient_receipt, ledger_inputs, portfolio_inputs, workspace
+    import capture, catalog, claims_receipt, financial_receipt, inpatient_receipt, ledger_inputs, portfolio_inputs, study_replay, workspace
 
 ROOT=Path(__file__).resolve().parents[1]
 PAGES="library dashboard reconciliation relationships observatory dempsey retirement connecticut federal wage payments ancillary retained arizona staffing labor holy-family profitability california origins trace campus editions news explore proof reversals national profile integrity signals community events index history mission study transitions guide tracker".split()
@@ -407,6 +407,7 @@ def collect():
             "docs/claims-research.md","tests/test_inpatient.py","tests/test_claims_legacy.py",
             "dbt/README.md","dbt/models/maine_revenue.sql","dbt/tests/maine_worksheet.sql",*dbt_config]
     paths+=[path for path,_ in inpatient_receipt.shards(history["manifest"])]
+    paths+=[study_replay.OUTPUT,"site/study-replay.js","pipeline/study_replay.py","tests/test_study_replay.py"]
     paths+=["site/claims.html","site/claims.js","site/claims.css","site/claims-release.js",
             "docs/claims.md","docs/claims-methods.md","config/claims-provider.lock.json",
             "config/claims-service.lock.json","pipeline/claims.py","pipeline/claims_view.py",
@@ -444,6 +445,7 @@ def collect():
                                                           medicare=assignment("medicare-release.js")["id"]))
     claims_parent=claims_receipt.verify_portable(assets, parent)
     inpatient_receipt.verify_portable(assets, claims_parent)
+    study_replay.verify_public(assets)
     catalog.verify_public(assets)
     workspace.verify_public(assets)
     for path, digest in {

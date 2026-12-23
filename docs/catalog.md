@@ -2,7 +2,7 @@
 
 Austin P. Fenerty · Present on Admission: Standard Error
 
-The [homepage](../site/financial.html) opens datavibes on the left and the Dashboard on the right at 1,100 CSS pixels or wider. Select **Combined margin** to see the calculation for the current filters. Use **Hide intro** to give both panes more space. Expand either pane, then choose **Side by side** to restore both without reloading.
+The [homepage](../site/financial.html) opens the analysis on the left and a larger datavibes workspace on the right at 1,100 CSS pixels or wider. Select **Combined margin** to see the calculation for the current filters. Use **Hide intro** to give both panes more space. Expand either pane, then choose **Side by side** to restore both without reloading.
 
 ## Follow the Dashboard and the code together
 
@@ -108,6 +108,12 @@ FROM silver.inpatient_provider
 GROUP BY year
 ORDER BY year
 ```
+
+## How does the study replay check a slider value?
+
+In the [Medicare replay](../site/paired.html?demo=medicare), the chart uses sums by hospital volume to update while you drag. Once you pause or release the slider, DuckDB-Wasm reads the Silver hospital rows from `warehouse.inpatient_study` and applies the [Gold model](../warehouse/inpatient_research.sql). The query adds the selected integer cutoff to the two published boundaries. The result starts with the figure you selected, followed by the means, gap, hospital counts, stay counts, and available margins. Pick **Reset to paper** to recover the original comparison.
+
+Each edition stays separate. The browser compares the selected figure with the unedited SQL result. An edited query stays in the menu as a draft. Intermediate slider positions drop out of the menu. See [the assumptions and their limits](claims-research.md).
 
 ## How would this work on Databricks?
 

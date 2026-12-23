@@ -8,8 +8,8 @@
   <meta name="description" content="Austin P. Fenerty uses public hospital records to test a revenue ranking, check Maine’s reported surplus, and reproduce a published study.">
   <link rel="icon" href="favicon.svg">
   <script src="theme.js?v=vibes1"></script>
-  <link rel="stylesheet" href="financial.css?v=lab1">
-  <link rel="stylesheet" href="datavibes.css?v=lab1">
+  <link rel="stylesheet" href="financial.css?v=study1">
+  <link rel="stylesheet" href="datavibes.css?v=study1">
   <link rel="stylesheet" href="filing-trace.css?v=lab1">
   <link rel="stylesheet" href="theme.css?v=vibes1">
   <!-- One verified projection serves all chapters, even when opened offline. -->
@@ -17,9 +17,9 @@
   <script defer src="warehouse-client.js?v=lab1"></script>
   <script defer src="launchpad.js?v=stage1"></script>
   <script defer src="filing-trace.js?v=lab1"></script>
-  <script defer src="financial.js?v=lab1"></script>
-  <script defer src="paired-evidence.js?v=lab1"></script>
-  <script defer src="paired-story.js?v=stage1"></script>
+  <script defer src="financial.js?v=study1"></script>
+  <script defer src="paired-evidence.js?v=study1"></script>
+  <script defer src="paired-story.js?v=study1"></script>
 </head>
 <body class="financial">
   <header>
@@ -28,15 +28,15 @@
       <span>Present on Admission: Standard Error<small>A second opinion on U.S. healthcare data.</small></span>
     </a>
     <div id="homeModes" role="group" aria-label="Presentation view">
-      <button data-layout="sql" aria-pressed="false">datavibes</button>
+      <button data-layout="story" aria-pressed="false">Dashboard</button>
       <button data-layout="both" aria-pressed="true">
         <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1.5" y="3" width="17" height="14" rx="2"/><path d="M10 3v14"/></svg>
         Side by side
       </button>
-      <button data-layout="story" aria-pressed="false">Dashboard</button>
+      <button data-layout="sql" aria-pressed="false">datavibes</button>
     </div>
     <div class="tools">
-      <span class="byline">Austin P. Fenerty</span>
+      <a class="byline" href="https://apf.fyi/" title="Austin P. Fenerty’s résumé" target="_blank" rel="noopener">Austin P. Fenerty</a>
       <button id="toggleIntro" aria-expanded="true" aria-controls="overview">Hide intro</button>
       <a class="catalog" data-catalog href="catalog.html" aria-label="Open the SQL workspace">SQL <span class="workspaceLabel">workspace</span><span aria-hidden="true">↗</span></a>
       <button type="button" class="theme-toggle" aria-label="Toggle dark mode" aria-pressed="false"></button>
@@ -53,11 +53,6 @@
        warehouse does not imply a direct join between every pair of tables. -->
   <template id="intro">
     <section class="split" id="overview">
-      <aside class="stackIntro">
-        <h2 class="vibeType"><img src="datavibes.svg?v=routes1" width="43" height="43" alt="">datavibes</h2>
-        <p id="stackSummary">I vibe coded a lightweight simulation of Databricks SQL. <span>The public site runs DuckDB in your browser. This offline edition uses SQLite.</span></p>
-        <button id="compareStack">Compare the open-source stack <span aria-hidden="true">→</span></button>
-      </aside>
       <div>
         <p class="eyebrow">A public healthcare data warehouse</p>
         <h1>Can we <em>trust</em> the numbers?</h1>
@@ -98,6 +93,11 @@
         </svg>
         <div class="ends"><span>Executive<br>dashboard</span><span>Independent<br>investigations</span><span>Research<br>replication</span></div>
       </figure>
+      <aside class="stackIntro">
+        <h2 class="vibeType"><img src="datavibes.svg?v=routes1" width="43" height="43" alt="">datavibes</h2>
+        <p id="stackSummary">I vibe coded a lightweight simulation of Databricks SQL. <span>The public site runs DuckDB in your browser. This offline edition uses SQLite.</span></p>
+        <button id="compareStack">Compare the open-source stack <span aria-hidden="true">→</span></button>
+      </aside>
     </section>
     <!-- The two routes share one live example. Keep both choices ahead of
          the preview on narrow screens so neither requires a scroll past it. -->

@@ -1,6 +1,6 @@
 # Reader experience and delivery
 
-The [homepage](../site/financial.html) introduces Present on Admission: Standard Error through a working warehouse. At 1,100 CSS pixels or wider, datavibes opens on the left and the Dashboard on the right. The [six finance chapters](../site/financial.html#dashboard) lead into [Medicare](../site/claims.html), covering inpatient volume, diagnosis groups, cost-report comparisons, and a payment simulation. Each chapter uses a verified, read-only projection.
+The [homepage](../site/financial.html) introduces Present on Admission: Standard Error through a working warehouse. At 1,100 CSS pixels or wider, the analysis opens on the left and datavibes takes the larger pane on the right. The [six finance chapters](../site/financial.html#dashboard) lead into [Medicare](../site/claims.html), covering inpatient volume, diagnosis groups, cost-report comparisons, and a payment simulation. Each chapter uses a verified, read-only projection.
 
 The [earlier investigation](../site/explore.html) compares a published Maine ranking with state accounts. Follow the [two hospitals](../site/trace.html#pair) or [replay the ten matches](../site/observatory.html#maineMatch). The earlier overview’s map passes the selected state, year, hospital type and exclusion rule to the full dashboard. A second comparison links to [Geisinger’s patient origins](../site/origins.html). The [labor investigation](../site/labor.html) checks 20 published figures in two editions. Verify the [release register](../site/tracker.html#research-trace) separately on each deployment.
 
@@ -13,6 +13,8 @@ The [national investigation](../site/national.html) connects the screening rules
 ## How to choose a path
 
 The [Maine simulator](../site/paired.html?demo=maine) opens the fourth finance chapter directly. The intro link reuses the current datavibes session on desktop. A phone starts with the dashboard and waits for **View SQL**. The charts use the released figures immediately, even offline. The hosted editor independently reproduces both answers from the warehouse. In the ZIP, SQLite verifies the margin and the chart reorders the published list from the release.
+
+The [Medicare study replay](../site/paired.html?demo=medicare) starts at the paper’s FY2014 payment comparison. Both editions carry a compact chart input from the reviewed hospital records and show the fiscal and calendar comparisons separately. Pages checks either edition against the hospital rows in DuckDB-Wasm. The ZIP has only FY2014 hospital rows in SQLite. For CY2014 it opens the model source, with no fiscal query substituted.
 
 The [filing trace](../site/financial.html#lineage) starts with the original report in every scenario. Play, pause, or select any medallion layer manually. The hosted **Query plan** measures a second run of the latest successful SQL. The ZIP and the optional private workspace omit that control.
 

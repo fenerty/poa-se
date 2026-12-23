@@ -7,10 +7,10 @@
   <meta name="description" content="Follow Austin P. Fenerty’s Maine investigation alongside its warehouse queries and source files.">
   <link rel="icon" href="favicon.svg">
   <script src="theme.js?v=vibes1"></script>
-  <link rel="stylesheet" href="datavibes.css?v=lab1">
-  <link rel="stylesheet" href="paired.css?v=lab1">
+  <link rel="stylesheet" href="datavibes.css?v=study1">
+  <link rel="stylesheet" href="paired.css?v=study1">
   <link rel="stylesheet" href="theme.css?v=vibes1">
-  <script defer src="paired.js?v=lab1"></script>
+  <script defer src="paired.js?v=study1"></script>
 </head>
 <body>
   <header>
@@ -19,12 +19,12 @@
       <span>Present on Admission: Standard Error</span>
     </a>
     <div class="modes" role="group" aria-label="Presentation view">
-      <button data-mode="sql" aria-pressed="false">datavibes</button>
+      <button data-mode="story" aria-pressed="false">Dashboard</button>
       <button data-mode="both" aria-pressed="true">
         <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1.5" y="3" width="17" height="14" rx="2"/><path d="M10 3v14"/></svg>
         <span id="bothLabel">Side by side</span>
       </button>
-      <button data-mode="story" aria-pressed="false">Dashboard</button>
+      <button data-mode="sql" aria-pressed="false">datavibes</button>
     </div>
     <div class="utilities">
       <a href="financial.html?view=compact#start" target="_top">Exit</a>
@@ -32,11 +32,13 @@
     </div>
   </header>
   <main>
-    <iframe id="catalogFrame" title="datavibes · SQL and project files"></iframe>
     <section id="reading" aria-label="Analysis">
       <div class="titlebar">
-        <h1>Dashboard</h1>
-        <span id="part"></span>
+        <div class="topics" role="group" aria-label="Go to analysis">
+          <button data-topic="financial.dashboard">Hospital finance</button>
+          <button data-topic="claims.coverage">Medicare claims</button>
+          <button data-topic="claims.research">Study replay</button>
+        </div>
         <button id="expandStory" aria-label="Expand dashboard" title="Expand dashboard">
           <svg viewBox="0 0 20 20" aria-hidden="true">
             <path class="expand" d="M12 3h5v5m0-5-5 5m-9 4v5h5m-5 0 5-5"/>
@@ -46,6 +48,7 @@
       </div>
       <iframe id="storyFrame" title="Dashboard · Hospital analysis"></iframe>
     </section>
+    <iframe id="catalogFrame" title="datavibes · SQL and project files"></iframe>
   </main>
   <nav aria-label="Paired presentation">
     <button id="back" disabled>← Back</button>
@@ -68,7 +71,7 @@
           <option value="claims.lineage">Claims lineage</option>
         </optgroup>
         <optgroup label="Investigations">
-          <option value="claims.research">Joint replacement study</option>
+          <option value="claims.research">Medicare study replay</option>
           <option value="financial.research">Replicate profit figures</option>
           <option value="financial.california">California surplus</option>
         </optgroup>

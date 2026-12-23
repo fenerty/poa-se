@@ -1,17 +1,21 @@
 """Exercise the actual dashboard URL generator and its SQL on public Parquet.
 
-These tests use Node for the site code and DuckDB for independent execution.
+These tests use Node for the site code, DuckDB for hosted SQL, and SQLite
+for the portable edition's fiscal-year study.
 Browser tests additionally cover the Wasm worker, controls, and navigation.
 """
+from contextlib import closing
+from itertools import product
 import json
 from pathlib import Path
 import shutil
+import sqlite3
 import subprocess
 import unittest
 
 import duckdb
 
-from pipeline import public_warehouse as public
+from pipeline import catalog, public_warehouse as public, study_replay
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -22,15 +26,18 @@ require("./site/workspace-files.js");
 require("./site/financial-release.js");
 const fs = require("node:fs");
 require("node:vm").runInThisContext(fs.readFileSync("site/warehouse-metrics.js","utf8"));
+require("node:vm").runInThisContext(fs.readFileSync("site/offline-metrics.js","utf8"));
 const requests = JSON.parse(fs.readFileSync(0,"utf8"));
-const routes = requests.map(fields => warehouseMetric(new URLSearchParams(fields)));
+const generator = process.argv[1] === "offline" ? metricQuery : warehouseMetric;
+const routes = requests.map(fields => generator(new URLSearchParams(fields)));
 process.stdout.write(JSON.stringify({macro:warehouseMetric.marginMacro(),routes}));
 """
 
 
-def generate(requests):
+def generate(requests, *, offline=False):
     """Run the same fixed scripts as the browser. Only parameters are data."""
-    result = subprocess.run([NODE, "-e", SCRIPT], cwd=ROOT, input=json.dumps(requests),
+    result = subprocess.run([NODE, "-e", SCRIPT, "offline" if offline else "hosted"],
+                            cwd=ROOT, input=json.dumps(requests),
                             encoding="utf-8", capture_output=True, check=True)
     return json.loads(result.stdout)
 
@@ -44,8 +51,76 @@ def finance(key, **extra):
     return dict(step="dashboard", metric=key, region="ME", year=2022, kind="STH", **extra)
 
 
+DETAILS = ("low_mean", "high_mean", "gap", "low_cases", "high_cases",
+           "low_hospitals", "high_hospitals", "low_margin", "high_margin")
+
+
+def replay(**options):
+    return {"from": "claims", "step": "research", "scope": "replay", "period": "FY",
+            "metric": "round_first", "cutoff": 101, "weighting": "hospital", "cohort": "all",
+            **options}
+
+
+def check_replay(test, db, *, offline=False):
+    """Compare queries over individual hospitals with the slider's aggregate data."""
+    payload = (ROOT / study_replay.OUTPUT).read_bytes()
+    bins = json.loads(payload[len(study_replay.PREFIX):-2])["bins"]
+    periods = ("FY",) if offline else ("FY", "CY")
+    requests = [replay(period=p, cohort=c, weighting=w, cutoff=n, metric=m)
+                for p, c, w, n, m in product(periods, ("all", "aligned"), ("hospital", "stay"),
+                                             (25, 99, 100, 101, 250), ("round_first", "unrounded"))]
+    # Each additional clickable number should appear only once, in column one.
+    requests.extend(replay(metric=key) for key in DETAILS[:-2])
+    routes = generate(requests, offline=offline)["routes"]
+    for params, route in zip(requests, routes, strict=True):
+        with test.subTest(**params):
+            rows = bins[params["period"]][params["cohort"]]
+            result = study_replay.replay(rows, params["cutoff"], params["weighting"])
+            for key in ("unrounded", "low_mean", "high_mean", "gap"):
+                result[key] = round(result[key], 2)
+            key = params["metric"]
+            columns = [key] + [k for k in DETAILS if k != key]
+            query = db.execute(route["sql"])
+            test.assertEqual([col[0] for col in query.description], columns)
+            test.assertEqual(query.fetchall(), [tuple(result[k] for k in columns)])
+            path, focus, _, _ = route["source"]
+            test.assertIn(key, (ROOT / path).read_text(encoding="utf-8").splitlines()[focus - 1])
+
+
 @unittest.skipUnless(NODE, "Requires Node to run the browser generator")
 class QuerySources(unittest.TestCase):
+    def test_replay_limits_and_model_bodies(self):
+        invalid = [replay(cutoff=n) for n in (24, 251, "025", "1e2", "99 OR TRUE", 99.5, "")]
+        invalid.extend([replay(scope="other"), replay(period="2014"), replay(weighting="provider"),
+                        replay(cohort="all' OR TRUE --"), replay(metric="gap; SELECT 1"),
+                        replay(**{"from": "national"})])
+        self.assertEqual(generate(invalid)["routes"], [None] * len(invalid))
+        invalid.append(replay(period="CY"))
+        self.assertEqual(generate(invalid, offline=True)["routes"], [None] * len(invalid))
+        body = (ROOT / "warehouse/inpatient_research.sql").read_text(encoding="utf-8")
+        groups = body.split("CREATE TABLE inpatient_results AS\n")[1].split(";")[0]
+        outcomes = body.split("CREATE TABLE inpatient_sensitivity AS\n")[1].split(";")[0]
+        cutoffs = (99, 100, 101)
+        routes = generate([replay(cutoff=n) for n in cutoffs])["routes"]
+        for n, route in zip(cutoffs, routes, strict=True):
+            expected = groups.replace("(99),(100)", "(99),(100),(101)") if n == 101 else groups
+            self.assertIn("FROM warehouse.inpatient_study", route["sql"])
+            self.assertIn(expected, route["sql"])
+            self.assertIn(outcomes, route["sql"])
+
+    def test_portable_study_uses_fiscal_snapshot(self):
+        payload = (ROOT / catalog.OUTPUT).read_bytes()
+        tables = json.loads(payload[len(catalog.PREFIX):-2])["tables"]
+        study, = (t for t in tables if t["name"] == "inpatient_study" and t["schema"] == "silver")
+        with closing(sqlite3.connect(":memory:")) as db:
+            db.execute("ATTACH ':memory:' AS silver")
+            db.execute("""CREATE TABLE silver.inpatient_study (
+                ccn TEXT, state TEXT, discharges INTEGER, avg_medicare REAL, avg_charge REAL,
+                report_id TEXT, revenue INTEGER, service_income INTEGER, source_row INTEGER, csv_row INTEGER)""")
+            db.executemany("INSERT INTO silver.inpatient_study VALUES (?,?,?,?,?,?,?,?,?,?)", study["rows"])
+            db.execute("PRAGMA query_only=ON")
+            check_replay(self, db, offline=True)
+
     def test_invalid_links_cannot_supply_sql_or_change_scope(self):
         requests = [
             finance("service_income; SELECT 1"),
@@ -95,6 +170,9 @@ class DashboardValues(unittest.TestCase):
             parts = [str(public.HOME / f["name"]) for f in table["files"]]
             cls.db.read_parquet(parts).create_view(table["name"])
         cls.db.execute(generate([])["macro"])
+
+    def test_hosted_study_uses_public_parquet(self):
+        check_replay(self, self.db)
 
     def check_metrics(self, cases):
         output = generate([params for params, _ in cases])

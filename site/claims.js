@@ -22,7 +22,7 @@
   const chapters = ["coverage","mix","hospital","payment","lineage"];
   const onward = ["Compare the Maine hospitals","Explore hospital records","Model reimbursement","Inspect the lineage","Test a published study"];
   const state = {pair:"maine", stage:0, drg:0, ccn:"200033", scope:"all", query:"", rule:0, az:"030024",
-    year:2024, weighting:0, cutoff:0, period:0, subset:0};
+    year:2024, ...studyReplay.paper};
   let totals, hospitals, groupsForYear;
   function useYear(year,source) {
     // Replace the entire analytical context together. Never show the old
@@ -321,47 +321,134 @@
       '<a href="guide.html#claims">Archive · Field guide</a><a href="tracker.html#claims">Archive · Build evidence</a></div>';
   }
 
+  // The article reports its two means to whole dollars. Use its printed
+  // product as a fixed reference, independent of the warehouse calculation.
+  const published = 70516410;
+  const millions = n=>Math.abs(n)<50000 ? dollars(n) : (n<0?"−$":"$")+(Math.abs(n)/1e6).toFixed(1)+" million";
+  const cents = n=>(n<0?"−$":"$")+Math.abs(studyReplay.rounded(n,100))
+    .toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+  const isOriginal = ()=>Object.entries(studyReplay.paper).every(([key,value])=>state[key]===value);
+  // The offline catalog has hospital rows for FY2014 only. Never let a
+  // calendar-year estimate launch the superficially similar fiscal query.
+  function studyMetric(row,key,text) {
+    if (state.period && !warehouse) return text;
+    const expected=studyReplay.rounded(row[key],100);
+    return '<a class="metric" href="catalog.html" data-catalog data-metric="'+key+'" data-expected="'+expected+
+      '" title="Inspect this value in SQL">'+text+'</a>';
+  }
+
+  function studyResult(r) {
+    const key = studyReplay.metric(state);
+    const delta = r[key]-published;
+    const baseline = isOriginal() && r[key]===published;
+    const change = baseline ? "Payment estimate matched" : delta===0 ? "Same total as the paper" :
+      (delta<0?"":"+")+millions(delta).replace(" million","M")+" vs. paper";
+    return '<div class="studyEstimate"><div><span class="caption">Hypothetical payment difference</span>'+
+      '<p class="major '+(r[key]<0?"negative":"blue")+'">'+studyMetric(r,key,millions(r[key]))+'</p></div>'+
+      '<div class="studyBenchmark"><span class="caption">Paper · $70.5 million</span><strong class="'+
+      (baseline?"positive":"")+'">'+change+'</strong></div></div>'+
+      '<p class="calculation">'+(state.rounding ? "Full payment gap" : dollars(studyReplay.rounded(r.gap)))+
+      ' × '+fmt(r.low_cases)+' stays = <b>'+(state.rounding ? cents(r[key]) : dollars(r[key]))+'</b></p>';
+  }
+
+  function studyInterpretation(r) {
+    const total=r.low_hospitals+r.high_hospitals;
+    const coverage=fmt(total)+" hospitals · "+fmt(r.low_cases+r.high_cases)+" disclosed stays · "+
+      studyReplay.period(state)+"2014 · "+(state.weighting?"Equal weight per stay":"Equal weight per hospital");
+    const reversal = r.gap<0;
+    let point;
+    if (state.subset) {
+      point = "Matching cost report dates leaves "+fmt(total)+" of "+fmt(state.period ? 2703 : 2702)+
+        " hospitals. "+(reversal ? "Here, the busier group received more per stay. That reverses the national comparison in this smaller sample." :
+        "This smaller group can tell a different story. It can’t stand in for the whole country.");
+    } else if (state.period) {
+      point = "Calendar 2014 starts three months later. Some hospitals move across the cutoff. The two files overlap, so I keep their stays separate.";
+    } else if (state.cutoff!==100) {
+      const diff = Math.abs(r.low_cases-60895);
+      point = state.cutoff===99 ? "The abstract says fewer than 100. That moves 11 hospitals and 1,100 stays into the higher-volume group. Table 2 includes them in the lower group." :
+        "Moving the cutoff changes both the payment gap and the number of stays it applies to. The lower group now has "+fmt(diff)+(r.low_cases<60895?" fewer":" more")+" stays than in Table 2.";
+    } else if (state.weighting) {
+      point = "Same hospitals, same stays. Giving each discharge equal weight narrows the gap from $1,158 to $939 per stay. That one choice takes about $13.3 million off the estimate.";
+    } else if (state.rounding) {
+      point = "Keeping the full payment gap through the multiplication changes the result by "+cents(Math.abs(r.unrounded-published))+". The choice of weights matters much more.";
+    } else {
+      point = "A hospital with 20 stays counts just as much as one with 500. Try “Each discharge” to see what that means for a Medicare budget.";
+    }
+    return '<p class="caption studyScope">'+coverage+'</p><p class="studyTake">'+point+'</p>';
+  }
+
+  function studyGroups(r) {
+    const amount = key=>studyMetric(r,key,cents(r[key]));
+    const count = key=>studyMetric(r,key,fmt(r[key]));
+    const pair = (label,key,format)=>'<tr><th scope="row">'+label+'</th><td>'+format("low_"+key)+'</td><td>'+format("high_"+key)+'</td></tr>';
+    return '<table class="studyTable"><thead><tr><th scope="col">Group</th><th scope="col">≤ '+r.cutoff+' stays</th>'+
+      '<th scope="col">&gt; '+r.cutoff+' stays</th></tr></thead><tbody>'+
+      pair("Hospitals","hospitals",count)+pair("Stays","cases",count)+pair("Medicare per stay","mean",amount)+
+      (state.subset ? pair("Service margin","margin",key=>pct(r[key])) : "")+'</tbody></table>'+
+      '<p class="gapRow">Payment gap per stay <strong>'+amount("gap")+'</strong></p>'+
+      (state.subset ? note("<b>All-payer patient service margin.</b> I matched each provider to a single eligible cost report with the same state and dates. This margin covers the whole hospital. It can’t tell us whether a joint replacement was profitable.") : "")+
+      note("A positive gap means Medicare paid more per stay at lower-volume hospitals. The estimates use disclosed inpatient stays. Moving patients could change the payments, the case mix, and the hospitals’ capacity.");
+  }
+
+  // Let the native range retain pointer capture, keyboard focus, and its
+  // accessibility semantics throughout a drag. Only the figures change.
+  function paintStudy() {
+    const r=studyReplay.current(state);
+    document.getElementById("studyResult").innerHTML=studyResult(r);
+    document.getElementById("studyInterpretation").innerHTML=studyInterpretation(r);
+    document.getElementById("studyGroups").innerHTML=studyGroups(r);
+    document.getElementById("limitValue").textContent=r.cutoff+" stays";
+    document.getElementById("volumeLimit").setAttribute("aria-valuetext",r.cutoff+" stays or fewer");
+    document.getElementById("cutoff").value=r.cutoff===100 ? "0" : r.cutoff===99 ? "1" : "custom";
+    studyReplay.position(state);
+  }
+
   function research() {
-    // The study population, threshold, and weighting can vary independently.
-    // No option mixes fiscal-year and calendar-year observations.
-    const period = state.period ? "CY" : "FY";
-    const cohort = state.subset ? "aligned" : "all";
-    const cutoff = state.cutoff ? 99 : 100;
-    const r = annual.study.find(s=>s.period===period && s.cohort===cohort && s.cutoff===cutoff &&
-        s.weighting===(state.weighting?"stay":"hospital"));
-    const dollarsM = n=>"$"+(n/1e6).toFixed(1)+" million";
-    const percent = value=>(value*100).toFixed(1)+"%";
-    const label = state.cutoff ? "Fewer than 100" : "100 or fewer";
-    const margin = state.subset ? '<div class="well space"><h2>All-payer patient service margin</h2>'+
-      '<div class="ledger">'+line("Lower volume",percent(r.low_margin))+line("Higher volume",percent(r.high_margin))+'</div>'+
-      note("I kept only hospitals with a unique, eligible cost report covering the exact dates. These margins cover the whole hospital. They cannot tell us whether a joint replacement was profitable.")+'</div>' : "";
-    return heading("Study replay  /  Joint replacement · 2014","How does a $70.5 million estimate become $57.2 million?")+
-      intro("A study asked how much Medicare might save if lower-volume hospitals received the same average payment as higher-volume hospitals. Try changing what gets equal weight.")+
-      choose("weighting",["Each hospital","Each discharge"],"What gets equal weight?")+
-      '<div class="split block"><div><h2>Medicare payment per stay</h2><div class="ledger space">'+
-      line(label+" stays",dollars(r.low_mean))+line("More than "+cutoff+" stays",dollars(r.high_mean))+
-      line("Difference",dollars(r.gap))+'</div>'+
-      note(fmt(r.low_hospitals+r.high_hospitals)+" hospitals · "+fmt(r.low_cases+r.high_cases)+" disclosed stays · "+period+"2014"+(state.subset?" · Exact dates only":""))+
-      '</div><div class="well" aria-live="polite"><h2>Hypothetical difference</h2>'+
-      '<p class="major blue">'+(state.period && !warehouse ? dollarsM(r.round_first) : metric("round_first",dollarsM(r.round_first)))+'</p>'+
-      '<p>'+fmt(r.low_cases)+' lower-volume stays × '+dollars(r.gap)+'</p>'+
-      note(state.weighting?"Hospitals with more stays have more influence.":"A hospital with 20 stays counts as much as one with 500.")+'</div></div>'+
-      note("The study used the rounded gap per stay. Neither calculation proves that moving patients would save money.")+
-      '<details id="study-options"><summary>Change the cutoff, time period, or financial match</summary>'+
-      '<div class="controls space">'+select("cutoff","Lower volume",[[0,"100 or fewer · Table 2"],[1,"Fewer than 100 · abstract"]])+
-      select("period","Source edition",[[0,"Federal FY2014"],[1,"Calendar 2014"]])+
-      select("subset","Financial match",[[0,"All disclosed hospitals"],[1,"Exact report dates only"]])+'</div>'+
-      note("Eleven hospitals reported exactly 100 stays in the original fiscal year. Including them reproduces Table 2. The calendar file starts three months later. Among "+fmt(annual.crosswalk.shared)+" hospitals in both files, "+annual.crosswalk.switched+" cross the 100-or-fewer cutoff.")+
-      margin+'</details>'+
-      detail("Check the paper and the calculation",'<p>I reproduced Table 2’s payment comparison for Medicare diagnosis group 470. The original file omits small groups. The study’s quality and patient outcomes require other data.</p>'+
-        note("Multiplying before rounding gives "+dollars(r.unrounded)+". This selection uses "+fmt(r.low_hospitals)+" lower-volume hospitals and "+fmt(r.high_hospitals)+" higher-volume hospitals.")+
-        '<div class="usage"><a href="https://doi.org/10.1016/j.arth.2017.07.040">Courtney et al. · 2018</a>'+
-        '<a href="../warehouse/inpatient_research.sql">Reproduction SQL</a><a href="../docs/claims-research.md">Research notes and next studies</a></div>')+
-      detail("Two more studies to investigate",'<p>Which hospitals charge the most relative to cost? Bai and Anderson’s ranking gives us a way to test the worksheet definitions behind one published result.</p>'+
-        '<p class="space">Park, Kim, and Werner studied how much hospitals charge for the same conditions. The early fiscal-year files give us a starting population.</p>'+
+    if (!studyReplay.ready) return '<p role="alert">The study and warehouse releases differ. Refresh to load a matching edition.</p>';
+    const r=studyReplay.current(state);
+    const label = state.cutoff===100 ? 0 : state.cutoff===99 ? 1 : "custom";
+    const preset = [[0,"100 or fewer · Table 2"],[1,"Fewer than 100 · abstract"],["custom","Custom · slider"]];
+    const period=studyReplay.period(state);
+    return heading("Medicare study replay  /  Joint replacement","Would you budget for $70.5 million in savings?")+
+      intro("Courtney and colleagues asked what Medicare might save if lower-volume hospitals received the same average payment as busier hospitals. I rebuilt their 2014 comparison.")+
+      '<div class="studyActions"><div><span class="caption">What gets equal weight?</span>'+
+      choose("weighting",["Each hospital","Each discharge"],"What gets equal weight?")+'</div>'+
+      '<button id="paperReset">Reset to paper</button></div>'+
+      '<section class="studyCard" aria-label="How the payment estimate changes">'+
+      '<div id="studyResult" role="status" aria-atomic="true">'+studyResult(r)+'</div>'+
+      '<label class="volumeLabel" for="volumeLimit">Low-volume cutoff <output id="limitValue" for="volumeLimit">'+state.cutoff+' stays</output></label>'+
+      studyReplay.plot(state)+
+      '<div class="volumeScale"><input type="range" min="25" max="250" step="1" value="'+state.cutoff+
+        '" aria-valuetext="'+state.cutoff+' stays or fewer" id="volumeLimit">'+
+        '<div aria-hidden="true"><span>25</span><span>100 · Paper</span><span>250</span></div></div>'+
+      '<div id="studyInterpretation">'+studyInterpretation(r)+'</div></section>'+
+      '<details id="study-options"><summary>Test the cutoff, dates, financial match, and rounding</summary>'+
+        '<div class="studySettings"><label>Published cutoff<select id="cutoff">'+preset.map(([key,text])=>
+          '<option value="'+key+'"'+(key===label?" selected":"")+(key==="custom"?" disabled":"")+'>'+text+'</option>').join("")+'</select></label>'+
+        select("period","Source edition",[[0,"Federal FY2014"],[1,"Calendar 2014"]])+
+        select("subset","Financial match",[[0,"All disclosed hospitals"],[1,"Exact report dates only"]])+
+        select("rounding","Round the gap",[[0,"Before multiplying"],[1,"Keep full precision"]])+'</div>'+
+        '<p class="space">Can the gap change direction? Try weighting stays equally at hospitals with matching fiscal dates. Then move the cutoff. This deliberately narrows the sample.</p>'+
+        '<button id="studyStress">Try the 428-hospital comparison</button></details>'+
+      '<div id="studyGroups">'+studyGroups(r)+'</div>'+
+      detail("How did I reproduce the paper?",
+        '<p><b>1. Find the same stays.</b> I kept MS-DRG 470 in the federal FY2014 file, from October 2013 through September 2014. The 2,702 hospitals and 458,259 disclosed stays match the authors’ counts. CMS omits groups with ten or fewer stays.</p>'+
+        '<p><b>2. Rebuild Table 2.</b> The lower group includes 100 stays. Its 1,263 hospitals averaged $13,289 per stay. The other 1,439 averaged $12,131. Each hospital got one vote.</p>'+
+        '<p><b>3. Check the arithmetic.</b> The rounded $1,158 difference times 60,895 stays gives $70,516,410. Those stays are 13.29% of the total, although the paper reports 12%. The dollar calculation uses the count.</p>'+
+        '<p>The payment comparison is reproducible. I can’t infer what Medicare would actually save or reproduce the study’s clinical outcomes from these summaries.</p>'+
+        '<div class="usage"><a href="https://www.nickfrischmd.com/pdf/improving-value-in-total-hip-and-knee-arthroplasty.pdf#page=4" target="_blank" rel="noopener">Read Table 2 ↗</a>'+
+        '<a href="https://doi.org/10.1016/j.arth.2017.07.040" target="_blank" rel="noopener">Courtney et al. · 2018 ↗</a></div>')+
+      detail("Follow the source records through the warehouse",
+        '<p><b>Bronze.</b> I kept the fiscal and calendar files separate. Among '+fmt(annual.crosswalk.shared)+' providers in both, '+
+        annual.crosswalk.switched+' switch groups at the paper’s cutoff.</p>'+
+        '<p><b>Silver.</b> Hospital 010016 has 101 stays on fiscal CSV row 132,403 and 99 on calendar row 572. The financial match also requires the hospital’s reporting dates to agree exactly.</p>'+
+        '<p><b>Gold.</b> Within each group I average the hospital payments, or weight them by discharges. I multiply the difference by the lower group’s disclosed stays.</p>'+
+        '<div class="usage"><a href="../warehouse/inpatient_research.sql">Reproduction SQL</a><a href="../docs/claims-research.md">Research notes and next studies</a></div>')+
+      receipts("legacy-service-2014","service-2014")+
+      detail("Two more studies to investigate",'<p>Bai and Anderson’s charge ranking raises a question about worksheet definitions. Park, Kim, and Werner studied what hospitals charge for the same conditions.</p>'+
         '<a class="details-link" href="../docs/claims-research.md">See the evidence and missing inputs</a>')+
-      '<div class="usage"><a class="query-link" data-catalog '+(warehouse ? 'data-metric="round_first" ' : '')+
-      'href="catalog.html">Query the '+(warehouse ? period : "FY")+'2014 study in SQL</a>'+
+      '<div class="usage">'+(state.period && !warehouse ? '<span class="caption">Calendar-year SQL needs the hosted warehouse. This ZIP includes the fiscal-year rows.</span>' :
+      '<a class="query-link" data-catalog data-metric="'+studyReplay.metric(state)+'" href="catalog.html">Run this '+period+'2014 comparison in SQL</a>')+
       '<a href="library.html">Browse the full archive</a></div>';
   }
 
@@ -376,7 +463,7 @@
 
   // Retain the selected provider, cohort, and controls on the return trip.
   // Never send text entered into the search box to the catalog or a URL.
-  const keys = ["year","pair","stage","drg","ccn","scope","rule","az","weighting","cutoff","period","subset"];
+  const keys = ["year","pair","stage","drg","ccn","scope","rule","az","weighting","cutoff","period","subset","rounding"];
   const snapshot = ()=>keys.map(key=>state[key]).join(".");
   const defaults = snapshot();
   function catalogLinks() {
@@ -390,12 +477,17 @@
     if (snapshot()!==defaults) params.set("resume",snapshot());
     for (const link of document.querySelectorAll("[data-catalog]")) {
       const route = new URLSearchParams(params);
-      if (link.dataset.metric) {
-        route.set("metric",link.dataset.metric);
+      if (step==="research" && state.period && !warehouse) {
+        route.delete("example");
+        route.set("panel","files");
+        route.set("file","warehouse/inpatient_research.sql");
+      } else if (link.dataset.metric || step==="research") {
+        route.set("metric",link.dataset.metric || studyReplay.metric(state));
         if (link.dataset.year) route.set("year",link.dataset.year);
         if (step==="research") {
           route.set("period",state.period?"CY":"FY");
-          route.set("cutoff",state.cutoff?"99":"100");
+          route.set("scope","replay");
+          route.set("cutoff",state.cutoff);
           route.set("cohort",state.subset?"aligned":"all");
           route.set("weighting",state.weighting?"stay":"hospital");
         }
@@ -405,6 +497,11 @@
   }
   function resumeBriefing() {
     const token = new URLSearchParams(location.search).get("resume")?.split(".");
+    // Earlier return links used a binary cutoff index and no rounding key.
+    if (token?.length===keys.length-1) {
+      token[9]=token[9]==="1"?"99":"100";
+      token.push("0");
+    }
     if (token?.length!==keys.length) return render();
     const choice = Object.fromEntries(keys.map((key,i)=>[key,token[i]]));
     const year = annual.years.find(y=>String(y.year)===choice.year)?.year;
@@ -423,7 +520,9 @@
       state.ccn = hospital?.ccn ?? "";
       if (hospital && cohort(hospital)===choice.scope) state.scope=choice.scope;
       if (view.arizona.some(row=>row.ccn===choice.az)) state.az=choice.az;
-      for (const key of ["rule","weighting","cutoff","period","subset"]) {
+      const cutoff=Number(choice.cutoff);
+      if (Number.isInteger(cutoff) && cutoff>=25 && cutoff<=250) state.cutoff=cutoff;
+      for (const key of ["rule","weighting","period","subset","rounding"]) {
         if (choice[key]==="1") state[key]=1;
       }
     });
@@ -431,8 +530,13 @@
   function render(move=false) {
     const isStudy = location.hash==="#research";
     const index = Math.max(0,chapters.indexOf(location.hash.slice(1)));
+    const exploring = isStudy && main.querySelector("#study-options")?.open;
     main.className = isStudy ? "research" : chapters[index];
     main.innerHTML = '<section>'+(isStudy?research():pages[index]())+'</section>';
+    if (isStudy && studyReplay.ready) {
+      studyReplay.position(state);
+      if (exploring) main.querySelector("#study-options").open=true;
+    }
     catalogLinks();
     document.querySelector("#progress").style.width = (isStudy?100:(index+1)*100/chapters.length)+"%";
     const previous = isStudy ? (["cases","guide","tracker"].includes(from)?entry:"#lineage") :
@@ -454,6 +558,12 @@
   }
   // Keep keyboard focus in the search box while filtering the local roster.
   main.addEventListener("input",({target})=>{
+    if (target.id==="volumeLimit") {
+      state.cutoff=target.valueAsNumber;
+      paintStudy();
+      catalogLinks();
+      return;
+    }
     if (target.id!=="find") return;
     state.query = target.value;
     const rows = matches();
@@ -465,7 +575,8 @@
   main.addEventListener("change",({target})=>{
     if (!target.matches("select")) return;
     if (target.id==="year") return changeYear(Number(target.value));
-    state[target.id] = ["drg","period","subset","cutoff"].includes(target.id) ? Number(target.value) : target.value;
+    if (target.id==="cutoff") state.cutoff=target.value==="1"?99:100;
+    else state[target.id] = ["drg","period","subset","rounding"].includes(target.id) ? Number(target.value) : target.value;
     if (target.id==="pair") state.drg=0;
     if (target.id==="scope") {
       const rows=matches();
@@ -478,14 +589,22 @@
     control.focus({preventScroll:true});
   });
   document.addEventListener("click",event=>{
+    const preset = event.target.closest("#paperReset,#studyStress");
+    if (preset) {
+      Object.assign(state,studyReplay.paper);
+      if (preset.id==="studyStress") Object.assign(state,{weighting:1,subset:1,cutoff:225});
+      render();
+      const focus = preset.id==="studyStress" ? "volumeLimit" : "paperReset";
+      document.getElementById(focus).focus({preventScroll:true});
+      document.getElementById("studyResult").scrollIntoView({block:"nearest"});
+      return;
+    }
     const button = event.target.closest("[data-choice]");
     if (button) {
       const key = button.dataset.choice;
-      const exploring = main.querySelector("#study-options")?.open;
       state[key] = Number(button.value);
       render();
-      if (exploring) main.querySelector("#study-options").open = true;
-      main.querySelector('[data-choice="'+key+'"][aria-pressed="true"]').focus();
+      main.querySelector('[data-choice="'+key+'"][aria-pressed="true"]').focus({preventScroll:true});
     }
     const link = event.target.closest("[data-hospital]");
     if (link) {
