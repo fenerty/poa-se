@@ -1,6 +1,6 @@
 """Which hospital records can anyone query from a browser?
 
-Build a separate, field-reviewed publication from three immutable releases.
+Build a separate, field-reviewed publication from immutable releases.
 The only publishable objects are the approved manifest and its exact shards.
 Neither a directory walk nor the set of DuckDB views selects what goes live.
 Building requires the private releases. Verifying an export needs only Python.
@@ -18,12 +18,19 @@ HOME = ROOT / "data/public-warehouse"
 RELEASES = dict(financial="594e952b3ec457b4", claims="ea7a36c7fa228737", release="fe51b73094277b21")
 # Review this independently of the candidate. The manifest binds the schema,
 # sample rows, parents, and SHA-256 digest of every content-addressed file.
-MANIFEST_SHA256 = "59b1284fdfea3e11920e0fc8348e144f10e265b32d416e0390ac2e40ed8e5872"
+MANIFEST_SHA256 = "3b09cbd3c17afc30e75872c5e9d45d8519576dbaff2fdd5f7a7e270501ce1cf2"
 
 # Positive list of public fields. See docs/public-fields.md for the audit.
 # Selecting by name also prevents excluded columns reaching Parquet metadata
 # (e.g., column statistics), previews, or the browser's information schema.
 FIELDS = {
+    "inpatient_geo": "year geo_level fips geography drg discharges avg_charge avg_total avg_medicare source_row",
+    "outpatient_geo": ("year geo_level fips geography service_level hcpcs apc beneficiaries services "
+                       "service_charge service_allowed service_payment source_row"),
+    "outpatient_provider": ("year ccn state apc beneficiaries services service_charge service_allowed "
+                            "service_payment source_row"),
+    "joint_activity": "year geo_level fips geography setting code units unit_payment source_row",
+    "claims_psps": "year hcpcs setting submitted cells suppressed denied denied_suppressed sensitivity source_sha",
     "financial_reports": (
         "file_year source_sha csv_record report_id ccn hospital city state zip county kind control "
         "rural_urban starts ends revenue expense service_income other_income other_expense "
@@ -222,6 +229,9 @@ OMITTED = {
 # The string partition values are deliberately the warehouse editions. Do
 # not conflate a cost report's file year with a provider's fiscal period.
 PARTITIONS = {
+    "inpatient_geo": ("year", list(range(2013, 2025))),
+    "outpatient_geo": ("year", list(range(2015, 2025))),
+    "outpatient_provider": ("year", list(range(2015, 2025))),
     "financial_cells": ("edition", [
         f"cms-{year}" if 2012 <= year <= 2015 else f"hcris-{year}" for year in range(2011, 2025)
     ]),
@@ -287,7 +297,7 @@ def check_suppression(db):
 
 def checked_sources(db):
     """Validate the selected release chain, including all original Parquet hashes."""
-    from pipeline import claims, financial, inpatient
+    from pipeline import claims, financial, inpatient, outpatient
 
     key, history = inpatient.attach(db)
     require(dict(release=key, financial=history["financial"], claims=history["claims"]) == RELEASES,
@@ -299,6 +309,11 @@ def checked_sources(db):
         for name, receipt in manifest["tables"].items():
             require(name not in products, "Duplicate warehouse name")
             products[name] = (version, receipt["rows"])
+    # These independent CMS files have their own receipt. Never rewrite the
+    # original three releases or alter the historical study population.
+    for name, count in outpatient.attach(db).items():
+        require(name not in products, "Duplicate setting table")
+        products[name] = (outpatient.edition(), count)
     require(products.keys() == FIELDS.keys(), "Review changed warehouse tables")
     check_suppression(db)
     return products
@@ -363,6 +378,9 @@ def build(stage):
             # The metadata and sample records come from the public copy alone.
             first = db.read_parquet(str(stage / files[0]["name"]))
             notes = {**workspace.NOTES, **NOTES}
+            if name == "claims_psps":
+                notes.update(suppressed="Number of cells withholding submitted services.",
+                             setting="Professional place of service group. Never add to facility units.")
             if "zip" in first.columns:
                 notes["zip"] = ("Approximate Census ZIP Code Tabulation Area."
                                 if name in ("claims_origins_weights", "claims_origins_tracts")
@@ -379,7 +397,7 @@ def build(stage):
             if partition:
                 table["partition"] = partition
             tables.append(table)
-    manifest = dict(**RELEASES, tables=tables)
+    manifest = dict(**RELEASES, settings=products["joint_activity"][0], tables=tables)
     (stage / "manifest.json").write_bytes(workspace.encode(manifest) + b"\n")
     return manifest
 

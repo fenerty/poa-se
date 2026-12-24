@@ -231,6 +231,41 @@ class DashboardValues(unittest.TestCase):
             cls.db.read_parquet(parts).create_view(table["name"])
         cls.db.execute(generate([])["macro"])
 
+    def test_outpatient_controls_and_suppression(self):
+        # Compare the dashboard's JavaScript calculations against executable
+        # browser SQL on the actual public Parquet for every supported control.
+        js = """
+        global.window=global;
+        const vm=require("node:vm"), fs=require("node:fs");
+        for (const file of ["outpatient-data","study-replay","outpatient"])
+          vm.runInThisContext(fs.readFileSync("site/"+file+".js","utf8"));
+        const results=[];
+        for (let careYear=2018;careYear<=2024;careYear++)
+          for (const careSource of [0,1]) for (const careExtra of [0,1]) {
+            if (!careSource && careYear<2020 && careExtra) continue;
+            results.push([careYear,careSource,careExtra,outpatient.estimate({careYear,careSource,careExtra})]);
+          }
+        process.stdout.write(JSON.stringify(results));
+        """
+        combos = json.loads(subprocess.check_output([NODE, "-e", js], cwd=ROOT))
+        self.assertEqual(len(combos), 26)
+        requests, expected = [], []
+        for year, source, expanded, values in combos:
+            args = {"from": "claims", "step": "research", "scope": "psps" if source else "settings",
+                    "year": year, "scenario": "expanded" if expanded else "base"}
+            for key, value in values.items():
+                requests.append(dict(args, metric=key))
+                expected.append((key, value))
+        for query, (key, value) in zip(generate(requests)["routes"], expected, strict=True):
+            result = self.db.sql(query["sql"])
+            self.assertEqual(result.columns[0], key)
+            row, = result.fetchall()
+            self.assertEqual(row[0], value, query["sql"])
+        invalid = [dict(requests[0], **changes) for changes in
+                   (dict(year=2017), dict(year="2024 OR TRUE"), dict(scenario="expanded"),
+                    dict(scenario="other"), dict(metric="centers"), dict(metric="foo"))]
+        self.assertEqual(generate(invalid)["routes"], [None] * len(invalid))
+
     def test_hosted_study_uses_public_parquet(self):
         check_replay(self, self.db)
         check_state_mix(self, self.db)

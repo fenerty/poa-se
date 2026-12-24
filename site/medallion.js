@@ -1,6 +1,6 @@
 /* What role does this table play in the medallion architecture?
  *
- * These are labels for the three warehouse releases. All public SQL still
+ * These are labels for the warehouse releases. All public SQL still
  * uses the warehouse schema. The portable ZIP has its own named schemas.
  * Bronze holds the original files locally. A typed copy of a source row,
  * even with its original worksheet coordinates, belongs to Silver here.
@@ -30,7 +30,8 @@ const medallion = (() => {
     // CMS publishes the fiscal series separately. Keep its national totals
     // distinct from the calendar series and the study's matched input rows.
     "claims_legacy_service", "claims_legacy_national", "inpatient_provider",
-    "inpatient_service", "inpatient_study"
+    "inpatient_service", "inpatient_study",
+    "inpatient_geo", "outpatient_geo", "outpatient_provider", "claims_psps"
   ]);
   const gold = new Set([
     "financial_dashboard", "financial_comparisons", "financial_maine",
@@ -41,7 +42,7 @@ const medallion = (() => {
     "claims_finance", "claims_common", "claims_mix", "claims_origins_summary",
     "claims_payment", "claims_volume_check", "claims_scenarios",
     "inpatient_finance", "inpatient_common", "inpatient_mix", "inpatient_year",
-    "inpatient_results", "inpatient_sensitivity"
+    "inpatient_results", "inpatient_sensitivity", "joint_activity"
   ]);
 
   return Object.freeze({

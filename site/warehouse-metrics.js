@@ -325,6 +325,98 @@ FROM results;`
     };
   }
 
+  // Cross-check two independent claims series. Facility rows describe
+  // payments. Professional submissions can include denials. Never join
+  // them to estimate unique procedures or attribute a patient transfer.
+  function careSettings(params,key) {
+    const professional=params.get("scope")==="psps", year=params.get("year");
+    const choice=params.get("scenario"), expanded=choice==="expanded";
+    if (params.get("from")!=="claims" || !/^20(1[89]|2[0-4])$/.test(year) ||
+        !["base","expanded"].includes(choice) || (!professional && expanded && Number(year)<2020)) return;
+    // A separate geographic check excludes Maryland on both sides.
+    // It keeps CY2017 fixed and applies identical state weights to
+    // outpatient and inpatient mean payments in the selected year.
+    const geography=["aligned_pct","adjusted_gap","lower_count"];
+    if (!professional && geography.includes(key)) {
+      const output=[key,...geography.filter(k=>k!==key)].join(", ");
+      return {name:year+" · Same states and payment weights",table:"warehouse.joint_activity",
+        note:"The gap is inpatient minus outpatient. The weights give both settings the same geography. Patient mix still differs.",
+        source:["warehouse/joint_activity.sql",5,1,15],
+        sql:`WITH matched AS (
+  SELECT fips, SUM(units) FILTER (year=2017) AS baseline,
+         SUM(units) FILTER (year=${year} AND setting='IP') AS stays,
+         SUM(units) FILTER (setting='OP') AS services,
+         SUM(units*unit_payment) FILTER (year=${year} AND setting='IP') / stays AS inpatient,
+         SUM(units*unit_payment) FILTER (setting='OP') / services AS outpatient
+  FROM warehouse.joint_activity
+  WHERE geo_level='State' AND year IN (2017, ${year})
+    AND code IN ('470', '27130', '27447'${expanded?", '522'":""})
+  GROUP BY fips
+  HAVING baseline > 0 AND stays > 0 AND services > 0
+), comparison AS (
+  SELECT ROUND(100.0 * SUM(services) / SUM(baseline-stays), 1) AS aligned_pct,
+         ROUND(SUM((inpatient-outpatient)*(stays+services)) / SUM(stays+services), 2) AS adjusted_gap,
+         COUNT_IF(outpatient < inpatient) AS lower_count
+  FROM matched
+)
+SELECT ${output}
+FROM comparison;`};
+    }
+    const metrics=["relative_pct","baseline","inpatient","decline","growth","outpatient",
+      ...(professional?["centers"]:["base_payment","inpatient_payment","outpatient_payment","blended"])];
+    if (!metrics.includes(key)) return;
+    const table=professional?"warehouse.claims_psps":"warehouse.joint_activity";
+    // The requested column is first so the workspace checks it against
+    // the chart. Every column and filter above comes from a closed list.
+    const columns=[key,...metrics.filter(k=>k!==key)].join(", ");
+    const byYear=professional ?
+`  -- Only disclosed submissions by orthopedic surgeons. Missing cells
+  -- stay unknown. The 2017 ASC total covers disclosed knees only.
+  SELECT year, SUM(submitted) FILTER (setting='IP') AS inpatient,
+         SUM(submitted) FILTER (setting='OP') AS outpatient,
+         SUM(submitted) FILTER (setting='ASC') AS centers
+  FROM warehouse.claims_psps
+  WHERE year IN (2017, ${year}) AND hcpcs IN ('27130','27447')
+  GROUP BY year` :
+`  -- Use national estimates. Do not add the underlying state rows.
+  -- The 2017 reference predates outpatient coverage for both codes.
+  SELECT year, SUM(units) FILTER (setting='IP') AS inpatient,
+         SUM(units) FILTER (setting='OP') AS outpatient,
+         SUM(units * unit_payment) FILTER (setting='IP') / inpatient AS ip_mean,
+         SUM(units * unit_payment) FILTER (setting='OP') / outpatient AS op_mean,
+         SUM(units * unit_payment) / SUM(units) AS combined_mean
+  FROM warehouse.joint_activity
+  WHERE geo_level='National' AND year IN (2017, ${year})
+    AND code IN ('470', '27130', '27447'${expanded?", '522'":""})
+  GROUP BY year`;
+    const extra=professional?
+`now.outpatient - base.outpatient${expanded?" + now.centers - base.centers":""} AS growth,
+         now.centers`:
+`now.outpatient AS growth, ROUND(base.ip_mean, 2) AS base_payment,
+         ROUND(now.ip_mean, 2) AS inpatient_payment,
+         ROUND(now.op_mean, 2) AS outpatient_payment,
+         ROUND(now.combined_mean, 2) AS blended`;
+    return {table,name:"2017 to "+year+" · "+(professional?"Surgeon submissions":"Facility bills"),
+      note:professional?"Disclosed submissions only. Keep professional bills separate from facility records.":
+        "The ratio compares outpatient services with the decline in stays. Payments are nominal dollars per billed unit.",
+      source:professional?["pipeline/psps.py",87,87,124]:["warehouse/joint_activity.sql",5,1,15],
+      sql:`WITH annual AS (
+${byYear}
+), comparison AS (
+  SELECT base.inpatient AS baseline, now.inpatient, now.outpatient,
+         base.inpatient - now.inpatient AS decline,
+         ${extra}
+  FROM annual base CROSS JOIN annual now
+  WHERE base.year=2017 AND now.year=${year}
+), relative_size AS (
+  -- A ratio of volumes cannot identify individual changes of setting.
+  SELECT ROUND(100.0 * growth / NULLIF(decline,0), 1) AS relative_pct, *
+  FROM comparison
+)
+SELECT ${columns}
+FROM relative_size;`};
+  }
+
   function metric(params) {
     const key = params.get("metric");
     if (!key || params.get("from")==="national") return;
@@ -333,6 +425,7 @@ FROM results;`
       case "decision": return scenario(params,key);
       case "coverage": return coverage(params,key);
       case "research":
+        if (["psps","settings"].includes(params.get("scope"))) return careSettings(params,key);
         if (params.get("scope")==="years") return annualStudy(params,key);
         return params.has("scope") ? replay(params,key) : research(params,key);
     }

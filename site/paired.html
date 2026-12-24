@@ -8,9 +8,9 @@
   <link rel="icon" href="favicon.svg">
   <script src="theme.js?v=vibes1"></script>
   <link rel="stylesheet" href="datavibes.css?v=study1">
-  <link rel="stylesheet" href="paired.css?v=study1">
+  <link rel="stylesheet" href="paired.css?v=setting1">
   <link rel="stylesheet" href="theme.css?v=vibes1">
-  <script defer src="paired.js?v=years1"></script>
+  <script defer src="paired.js?v=setting1"></script>
 </head>
 <body>
   <header>
@@ -37,7 +37,7 @@
         <div class="topics" role="group" aria-label="Go to analysis">
           <button data-topic="financial.dashboard">Hospital finance</button>
           <button data-topic="claims.coverage">Medicare claims</button>
-          <button data-topic="claims.research">Study replay</button>
+          <button data-topic="claims.research" title="Investigations, starting with the Medicare study replay">Study replay</button>
         </div>
         <button id="expandStory" aria-label="Expand dashboard" title="Expand dashboard">
           <svg viewBox="0 0 20 20" aria-hidden="true">
@@ -55,22 +55,22 @@
     <div class="location">
       <span id="status" role="status">Opening the dashboard…</span>
       <select id="chapters" aria-label="Jump to a chapter" disabled>
-        <optgroup label="Hospital finance">
+        <optgroup label="Hospital finance" data-section="Finance">
           <option value="financial.dashboard">Executive dashboard</option>
           <option value="financial.ranking">Maine ranking</option>
           <option value="financial.filing">The $1.18 billion entry</option>
           <option value="financial.decision">Maine simulator</option>
           <option value="financial.lineage">Financial lineage</option>
-          <option value="financial.further">More investigations</option>
+          <option value="financial.further">Medicare preview</option>
         </optgroup>
-        <optgroup label="Medicare claims">
+        <optgroup label="Medicare claims" data-section="Medicare">
           <option value="claims.coverage">Inpatient volume</option>
           <option value="claims.mix">Compare case mix</option>
           <option value="claims.hospital">Hospital explorer</option>
           <option value="claims.payment">Model reimbursement</option>
           <option value="claims.lineage">Claims lineage</option>
         </optgroup>
-        <optgroup label="Investigations">
+        <optgroup label="Investigations" data-section="Studies">
           <option value="claims.research">Medicare study replay</option>
           <option value="financial.research">Replicate profit figures</option>
           <option value="financial.california">California surplus</option>

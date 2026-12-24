@@ -48,6 +48,7 @@ nav button {min-height:42px}
 #next {width:230px;color:white;background:var(--action)}
 #next:hover {background:#113e91}
 #status {text-align:center;overflow-wrap:anywhere}
+#status span::after {content:" · "}
 .location {display:flex;gap:12px;align-items:center}
 #chapters {
   font:600 14px var(--ui);color:var(--ink);background:var(--active);
@@ -68,8 +69,17 @@ nav button {min-height:42px}
   .embedded nav {padding-block:8px}
 }
 @media(max-width:720px) {
-  #chapters {display:none}
-  .location {justify-content:center}
+  /* Keep the same native, grouped picker on phones. Its compact face is
+     the progress label, with the select covering the whole tap target. */
+  .location {position:relative;justify-content:center;gap:6px;min-height:44px;
+    padding:3px 6px;background:var(--active);border:1px solid var(--rule);border-radius:7px}
+  .location::after {content:"";flex:none;width:6px;height:6px;border:solid var(--blue);
+    border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}
+  .location:focus-within {outline:3px solid var(--blue);outline-offset:1px}
+  #chapters {position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px}
+  #status {color:var(--blue);line-height:1.27}
+  #status span {display:block}
+  #status span::after {content:none}
 }
 @media(max-width:1099px) {
   .home span,#expandStory {display:none}
@@ -84,14 +94,19 @@ nav button {min-height:42px}
   .utilities a,.modes svg {display:none}
   .modes button {font-size:13px;padding:6px 9px;min-height:33px}
   .modes {gap:0}
-  #back {font-size:13px;padding:6px 2px}
-  #next {width:min(44vw,188px);padding:6px 8px;font-size:13px}
+  /* The labels can wrap to two lines. Fix the controls in place on both
+     dashboard and SQL steps while the middle column changes context. */
+  nav {display:grid;grid-template-columns:clamp(78px,22vw,110px) minmax(0,1fr) min(43vw,188px)}
+  #back {font-size:13px;padding:4px 0;justify-content:start}
+  #next {width:100%;padding:4px 7px;font-size:13px;min-height:44px}
   #status {font-size:12px}
   nav {padding-bottom:calc(7px + env(safe-area-inset-bottom))}
 }
 @media(max-width:365px) {
-  .topics button {font-size:12px; padding-inline:4px}
+  .topics button {font-size:12px; padding-inline:3px}
   .modes button {padding-inline:6px;font-size:12px}
   .home img {width:39px}
-  #next {font-size:12px}
+  .location {gap:4px;padding-inline:2px}
+  #next,#back {font-size:12px}
+  #status {font-size:11px}
 }

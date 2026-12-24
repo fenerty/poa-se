@@ -1,0 +1,166 @@
+{
+  "catalog": "https://data.cms.gov/data.json",
+  "dataset": "https://data.cms.gov/summary-statistics-on-use-and-payments/physiciansupplier-procedure-summary",
+  "files": [
+    {
+      "year": 2017,
+      "hcpcs": "27130",
+      "modified": "2020-11-09",
+      "retrieved": "2026-12-24T00:12:09.394304+00:00",
+      "url": "https://data.cms.gov/data-api/v1/dataset/3060244e-269e-4442-a983-8c190adfe7f1/data?size=5000&filter%5BHCPCS_CD%5D=27130&filter%5BTYPE_OF_SERVICE_CD%5D=2&filter%5BPROVIDER_SPEC_CD%5D=20",
+      "rows": 2723,
+      "bytes": 1236858,
+      "sha256": "eecfa7f81ea09ebac2f264d1463495af8712a6cc997c0fe2e019d385551f86f4"
+    },
+    {
+      "year": 2017,
+      "hcpcs": "27447",
+      "modified": "2020-11-09",
+      "retrieved": "2026-12-24T00:12:11.338732+00:00",
+      "url": "https://data.cms.gov/data-api/v1/dataset/3060244e-269e-4442-a983-8c190adfe7f1/data?size=5000&filter%5BHCPCS_CD%5D=27447&filter%5BTYPE_OF_SERVICE_CD%5D=2&filter%5BPROVIDER_SPEC_CD%5D=20",
+      "rows": 3840,
+      "bytes": 1746448,
+      "sha256": "b59a651da2bd88f86667e7b341565c93b9bba84be668bc1b2be1c5e7830aee82"
+    },
+    {
+      "year": 2018,
+      "hcpcs": "27130",
+      "modified": "2020-11-09",
+      "retrieved": "2026-12-24T00:12:06.479190+00:00",
+      "url": "https://data.cms.gov/data-api/v1/dataset/6056deb7-17a7-49bc-a5b3-c799b4f91568/data?size=5000&filter%5BHCPCS_CD%5D=27130&filter%5BTYPE_OF_SERVICE_CD%5D=2&filter%5BPROVIDER_SPEC_CD%5D=20",
+      "rows": 2774,
+      "bytes": 1260522,
+      "sha256": "db850756cb787b4ec3607020f3a4d4b066199b57287b71c1291866e89fa15025"
+    },
+    {
+      "year": 2018,
+      "hcpcs": "27447",
+      "modified": "2020-11-09",
+      "retrieved": "2026-12-24T00:12:08.059380+00:00",
+      "url": "https://data.cms.gov/data-api/v1/dataset/6056deb7-17a7-49bc-a5b3-c799b4f91568/data?size=5000&filter%5BHCPCS_CD%5D=27447&filter%5BTYPE_OF_SERVICE_CD%5D=2&filter%5BPROVIDER_SPEC_CD%5D=20",
+      "rows": 4351,
+      "bytes": 1979884,
+      "sha256": "dd0ad14043ebb6c52b2756322bd2f13dfcd57a812643e88063fb158932719d91"
+    },
+    {
+      "year": 2019,
+      "hcpcs": "27130",
+      "modified": "2021-02-05",
+      "retrieved": "2026-12-24T00:12:03.439413+00:00",
+      "url": "https://data.cms.gov/data-api/v1/dataset/0ce67ad8-524b-4d4f-8ac8-55f4a68f0711/data?size=5000&filter%5BHCPCS_CD%5D=27130&filter%5BTYPE_OF_SERVICE_CD%5D=2&filter%5BPROVIDER_SPEC_CD%5D=20",
+      "rows": 2774,
+      "bytes": 1260407,
+      "sha256": "f261977b96268708c8d47493292070007085aff449b3e309bf0cc15d547e1ab8"
+    },
+    {
+      "year": 2019,
+      "hcpcs": "27447",
+      "modified": "2021-02-05",
+      "retrieved": "2026-12-24T00:12:04.900066+00:00",
+      "url": "https://data.cms.gov/data-api/v1/dataset/0ce67ad8-524b-4d4f-8ac8-55f4a68f0711/data?size=5000&filter%5BHCPCS_CD%5D=27447&filter%5BTYPE_OF_SERVICE_CD%5D=2&filter%5BPROVIDER_SPEC_CD%5D=20",
+      "rows": 4390,
+      "bytes": 1998445,
+      "sha256": "1115c9b72bd272e3b1e63292838a434d48ef0403d6538ef69b769c3f90c1ed92"
+    },
+    {
+      "year": 2020,
+      "hcpcs": "27130",
+      "modified": "2022-05-31",
+      "retrieved": "2026-12-24T00:12:00.449880+00:00",
+      "url": "https://data.cms.gov/data-api/v1/dataset/5eb3eebe-20cb-405c-864f-444873134f24/data?size=5000&filter%5BHCPCS_CD%5D=27130&filter%5BTYPE_OF_SERVICE_CD%5D=2&filter%5BPROVIDER_SPEC_CD%5D=20",
+      "rows": 3441,
+      "bytes": 1738432,
+      "sha256": "0db140f0416e65e828c2022ac22d89d3ab5f43ca9b28b3f7f3587f38cbd2b9bf"
+    },
+    {
+      "year": 2020,
+      "hcpcs": "27447",
+      "modified": "2022-05-31",
+      "retrieved": "2026-12-24T00:12:01.984475+00:00",
+      "url": "https://data.cms.gov/data-api/v1/dataset/5eb3eebe-20cb-405c-864f-444873134f24/data?size=5000&filter%5BHCPCS_CD%5D=27447&filter%5BTYPE_OF_SERVICE_CD%5D=2&filter%5BPROVIDER_SPEC_CD%5D=20",
+      "rows": 4555,
+      "bytes": 2305850,
+      "sha256": "e896325ec19db658d85788c39032708729a0167694eae5c0293093e894ca17e7"
+    },
+    {
+      "year": 2021,
+      "hcpcs": "27130",
+      "modified": "2024-05-23",
+      "retrieved": "2026-12-24T00:11:57.502011+00:00",
+      "url": "https://data.cms.gov/data-api/v1/dataset/72200613-6706-4ad2-8219-e200cc4391cc/data?size=5000&filter%5BHCPCS_CD%5D=27130&filter%5BTYPE_OF_SERVICE_CD%5D=2&filter%5BPROVIDER_SPEC_CD%5D=20",
+      "rows": 3768,
+      "bytes": 1923558,
+      "sha256": "5147fc2634b6999296c7293950efe7f5b369a517f4f154424d763245b6b802bd"
+    },
+    {
+      "year": 2021,
+      "hcpcs": "27447",
+      "modified": "2024-05-23",
+      "retrieved": "2026-12-24T00:11:58.739474+00:00",
+      "url": "https://data.cms.gov/data-api/v1/dataset/72200613-6706-4ad2-8219-e200cc4391cc/data?size=5000&filter%5BHCPCS_CD%5D=27447&filter%5BTYPE_OF_SERVICE_CD%5D=2&filter%5BPROVIDER_SPEC_CD%5D=20",
+      "rows": 4770,
+      "bytes": 2437784,
+      "sha256": "613caba7e40e7909da3c148c21aa9d3daef6edb101938f5464fcf96307845233"
+    },
+    {
+      "year": 2022,
+      "hcpcs": "27130",
+      "modified": "2023-08-31",
+      "retrieved": "2026-12-24T00:11:54.589453+00:00",
+      "url": "https://data.cms.gov/data-api/v1/dataset/e4786716-10e9-40f2-b936-7444177474d5/data?size=5000&filter%5BHCPCS_CD%5D=27130&filter%5BTYPE_OF_SERVICE_CD%5D=2&filter%5BPROVIDER_SPEC_CD%5D=20",
+      "rows": 3907,
+      "bytes": 1994687,
+      "sha256": "99c255fa3b6b15c50ec65c7b2579c7103d92c4f1a41d8bc23416ba326c3fdf10"
+    },
+    {
+      "year": 2022,
+      "hcpcs": "27447",
+      "modified": "2023-08-31",
+      "retrieved": "2026-12-24T00:11:55.493412+00:00",
+      "url": "https://data.cms.gov/data-api/v1/dataset/e4786716-10e9-40f2-b936-7444177474d5/data?size=5000&filter%5BHCPCS_CD%5D=27447&filter%5BTYPE_OF_SERVICE_CD%5D=2&filter%5BPROVIDER_SPEC_CD%5D=20",
+      "rows": 4883,
+      "bytes": 2496006,
+      "sha256": "4a16a1b86f18421c3de912ccda5439b5672ed49c30a08391d571e32d2db505ce"
+    },
+    {
+      "year": 2023,
+      "hcpcs": "27130",
+      "modified": "2024-08-21",
+      "retrieved": "2026-12-24T00:11:51.761183+00:00",
+      "url": "https://data.cms.gov/data-api/v1/dataset/b72adfb6-22cf-4241-9c64-050ad9061e03/data?size=5000&filter%5BHCPCS_CD%5D=27130&filter%5BTYPE_OF_SERVICE_CD%5D=2&filter%5BPROVIDER_SPEC_CD%5D=20",
+      "rows": 3837,
+      "bytes": 1959497,
+      "sha256": "b126d9f9089820317396d1c3ffb5bb5f2941109e6ebed5b309b2ee97fe4f1baa"
+    },
+    {
+      "year": 2023,
+      "hcpcs": "27447",
+      "modified": "2024-08-21",
+      "retrieved": "2026-12-24T00:11:51.533836+00:00",
+      "url": "https://data.cms.gov/data-api/v1/dataset/b72adfb6-22cf-4241-9c64-050ad9061e03/data?size=5000&filter%5BHCPCS_CD%5D=27447&filter%5BTYPE_OF_SERVICE_CD%5D=2&filter%5BPROVIDER_SPEC_CD%5D=20",
+      "rows": 4642,
+      "bytes": 2374124,
+      "sha256": "1703b1994820e25328c699768e8e6165ca6c27786c6a699df621cda43a66051b"
+    },
+    {
+      "year": 2024,
+      "hcpcs": "27130",
+      "modified": "2026-01-09",
+      "retrieved": "2026-12-24T00:11:48.319461+00:00",
+      "url": "https://data.cms.gov/data-api/v1/dataset/647c8fa8-5dd6-460d-a2ec-18faf15b3fb2/data?size=5000&filter%5BHCPCS_CD%5D=27130&filter%5BTYPE_OF_SERVICE_CD%5D=2&filter%5BPROVIDER_SPEC_CD%5D=20",
+      "rows": 3783,
+      "bytes": 1931721,
+      "sha256": "bb5c4e819716bb1fa49afb9542f43deeba81420e2dcb0c059fc80068a37ce919"
+    },
+    {
+      "year": 2024,
+      "hcpcs": "27447",
+      "modified": "2026-01-09",
+      "retrieved": "2026-12-24T00:11:48.587986+00:00",
+      "url": "https://data.cms.gov/data-api/v1/dataset/647c8fa8-5dd6-460d-a2ec-18faf15b3fb2/data?size=5000&filter%5BHCPCS_CD%5D=27447&filter%5BTYPE_OF_SERVICE_CD%5D=2&filter%5BPROVIDER_SPEC_CD%5D=20",
+      "rows": 4479,
+      "bytes": 2290489,
+      "sha256": "bf6ed65db26371ebd4b0e4a6482b41da44c001723efdab98e45e451db444717b"
+    }
+  ]
+}
