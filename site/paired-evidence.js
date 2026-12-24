@@ -77,7 +77,8 @@ function pairedEvidence() {
       case "checks":
         // Deep links open the active experiment's R or Python source.
         // The separate label totals still open their own SQL.
-        return metric('details[open] [data-withdrawal="roster"]') ||
+        return metric('details[open] [data-withdrawal="widths"]') ||
+          metric('details[open] [data-withdrawal="roster"]') ||
           metric('details[open] [data-withdrawal="joins"]') ||
           metric('details[open] [data-withdrawal="order"]') || metric("[data-metric]") || params;
       case "research":

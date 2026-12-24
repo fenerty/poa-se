@@ -45,7 +45,7 @@ Both joins return three rows. Both have three unique keys. Yet the earlier conve
 
 ## Is the problem confined to hip and knee surgery?
 
-[Replay all 18 withdrawn measures](withdrawal.md). The public hospital files support 17 of them. The three excess-days measures can cross zero and need a separate calculation. The [rate query](../site/paired.html?demo=quality&v=roster1) under **Did this happen beyond joint replacements?** compares 15 rate series and four outpatient controls. One series, hybrid hospital-wide readmission, has no August interval to compare.
+[Replay all 18 withdrawn measures](withdrawal.md). The public hospital files support 17 of them. The three excess-days measures can cross zero and need a separate calculation. The [rate query](../site/paired.html?demo=quality&v=width1) under **Did this happen beyond joint replacements?** compares 15 rate series and four outpatient controls. One series, hybrid hospital-wide readmission, has no August interval to compare.
 
 For each measure separately, calculate the Pearson correlation of log case count with the log ratio of upper to lower interval endpoints. A strong negative correlation means larger hospitals by case count tend to have relatively narrower intervals. The association weakened in all 14 affected series with estimates in both editions. All four outpatient measures still had intervals in September and had the same May and August correlations to three decimals.
 
@@ -101,7 +101,7 @@ Our fee-for-service discharge summaries lack the linked patient histories, Medic
 
 ## How many hospital labels might move?
 
-[Run the six scenarios](../site/paired.html?demo=quality&v=roster1) or select any result to open the [actual SQL](../warehouse/interval_replay.sql). This is a sensitivity analysis. **Only the final comparison rule can be reproduced exactly.** The missing patient records and fitted effects prevent us from recalculating CMS’s bootstrap intervals. We can ask what happens if the relationship between volume, rate, and interval width resembles the one in a previous edition.
+[Run the six scenarios](../site/paired.html?demo=quality&v=width1) or select any result to open the [actual SQL](../warehouse/interval_replay.sql). This is a sensitivity analysis. **Only the final comparison rule can be reproduced exactly.** The missing patient records and fitted effects prevent us from recalculating CMS’s bootstrap intervals. We can ask what happens if the relationship between volume, rate, and interval width resembles the one in a previous edition.
 
 | Earlier pattern → target | Compare endpoints | Changes | Better | Worse | Lost flags |
 | --- | --- | ---: | ---: | ---: | ---: |

@@ -120,7 +120,7 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
       assert.ok(trace.y<=leftCopy.y && trace.y+trace.height>=leftCopy.y+leftCopy.height);
       assert.equal(await page.locator(".introTrace .plate").count(),3);
       const lane=await page.locator(".introFlow").boundingBox();
-      const leftLink=await page.locator("#tryMaine").boundingBox();
+      const leftLink=await page.locator("#readMargin").boundingBox();
       const rightLink=await page.locator("#compareStack").boundingBox();
       assert.ok(lane.x>leftLink.x+leftLink.width && lane.x+lane.width<rightLink.x);
       assert.deepEqual(await page.locator(".introTrace .scan,.introFlow .packet").evaluateAll(nodes=>
@@ -168,6 +168,14 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
     await page.click("#compareStack");
     await work("#stackGuide[open]").waitFor();
     assert.match(await work("#stackGuide").innerText(),/Unity Catalog/);
+    const originalSQL=await work("#sql").inputValue();
+    for (const [cloud,detail] of [["snowflake",/Snowsight/],["google",/BigQuery/],["databricks",/Unity Catalog/]]) {
+      await work('[data-cloud="'+cloud+'"]').click();
+      assert.equal(await work('.stackMap td:visible').count(),8);
+      assert.match(await work(".stackMap").innerText(),detail);
+      assert.equal(await work('[data-cloud="'+cloud+'"]').getAttribute("aria-pressed"),"true");
+      assert.equal(await work("#sql").inputValue(),originalSQL);
+    }
     await work('#stackGuide form button').click();
     await page.click("#toggleIntro");
     await page.locator("#overview").waitFor({state:"hidden"});
@@ -446,6 +454,11 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
           assert.match(await story(".rosterResult").innerText(),/18.*0\.274/);
           await story('[data-withdrawal="roster"]').click();
           await work('#workfiles[data-path="pipeline/roster.R"]').waitFor();
+          await story("details summary").filter({hasText:"opposite directions"}).click();
+          await story("#widthCondition").selectOption("HIP_KNEE");
+          await story(".widthPair").filter({hasText:"Complications"}).waitFor();
+          await story('[data-withdrawal="widths"]').click();
+          await work('#workfiles[data-path="pipeline/interval_width.R"]').waitFor();
           await story("#includeDays").selectOption("1");
           await matchesStudy(/4,842/,"4,842");
           await story('[data-withdrawal="ids"]').click();
@@ -518,7 +531,17 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
     await page.click('[data-layout="both"]');
     await el("#catalogFrame").waitFor();
     await page.click("#toggleIntro");
-    await page.click("#tryMaine");
+    const savedSQL=await work("#sql").inputValue();
+    await page.click("#readMargin");
+    await page.locator("#marginGuide[open]").waitFor();
+    assert.match(await page.locator("#marginMath").innerText(),/67\.7M.*6\.784B/);
+    assert.equal(await page.locator("#hospitalMarks .negative").count(),16);
+    assert.equal(await page.locator("#hospitalMarks .positive").count(),1);
+    await page.keyboard.press("Escape");
+    await page.locator("#readMargin:focus").waitFor();
+    await chapter("dashboard");
+    assert.equal(await work("#sql").inputValue(),savedSQL);
+    await story('a[href="#decision"]').first().click();
     await chapter("decision");
     await result(/19\.83/);
     await page.locator("#overview").waitFor({state:"hidden"});
@@ -560,14 +583,18 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
       await page.click('[data-layout="both"]');
       await fits();
     }
-    // The intro has a shareable, direct route. On a phone it can operate
-    // the simulator without downloading the SQL engine or any Parquet.
+    // The reading key stays on slide one. The dashboard simulator and
+    // the Maine bookmark still work without loading the query engine.
     await page.setViewportSize({width:320,height:740});
     await page.emulateMedia({reducedMotion:"reduce"});
     const mobileStart=requests.length;
     await page.goto(url);
     await chapter("dashboard");
-    await page.click("#tryMaine");
+    await page.click("#readMargin");
+    assert.ok(await page.locator("#marginGuide").evaluate(n=>n.scrollWidth<=n.clientWidth));
+    await page.locator(".finishGuide").click();
+    await chapter("dashboard");
+    await el("#chapters").selectOption("financial.decision");
     await chapter("decision");
     const direct = new URL(await page.locator("#presentation").getAttribute("src"));
     direct.searchParams.delete("embed");
@@ -622,6 +649,9 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
     await chapter("dashboard");
     assert.equal(await page.locator(".launchpad").count(),0);
     player=page;
+    direct.searchParams.set("demo","maine");
+    await page.goto(direct.href);
+    await chapter("decision");
     // Mobile deep links should reach an analysis before loading DuckDB.
     for (const [mode,demo] of ["quality","enrollment","spending"].entries()) {
       direct.searchParams.set("demo",demo);
@@ -653,6 +683,15 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
     await story(".rosterResult").filter({hasText:"28,514"}).waitFor();
     await story("#rosterCount").press("End");
     assert.match(await story(".rosterResult").innerText(),/682.*0\.268/);
+    await fits();
+    direct.searchParams.set("demo","widths");
+    await page.goto(direct.href);
+    await chapter("checks");
+    await story(".widthResult").filter({hasText:"Widened too far"}).waitFor();
+    assert.equal(await story(".widthLine").count(),6);
+    assert.deepEqual(await story(".widthLine b").allTextContents(),["8.69","7.62","8.92","6.68","6.54","7.05"]);
+    await story("#widthCondition").selectOption("CABG");
+    assert.equal(await story(".widthPair").filter({hasText:"error fell"}).count(),2);
     await fits();
     direct.searchParams.set("demo","order");
     await page.goto(direct.href);

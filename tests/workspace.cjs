@@ -189,14 +189,14 @@ const viewport = width => ({width, height:width === 320 ? 568 : 850});
         const reviewed = readFileSync(resolve(site, "workspace-files.js"), "utf8");
         const expected = JSON.parse(reviewed.slice("window.POA_WORKSPACE = ".length, -2));
         const actual = await page.evaluate(() => window.POA_WORKSPACE);
-        assert.equal(actual.length, 42);
+        assert.equal(actual.length, 43);
         assert.equal(actual.length, expected.length);
         for (const [i, file] of expected.entries()) assert.deepEqual(actual[i], file, file.path);
         for (const file of ["dbt/models/maine_revenue.sql", "dbt/tests/maine_worksheet.sql",
           "pipeline/enrollment.py", "pipeline/geography.py", "pipeline/benchmark.py",
           "warehouse/medicare_checks.sql", "warehouse/interval_replay.sql",
           "pipeline/interval_replay.py", "pipeline/interval_order.py", "warehouse/withdrawal_replay.sql",
-          "pipeline/withdrawal.py", "pipeline/withdrawal_order.py", "pipeline/interval_join.R", "pipeline/roster.R",
+          "pipeline/withdrawal.py", "pipeline/withdrawal_order.py", "pipeline/interval_join.R", "pipeline/roster.R", "pipeline/interval_width.R",
           "pipeline/public_warehouse.py"]) {
           if (!await el("#ws-find").isVisible()) await page.click("#ws-browse");
           await page.fill("#ws-find", file);

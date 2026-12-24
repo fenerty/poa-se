@@ -73,6 +73,8 @@ FILES = {
         "Verify the withdrawal against September and count distinct CMS reporting IDs without publishing them.",
     "pipeline/withdrawal_order.py":
         "Test a coding hypothesis against location, provider order, and four outpatient comparisons.",
+    "pipeline/interval_width.R":
+        "Compare simulated interval widths with CMS, before and after adding low-volume hospitals.",
     "pipeline/roster.R":
         "Put low-volume hospitals back in provider order and test 1 to 24 simulated cases per entry.",
     "pipeline/interval_join.R":

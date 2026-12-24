@@ -141,19 +141,6 @@
     jump();
   };
 
-  // The intro links directly to a standalone player on small screens. On
-  // desktop reuse the live editor, including any drafts or cached Parquet.
-  let pendingDemo=false;
-  function openSimulator() {
-    if (!slide) { pendingDemo=true; return; }
-    pendingDemo=false;
-    phase="story";
-    if (mode==="sql") choose("both");
-    picker.value="financial.decision";
-    jump();
-    refresh();
-  }
-
   function stackGuide() {
     if (!loaded) { stackPending=true; return; }
     stackPending=false;
@@ -174,7 +161,6 @@
       }
       if (data.type==="poa:layout" && ["story","both","sql"].includes(data.mode)) choose(data.mode);
       if (data.type==="poa:stack") stackGuide();
-      if (data.type==="poa:simulate") openSimulator();
       return;
     }
     if (source===right.contentWindow) {
@@ -216,7 +202,6 @@
       }
       slide=data;
       syncTheme();
-      if (pendingDemo) return openSimulator();
     } else if (data.type==="poa:inspect") {
       // Selecting a metric explicitly requests its editor, even if the
       // same SQL was previously selected and the file browser is open.
@@ -231,7 +216,7 @@
   refresh();
   // Install the listeners first, so cached pages cannot miss their handshake.
   const demo=new URLSearchParams(location.search).get("demo");
-  left.src=presentationURL(["quality","withdrawals","order","joins","roster","enrollment","spending"].includes(demo) ? "claims.html?paired=1&study="+demo+"#checks" :
+  left.src=presentationURL(["quality","withdrawals","order","joins","roster","widths","enrollment","spending"].includes(demo) ? "claims.html?paired=1&study="+demo+"#checks" :
     demo==="outpatient" ? "claims.html?paired=1&study=outpatient#research" :
     demo==="years" ? "claims.html?paired=1&study=years#research" :
     demo==="medicare" ? "claims.html?paired=1#research" :

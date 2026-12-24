@@ -551,7 +551,7 @@
         route.delete("example");
         if (link.hasAttribute("data-withdrawal")) {
           const files={
-            roster:["pipeline/roster.R","8"],joins:["pipeline/interval_join.R","12"],
+            widths:["pipeline/interval_width.R","5"],roster:["pipeline/roster.R","8"],joins:["pipeline/interval_join.R","12"],
             order:["pipeline/withdrawal_order.py","159"]
           };
           const [file,line]=files[link.dataset.withdrawal] || ["pipeline/withdrawal.py","51"];
@@ -617,7 +617,7 @@
           route.set("weighting",state.weighting?"stay":"hospital");
         }
       }
-      if (example==="study" && window===parent) route.set("v","roster1");
+      if (example==="study" && window===parent) route.set("v","width1");
       link.href="catalog.html?"+route;
     }
   }
@@ -637,12 +637,12 @@
     if (token?.length===19) token.push("0","2024","2024","0");
     if (token?.length===23) token.push("0","1");
     if (token?.length===25) token.push("0","0");
-    if (!token && ["withdrawals","order","joins","roster"].includes(params.get("study"))) state.intervalScope=1;
+    if (!token && ["withdrawals","order","joins","roster","widths"].includes(params.get("study"))) state.intervalScope=1;
     // Deep links open the requested experiment once.
     // Further changes to the label scenario behave like any other visit.
-    if (!token && ["order","joins","roster"].includes(params.get("study")) && location.hash==="#checks") {
+    if (!token && ["order","joins","roster","widths"].includes(params.get("study")) && location.hash==="#checks") {
       render();
-      const control=main.querySelector({order:"#orderAdjustment",joins:"#joinTarget",roster:"#rosterMeasure"}[params.get("study")]);
+      const control=main.querySelector({order:"#orderAdjustment",joins:"#joinTarget",roster:"#rosterMeasure",widths:"#widthCondition"}[params.get("study")]);
       const section=control.closest("details");
       section.open=true;
       if (control.id==="orderAdjustment") {
@@ -753,6 +753,10 @@
   });
   main.addEventListener("change",({target})=>{
     if (!target.matches("select")) return;
+    if (target.id==="widthCondition") {
+      target.closest(".widthGuide").querySelector(".widthResult").innerHTML=intervalJoin.widths(target.value);
+      return;
+    }
     if (target.id==="rosterMeasure") return intervalJoin.changeRoster(target.closest(".rosterReplay"));
     if (target.closest(".joinReplay")) return intervalJoin.change(target.closest(".joinReplay"));
     if (target.id==="orderAdjustment") {

@@ -325,6 +325,11 @@ dialog form button {float:right; font-size:20px; padding:1px 10px}
   margin:0 0 16px; list-style:none; font-size:13px}
 .stackLayers li {padding:6px 8px; background:var(--fog); border-top:3px solid var(--layer)}
 .stackLayers strong {display:block; color:var(--tag); font-size:14px}
+.cloudChoices {display:flex;padding:3px;gap:2px;border-radius:7px;background:var(--fog);margin-bottom:10px}
+.cloudChoices button {flex:auto;background:transparent;border:1px solid transparent;padding:6px 4px;font-size:clamp(12px,2.9vw,14px)}
+.cloudChoices button[aria-pressed="true"] {color:var(--blue);background:var(--surface);border-color:var(--edge);box-shadow:0 1px 3px #07183812}
+.cloudChoices button:hover {border-color:var(--edge);color:var(--blue)}
+#stackGuide .sourceCell {font-size:13px;color:var(--quiet);margin:12px 0 0}
 .stackMap {table-layout:fixed; border:1px solid var(--rule); border-radius:8px; overflow:hidden}
 .stackMap :is(th,td) {padding:8px 12px; white-space:normal}
 .stackMap th {position:static; font:700 15px/1.35 var(--ui)}
@@ -345,12 +350,16 @@ dialog form button {float:right; font-size:20px; padding:1px 10px}
 #stackGuide .credit {margin:12px 0 7px}
 @media(max-width:480px) {
   #stackGuide form {gap:7px}
-  #stackGuide form img {width:22px; height:22px}
+  #stackGuide form img {width:22px; height:22px; flex:none}
   .stackLayers {gap:4px}
   .stackLayers li {padding:5px}
   .stackMap {font-size:13px}
   .stackMap :is(th,td) {padding:7px}
   .stackMap th span {display:block; margin-left:0}
+}
+@media(max-width:360px) {
+  .cloudChoices {display:grid;grid-template-columns:repeat(2,1fr)}
+  .cloudChoices button:last-child {grid-column:1/-1}
 }
 @media(max-width:1170px) {
   .workbench {--rail:150px;--gutter-x:13px}

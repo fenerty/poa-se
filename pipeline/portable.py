@@ -7,9 +7,9 @@ import zipfile
 import re
 import posixpath
 if __package__:
-    from . import capture, catalog, claims_receipt, financial_receipt, inpatient_receipt, ledger_inputs, portfolio_inputs, study_replay, study_years, outpatient, benchmark, interval_replay, withdrawal, interval_join, roster, workspace
+    from . import capture, catalog, claims_receipt, financial_receipt, inpatient_receipt, ledger_inputs, portfolio_inputs, study_replay, study_years, outpatient, benchmark, interval_replay, withdrawal, interval_join, roster, interval_width, workspace
 else:
-    import capture, catalog, claims_receipt, financial_receipt, inpatient_receipt, ledger_inputs, portfolio_inputs, study_replay, study_years, outpatient, benchmark, interval_replay, withdrawal, interval_join, roster, workspace
+    import capture, catalog, claims_receipt, financial_receipt, inpatient_receipt, ledger_inputs, portfolio_inputs, study_replay, study_years, outpatient, benchmark, interval_replay, withdrawal, interval_join, roster, interval_width, workspace
 
 ROOT=Path(__file__).resolve().parents[1]
 PAGES="library dashboard reconciliation relationships observatory dempsey retirement connecticut federal wage payments ancillary retained arizona staffing labor holy-family profitability california origins trace campus editions news explore proof reversals national profile integrity signals community events index history mission study transitions guide tracker".split()
@@ -408,6 +408,8 @@ def collect():
             "dbt/README.md","dbt/models/maine_revenue.sql","dbt/tests/maine_worksheet.sql",*dbt_config]
     paths+=[path for path,_ in inpatient_receipt.shards(history["manifest"])]
     paths+=[study_replay.OUTPUT,"site/study-replay.js","site/state-mix.js","pipeline/study_replay.py","tests/test_study_replay.py"]
+    paths+=[interval_width.OUTPUT,interval_width.MODEL,interval_width.RECEIPT,
+            "pipeline/interval_width.py","docs/interval-width.md","tests/test_interval_width.py"]
     paths+=[roster.OUTPUT,roster.MODEL,"pipeline/roster.py","docs/roster.md",
             "tests/test_roster.py","tests/roster.R"]
     paths+=[interval_join.OUTPUT,interval_join.MODEL,"pipeline/interval_join.py","docs/interval-join.md",
@@ -445,7 +447,7 @@ def collect():
     assets={"START.html":HOME.encode(),"index.html":HOME.encode(),"READ ME.txt":NOTE.encode()}
     for name in paths:
         p=ROOT/name
-        allowed=name in (interval_join.MODEL,"tests/interval_join.R",roster.MODEL,"tests/roster.R") or p.suffix in (".svg",".js",".html",".json",".md",".css",".py",".sql") or name==base+"drivers.csv" or name in extra_csv or name=="workflows/news.yml" or name in dbt_config or name in companion
+        allowed=name in (interval_join.MODEL,"tests/interval_join.R",roster.MODEL,"tests/roster.R",interval_width.MODEL,interval_width.RECEIPT) or p.suffix in (".svg",".js",".html",".json",".md",".css",".py",".sql") or name==base+"drivers.csv" or name in extra_csv or name=="workflows/news.yml" or name in dbt_config or name in companion
         if p.resolve()!=p.absolute() or p.is_symlink() or not allowed:
             raise ValueError("Unexpected review artifact "+name)
         b=p.read_bytes()
@@ -471,6 +473,7 @@ def collect():
     withdrawal.verify_public(assets)
     interval_join.verify_public(assets)
     roster.verify_public(assets)
+    interval_width.verify_public(assets)
     catalog.verify_public(assets)
     workspace.verify_public(assets)
     for path, digest in {
