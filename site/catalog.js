@@ -61,6 +61,15 @@
   }
   window.openStackGuide = openStackGuide;
   $("about").onclick = openStackGuide;
+  // Compare one proposed architecture at a time. All content is local and
+  // changing this column never changes execution, permissions, or the draft.
+  const platforms = $("stackGuide").querySelectorAll("[data-cloud]");
+  for (const choice of platforms) choice.onclick = ()=>{
+    for (const button of platforms) button.setAttribute("aria-pressed",String(choice===button));
+    for (const cell of $("stackGuide").querySelectorAll("[data-design]"))
+      cell.hidden = cell.dataset.design!==choice.dataset.cloud;
+    $("cloudName").textContent = choice.textContent;
+  };
   if (warehouse) {
     $("stackSession").textContent = "Public site · DuckDB-Wasm queries 53 read-only tables in your browser.";
     $("stackScope").textContent = "Browse Silver and Gold tables by release or medallion layer. Bronze source files stay local. Filtering warehouse.inpatient_service by year = 2024 loads one year. Joins may load all years.";

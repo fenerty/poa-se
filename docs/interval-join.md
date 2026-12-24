@@ -4,7 +4,7 @@ Austin P. Fenerty · Present on Admission: Standard Error
 
 **I could recreate the key mix-up. I could not reproduce the published intervals as a set.** In the August 2026 archive, the earlier conversion gave a smaller average miss than the revised conversion on all 12 measures. Even so, it matched both published endpoints for only 851 of 28,514 comparisons (2.98%). In May, the revised conversion fit better on every measure.
 
-[Compare the joins beside the R code](../site/paired.html?demo=joins&v=roster1) · [R experiment](../pipeline/interval_join.R) · [Published aggregate results](../site/interval-join-data.js)
+[Compare the joins beside the R code](../site/paired.html?demo=joins&v=width1) · [R experiment](../pipeline/interval_join.R) · [Published aggregate results](../site/interval-join-data.js)
 
 ## What code survived?
 
@@ -68,7 +68,7 @@ A useful exception is hip and knee complications. The earlier conversion lowers 
 
 ## What if we restore the low-volume positions?
 
-[Try the follow-up simulation](../site/paired.html?demo=roster&v=roster1). The [1–24 case experiment](roster.md) holds the scoring cohort fixed. Mean error drops in August, while exact pairs fall to 729. The original comparison above uses only visible rows.
+[Try the follow-up simulation](../site/paired.html?demo=roster&v=width1). The [1–24 case experiment](roster.md) holds the scoring cohort fixed. Mean error drops in August, while exact pairs fall to 729. The original comparison above uses only visible rows.
 
 ## What is missing?
 

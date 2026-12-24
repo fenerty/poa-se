@@ -2,7 +2,7 @@
 
 Austin P. Fenerty · Present on Admission: Standard Error
 
-The [homepage](../site/financial.html) opens the analysis on the left and a larger datavibes workspace on the right at 1,100 CSS pixels or wider. Select **Combined margin** to see the calculation for the current filters. [Open the provider-order test](../site/paired.html?demo=order&v=roster1) to see a Python simulation beside its results. The browser reads those results from a verified build. The [endpoint replay](../site/paired.html?demo=joins&v=roster1) opens the R source beside a separate set of verified results. Use **Jump to definition** to inspect the simulated assignments or the comparison with the published endpoints. Changing the order check leaves the SQL label estimates unchanged. Use **Hide intro** to give both panes more space. Expand either pane, then choose **Side by side** to restore both without reloading.
+The [homepage](../site/financial.html) opens the analysis on the left and a larger datavibes workspace on the right at 1,100 CSS pixels or wider. Select **Combined margin** to see the calculation for the current filters. [Open the provider-order test](../site/paired.html?demo=order&v=width1) to see a Python simulation beside its results. The browser reads those results from a verified build. The [endpoint replay](../site/paired.html?demo=joins&v=width1) opens the R source beside a separate set of verified results. Use **Jump to definition** to inspect the simulated assignments or the comparison with the published endpoints. Changing the order check leaves the SQL label estimates unchanged. Use **Hide intro** to give both panes more space. Expand either pane, then choose **Side by side** to restore both without reloading.
 
 ## Follow the Dashboard and the code together
 
@@ -73,7 +73,7 @@ DuckDB uses one thread and a 256 MB buffer budget. Total browser memory use can 
 
 ### Did the inpatient cases move elsewhere?
 
-Open **Medicare evidence** for four Silver tables. The [Gold views](../warehouse/medicare_checks.sql) are evaluated when you run a comparison. Try the [18-measure withdrawal](../site/paired.html?demo=withdrawals&v=roster1), [Quality](../site/paired.html?demo=quality), [Enrollment](../site/paired.html?demo=enrollment), or [Spending](../site/paired.html?demo=spending). For a check independent of the chart, change the measure in this query. Hip and knee readmission shows a similar break. The outpatient colonoscopy measure OP_32 still has published intervals in September.
+Open **Medicare evidence** for four Silver tables. The [Gold views](../warehouse/medicare_checks.sql) are evaluated when you run a comparison. Try the [18-measure withdrawal](../site/paired.html?demo=withdrawals&v=width1), [Quality](../site/paired.html?demo=quality), [Enrollment](../site/paired.html?demo=enrollment), or [Spending](../site/paired.html?demo=spending). For a check independent of the chart, change the measure in this query. Hip and knee readmission shows a similar break. The outpatient colonoscopy measure OP_32 still has published intervals in September.
 
 ```sql
 SELECT revision, count(score) AS rates, count(low_estimate) AS intervals,
@@ -147,9 +147,19 @@ Each edition stays separate. The browser compares the selected figure with the u
 
 When each discharge has equal weight and dates match, the [state comparison](../site/state-mix.js) adds two exploratory queries. Both restrict the analysis to states with hospitals in each group. **Actual state mix** pools the stays as observed. **Same state mix** gives each state its share of combined stays in both groups. Select either amount to run the query. The additional comparison leaves the published model unchanged.
 
-## How would this work on Databricks?
+## How would this run in the cloud?
 
-Choose **Compare the open-source stack** in the desktop introduction or **How it works** in datavibes. The guide compares the open-source implementation with a proposed Databricks design. From there, open table lineage or Maine’s dbt test.
+Choose **Compare the open-source stack** in the introduction or **How it works** in datavibes. Switch the proposed design between Databricks, Snowflake, and Google Cloud. Your SQL, data, and execution engine stay where they are. You can also open the actual table lineage or Maine’s dbt test.
+
+| Proposed platform | Load and check the filings | Query and govern the tables |
+| --- | --- | --- |
+| Databricks | Keep the originals in object storage. Publish [Delta tables](https://docs.databricks.com/aws/en/getting-started/concepts) and run [dbt in Lakeflow Jobs](https://docs.databricks.com/aws/en/jobs/how-to/use-dbt-in-workflows). | Query on a SQL warehouse. Use [Unity Catalog](https://docs.databricks.com/aws/en/data-governance/unity-catalog/data-lineage) to trace tables and columns. |
+| Snowflake | Load staged files with [COPY INTO](https://docs.snowflake.com/en/sql-reference/sql/copy-into-table) and schedule [dbt with tasks](https://docs.snowflake.com/en/user-guide/data-engineering/dbt-projects-on-snowflake-orchestration). | Query in [Snowsight Workspaces](https://docs.snowflake.com/en/user-guide/ui-snowsight/workspaces). Grant access through [roles](https://docs.snowflake.com/en/user-guide/security-access-control-overview) and use [Snowsight lineage](https://docs.snowflake.com/en/user-guide/ui-snowsight-lineage) on Enterprise Edition or higher. |
+| Google Cloud | [Load Parquet from Cloud Storage](https://docs.cloud.google.com/bigquery/docs/loading-data-cloud-storage-parquet) into BigQuery. Recreate the worksheet reconciliation as a [Dataform assertion](https://docs.cloud.google.com/dataform/docs/test-data). | Run [GoogleSQL](https://docs.cloud.google.com/bigquery/docs/running-queries), grant access with [IAM](https://docs.cloud.google.com/bigquery/docs/control-access-to-resources-iam), and enable [lineage in Knowledge Catalog](https://docs.cloud.google.com/knowledge-catalog/docs/use-lineage). |
+
+These are design examples. Each would require platform-specific SQL, identity, and deployment work. Whichever platform runs the build, retain the source archive, report ID, worksheet, line, and column. Automated lineage can identify an upstream table, while those coordinates identify the original amount.
+
+## How would this work on Databricks?
 
 In [datavibes](../site/catalog.html?group=medallion&panel=lineage), select **Medallion** in the catalog or click a layer badge beside a table name. The [medallion architecture](financial.md#the-medallion-architecture) describes the work performed on a record. Switch to **Release** to see which product published it. Both views preserve the SQL name and the current draft.
 

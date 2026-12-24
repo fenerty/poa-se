@@ -112,7 +112,44 @@ const intervalJoin=(()=>{
     slider.setAttribute("aria-valuetext",setting(k));
     form.querySelector(".rosterResult").innerHTML=compareRoster(form.querySelector("#rosterMeasure").value,k);
   }
-  return {render,change,roster,changeRoster};
+  // Keep these fixed comparisons independent of the 24 slider settings.
+  // A bar is the average span of an interval, never a hospital outcome rate.
+  const conditions={HF:"Heart failure",AMI:"Heart attack",CABG:"Bypass surgery",
+    COPD:"COPD",PN:"Pneumonia",HIP_KNEE:"Hip and knee replacement"};
+  function widths(condition) {
+    const joint=condition==="HIP_KNEE";
+    const keys=[joint?"COMP_HIP_KNEE":"MORT_30_"+condition,"READM_30_"+condition];
+    const rows=keys.map(id=>window.POA_WIDTHS.rows.find(r=>r.measure===id));
+    const means=rows.map(r=>[r.earlier.observed_tenths,r.earlier.width_tenths,r.mixed.width_tenths]
+      .map(value=>value/(10*r.n)));
+    // One common scale for the two outcomes. Unlike the mean widths,
+    // endpoint error is measured for each hospital before taking the mean.
+    const scale=Math.ceil(Math.max(...means.flat()));
+    return rows.map((r,i)=>{
+      const [published,before,after]=means[i];
+      const lookup=data=>data.rows.find(x=>x.target===august && x.measure===r.measure);
+      const start=lookup(window.POA_INTERVAL_JOIN).earlier.error_tenths/(20*r.n);
+      const end=lookup(window.POA_ROSTER).mixed.error_tenths/(20*r.n);
+      const verdict=before>published?"Already too wide":Math.abs(after-published)>published-before?
+        "Widened too far":"Started too narrow";
+      const bars=["CMS","Before","With 1–24"].map((name,j)=>{
+        const value=means[i][j];
+        return '<div class="widthLine"><span>'+name+'</span><i aria-hidden="true" style="width:'+
+          (100*value/scale)+'%"></i><b>'+value.toFixed(2)+'</b></div>';
+      }).join("");
+      return '<div class="widthPair"><h3>'+(i?"Readmission":joint?"Complications":"Mortality")+
+        ' <span>· '+count(r.n)+' intervals</span></h3>'+bars+
+        '<p><b>'+verdict+'.</b> Average endpoint error '+(end<start?"fell":"rose")+
+        ' from '+start.toFixed(3)+' to '+end.toFixed(3)+'.</p></div>';
+    }).join("");
+  }
+  function widthGuide() {
+    return '<div class="widthGuide"><label>Compare outcomes for<select id="widthCondition">'+
+      Object.entries(conditions).map(([id,label])=>'<option value="'+id+'">'+label+'</option>').join("")+
+      '</select></label><p class="caption">August 2026 · Mean interval width in percentage points</p>'+
+      '<div class="widthResult" aria-live="polite">'+widths("HF")+'</div></div>';
+  }
+  return {render,change,roster,changeRoster,widths,widthGuide};
 })();
 
 function withdrawalReport(state,{heading,detail,metric,fmt}) {
@@ -244,6 +281,13 @@ function withdrawalReport(state,{heading,detail,metric,fmt}) {
       p("I simulated the missing counts and scores in R with 4,500 resamples per measure. We still need the full provider list, patient histories, and original code to verify the cause.")+
       '<div class="usage"><a data-catalog href="catalog.html" data-withdrawal="roster">Inspect the R simulation</a>'+
       source("roster","Check the assumptions and results")+'</div>')+
+    detail("Why did mortality and readmissions move in opposite directions?",
+      p("I checked the CMS code for a different 25-case rule. Both packages sample hospitals the same way. Hospitals with fewer than 25 cases contribute to the calculation, even though CMS withholds their individual results.")+
+      p("Adding hospitals with 1 to 24 simulated cases widened the average interval on all 12 measures. All five mortality measures started too narrow. Five of six readmission measures ended up farther off. Try bypass surgery to see the exception.")+
+      intervalJoin.widthGuide()+
+      p("I used May’s intervals to estimate August’s uncertainty. Some measures changed their patient populations and risk adjustments in between. The fit can change even when the code for sampling hospitals stays the same. We still need the original production run to verify the cause.")+
+      '<div class="usage"><a data-catalog href="catalog.html" data-withdrawal="widths">Inspect the R calculation</a>'+
+      source("interval-width","Trace the CMS code and all 12 results")+'</div>')+
     detail("Which measures contribute the most?",
       '<table class="checkTable wdTable"><thead><tr><th>Condition</th><th>Labels</th><th>Different</th></tr></thead><tbody>'+
       rows+'</tbody></table>'+p("Each facility can appear once per measure. I counted distinct IDs before removing identifiers from the public tables."))+

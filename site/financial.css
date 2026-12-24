@@ -270,12 +270,33 @@ body.presenting header {
   margin:0;max-width:62ch;text-wrap:balance
 }
 #overview .intro em {font-family:var(--display);font-size:1.08em;color:var(--ink);white-space:nowrap}
-#tryMaine,#compareStack {
+#readMargin,#compareStack {
   display:inline-flex;align-items:center;justify-content:center;gap:7px;
   color:var(--blue);background:none;border:none;padding:0;min-height:32px;
   font:600 clamp(.9rem,1vw,1rem)/1.35 var(--ui);text-decoration:none
 }
-#tryMaine:hover,#compareStack:hover {text-decoration:underline;text-underline-offset:4px}
+#readMargin:hover,#compareStack:hover {text-decoration:underline;text-underline-offset:4px}
+/* A reading key for the opening dashboard. This native dialog owns no
+   navigation state. The seventeen marks give each hospital equal weight. */
+#marginGuide {
+  margin:auto;width:min(490px,94vw);max-height:92dvh;padding:clamp(16px,4vw,26px);
+  background:var(--paper);color:var(--ink);border:1px solid var(--rule);border-radius:14px;
+  box-shadow:0 20px 70px #07183838;text-align:left;font:400 15px/1.47 var(--ui);
+  overscroll-behavior:contain
+}
+#marginGuide::backdrop {background:#08183169}
+#marginGuide .eyebrow {margin:0}
+#marginGuide .dismiss {flex:none;min-height:34px;width:34px;padding:0;font-size:21px}
+#marginGuide h2 {font:400 clamp(24px,5vw,31px)/1.1 var(--display);letter-spacing:-.025em;margin:10px 0}
+#marginGuide .spread {gap:4px 8px}
+#marginGuide .marginExample .spread {flex-wrap:wrap}
+#marginGuide p:not(.eyebrow) {color:var(--quiet)}
+.marginExample {margin-top:16px;border-top:1px solid var(--rule);padding-top:14px}
+.marginExample p {margin-top:7px}
+#hospitalMarks {display:flex;gap:4px;margin:10px 0}
+#hospitalMarks i {flex:1;border-radius:2px;height:12px;background:currentColor}
+#marginGuide .marginPrompt {background:var(--wash);padding:12px 14px;margin:16px 0;border-radius:7px}
+#marginGuide .finishGuide {color:white;background:var(--action);border:0;width:100%}
 /* Center the sketch halfway between the pane centers, with a clear margin
    on both sides. It uses the existing three rows, even on a short screen. */
 #overview {
@@ -356,8 +377,8 @@ body.presenting header {
     71%,76% {opacity:.52}
     80%,100% {stroke-dashoffset:17;opacity:0}
   }
-  #tryMaine span,#compareStack span {transition:transform .2s}
-  #tryMaine:hover span,#compareStack:hover span {transform:translateX(3px)}
+  #readMargin span,#compareStack span {transition:transform .2s}
+  #readMargin:hover span,#compareStack:hover span {transform:translateX(3px)}
 }
 @media(max-height:820px) {
   #overview {--title:clamp(27px,2.3vw,34px);padding-block:12px 5px;row-gap:5px}
@@ -397,7 +418,7 @@ body[data-pane="sql"] .stackIntro {grid-column:1}
   .presenting header .brand span {display:none}
   .presenting header .brand img {width:54px;padding:0;border:0}
   .presenting .tools {gap:5px}
-  #tryMaine,#compareStack {min-height:38px}
+  #readMargin,#compareStack {min-height:38px}
 }
 @media(max-width:565px) {
   body.presenting header {grid-template-columns:1fr auto;row-gap:6px;border:0;padding:6px 10px 0}
@@ -419,7 +440,7 @@ body[data-pane="sql"] .stackIntro {grid-column:1}
   body.presenting header {padding-block:4px}
   #overview {--title:24px;padding-block:7px 0;row-gap:2px}
   #overview .intro,#stackSummary {font-size:14px;line-height:1.35}
-  #tryMaine,#compareStack {min-height:32px}
+  #readMargin,#compareStack {min-height:32px}
 }
 .changeSummary {position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden}
 /* Keep all four dashboard measures visible beside the SQL even on a

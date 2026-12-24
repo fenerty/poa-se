@@ -362,6 +362,22 @@ main {align-content:start}
 .joinResult td span {display:inline-block;color:var(--quiet);font-size:.9em;min-width:5.1em}
 .joinResult .closest {color:var(--blue);font-weight:700}
 .joinResult .checkText,.rosterResult .checkText {margin-bottom:0}
+.widthGuide {background:var(--wash);border-radius:10px;padding:14px;margin:12px 0}
+.widthGuide select {width:100%}
+.widthResult {display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.widthPair h3 {font-size:1rem;margin:12px 0 7px}
+.widthPair h3 span {font-weight:400;color:var(--quiet);font-size:.87rem}
+.widthLine {display:grid;grid-template-columns:5.5em 1fr 3em;align-items:center;font-size:.86rem;
+  line-height:1.8;gap:4px;font-variant-numeric:tabular-nums}
+.widthLine b {text-align:right}
+.widthLine i {height:9px;border-radius:2px;background:var(--quiet)}
+.widthLine:nth-of-type(2) i {background:var(--blue)}
+.widthLine:nth-of-type(3) i {background:var(--teal)}
+.widthPair p {margin:8px 0 0;line-height:1.45;font-size:.93rem}
+@media(max-width:670px) {
+  .widthResult {grid-template-columns:1fr;gap:0}
+  .widthPair + .widthPair {border-top:1px solid var(--control);margin-top:10px}
+}
 .rosterReplay select,#rosterCount {display:block;width:100%}
 #rosterCount {height:24px;margin:2px 0 0;padding:0;cursor:pointer;accent-color:var(--blue)}
 .rosterTicks {display:flex;justify-content:space-between;color:var(--quiet);font-size:.78rem}

@@ -4,7 +4,7 @@ Austin P. Fenerty · Present on Admission: Standard Error
 
 **A hospital could keep its rate and still lose its comparison.** I opened the [August 13 and September 30, 2026, hospital archives](https://data.cms.gov/provider-data/archived-data/hospitals) and followed all 18 measures in [CMS notice 2026-89-IP](https://www.qualityreportingcenter.com/globalassets/listserves/2026/iqr/2026-89-ip-508.pdf). I matched each facility ID, measure, and reporting window. The hospital scores and case counts stayed the same. Every one of the 43,489 published intervals disappeared.
 
-[Run the replay](../site/paired.html?demo=withdrawals&v=roster1) · [Inspect the SQL](../warehouse/withdrawal_replay.sql) · [Check the source code hypothesis](withdrawal-order.md)
+[Run the replay](../site/paired.html?demo=withdrawals&v=width1) · [Inspect the SQL](../warehouse/withdrawal_replay.sql) · [Check the source code hypothesis](withdrawal-order.md)
 
 ## What if the earlier pattern still held?
 
@@ -42,7 +42,7 @@ The national CSVs list 44,268 comparisons across the 17 measures. Only 43,489 ha
 
 ## Did the same code run?
 
-All three CMS packages inspected contain the same R modeling notebook with an undated change to the hospital ID conversion. After the [ordering simulation](withdrawal-order.md), 12 of 14 August rate measures favor assigning uncertainty by score rank over keeping each hospital’s own modeled width. None of the 13 May rate checks or four August outpatient checks favor rank. Centering the values within states leaves six. Separately removing a smooth trend in provider order leaves three. That step absorbs a median 73.1% of the variance in simulated rank widths and 0.5% in each hospital’s own widths. [Try both checks](../site/paired.html?demo=order&v=roster1). The narrower test can hide the very pattern an order error would produce. None of these checks enters the label counts.
+All three CMS packages inspected contain the same R modeling notebook with an undated change to the hospital ID conversion. After the [ordering simulation](withdrawal-order.md), 12 of 14 August rate measures favor assigning uncertainty by score rank over keeping each hospital’s own modeled width. None of the 13 May rate checks or four August outpatient checks favor rank. Centering the values within states leaves six. Separately removing a smooth trend in provider order leaves three. That step absorbs a median 73.1% of the variance in simulated rank widths and 0.5% in each hospital’s own widths. [Try both checks](../site/paired.html?demo=order&v=width1). The narrower test can hide the very pattern an order error would produce. None of these checks enters the label counts.
 
 The rate model follows the [hip and knee calculation](benchmark.md#how-the-estimate-works). For each rate measure I fit inverse squared log standard error to case count times the risk-standardized score as a fraction. This product approximates exposure. Observed complication or death counts cannot be recovered from it. I compare the modeled rate interval to the national rate and the signed interval to zero. The lower side is favorable, and touching the benchmark counts as average. I use the archived label as the baseline in every case.
 

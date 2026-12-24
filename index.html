@@ -8,16 +8,16 @@
   <meta name="description" content="Austin P. Fenerty uses public hospital records to test a revenue ranking, check Maine’s reported surplus, and reproduce a published study.">
   <link rel="icon" href="favicon.svg">
   <script src="theme.js?v=vibes1"></script>
-  <link rel="stylesheet" href="financial.css?v=roster1">
+  <link rel="stylesheet" href="financial.css?v=width1">
   <link rel="stylesheet" href="datavibes.css?v=study1">
   <link rel="stylesheet" href="filing-trace.css?v=lab1">
   <link rel="stylesheet" href="theme.css?v=vibes1">
   <!-- One verified projection serves all chapters, even when opened offline. -->
   <script defer src="financial-release.js"></script>
   <script defer src="filing-trace.js?v=lab1"></script>
-  <script defer src="financial.js?v=roster1"></script>
-  <script defer src="paired-evidence.js?v=roster1"></script>
-  <script defer src="paired-story.js?v=roster1"></script>
+  <script defer src="financial.js?v=width1"></script>
+  <script defer src="paired-evidence.js?v=width1"></script>
+  <script defer src="paired-story.js?v=width1"></script>
 </head>
 <body class="financial">
   <header>
@@ -53,8 +53,8 @@
     <section id="overview" aria-label="Explore the healthcare data warehouse">
       <div class="analysisIntro">
         <h1>Can we <em>trust</em> the numbers?</h1>
-        <p class="intro">I check for errors <em>present on admission</em> before I worry about <em>standard error</em>. In Maine, one cost report lists $1.18&nbsp;billion twice.</p>
-        <a id="tryMaine" href="paired.html?demo=maine">What if we count it once? <span aria-hidden="true">→</span></a>
+        <p class="intro">I check for errors <em>present on admission</em> before I worry about <em>standard error</em>. Take Maine’s reported 1% margin on patient care.</p>
+        <button id="readMargin" aria-haspopup="dialog" aria-controls="marginGuide">What does 1% mean? <span aria-hidden="true">→</span></button>
       </div>
       <!-- Each signal travels the same route, under the storage plate.
            Keep the path inline so the root page and offline ZIP agree. -->
@@ -108,9 +108,31 @@
       <aside class="stackIntro">
         <h2 class="vibeType"><img src="datavibes.svg?v=routes1" width="43" height="43" alt="">datavibes</h2>
         <p id="stackSummary">I vibe coded this take on Databricks SQL. <span>On the live site, DuckDB queries the warehouse in your browser. This offline edition uses SQLite.</span></p>
-        <button id="compareStack">Compare the open-source stack <span aria-hidden="true">→</span></button>
+        <button id="compareStack" aria-haspopup="dialog">Compare the open-source stack <span aria-hidden="true">→</span></button>
       </aside>
     </section>
+    <dialog id="marginGuide" aria-labelledby="marginQuestion">
+      <form method="dialog">
+        <div class="spread">
+          <p class="eyebrow">Maine · CMS file year 2022</p>
+          <button class="dismiss" aria-label="Close margin guide">×</button>
+        </div>
+        <h2 id="marginQuestion">How can one hospital outweigh the other 16?</h2>
+        <p>It depends on what you count.</p>
+        <div class="marginExample">
+          <div class="spread"><b>Count hospitals</b><strong class="negative" id="lossCount"></strong></div>
+          <div id="hospitalMarks" aria-hidden="true"></div>
+          <p>Each mark is one short-term hospital. Only Eastern Maine Medical Center reported a surplus on patient care.</p>
+        </div>
+        <div class="marginExample">
+          <div class="spread"><b>Count dollars</b><strong class="positive" id="openingMargin"></strong></div>
+          <p id="marginMath"></p>
+          <p>Combine the dollars first, and hospitals with more revenue have more influence. The reports cover different fiscal dates.</p>
+        </div>
+        <p class="marginPrompt">Try choosing a different hospital on the opening dashboard. Which side of the comparison shows a surplus now?</p>
+        <button class="finishGuide">Close guide</button>
+      </form>
+    </dialog>
   </template>
 </body>
 </html>

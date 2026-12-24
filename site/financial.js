@@ -169,9 +169,6 @@
       url.searchParams.delete("view");
       try { history.replaceState(history.state,"",url.href); } catch {}
     }
-    for (const link of main.querySelectorAll("a[href^='paired.html']")) {
-      link.href = presentationURL(link.href);
-    }
     document.body.classList.add("presenting");
     const frame = document.createElement("iframe");
     frame.id = "presentation";
@@ -191,10 +188,9 @@
       toggle.textContent = visible ? "Hide intro" : "Show intro";
       state();
     }
-    let ready=false;
     function receive({source,origin,data}) {
       if (source!==frame.contentWindow || origin!==(local ? "null" : location.origin) || !data) return;
-      if (data.type==="poa:player-ready") { ready=true; state(); }
+      if (data.type==="poa:player-ready") state();
 
       if (data.type==="poa:intro") introduce(data.visible===true);
       if (data.type==="poa:mode") {
@@ -211,11 +207,23 @@
         "Pick a figure. DuckDB runs its SQL on the warehouse’s Parquet files in your browser.";
     }
     main.querySelector("#compareStack").onclick = ()=>send({type:"poa:stack"});
-    // Keep the normal link for new tabs, mobile, and very early clicks.
-    main.querySelector("#tryMaine").onclick = event=>{
-      if (!ready || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      send({type:"poa:simulate"});
+    // Explain the opening cohort, even when the visitor has changed the
+    // filters. Opening and closing this guide never navigates either pane.
+    const guide=main.querySelector("#marginGuide");
+    main.querySelector("#readMargin").onclick = ()=>{
+      const d=dashboard.find(r=>r.file_year===first.year && r.kind===first.kind && r.region===first.region);
+      guide.querySelector("#lossCount").textContent=d.service_losses+" of "+d.reports+" lost money";
+      guide.querySelector("#hospitalMarks").replaceChildren(...maine.map(row=>{
+        const mark=document.createElement("i");
+        mark.className=color(row.service_income);
+        return mark;
+      }));
+      guide.querySelector("#openingMargin").textContent=pct(d.pooled_margin);
+      guide.querySelector("#marginMath").textContent="The hospitals reported "+compact(d.service_income)+
+        " left after expenses on "+compact(d.revenue)+" in net patient revenue. That’s about $"+
+        (100*d.service_income/d.revenue).toFixed(2)+" per $100.";
+      guide.showModal();
+      guide.scrollTop=0;
     };
     frame.src = presentationURL("paired.html?embed=1");
     main.append(frame);
