@@ -414,6 +414,18 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
             }
           }
           await work('#metricCheck[data-state="match"]').filter({hasText:"1,699"}).waitFor();
+          await story("details summary").filter({hasText:"published intervals in R"}).click();
+          await story(".joinResult").filter({hasText:"28,514"}).waitFor();
+          assert.match(await story(".joinResult").innerText(),/851.*2\.98%.*0\.309/);
+          await story("#joinTarget").selectOption("2026-05-13");
+          assert.match(await story(".joinResult").innerText(),/1,393.*5\.03%.*0\.204/);
+          await story("#joinMeasure").selectOption("COMP_HIP_KNEE");
+          await story(".joinResult").filter({hasText:"1,655"}).waitFor();
+          await story("#joinTarget").selectOption("2026-08-13");
+          await story(".joinResult").filter({hasText:"1,706"}).waitFor();
+          await work('#metricCheck[data-state="match"]').filter({hasText:"1,699"}).waitFor();
+          await story('[data-withdrawal="joins"]').click();
+          await work('#workfiles[data-path="pipeline/interval_join.R"]').waitFor();
           await story("#includeDays").selectOption("1");
           await matchesStudy(/4,842/,"4,842");
           await story('[data-withdrawal="ids"]').click();
@@ -607,6 +619,13 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
     await story(".wdReport").waitFor();
     await story("#includeDays").selectOption("1");
     await story(".wdReport").filter({hasText:"4,842"}).waitFor();
+    await fits();
+    direct.searchParams.set("demo","joins");
+    await page.goto(direct.href);
+    await chapter("checks");
+    await story(".joinResult").filter({hasText:"28,514"}).waitFor();
+    await story("#joinMeasure").selectOption("READM_30_HIP_KNEE");
+    await story(".joinResult").filter({hasText:"1,695"}).waitFor();
     await fits();
     direct.searchParams.set("demo","order");
     await page.goto(direct.href);

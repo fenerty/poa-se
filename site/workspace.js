@@ -23,12 +23,19 @@
       "is join last left limit macro not null nulls on or order outer over partition qualify right select sets " +
       "table temp then true union using values varchar view when where with").split(" ")),
     python: new Set(("and as assert async await break class continue def del elif else except finally for from " +
-      "global if import in is lambda nonlocal not or pass raise return try while with yield False None True").split(" "))
+      "global if import in is lambda nonlocal not or pass raise return try while with yield False None True").split(" ")),
+    r: new Set(("if else repeat while function for in next break return TRUE FALSE NULL Inf NaN " +
+      "NA NA_integer_ NA_real_ NA_complex_ NA_character_ <- <<- -> ->>").split(" "))
   };
   const sql = /--[^\n]*|\/\*[\s\S]*?\*\/|\{\{.*?\}\}|\{%.*?%\}|'(?:''|[^'])*'|"(?:""|[^"])*"|\b\d+(?:\.\d+)?\b|[a-z_]\w*/gi;
   const python = /#[^\n]*|"""[\s\S]*?"""|'''[\s\S]*?'''|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|\b\d[\d_]*(?:\.\d+)?\b|[a-zA-Z_]\w*/g;
+  // R identifiers can contain dots, and the L suffix belongs to an integer.
+  // Strings are matched as a unit so a quoted # never starts a comment.
+  const r = /#[^\n]*|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|<<-|<-|->>|->|(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?[Li]?|[a-zA-Z.][\w.]*/g;
+  const lexers = {sql, python, r};
+  const syntax = file => file.language === "Python" ? "python" : file.language === "R" ? "r" : "sql";
   function sourceLines(file) {
-    const py = file.language === "Python";
+    const lang = syntax(file);
     const code = document.createDocumentFragment();
     let row, body, cursor = 0, count = 0;
     function append(text, cls) {
@@ -46,13 +53,13 @@
         if (part.endsWith("\n")) body = null;
       }
     }
-    for (const match of file.text.matchAll(py ? python : sql)) {
+    for (const match of file.text.matchAll(lexers[lang])) {
       const token = match[0];
       const cls = /^(?:--|#|\/\*)/.test(token) ? "comment" :
         /^['"]/.test(token) ? "literal" :
-        /^\d/.test(token) ? "number" :
+        /^\.?\d/.test(token) ? "number" :
         token.startsWith("{") ? "ws-template" :
-        (py ? keywords.python.has(token) : keywords.sql.has(token.toLowerCase())) ? "keyword" : "";
+        keywords[lang].has(lang === "sql" ? token.toLowerCase() : token) ? "keyword" : "";
       append(file.text.slice(cursor, match.index));
       append(token, cls);
       cursor = match.index + token.length;
@@ -63,11 +70,15 @@
 
   // Derive navigation targets from this exact file. A line number in a
   // saved link can select a different row than the nearest declaration.
+  const declarations = {
+    python: /^\s*(?:def|class)\s+(\w+)/,
+    r: /^\s*([a-zA-Z.][\w.]*)\s*(?:<-|=)\s*function\s*\(/,
+    sql: /^(?:create (?:temp )?(?:table|view|macro) |with |\), )(\w+)/i
+  };
   function outline(file) {
     const picker = byId("outline");
     picker.replaceChildren(new Option("Jump to definition", ""));
-    const re = file.language === "Python" ? /^\s*(?:def|class)\s+(\w+)/ :
-      /^(?:create (?:temp )?(?:table|view|macro) |with |\), )(\w+)/i;
+    const re = declarations[syntax(file)];
     file.text.split("\n").forEach((text, index) => {
       const name = re.exec(text)?.[1];
       if (name) picker.add(new Option(name + " · " + (index + 1), index + 1));
@@ -154,7 +165,7 @@
       matches++;
     }
     // Sort folders alphabetically so the long SQL folder opens below dbt,
-    // the Python pipeline, and tests. Selecting a deep link reveals the file.
+    // the pipeline, and tests. Selecting a deep link reveals the file.
     for (const group of groups.values()) group.firstChild.append(node("span", group.childElementCount - 1));
     list.replaceChildren(...Array.from(groups.keys()).sort().map(folder=>groups.get(folder)));
     if (!matches) list.append(node("p", "No matches. Try a table name, a file, or a line of code."));

@@ -49,6 +49,20 @@ const viewport = width => ({width, height:width === 320 ? 568 : 850});
       await fits();
     };
 
+    // Exercise the read-only renderer with an inert snippet before opening
+    // the site. R's '<-' and HTML-like text must survive as plain text.
+    const snippet = 'label <- "<b># sample</b>" # <em>comment</em>\n';
+    await page.setContent('<main id="workfiles"></main>');
+    await page.evaluate(text => {
+      window.POA_WORKSPACE = [{path:"fixture.R", purpose:"Example", language:"R", text}];
+    }, snippet);
+    await page.addScriptTag({path:resolve(site, "workspace.js")});
+    await page.evaluate(() => window.openProjectFiles("fixture.R"));
+    assert.equal(await el("#ws-code").textContent(), snippet);
+    assert.equal(await el("#ws-code b, #ws-code em").count(), 0);
+    assert.equal(await el("#ws-code .literal").textContent(), '"<b># sample</b>"');
+    assert.equal(await el("#ws-code .comment").textContent(), "# <em>comment</em>");
+
     // The landing page now embeds the real editor. Editing SQL, checking
     // access limits, and changing modes must reuse that same workspace.
     await page.setViewportSize(viewport(1024));
@@ -175,18 +189,28 @@ const viewport = width => ({width, height:width === 320 ? 568 : 850});
         const reviewed = readFileSync(resolve(site, "workspace-files.js"), "utf8");
         const expected = JSON.parse(reviewed.slice("window.POA_WORKSPACE = ".length, -2));
         const actual = await page.evaluate(() => window.POA_WORKSPACE);
-        assert.equal(actual.length, 40);
+        assert.equal(actual.length, 41);
         assert.equal(actual.length, expected.length);
         for (const [i, file] of expected.entries()) assert.deepEqual(actual[i], file, file.path);
         for (const file of ["dbt/models/maine_revenue.sql", "dbt/tests/maine_worksheet.sql",
           "pipeline/enrollment.py", "pipeline/geography.py", "pipeline/benchmark.py",
           "warehouse/medicare_checks.sql", "warehouse/interval_replay.sql",
           "pipeline/interval_replay.py", "pipeline/interval_order.py", "warehouse/withdrawal_replay.sql",
-          "pipeline/withdrawal.py", "pipeline/withdrawal_order.py", "pipeline/public_warehouse.py"]) {
+          "pipeline/withdrawal.py", "pipeline/withdrawal_order.py", "pipeline/interval_join.R",
+          "pipeline/public_warehouse.py"]) {
           if (!await el("#ws-find").isVisible()) await page.click("#ws-browse");
           await page.fill("#ws-find", file);
           await page.click('#ws-tree button[data-file="' + file + '"]');
           await verifySource(file);
+          if (file === "pipeline/interval_join.R") {
+            assert.match(await el("#ws-type").textContent(), /^R · \d+ lines · Read-only$/);
+            const declaration = el("#ws-outline option").filter({hasText:/^simulate_bounds\b/});
+            await page.selectOption("#ws-outline", await declaration.getAttribute("value"));
+            assert.match(await el(".ws-target").textContent(), /^simulate_bounds\s*<-\s*function\(/);
+            assert.ok((await el(".ws-target .keyword").allTextContents()).includes("function"));
+            assert.ok((await el("#ws-code .number").allTextContents()).includes("4500L"));
+            assert.equal(await el("#ws-download").getAttribute("href"), "../pipeline/interval_join.R");
+          }
         }
         const project = await el("#ws-outline option").filter({hasText:/^projection\b/}).getAttribute("value");
         await page.selectOption("#ws-outline", project);

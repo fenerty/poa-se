@@ -6,7 +6,7 @@ Austin P. Fenerty · Present on Admission: Standard Error
 
 **Could we be adjusting away the error?** Yes. If a program hands the first provider the uncertainty of the lowest-scoring hospital, the second provider the next lowest, and so on, that mix-up can create a smooth pattern in provider order. Removing the pattern changes the question. Do the smaller departures from that curve also line up?
 
-[Try the provider-order check beside its Python source](../site/paired.html?demo=order&v=sketch1). Three measures still favor rank on that narrower question. Below, higher correlations mean the remaining fluctuations in predicted and published widths line up more closely.
+[Try the provider-order check beside its Python source](../site/paired.html?demo=order&v=join1). Three measures still favor rank on that narrower question. Below, higher correlations mean the remaining fluctuations in predicted and published widths line up more closely.
 
 | After removing the curve | By rank | Hospital’s own | By rank, reversing ties |
 | --- | ---: | ---: | ---: |
@@ -34,6 +34,10 @@ These percentages describe variation in widths. They cannot tell us how many err
 The public scores are rounded. For each of the 14 rate measures, I kept the original 1,000 samples, provider positions, and handling of repeated draws. I reversed the order of providers **only within equal scores**. All unequal scores still run from low to high. This is different from reversing the entire ranking.
 
 The same 12 favor rank before detrending. The same three favor rank afterward, and bypass mortality moves just ahead (+0.105 versus +0.093, up from +0.035). The exact count depends on an ordering we cannot reconstruct from rounded scores.
+
+## Can we match both endpoints?
+
+[Run the R comparison](../site/paired.html?demo=joins&v=join1). I reconstructed the earlier conversion, carried the duplicate-selection key with each simulated adjustment, and compared both percentiles with the public files. [See which ordering came closest](interval-join.md) and why the production question remains open.
 
 ## What connects the measures?
 
