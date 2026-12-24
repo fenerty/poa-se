@@ -79,8 +79,8 @@ class PublicEvidence(unittest.TestCase):
 
     def test_all_types_counts_and_partitions(self):
         self.assertEqual(sum(len(t["files"]) for t in self.tables), 112)
-        self.assertEqual(sum(t["count"] for t in self.tables), 12_327_138)
-        self.assertEqual(sum(t["bytes"] for t in self.tables), 190_803_588)
+        self.assertEqual(sum(t["count"] for t in self.tables), 12_441_675)
+        self.assertEqual(sum(t["bytes"] for t in self.tables), 191_753_813)
         for table in self.tables:
             name = table["name"]
             field, values = public.PARTITIONS.get(name, (None, [None]))
@@ -130,8 +130,8 @@ class PublicEvidence(unittest.TestCase):
         expected = {
             "medicare_enrollment": (9_676, "year, month, state"),
             "medicare_geography": (616, "year, geo_level, geography"),
-            "quality_intervals": (306_503, "revision, source_file, source_row"),
-            "quality_national": (10, "revision, measure"),
+            "quality_intervals": (420_974, "revision, source_file, source_row"),
+            "quality_national": (76, "revision, measure"),
         }
         self.assertEqual(self.metadata["evidence"], benchmark.edition())
         self.assertEqual({t["name"] for t in self.tables if t["release"] == self.metadata["evidence"]},

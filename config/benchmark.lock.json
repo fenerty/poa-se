@@ -38,6 +38,16 @@
           "name": "Complications_and_Deaths-National.csv",
           "sha256": "bc0bdff3f54b5a13430a4ada81ff3c23d7da007ddc4e2f4d25c3cbd0787c76f3",
           "encoding": "utf-8"
+        },
+        "visits": {
+          "name": "Unplanned_Hospital_Visits-Hospital.csv",
+          "sha256": "b141b7a04352fdde896a898e1b6c44664e737abb537d3e34df950655d25615ba",
+          "encoding": "utf-8-sig"
+        },
+        "visits_national": {
+          "name": "Unplanned_Hospital_Visits-National.csv",
+          "sha256": "f9c5f528f3308b04af40d244cf4e2c7a9c3b224228fd920d115c9335fff5f8ba",
+          "encoding": "utf-8-sig"
         }
       }
     },
@@ -123,6 +133,11 @@
           "name": "Unplanned_Hospital_Visits-Hospital.csv",
           "sha256": "6f8f59fed5a56e78868d8a4d73f1a78341168cc07f3536b72be952f35c76751d",
           "encoding": "utf-8"
+        },
+        "visits_national": {
+          "name": "Unplanned_Hospital_Visits-National.csv",
+          "sha256": "0167c70db38f9449f798fedbecbd2918446063df5c7a58d715713b3fa6be14f6",
+          "encoding": "utf-8-sig"
         }
       }
     },
@@ -148,6 +163,11 @@
           "name": "hospitals_2026-08-13/632h-zaca_2026-07-22_Unplanned_Hospital_Visits-Hospital.csv",
           "sha256": "a3e64029ea6daea1f7de163e5b5054b918d0c8be986fccfc47c7a8d5b29a6d1d",
           "encoding": "utf-8"
+        },
+        "visits_national": {
+          "name": "hospitals_2026-08-13/cvcs-xecj_2026-07-22_Unplanned_Hospital_Visits-National.csv",
+          "sha256": "44e39aedc296f00fa8477a3485a66012cbfcdefb173435199a0b03343c9402c3",
+          "encoding": "utf-8-sig"
         }
       }
     },
@@ -173,6 +193,11 @@
           "name": "632h-zaca_2026-09-10_Unplanned_Hospital_Visits-Hospital.csv",
           "sha256": "98cc64f5fc330ffa7e4bef97f8e86a772a1d3dfe2f7dd08976cb1ee43fad1b2d",
           "encoding": "utf-8"
+        },
+        "visits_national": {
+          "name": "cvcs-xecj_2026-09-10_Unplanned_Hospital_Visits-National.csv",
+          "sha256": "42db9aba1b194c9c65cbba3db83a990ffa653795d38a037bc660f12f58fecf98",
+          "encoding": "utf-8-sig"
         }
       }
     },

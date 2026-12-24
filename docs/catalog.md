@@ -6,13 +6,13 @@ The [homepage](../site/financial.html) opens the analysis on the left and a larg
 
 ## Follow the Dashboard and the code together
 
-Use the chapter picker to jump to the Maine ranking, a Medicare comparison, or a research replication. On smaller screens, open the [paired presentation](../site/paired.html) and choose **Both** to alternate each chapter with its evidence. Choose **datavibes** or **Dashboard** to keep one view visible as you advance.
+Use the chapter picker to jump to the Maine ranking, a Medicare comparison, or a research replication. On smaller screens, **Side by side** alternates each chapter with its evidence. Choose **Engineering** or **Analytics** to stay on one side as you advance.
 
-The [compact homepage](../site/financial.html?view=compact#start) opens by default on smaller screens. Choose **Use state figures** to reverse the published order of the two Maine leaders. **Open workspace** takes that query into datavibes. [Opening datavibes directly](../site/catalog.html) shows both amounts in state order. Change the last line to `ORDER BY published_usd DESC` and run it again. The comparison alone cannot establish what caused the gap.
+The [direct presentation](../site/paired.html) has a **Home** link to the same introduction. Older compact bookmarks also open this view. [Opening datavibes directly](../site/catalog.html) shows both amounts in state order. Change the last line to `ORDER BY published_usd DESC` and run it again. The comparison alone cannot establish what caused the gap.
 
 Select an underlined figure to change the query. Follow **Compare sources** to see the ranking reorder, then open the dbt test from the worksheet chapter. The Medicare explorer uses the selected provider number and calendar year. The lineage example uses the provider and year printed beside its source row. An empty hospital search shows the join definition. Some chapters, such as the reimbursement model, open the relevant source lines instead of running a separate calculation.
 
-The panes exchange checked selection fields and the financial figure to compare. SQL, search text, and result rows stay in their own document. Within the paired view, revisiting a calculation restores that query’s draft. Edits require **Run**. The compact homepage and workspace can pass one edited ranking query through same-tab session storage. The receiving page consumes it once. Only a temporary token goes in the URL. A copied link opens the original preset, and a browser that blocks storage offers manual copying.
+The panes exchange checked selection fields and the financial figure to compare. SQL, search text, and result rows stay in their own document. Within the paired view, revisiting a calculation restores that query’s draft. Edits require **Run**. Previously shared ranking presets still open in the standalone editor.
 
 Use the search bar or **Ctrl+K** (**⌘K** on a Mac) to find a table, column, or project file. **New query** opens a blank draft on desktop. Choose a saved draft from the query menu while the tab stays open. The moon and sun control follows your device until you choose a theme. The browser saves that choice when local storage is available.
 
@@ -55,9 +55,9 @@ On the [national dashboard](../site/dashboard.html), the four headline figures u
 
 ## Query all 53 tables online
 
-Open the [hosted warehouse](https://apf.fyi/poa-se/site/catalog.html?mode=warehouse). Select **What drives Medicare volume in Maine?** and change the state or year. Try **Can we link stays to the same fiscal year?** to join hospital payments and cost reports with the original provider and date restrictions. The [field review](public-fields.md) lists each exclusion, the five releases, and the coverage limits. The 53 tables represent 12,327,138 rows at different levels of aggregation. Never add those counts to estimate unique people or stays.
+Open the [hosted warehouse](https://apf.fyi/poa-se/site/catalog.html?mode=warehouse). Select **What drives Medicare volume in Maine?** and change the state or year. Try **Can we link stays to the same fiscal year?** to join hospital payments and cost reports with the original provider and date restrictions. The [field review](public-fields.md) lists each exclusion, the five releases, and the coverage limits. The 53 tables represent 12,441,675 rows at different levels of aggregation. Never add those counts to estimate unique people or stays.
 
-The catalog and five-row previews open from a 114 KB manifest. On Pages, the wide homepage starts DuckDB-Wasm in a dedicated browser worker and joins `warehouse.financial_reports` with `warehouse.financial_pairs` for the opening margin. These Parquet files total about 8.4 MB. The compressed engine, bindings, and two signed extensions add 12.9 MB before additional HTTP compression. The compact homepage defers those downloads. Its ranking query needs just 3,235 bytes of Parquet.
+The catalog and five-row previews open from a 122 KB manifest. On Pages, the wide homepage starts DuckDB-Wasm in a dedicated browser worker and joins `warehouse.financial_reports` with `warehouse.financial_pairs` for the opening margin. These Parquet files total about 8.4 MB. The compressed engine, bindings, and two signed extensions add 12.9 MB before additional HTTP compression. On a narrow screen, the opening analysis waits for a request to see its SQL before fetching the engine and Parquet files.
 
 Select the file count and elapsed time to open **Query details**. Expand a table to see which Parquet files the worker mounted for the query, including files already in memory. The row count comes from file metadata. DuckDB may skip row groups or entire files, so this count cannot tell you how many records it scanned. The following 2024 query uses one 3.58 MB file and returns 4,952,481 disclosed stays.
 
@@ -73,7 +73,7 @@ DuckDB uses one thread and a 256 MB buffer budget. Total browser memory use can 
 
 ### Did the inpatient cases move elsewhere?
 
-Open **Medicare evidence** for four Silver tables. The [Gold views](../warehouse/medicare_checks.sql) are evaluated when you run a comparison. Try [Quality](../site/paired.html?demo=quality), [Enrollment](../site/paired.html?demo=enrollment), or [Spending](../site/paired.html?demo=spending). For a check independent of the chart, change the measure in this query. Hip and knee readmission shows a similar break. The outpatient colonoscopy measure OP_32 still has published intervals in September.
+Open **Medicare evidence** for four Silver tables. The [Gold views](../warehouse/medicare_checks.sql) are evaluated when you run a comparison. Try the [18-measure withdrawal](../site/paired.html?demo=withdrawals&v=withdraw1), [Quality](../site/paired.html?demo=quality), [Enrollment](../site/paired.html?demo=enrollment), or [Spending](../site/paired.html?demo=spending). For a check independent of the chart, change the measure in this query. Hip and knee readmission shows a similar break. The outpatient colonoscopy measure OP_32 still has published intervals in September.
 
 ```sql
 SELECT revision, count(score) AS rates, count(low_estimate) AS intervals,
@@ -185,8 +185,8 @@ The [local application](https://github.com/fenerty/poa-se/blob/main/pipeline/loc
 | Medicare · ea7a36c7fa228737 | 20 | 3,214,070 | 30,909,585 |
 | Inpatient history · fe51b73094277b21 | 11 | 3,492,446 | 84,389,315 |
 | Care settings · 1f78aa31cf99b6da | 5 | 2,100,567 | Built from CSV and JSON |
-| Medicare evidence · 4f6229c5d12a1713 | 4 | 316,805 | Built from CSV and ZIP |
-| Total | 53 | 12,327,138 | 152,196,711 |
+| Medicare evidence · 52b20140953dd1b8 | 4 | 431,342 | Built from CSV and ZIP |
+| Total | 53 | 12,441,675 | 152,196,711 |
 
 These are storage counts. The rows include overlapping claims summaries, source cells, lookup records, and analysis outputs. For example, this DuckDB query counts only disclosed provider and diagnosis rows in the calendar series.
 
@@ -197,7 +197,7 @@ GROUP BY year
 ORDER BY year
 ```
 
-The private session includes the five fields withheld from the public export. All 53 public tables can be queried online without starting the local server. The [public Parquet projection](public-fields.md) includes the care setting tables and totals 190,803,588 bytes. Anyone can download the static files, so access restrictions must be applied before export.
+The private session includes the five fields withheld from the public export. All 53 public tables can be queried online without starting the local server. The [public Parquet projection](public-fields.md) includes the care setting tables and totals 191,753,813 bytes. Anyone can download the static files, so access restrictions must be applied before export.
 
 ## Rebuild and verify
 
@@ -207,6 +207,6 @@ For the offline ZIP, run `python -B -m pipeline.catalog --verify` to compare eve
 
 Run `python -B -m pipeline.workspace --verify` to compare every displayed source file to its original bytes. After a source change, rebuild with `python -B -m pipeline.workspace`. The portable builder repeats the comparison against its allowlist. Run `node tests/catalog.cjs` and `node tests/workspace.cjs` in the source checkout with Playwright available. Set `MOC_SITE` to a staged site directory to test the offline copy. Check the packaged [entry point](../site/catalog.html) and match the [hosted checksums](https://apf.fyi/poa-se/checksums.json) separately after publication.
 
-The offline compact preview uses ten existing ranking rows and a 981 KB inline SQLite engine. The full offline catalog and file browser require about 22.2 MB before compression, or 6.6 MB with local gzip, including the shared runtime. No remote runtime, credentials, or application server are required. The bundled [sql.js](https://github.com/sql-js/sql.js) 1.17.0 inline WebAssembly build and [MIT license](https://github.com/fenerty/poa-se/blob/main/site/vendor/sql-js-license.md) are unmodified files from the [npm package](https://registry.npmjs.org/sql.js/-/sql.js-1.17.0.tgz). The portable builder pins their SHA-256 hashes.
+The full offline catalog and file browser require about 22.2 MB before compression, or 6.6 MB with local gzip, including the shared runtime. No remote runtime, credentials, or application server are required. The bundled [sql.js](https://github.com/sql-js/sql.js) 1.17.0 inline WebAssembly build and [MIT license](https://github.com/fenerty/poa-se/blob/main/site/vendor/sql-js-license.md) are unmodified files from the [npm package](https://registry.npmjs.org/sql.js/-/sql.js-1.17.0.tgz). The portable builder pins their SHA-256 hashes.
 
 The offline SQLite editor allows one read-only SELECT or WITH statement, 50 columns, 16,000 characters of SQL, and five seconds of execution per run. Stop discards the worker. The grid, chart, and CSV use the first 200 rows. Sort explicitly for a repeatable order. CSV leaves null fields empty and protects text that looks like a spreadsheet formula. Import identifiers as text. Drafts stay in memory while switching examples. No visitor SQL is placed in a URL, sent to a service, or executed against the original warehouse.

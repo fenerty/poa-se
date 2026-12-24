@@ -87,7 +87,11 @@ const medicareChecks = (() => {
         '%"></i>'+metric({[key]:width},key,percent)+'</div></td>';
     };
     const bands=["25–49","50–99","100–199","200–499","500+"];
-    return replay(state,helpers)+
+    const scope='<label class="studyScope">Investigation<select id="intervalScope">'+
+        '<option value="0"'+(!state.intervalScope?' selected':'')+'>Hip and knee complications</option>'+
+        '<option value="1"'+(state.intervalScope?' selected':'')+'>All 18 withdrawn measures</option></select></label>';
+    if (state.intervalScope) return scope+withdrawalReport(state,helpers);
+    return scope+replay(state,helpers)+
       detail("What changed between the original CMS files?",
       text('CMS compared '+value("unchanged")+' hospitals with the national rate in August 2026 and withdrew the comparisons in September.')+
       '<div class="checkStats">'+stat("Hospital records paired",value("matched"))+
@@ -109,7 +113,7 @@ const medicareChecks = (() => {
       detail("Did this happen beyond joint replacements?",
         text('I checked readmission and mortality measures, too. The link between case count and interval width weakened across those measures. Four outpatient measures kept nearly identical patterns and still had intervals in September.')+
         text('That points beyond a hip and knee reporting glitch. The outpatient measures cover different patients and dates, so the comparison can’t isolate a cause.')+
-        (warehouse ? '<a data-catalog data-metric="other_measures" href="catalog.html">Compare all 19 measures in SQL ↗</a>' :
+        (warehouse ? '<a data-catalog data-metric="other_measures" href="catalog.html">Compare rates and outpatient controls in SQL ↗</a>' :
           source("benchmark","Compare the other measures")))+
       detail("Check the comparison across releases",text('May covers three years through March 2024. August covers two through March 2025 and includes Medicare Advantage. I divided the difference between the interval endpoints by the hospital’s published rate, then took the median within each group.')+
         text('Among the 35 hospitals with at least 500 cases in both files, median relative width rose from 71.0% to 132.4%. The public summaries cannot recover the corrected intervals.')+

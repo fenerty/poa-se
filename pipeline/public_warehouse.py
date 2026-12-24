@@ -18,7 +18,7 @@ HOME = ROOT / "data/public-warehouse"
 RELEASES = dict(financial="594e952b3ec457b4", claims="ea7a36c7fa228737", release="fe51b73094277b21")
 # Review this independently of the candidate. The manifest binds the schema,
 # sample rows, parents, and SHA-256 digest of every content-addressed file.
-MANIFEST_SHA256 = "2f94508e4c99eb437bcc6ae3a82c709a3709c1737f660d185fb6bdf2bd3f56ce"
+MANIFEST_SHA256 = "fb3460f5a06732e1470736b20c3c9f8fe5466a3b668f0545db2d2aa4388c1c42"
 
 # Positive list of public fields. See docs/public-fields.md for the audit.
 # Selecting by name also prevents excluded columns reaching Parquet metadata

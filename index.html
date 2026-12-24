@@ -8,22 +8,20 @@
   <meta name="description" content="Austin P. Fenerty uses public hospital records to test a revenue ranking, check Maine’s reported surplus, and reproduce a published study.">
   <link rel="icon" href="favicon.svg">
   <script src="theme.js?v=vibes1"></script>
-  <link rel="stylesheet" href="financial.css?v=interval1">
+  <link rel="stylesheet" href="financial.css?v=withdraw1">
   <link rel="stylesheet" href="datavibes.css?v=study1">
   <link rel="stylesheet" href="filing-trace.css?v=lab1">
   <link rel="stylesheet" href="theme.css?v=vibes1">
   <!-- One verified projection serves all chapters, even when opened offline. -->
   <script defer src="financial-release.js"></script>
-  <script defer src="warehouse-client.js?v=interval1"></script>
-  <script defer src="launchpad.js?v=stage1"></script>
   <script defer src="filing-trace.js?v=lab1"></script>
-  <script defer src="financial.js?v=interval1"></script>
-  <script defer src="paired-evidence.js?v=interval1"></script>
-  <script defer src="paired-story.js?v=interval1"></script>
+  <script defer src="financial.js?v=withdraw1"></script>
+  <script defer src="paired-evidence.js?v=withdraw1"></script>
+  <script defer src="paired-story.js?v=withdraw1"></script>
 </head>
 <body class="financial">
   <header>
-    <a class="brand" href="#start">
+    <a class="brand" href="#start" aria-label="Present on Admission: Standard Error">
       <img src="mark.svg" width="75" height="27" alt="">
       <span>Present on Admission: Standard Error<small>A second opinion on U.S. healthcare data.</small></span>
     </a>
@@ -49,136 +47,26 @@
   </main>
   <nav id="steps" aria-label="Dashboard"></nav>
   <footer>Austin P. Fenerty <span id="version"></span></footer>
-  <!-- The routes describe independent sources and separate products. A shared
-       warehouse does not imply a direct join between every pair of tables. -->
+  <!-- Keep the two introductions on the same grid as their working panes.
+       The decorative waves echo the datavibes mark. They encode no data. -->
   <template id="intro">
-    <section class="split" id="overview">
-      <div>
-        <p class="eyebrow">A public healthcare data warehouse</p>
+    <section id="overview" aria-label="Explore the healthcare data warehouse">
+      <div class="analysisIntro">
         <h1>Can we <em>trust</em> the numbers?</h1>
-        <p class="intro">Before I worry about <em>standard error</em>, I check for errors <em>present on admission</em>. In Maine, I found $1.18 billion on two lines of one hospital’s cost report.</p>
+        <p class="intro">I check for errors <em>present on admission</em> before I worry about <em>standard error</em>. In Maine, one cost report lists $1.18&nbsp;billion twice.</p>
         <a id="tryMaine" href="paired.html?demo=maine">What if we count it once? <span aria-hidden="true">→</span></a>
-        <p id="scale"></p>
       </div>
-      <figure class="compactFlow" aria-label="Hospital data flows into a shared warehouse and out to three analyses">
-        <div class="ends"><span>CMS cost<br>reports</span><span>State hospital<br>accounts</span><span>Medicare claims<br>summaries</span></div>
-        <svg viewBox="0 0 450 288" aria-hidden="true">
-          <defs>
-            <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse">
-              <circle cx="3" cy="3" r="1" fill="#b7c9e5"/>
-            </pattern>
-            <linearGradient id="top" x1="0" x2="1" y1="0" y2="1">
-              <stop stop-color="#2563cf"/><stop offset="1" stop-color="#102d69"/>
-            </linearGradient>
-            <path id="wires" d="M75 12V45Q75 63 98 75L170 108M225 12V104M375 12V45Q375 63 352 75L280 108M75 276V243Q75 225 98 213L170 180M225 276V184M375 276V243Q375 225 352 213L280 180"/>
-            <g id="plate">
-              <path d="M92 110v12q0 6 8 10l115 50q10 5 20 0l115-50q8-4 8-10v-12" fill="#16243e"/>
-              <path d="M100 104l115-50q10-5 20 0l115 50q16 7 0 14l-115 50q-10 5-20 0l-115-50q-16-7 0-14"/>
-              <path d="M110 128l5 2m5 2l5 2m5 2l5 2" stroke="white" stroke-width="2"/>
-            </g>
-          </defs>
-          <rect x="10" y="28" width="430" height="232" fill="url(#grid)"/>
-          <use href="#wires" fill="none" stroke="#bccce2" stroke-width="2"/>
-          <use href="#wires" class="flow" fill="none" stroke="#154fbb" stroke-width="2" stroke-dasharray="12 34"/>
-          <g fill="var(--blue)"><circle cx="75" cy="12" r="4"/><circle cx="225" cy="12" r="4"/><circle cx="375" cy="12" r="4"/></g>
-          <g fill="var(--teal)"><circle cx="75" cy="276" r="4"/><circle cx="225" cy="276" r="4"/><circle cx="375" cy="276" r="4"/></g>
-          <use href="#plate" y="54" fill="#007567"/>
-          <use href="#plate" y="27" fill="#90addd"/>
-          <use href="#plate" fill="url(#top) #1c4da4"/>
-          <g fill="none" stroke="white" stroke-width="2">
-            <ellipse cx="225" cy="79" rx="18" ry="6"/>
-            <path d="M207 79v18a18 6 0 0 0 36 0V79m-36 9a18 6 0 0 0 36 0"/>
-          </g>
-          <text x="225" y="130" font-size="19" text-anchor="middle" fill="white" font-weight="600">Shared warehouse</text>
-        </svg>
-        <div class="ends"><span>Executive<br>dashboard</span><span>Independent<br>investigations</span><span>Research<br>replication</span></div>
-      </figure>
-      <!-- The wide view uses the same three warehouse plates as the compact
-           diagram. The paths run left to right, including the output side.
-           Labels remain visible without motion or JavaScript timers. -->
-      <figure class="warehouseRibbon" aria-label="Public healthcare records flow through a shared warehouse into dashboards, investigations, and research">
-        <svg viewBox="-26 0 1012 92" aria-hidden="true">
-          <defs>
-            <linearGradient id="ribbonTop" x1="0" x2="1" y1="0" y2="1">
-              <stop stop-color="#326dd2"/><stop offset="1" stop-color="#123779"/>
-            </linearGradient>
-            <path id="incoming" d="M200 19H322C367 19 372 43 423 43H461 M200 46H461 M200 73H322C367 73 372 49 423 49H461"/>
-            <path id="outgoing" d="M499 43H537C588 43 593 19 638 19H760 M499 46H760 M499 49H537C588 49 593 73 638 73H760"/>
-          </defs>
-          <g fill="var(--quiet)" font-size="14.5" font-weight="500">
-            <g text-anchor="end"><text x="186" y="24">CMS cost reports</text><text x="186" y="51">State hospital accounts</text><text x="186" y="78">Medicare claims summaries</text></g>
-            <text x="774" y="24">Executive dashboard</text><text x="774" y="51">Independent investigations</text><text x="774" y="78">Research replication</text>
-          </g>
-          <g class="streamIn">
-            <use class="conduit" href="#incoming"/><use class="packet" href="#incoming"/>
-            <circle cx="200" cy="19" r="3"/><circle cx="200" cy="46" r="3"/><circle cx="200" cy="73" r="3"/>
-          </g>
-          <g class="streamOut">
-            <use class="conduit" href="#outgoing"/><use class="packet" href="#outgoing"/>
-            <circle cx="760" cy="19" r="3"/><circle cx="760" cy="46" r="3"/><circle cx="760" cy="73" r="3"/>
-          </g>
-          <g transform="translate(381 -18) scale(.44)">
-            <use href="#plate" y="54" fill="#007567"/>
-            <use href="#plate" y="27" fill="#90addd"/>
-            <use href="#plate" fill="url(#ribbonTop) #1c4da4"/>
-            <g transform="translate(225 110)" fill="none" stroke="white" stroke-width="3.6">
-              <ellipse cy="-17" rx="30" ry="10"/>
-              <path d="M-30-17V17a30 10 0 0 0 60 0V-17M-30 0a30 10 0 0 0 60 0"/>
-            </g>
-          </g>
-        </svg>
-      </figure>
+      <svg class="introTrace" viewBox="0 0 380 52" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path class="echo" d="M0 26H76C106 26 116 32 132 32S161 13 178 13S204 43 222 43S248 22 274 22S302 26 325 26H380"/>
+        <path class="echo" d="M0 26H62C93 26 106 18 126 18S157 38 173 38S200 7 219 7S248 32 268 32S300 26 325 26H380"/>
+        <path class="wave" d="M0 26H79C104 26 110 22 122 22S146 39 160 39S180 5 196 5S216 42 233 42S254 21 271 21S288 26 308 26H380"/>
+        <path class="signal" pathLength="100" d="M0 26H79C104 26 110 22 122 22S146 39 160 39S180 5 196 5S216 42 233 42S254 21 271 21S288 26 308 26H380"/>
+      </svg>
       <aside class="stackIntro">
         <h2 class="vibeType"><img src="datavibes.svg?v=routes1" width="43" height="43" alt="">datavibes</h2>
-        <p id="stackSummary">I vibe coded a lightweight take on Databricks SQL. <span>On the live site, DuckDB queries the warehouse in your browser. This offline edition uses SQLite.</span></p>
+        <p id="stackSummary">I vibe coded this take on Databricks SQL. <span>On the live site, DuckDB queries the warehouse in your browser. This offline edition uses SQLite.</span></p>
         <button id="compareStack">Compare the open-source stack <span aria-hidden="true">→</span></button>
       </aside>
-    </section>
-    <!-- The two routes share one live example. Keep both choices ahead of
-         the preview on narrow screens so neither requires a scroll past it. -->
-    <section class="launchpad" aria-label="Two ways to explore the warehouse">
-      <div class="routes">
-        <div class="entryPath">
-          <div>
-            <p class="routeKind">Engineering</p>
-            <h2 class="workspaceBrand vibeType"><img src="datavibes.svg?v=routes1" width="29" height="29" alt="">datavibes</h2>
-          </div>
-          <a class="openRoute" href="catalog.html?from=financial&amp;step=start&amp;mode=warehouse" aria-describedby="workspaceNote">Open workspace <span aria-hidden="true">→</span></a>
-          <p id="workspaceNote">I vibe coded this take on Databricks SQL.</p>
-        </div>
-        <div class="entryPath">
-          <div>
-            <p class="routeKind">Analytics</p>
-            <h2 id="briefingName">Dashboard</h2>
-          </div>
-          <a class="primaryRoute" href="#dashboard" aria-describedby="briefingNote">Open dashboard <span aria-hidden="true">→</span></a>
-          <p id="briefingNote">Why do Bangor’s revenue figures differ by $1.18 billion?</p>
-        </div>
-      </div>
-      <a class="pairedRoute" href="paired.html">
-        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="1.5" y="3" width="17" height="14" rx="2"/><path d="M10 3v14"/></svg>
-        <span class="widePair">View both side by side</span><span class="smallPair">Alternate dashboard and SQL</span>
-      </a>
-      <div class="quickPanels">
-        <section class="quickQuery" aria-label="datavibes SQL preview">
-          <div class="quickTitle"><label for="quickSql">SQL behind the ranking</label>
-            <button id="quickRun" title="Ctrl or Command + Enter"><span aria-hidden="true">▶</span> Run</button></div>
-          <textarea id="quickSql" aria-describedby="quickHelp" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" maxlength="16000"></textarea>
-          <p id="quickHelp">Edit the SQL here or take it into datavibes.</p>
-        </section>
-        <section class="quickResults" aria-labelledby="previewTitle">
-          <div class="quickTitle"><h3 id="previewTitle">Who ranks first in Maine?</h3>
-            <button id="quickSwitch">Use state figures</button></div>
-          <div id="quickOutput" aria-live="polite"></div>
-        </section>
-      </div>
-      <div class="workspaceStrip">
-        <div>
-          <a href="catalog.html?from=financial&amp;step=start&amp;panel=columns&amp;mode=warehouse">Browse tables</a>
-          <a href="catalog.html?from=financial&amp;step=start&amp;panel=files">Project files</a>
-        </div>
-        <a href="claims.html?from=start">Medicare claims and payments <span aria-hidden="true">→</span></a>
-      </div>
     </section>
   </template>
 </body>

@@ -62,7 +62,7 @@
   window.openStackGuide = openStackGuide;
   $("about").onclick = openStackGuide;
   if (warehouse) {
-    $("stackSession").textContent = "Public site · DuckDB-Wasm queries 49 read-only tables in your browser.";
+    $("stackSession").textContent = "Public site · DuckDB-Wasm queries 53 read-only tables in your browser.";
     $("stackScope").textContent = "Browse Silver and Gold tables by release or medallion layer. Bronze source files stay local. Filtering warehouse.inpatient_service by year = 2024 loads one year. Joins may load all years.";
     const notices = make("a","Software licenses");
     notices.href = "duckdb/licenses.txt";
@@ -255,7 +255,7 @@ GROUP BY year;`});
   if (preview) examples.set("preview",{
     name:preview.state ? "Maine · State accounts" : "Maine · Published ranking",
     table:rankingPreview.table,sql:rankingPreview.preset(preview.state),
-    note:"The same two hospitals as the homepage. Choose “Who ranks first in Maine?” to compare both sources."
+    note:"Two Maine hospitals with both revenue figures. Choose “Who ranks first in Maine?” to compare both sources."
   });
   for (const [key, ex] of examples) $("examples").add(new Option(ex.name, key));
 
@@ -265,9 +265,6 @@ GROUP BY year;`});
   const saved = new Map();
   if (preview) {
     if (preview.draft) saved.set("preview",preview.sql);
-    // Preserve only the preview's own draft, even after a reviewer has
-    // opened a different example or run a new query in this tab.
-    rankingPreview.connect(back,preview.state,()=>active==="preview" ? editor.value : saved.get("preview"));
   }
   const tabs = document.querySelectorAll("[data-panel]");
   // The public folders organize releases. Every public table still
@@ -952,7 +949,7 @@ GROUP BY year;`});
   // The ZIP has no CY study rows. Its standalone replay can still open
   // the model at the comparison without executing an unrelated FY query.
   const studySource = !warehouse && panel==="files" && params.get("from")==="claims" &&
-    (params.get("step")==="checks" && ["warehouse/medicare_checks.sql","warehouse/interval_replay.sql","pipeline/interval_order.py"].includes(params.get("file")) ||
+    (params.get("step")==="checks" && ["warehouse/medicare_checks.sql","warehouse/interval_replay.sql","pipeline/interval_order.py","warehouse/withdrawal_replay.sql","pipeline/withdrawal.py","pipeline/withdrawal_order.py"].includes(params.get("file")) ||
     params.get("step")==="research" && ["warehouse/inpatient_research.sql","pipeline/study_years.py","warehouse/joint_activity.sql","pipeline/psps.py"].includes(params.get("file")));
   const inspectOnly = studySource || (warehouse || paired) && ["columns","lineage","sample","files","dbt"].includes(panel);
   const firstQuery = preview ? "preview" : metric ? "dashboard" : examples.has(initial) ? initial : examples.keys().next().value;
@@ -968,7 +965,7 @@ GROUP BY year;`});
     fail(routeError);
   }
   if (panel === "dbt") showPanel("files","dbt/tests/maine_worksheet.sql",1);
-  else if (studySource) showPanel("files",params.get("file"),({"pipeline/study_years.py":55,"pipeline/psps.py":87,"warehouse/medicare_checks.sql":1,"warehouse/interval_replay.sql":1,"pipeline/interval_order.py":53,"warehouse/joint_activity.sql":1})[params.get("file")] || 39);
+  else if (studySource) showPanel("files",params.get("file"),({"pipeline/study_years.py":55,"pipeline/psps.py":87,"warehouse/medicare_checks.sql":1,"warehouse/interval_replay.sql":1,"pipeline/interval_order.py":53,"warehouse/withdrawal_replay.sql":1,"pipeline/withdrawal.py":51,"pipeline/withdrawal_order.py":86,"warehouse/joint_activity.sql":1})[params.get("file")] || 39);
   else if (["columns","lineage","sample","files"].includes(panel)) showPanel(panel);
 
   if (!paired) return;

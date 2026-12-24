@@ -29,7 +29,7 @@
   const picker = get("chapters");
   const topics = document.querySelectorAll("[data-topic]");
   const studies = document.querySelector('[data-topic="claims.research"]');
-  const first = ()=>embedded && !narrow.matches && slide?.family==="financial" && slide.step==="dashboard";
+  const first = ()=>embedded && !(alternate() && phase==="sql") && slide?.family==="financial" && slide.step==="dashboard";
   const showIntro = visible=>notify({type:"poa:intro",visible});
   if (embedded) {
     document.body.classList.add("embedded");
@@ -45,7 +45,7 @@
   function refresh() {
     const visible = alternate() ? phase : mode;
     document.body.dataset.mode = mode;
-    notify({type:"poa:mode",mode});
+    notify({type:"poa:mode",mode,pane:visible});
     get("reading").hidden = visible==="sql";
     right.hidden = visible==="story";
     for (const tab of modes) tab.setAttribute("aria-pressed",String(tab.dataset.mode===mode));
@@ -89,7 +89,7 @@
     get("next").disabled = false;
   }
   function choose(value) {
-    if (value!=="both") showIntro(false);
+    if (!narrow.matches && value!=="both") showIntro(false);
     if (value==="both" && mode!=="both") phase=mode;
     mode=value;
     refresh();
@@ -158,7 +158,7 @@
     if (!loaded) { stackPending=true; return; }
     stackPending=false;
     if (mode==="story") choose("both");
-    if (alternate()) { phase="sql"; refresh(); }
+    if (alternate()) { phase="sql"; showIntro(false); refresh(); }
     send(right,{type:"poa:stack"});
   }
 
@@ -191,10 +191,12 @@
     if (source!==left.contentWindow) return;
     if (data.type==="poa:home") {
       if (!embedded) return location.assign(presentationURL("financial.html#start"));
-      if (narrow.matches) return notify({type:"poa:exit"});
+      phase="story";
+      previousEvidence=false;
       studyResume=null;
       showIntro(true);
-      choose("both");
+      mode="both";
+      refresh();
       left.src=presentationURL("financial.html?paired=1#dashboard");
       return;
     }
@@ -229,7 +231,7 @@
   refresh();
   // Install the listeners first, so cached pages cannot miss their handshake.
   const demo=new URLSearchParams(location.search).get("demo");
-  left.src=presentationURL(["quality","enrollment","spending"].includes(demo) ? "claims.html?paired=1&study="+demo+"#checks" :
+  left.src=presentationURL(["quality","withdrawals","enrollment","spending"].includes(demo) ? "claims.html?paired=1&study="+demo+"#checks" :
     demo==="outpatient" ? "claims.html?paired=1&study=outpatient#research" :
     demo==="years" ? "claims.html?paired=1&study=years#research" :
     demo==="medicare" ? "claims.html?paired=1#research" :

@@ -26,7 +26,7 @@ class PortableChecks(unittest.TestCase):
     def test_selection_and_size_exception(self):
         sources = bm.sources()
         self.assertEqual(len({s["revision"] for s in sources}), 10)
-        self.assertEqual([s["revision"] for s in sources if "visits" in s["members"]], [MAY, AUG, SEP])
+        self.assertEqual([s["revision"] for s in sources if "visits" in s["members"]], ["2025-04-30", MAY, AUG, SEP])
         self.assertEqual([(s["revision"], s["index_bytes"], s["bytes"]) for s in sources
                           if s["index_bytes"] != s["bytes"]], [(AUG, 13697132, 14114406)])
         with patch.object(Path, "read_bytes", return_value=b'{"files":[]}'):
@@ -182,7 +182,7 @@ class ArchiveChecks(unittest.TestCase):
                              {"revision", "source_file", "source_row", "measure", "period_start",
                               "period_end", "cases", "score", "low_estimate", "high_estimate",
                               "comparison", "footnote", "august_row", "interval_status"})
-            self.assertEqual(db.sql("SELECT count(*) FROM quality_national").fetchone()[0], 10)
+            self.assertEqual(db.sql("SELECT count(*) FROM quality_national").fetchone()[0], 76)
             actual = db.execute("""
                 SELECT source_row, august_row, cases, score, low_estimate, high_estimate, comparison
                 FROM quality_intervals WHERE revision=? AND measure=? AND interval_status='withheld'

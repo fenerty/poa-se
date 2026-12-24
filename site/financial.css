@@ -4,7 +4,7 @@
   --paper:#fffefa; --rule:#d6dfec; --wash:#edf3fa; --display:Georgia,"Times New Roman",serif;
   --surface:white; --control:#bdcbe0; --selected:white; --focus:#b15a0a;
   --action:var(--blue); --action-hover:#113e91; --inverse:var(--ink);
-  --editor:#f5f8fc; --statement:#114798; --track:#cfdaec;
+  --track:#cfdaec;
   color:var(--ink); background:var(--paper); font:16px/1.52 "Segoe UI",Arial,sans-serif;
   font-variant-numeric:tabular-nums;
 }
@@ -16,15 +16,9 @@
   --paper:#101827; --rule:#334761; --wash:#1b2a41; --surface:#182437;
   --control:#647c99; --selected:#304560; --focus:#ffbf75;
   --action:#245fc1; --action-hover:#2b6bce; --inverse:#283b57;
-  --editor:#121f32; --statement:#b4d3ff; --track:#374e6b;
+  --track:#374e6b;
 }
-/* Preserve the A3 silhouette and the graphic's semantic source colors. */
 [data-theme="dark"] .brand img {filter:brightness(0) invert(.95)}
-[data-theme="dark"] #grid circle {fill:#354d6c}
-[data-theme="dark"] figure use[stroke] {stroke:#4c6688}
-[data-theme="dark"] figure use.flow {stroke:var(--blue)}
-[data-theme="dark"] figure use[y="54"] {fill:#16a995}
-[data-theme="dark"] figure #plate path:first-child {fill:#0b1220}
 * {box-sizing:border-box; min-width:0}
 body {margin:auto; max-width:1140px; padding:0 clamp(20px,5vw,64px)}
 h1,h2,h3,p,figure {margin:0}
@@ -32,7 +26,7 @@ header,nav,footer,.spread,.brand,.controls {display:flex; align-items:center; ju
 header {padding:23px 0}
 .brand {color:var(--ink); font-weight:650; text-decoration:none; line-height:1.3}
 .brand img {flex:none; padding-right:14px; width:88px; border-right:1px solid var(--rule)}
-#homeModes,#toggleIntro,.stackIntro,.warehouseRibbon {display:none}
+#homeModes,#toggleIntro {display:none}
 .tools,.catalog {display:flex; align-items:center; gap:12px; flex:none}
 .catalog {gap:4px; min-height:40px; padding:8px 12px; border:1px solid var(--control); border-radius:7px;
   background:var(--surface); font-size:.88rem; font-weight:600; text-decoration:none}
@@ -55,13 +49,7 @@ h2 {font:600 1.13rem/1.3 "Segoe UI",Arial,sans-serif}
 .eyebrow {font-size:.75rem; font-weight:700; letter-spacing:.145em; text-transform:uppercase; color:var(--blue); margin-bottom:14px}
 .intro {font-size:clamp(17px,1.65vw,20px); line-height:1.47; color:var(--quiet); max-width:70ch; margin-top:15px}
 .split {display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:clamp(20px,5vw,56px)}
-.ends {display:grid; grid-template-columns:repeat(3,1fr); text-align:center; font-weight:600; line-height:1.34; font-size:.94rem}
-.ends:first-child {color:var(--quiet); font-weight:500}
 svg {display:block; width:100%; height:auto}
-@media (prefers-reduced-motion:no-preference) {
-  .flow { animation:stream 6s linear infinite }
-  @keyframes stream { to { stroke-dashoffset:-92 } }
-}
 nav {border-top:1px solid var(--rule); padding:22px 0; flex-wrap:wrap}
 nav a,.next,button,select {font:600 .94rem/1.25 "Segoe UI",sans-serif}
 nav a {text-decoration:none}
@@ -145,7 +133,6 @@ th,td {text-align:right; padding:7px 4px; border-bottom:1px solid var(--rule)}
   .brand {font-size:.88rem; gap:11px}
   .brand img {width:66px; padding-right:10px}
   small {font-size:.76rem}
-  .ends {font-size:.82rem}
   nav {gap:10px}
   .next {padding:14px; flex:1 1 auto}
   .ranking + nav .next {min-width:min(12.5rem,100%)}
@@ -202,151 +189,7 @@ body {padding-bottom:calc(var(--rail) + 6px + env(safe-area-inset-bottom))}
   .kpis b {font-size:clamp(20px,5.7vw,27px)}
 }
 
-/* The opening question introduces both paths. The fixed navigation and
-   its bottom gutter belong to the guided screens only. */
-#steps[hidden],body:has(.start) header .catalog {display:none}
-body:has(.start) {padding-bottom:env(safe-area-inset-bottom)}
-body:has(.start) header {padding-block:16px}
-#story.start {padding:clamp(22px,3.55vh,48px) 0 19px; min-height:0}
-#story.start .split {grid-template-columns:1.42fr 1fr; gap:clamp(20px,4vw,52px)}
-#story.start h1 {font-size:clamp(37px,4.3vw,52px); line-height:1.03}
-#story.start .eyebrow {margin-bottom:11px}
-#story.start .intro {font-size:clamp(16px,1.44vw,18px); margin-top:13px; max-width:55ch; text-wrap:pretty}
-#story.start .ends {font-size:.84rem}
-#story.start figure {max-width:365px; justify-self:center}
-#scale {margin-top:12px; color:var(--quiet); font-size:.875rem}
-#scale b {color:var(--ink); font-weight:650}
-
-/* Two equally sized routes, one example. The left column is the result
-   of the right column's query. Neither starts the full tour on page load. */
-.launchpad {
-  --inset:clamp(15px,2vw,24px);
-  margin-top:clamp(21px,3.55vh,44px); border:1px solid var(--rule); border-radius:12px;
-  background:var(--surface); overflow:hidden; box-shadow:0 7px 23px #12264c08;
-}
-.routes,.quickPanels,.workspaceStrip {display:grid;grid-template-columns:1fr 1fr}
-.pairedRoute {
-  position:relative; display:flex; gap:8px; justify-content:center; align-items:center;
-  text-decoration:none; font-size:.86rem; font-weight:650; min-height:40px; margin:0 0 4px;
-}
-.pairedRoute::before,.pairedRoute::after {content:""; height:1px; background:var(--rule);flex:1}
-.pairedRoute::before {margin-right:8px}
-.pairedRoute::after {margin-left:8px}
-.pairedRoute svg {width:18px}
-.pairedRoute:focus-visible {outline-offset:-4px}
-.smallPair {display:none}
-@media(max-width:1099px) {
-  .widePair {display:none}
-  .smallPair {display:inline}
-  .pairedRoute svg {transform:rotate(90deg)}
-}
-.entryPath {display:grid;grid-template-columns:1fr auto;align-items:center;gap:9px;
-  padding:20px var(--inset) 7px}
-.entryPath + .entryPath,.quickResults,.workspaceStrip > a {border-left:1px solid var(--rule)}
-.routeKind {font-size:.7rem;line-height:1.25;text-transform:uppercase;font-weight:700;letter-spacing:.14em;color:var(--blue);margin:0 0 4px}
-.entryPath h2:where(:not(.workspaceBrand)) {font:400 1.95rem/1.1 var(--display); letter-spacing:-.035em}
-.entryPath .workspaceBrand {font-size:1.78rem}
-/* Center both links against a shared row, independent of the two fonts'
-   line metrics and the length of the caption in the second row. */
-@media(min-width:761px) {
-  .entryPath {grid-template-rows:minmax(56px,auto) auto;align-content:start}
-}
-.entryPath > p {grid-column:1/-1; color:var(--quiet); font-size:.945rem; line-height:1.4; text-wrap:pretty}
-.entryPath > a {
-  display:inline-flex; align-items:center; justify-content:center; gap:10px;
-  min-height:45px; width:177px; border-radius:7px; background:var(--action); color:white;
-  padding:9px 10px; font:650 .93rem/1.3 "Segoe UI",sans-serif; text-align:center; text-decoration:none;
-}
-.entryPath > a:hover {background:var(--action-hover)}
-.entryPath a span {font-size:1.13em}
-.quickPanels {background:var(--editor)}
-.quickQuery,.quickResults {padding:15px var(--inset) 14px}
-.quickTitle {display:flex; align-items:center; gap:8px; justify-content:space-between}
-.quickTitle label,.quickTitle h3 {font:650 .98rem/1.3 var(--ui);color:var(--ink)}
-.quickTitle button {font-size:.83rem; font-weight:600; padding:6px 12px; min-height:34px; color:var(--blue)}
-.quickTitle button:disabled {cursor:progress; opacity:.75}
-#quickRun {min-width:78px}
-#quickRun span {font-size:.87em; margin-right:4px}
-#quickSql {display:block; font:14px/21px var(--mono); padding:5px 0; margin:6px 0; width:100%; height:98px; color:var(--statement); background:none; border:none; resize:vertical; tab-size:2}
-#quickSql:focus-visible {outline:2px solid var(--blue); outline-offset:3px}
-#quickHelp,#quickOutput p {font-size:.805rem; color:var(--quiet); line-height:1.45}
-#quickOutput {margin-top:13px; font-size:.9rem; overflow:auto; max-height:174px; overflow-wrap:anywhere}
-#quickOutput .track {height:8px; margin:5px 0 13px; border-radius:3px; overflow:hidden; background:var(--track)}
-#quickOutput i {display:block; height:100%; background:currentColor}
-#quickOutput .negative {color:var(--rust)}
-#quickOutput table {white-space:nowrap; margin-bottom:8px}
-.workspaceStrip {border-top:1px solid var(--rule)}
-.workspaceStrip div {display:flex;gap:22px}
-.workspaceStrip > * {padding:12px var(--inset)}
-.workspaceStrip a {font-size:.86rem;font-weight:600;text-decoration:none}
-.workspaceStrip a:hover {text-decoration:underline}
-@media (min-width:761px) and (max-height:820px) {
-  body:has(.start) header {padding-block:12px}
-  #story.start {padding-block:18px 12px}
-  #story.start h1 {font-size:clamp(35px,4vw,46px)}
-  #story.start figure {max-width:300px}
-  #story.start .intro {margin-top:10px; font-size:1.03rem}
-  #scale {margin-top:8px}
-  .launchpad {margin-top:18px}
-  .entryPath {padding-block:13px 5px;row-gap:6px}
-  .workspaceStrip > * {padding-block:9px}
-  .quickQuery,.quickResults {padding-block:10px}
-}
-@media(max-width:960px) {
-  .entryPath h2 {font-size:1.63rem}
-  .entryPath .workspaceBrand {font-size:1.45rem}
-  .entryPath > a {font-size:.85rem; width:144px; gap:5px; padding-inline:5px}
-  .entryPath > p {font-size:.87rem;min-height:2.8em}
-  .quickTitle h3,.quickTitle label {font-size:.91rem}
-  .quickTitle button {padding:6px 8px; flex:none}
-}
-@media(max-width:760px) {
-  /* Keep the choices side by side. Only the large previews stack. */
-  #story.start {padding-top:21px}
-  #story.start .split {display:contents}
-  #story.start figure {grid-row:3; margin:30px auto 8px; max-width:300px}
-  #story.start .intro {max-width:62ch}
-  .launchpad {margin-top:20px; --inset:15px}
-  .entryPath {display:flex; flex-direction:column; align-items:stretch;gap:7px;padding:15px var(--inset) 6px}
-  .entryPath > a {width:100%; min-height:44px;order:1;margin-top:auto}
-  .entryPath > p {min-height:0;margin-bottom:5px}
-  .quickPanels {grid-template-columns:1fr}
-  .quickResults {border:0;border-top:1px solid var(--rule)}
-  .workspaceStrip > a {border:0}
-  .quickTitle h3,.quickTitle label {font-size:1rem}
-  .workspaceStrip {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:7px var(--inset)}
-  .workspaceStrip > * {padding:6px 0}
-  .workspaceStrip div {border:0;gap:16px}
-}
-@media(max-width:560px) {
-  #story.start h1 {font-size:clamp(33px,9.3vw,43px)}
-  #story.start .intro {font-size:1rem}
-  #story.start .ends {font-size:.78rem}
-  #story.start .eyebrow,.routeKind {font-size:.665rem;letter-spacing:.105em}
-  #scale {font-size:.82rem}
-  .launchpad {--inset:12px}
-  .entryPath h2 {font-size:clamp(1.22rem,5.8vw,1.63rem)}
-  .entryPath .workspaceBrand {font-size:clamp(1.1rem,5.3vw,1.47rem); gap:3px}
-  .entryPath > p {font-size:.825rem}
-  .entryPath > a {font-size:.82rem}
-  .workspaceStrip a {font-size:.81rem}
-  #quickSql {font-size:13px}
-  .quickTitle button {font-size:.77rem}
-  .quickTitle h3,.quickTitle label {font-size:.9rem}
-}
-@media(max-width:380px) {
-  body:has(.start) header {padding-block:10px}
-  #story.start {padding-top:15px}
-  #story.start .intro {font-size:.94rem; margin-top:10px}
-  #story.start .eyebrow {margin-bottom:8px}
-  #scale {margin-top:8px}
-  .launchpad {--inset:9px}
-  .entryPath {padding-block:12px 5px}
-  .entryPath > a {font-size:.765rem}
-  .entryPath a span {display:none}
-  .quickTitle button {padding-inline:6px}
-  #quickSql {font-size:12px}
-}
+#steps[hidden],body.presenting header .catalog {display:none}
 
 /* The paired player owns slide navigation and theme controls. Its two
    panes keep independent scroll positions and retain the real controls. */
@@ -369,9 +212,8 @@ body.pairedStory {padding:0 clamp(14px,3.3vw,42px) 12px}
   .pairedStory .kpis b {font-size:1.55rem}
 }
 
-/* Wide screens open directly into the presentation. The intro and the
-   player share one viewport, with the chapter controls pinned at the bottom.
-   Switching layouts never reloads a query or creates a second editor. */
+/* The homepage owns the masthead at every size. Keep exactly one paired
+   player below it so switching panes never resets the reader’s work. */
 body.presenting {
   max-width:2400px; height:100vh; height:100dvh; padding:0;
   display:grid; grid-template-rows:auto minmax(0,1fr);
@@ -382,112 +224,142 @@ body.presenting {
   grid-template-columns:100%; min-height:0;
 }
 #presentation {grid-row:2;width:100%;height:100%;border:0;display:block;min-height:0}
-@media(min-width:1100px) {
-  body.presenting header {
-    display:grid; grid-template-columns:1fr auto 1fr; gap:14px;
-    padding:10px clamp(18px,2.5vw,52px); border-bottom:1px solid var(--rule);
-  }
-  .presenting header .brand {font-size:.95rem;justify-content:flex-start;width:fit-content}
-  .presenting header small {font-size:.8rem;margin-top:2px}
-  .presenting .tools {justify-content:flex-end}
-  .presenting #homeModes {
-    display:flex; padding:3px;gap:2px;border-radius:8px;background:var(--wash);border:1px solid var(--rule);
-  }
-  .presenting #homeModes button,.presenting #toggleIntro {
-    display:flex; align-items:center; justify-content:center; gap:6px; min-height:34px;
-    border:0;padding:7px 14px; background:none; font-size:.9rem; color:var(--quiet);
-  }
-  .presenting #homeModes button:is([aria-pressed="true"],:hover),.presenting #toggleIntro:hover {
-    color:var(--blue); background:var(--selected);text-decoration:none;box-shadow:0 1px 4px #152f491c;
-  }
-  #homeModes svg {width:18px; fill:none; stroke:currentColor; stroke-width:1.5}
-  .presenting #toggleIntro {border:1px solid var(--rule);padding:6px 11px}
-  #toggleIntro::after {content:""; width:6px;height:6px; border:solid currentColor;
-    border-width:1.5px 1.5px 0 0; transform:rotate(-45deg); margin:4px 2px 0 4px}
-  #toggleIntro[aria-expanded="false"]::after {transform:rotate(135deg);margin-top:-3px}
-  /* Match the embedded player's content box exactly: 12px inset, a 10px
-     gap, and 1 : 1.32 pane widths. Keep the diagram on its own track. */
-  .presenting #story.start #overview {
-    grid-template-columns:minmax(0,1fr) minmax(0,1.32fr);
-    grid-template-rows:auto auto; padding:clamp(8px,1.45vh,19px) 12px 4px;
-    width:100%; gap:clamp(8px,1.2vh,16px) 10px;
-    max-height:41dvh; overflow:auto; text-align:center;
-  }
-  .presenting #overview .compactFlow,.presenting #overview .eyebrow,
-  .presenting #overview #scale {display:none}
-  .presenting #story.start .warehouseRibbon {
-    display:block;grid-column:1/-1;grid-row:1;width:100%;max-width:clamp(825px,98vh,1050px);
-    margin:0 auto;font-family:var(--ui)
-  }
-  .streamIn {color:var(--blue);fill:currentColor}
-  .streamOut {color:var(--teal);fill:currentColor}
-  .warehouseRibbon .conduit,.warehouseRibbon .packet {
-    stroke:currentColor;stroke-width:1.5;stroke-linecap:round;fill:none;opacity:.22
-  }
-  .warehouseRibbon .packet {opacity:0;stroke-dasharray:12 256;stroke-width:2.7}
-  @media(prefers-reduced-motion:no-preference) {
-    .warehouseRibbon .packet {animation:transfer 4.6s linear infinite}
-    .warehouseRibbon .streamOut .packet {animation-delay:-2.3s}
-    @keyframes transfer {
-      0% {stroke-dashoffset:14;opacity:0}
-      6%,43% {opacity:.95}
-      50%,100% {stroke-dashoffset:-254;opacity:0}
-    }
-  }
-  .presenting #overview > div,.presenting .stackIntro {
-    grid-row:2;align-self:stretch;display:grid;grid-template-rows:auto 1fr auto;
-    justify-items:center;align-items:start;padding:0 clamp(15px,2.2vw,44px)
-  }
-  .presenting #overview > div {grid-column:1}
-  .presenting .stackIntro {grid-column:2}
-  .presenting #story.start h1,.presenting .stackIntro h2 {
-    display:flex;align-items:center;justify-content:center;min-height:clamp(40px,3vw,52px);line-height:1.07;
-    font-size:clamp(28px,2.15vw,40px);width:100%;margin:0
-  }
-  .presenting #story.start h1 {display:block;align-content:center}
-  .presenting .stackIntro h2 {font-size:clamp(32px,2.6vw,46px)}
-  .stackIntro h2 img {width:.89em;height:.89em}
-  .presenting #story.start .intro,#stackSummary {
-    font:400 clamp(14px,1vw,17px)/1.43 var(--ui);color:var(--quiet);
-    margin:7px auto 3px;max-width:64ch;text-wrap:balance
-  }
-  .quickQuery,.quickQuery button,.quickQuery label,.presenting #homeModes button {font-family:var(--ui)}
-  .presenting #tryMaine,#compareStack {
-    display:inline-flex;align-items:center;justify-content:center;gap:7px;
-    color:var(--blue);background:none;border:none;padding:0;min-height:34px;font:600 .91rem/1.35 var(--ui)
-  }
+body.presenting header {
+  display:grid;grid-template-columns:1fr auto 1fr;gap:14px;
+  padding:10px clamp(18px,2.5vw,52px);border-bottom:1px solid var(--rule)
 }
-@media(min-width:1100px) and (max-height:820px) {
-  .presenting #story.start #overview {padding-block:5px 0;row-gap:5px}
-  .presenting #story.start .warehouseRibbon {max-width:800px}
-  .presenting #story.start h1,.presenting .stackIntro h2 {min-height:35px;font-size:29px}
-  .presenting .stackIntro h2 {font-size:33px}
-  .presenting #story.start .intro,#stackSummary {font-size:14px;margin-block:5px 0}
+.presenting header .brand {font-size:.95rem;justify-content:flex-start;width:fit-content}
+.presenting header small {font-size:.8rem;margin-top:2px}
+.presenting .tools {justify-content:flex-end}
+.presenting #homeModes {
+  display:flex;padding:3px;gap:2px;border-radius:8px;background:var(--wash);border:1px solid var(--rule)
+}
+.presenting #homeModes button,.presenting #toggleIntro {
+  display:flex;align-items:center;justify-content:center;gap:6px;min-height:34px;
+  border:0;padding:7px 14px;background:none;font:.9rem var(--ui);font-weight:600;color:var(--quiet)
+}
+.presenting #homeModes button:is([aria-pressed="true"],:hover),.presenting #toggleIntro:hover {
+  color:var(--blue);background:var(--selected);text-decoration:none;box-shadow:0 1px 4px #152f491c
+}
+#homeModes svg {width:18px;fill:none;stroke:currentColor;stroke-width:1.5}
+.presenting #toggleIntro {border:1px solid var(--rule);padding:6px 11px;white-space:nowrap}
+#toggleIntro::after {content:"";width:6px;height:6px;border:solid currentColor;
+  border-width:1.5px 1.5px 0 0;transform:rotate(-45deg);margin:4px 2px 0 4px}
+#toggleIntro[aria-expanded="false"]::after {transform:rotate(135deg);margin-top:-3px}
+
+/* Use the same 12px inset, 10px gutter, and 1 : 1.32 split as paired.css.
+   The two fonts share one row and the two links share another. The wave
+   occupies the whitespace between the headings without adding a third row. */
+#overview {
+  --title:clamp(28px,2.45vw,42px);
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.32fr);
+  grid-template-rows:auto auto auto;gap:clamp(6px,1vh,12px) 10px;
+  padding:clamp(17px,2.6vh,34px) 12px clamp(8px,1.45vh,22px);
+  max-height:41dvh;overflow:auto;text-align:center
+}
+.analysisIntro,.stackIntro {
+  grid-row:1/4;display:grid;grid-template-rows:subgrid;justify-items:center;
+  align-items:center;padding-inline:clamp(15px,2vw,42px)
+}
+.analysisIntro {grid-column:1}
+.stackIntro {grid-column:2}
+#overview h1 {font-size:var(--title);line-height:1.1}
+.stackIntro h2 {font-size:calc(1.14 * var(--title))}
+.stackIntro h2 img {width:.89em;height:.89em}
+#overview .intro,#stackSummary {
+  font:400 clamp(14px,1.05vw,17px)/1.46 var(--ui);color:var(--quiet);
+  margin:0;max-width:62ch;text-wrap:balance
+}
+#overview .intro em {font-family:var(--display);font-size:1.08em;color:var(--ink);white-space:nowrap}
+#tryMaine,#compareStack {
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  color:var(--blue);background:none;border:none;padding:0;min-height:32px;
+  font:600 clamp(.9rem,1vw,1rem)/1.35 var(--ui);text-decoration:none
+}
+#tryMaine:hover,#compareStack:hover {text-decoration:underline;text-underline-offset:4px}
+.introTrace {
+  grid-column:1/-1;grid-row:1;place-self:center;pointer-events:none;fill:none;
+  width:min(480px,calc(43% - 9.6 * var(--title)));height:calc(1.12 * var(--title));
+  mask-image:linear-gradient(to right,transparent,#000 24%,#000 76%,transparent)
+}
+.introTrace .wave {stroke:var(--blue);stroke-width:1.5;opacity:.68}
+.introTrace .echo {stroke:var(--teal);stroke-width:1.25;opacity:.31}
+.introTrace .echo:first-child {stroke:var(--blue)}
+.introTrace .signal {opacity:0;stroke:var(--blue);stroke-width:2.6;stroke-linecap:round}
+@media(prefers-reduced-motion:no-preference) {
+  /* A single sweep on opening the intro. No endless movement beside the SQL. */
+  .introTrace .signal {stroke-dasharray:10 104;animation:traceSignal 3.8s .15s ease-in-out both}
+  @keyframes traceSignal {
+    0% {stroke-dashoffset:11;opacity:0}
+    22%,78% {opacity:1}
+    100% {stroke-dashoffset:-100;opacity:0}
+  }
+  #tryMaine span,#compareStack span {transition:transform .2s}
+  #tryMaine:hover span,#compareStack:hover span {transform:translateX(3px)}
+}
+@media(max-height:820px) {
+  #overview {--title:clamp(27px,2.3vw,34px);padding-block:12px 5px;row-gap:5px}
+  #overview .intro,#stackSummary {font-size:14px}
   .presenting header .byline {font-size:.8rem}
 }
-@media(max-width:1099px) {
-  /* A desktop session resized to a phone keeps its open work. The
-     existing player takes over with its own alternating navigation. */
-  body.presenting header,.presenting #overview {display:none!important}
-  .presenting #story.start {grid-row:2}
-}
-.start .intro em {font-family:var(--display);font-size:1.06em;color:var(--ink)}
-#tryMaine {
-  display:inline-flex; align-items:center; gap:8px; min-height:34px;
-  font-size:.94rem; font-weight:600; text-decoration:none;
-}
-#tryMaine:hover {text-decoration:underline}
-.changeSummary {position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden}
-@media(min-width:1100px) and (max-width:1240px) {
+@media(max-width:1240px) {
   .presenting header .brand {font-size:.87rem;gap:9px}
   .presenting header .brand img {width:75px;padding-right:10px}
   .presenting header small {font-size:.75rem}
   .presenting #homeModes button {padding-inline:11px}
 }
-@media(prefers-reduced-motion:no-preference) {
-  .presenting #overview {animation:arrive .38s ease-out}
-  @keyframes arrive {from {opacity:.25;transform:translateY(-5px)}}
+
+/* In single-pane mode, re-center the introduction over the visible document.
+   Below the split breakpoint the player reports each alternating step. */
+body:is([data-pane="story"],[data-pane="sql"]) #overview {grid-template-columns:1fr}
+body[data-pane="story"] :is(.stackIntro,.introTrace),
+body[data-pane="sql"] :is(.analysisIntro,.introTrace) {display:none}
+body[data-pane="sql"] .stackIntro {grid-column:1}
+@media(max-width:1099px) {
+  #overview {grid-template-columns:1fr;--title:clamp(25px,5.9vw,32px);row-gap:6px;padding:14px 8px 6px}
+  .analysisIntro,.stackIntro {grid-column:1;padding-inline:8px}
+  .introTrace,body:not([data-pane="sql"]) .stackIntro {display:none}
+  #homeModes svg {transform:rotate(90deg)}
+  .presenting header .brand span {font-size:.8rem;max-width:23ch;text-wrap:balance}
+  .presenting header .brand small {display:none}
+  .presenting header .brand img {width:62px;padding-right:8px}
+  .presenting header .byline {font-size:.79rem}
 }
+@media(max-width:950px) {
+  .presenting header .byline {display:none}
+}
+@media(max-width:835px) {
+  body.presenting header {padding:7px 12px;gap:8px;grid-template-columns:auto 1fr auto}
+  .presenting #homeModes {justify-self:center}
+  .presenting #homeModes button,.presenting #toggleIntro {font-size:13px;padding-inline:9px}
+  .presenting header .brand span {display:none}
+  .presenting header .brand img {width:54px;padding:0;border:0}
+  .presenting .tools {gap:5px}
+  #tryMaine,#compareStack {min-height:38px}
+}
+@media(max-width:565px) {
+  body.presenting header {grid-template-columns:1fr auto;row-gap:6px;border:0;padding:6px 10px 0}
+  .presenting header .brand span {display:block}
+  .presenting header .brand img {width:56px;padding-right:7px;border-right:1px solid var(--rule)}
+  .presenting #homeModes {grid-row:2;grid-column:1/-1;width:100%}
+  .presenting #homeModes button {flex:1;padding-inline:3px;white-space:nowrap}
+  .presenting #toggleIntro {padding-inline:7px;font-size:.78rem}
+  #overview {--title:clamp(24px,7vw,30px);row-gap:4px;padding-block:10px 1px}
+  #overview .intro,#stackSummary {font-size:14px;line-height:1.37}
+}
+@media(max-width:370px) {
+  .presenting header .brand img {width:46px}
+  .presenting header .brand span {font-size:.72rem}
+  .presenting #homeModes svg,#toggleIntro::after {display:none}
+}
+/* Preserve some working space when a phone turns landscape. */
+@media(min-width:566px) and (max-height:500px) {
+  body.presenting header {padding-block:4px}
+  #overview {--title:24px;padding-block:7px 0;row-gap:2px}
+  #overview .intro,#stackSummary {font-size:14px;line-height:1.35}
+  #tryMaine,#compareStack {min-height:32px}
+}
+.changeSummary {position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden}
 /* Keep all four dashboard measures visible beside the SQL even on a
    short laptop screen. Each pane can still scroll to its detailed rows. */
 @media(min-width:410px) and (max-height:620px) {

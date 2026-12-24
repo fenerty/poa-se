@@ -14,7 +14,7 @@ MODEL = "warehouse/interval_replay.sql"
 INPUTS = ("config/benchmark.lock.json", MODEL)
 OUTPUT = "site/interval-data.js"
 PREFIX = b"window.POA_INTERVALS = "
-REVIEWED_SHA = "5019b062b9fcfc844bc6e29e6dedeb54bc55bab61dcc7949031d4149790f4c3c"
+REVIEWED_SHA = "e2513bee613072058bed1ef783030167120f4a6971d8c1ce2c9b1358c06344b6"
 
 
 def edition(assets):

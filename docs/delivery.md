@@ -20,7 +20,7 @@ The [filing trace](../site/financial.html#lineage) starts with the original repo
 
 The desktop homepage embeds the [paired presentation](../site/paired.html) in `iframe#presentation`. **Hide intro** and the three view controls preserve the working documents, filters, and drafts. The chapter picker jumps directly to a dashboard, investigation, or lineage example. The introduction’s stack comparison opens the same guide as Help in datavibes.
 
-Narrow screens use the [compact homepage](../site/financial.html?view=compact#start). Open datavibes or the Dashboard independently, alternate chapters with SQL or source files, or try the Maine ranking preview. The same compact route lets desktop reviewers transfer a ranking query to the standalone workspace.
+Narrow screens use the same embedded player. Select **Analytics** or **Engineering** for one view. **Side by side** alternates the finding and its SQL or source. **Home** on a standalone investigation returns to this shared introduction. Older compact links also open the current layout.
 
 The [case library](../site/library.html) presents four worked examples. [Engineering](../site/observatory.html) connects worksheet records to filings, provider relationships, SQL and checks. It loads the FY2022 summary only when a visitor requests a Maine replay. Search the [full index](../site/library.html?topic=all) for every study and tool. The URL preserves search and topic.
 
@@ -62,9 +62,9 @@ The portfolio includes [Holy Family](../site/holy-family.html), the [profitabili
 
 ## Delivery model
 
-On Pages, the desktop homepage automatically starts DuckDB-Wasm and joins `financial_reports` with `financial_pairs`. Budget about 8.4 MB for those Parquet files in addition to the engine. The compact homepage defers the engine and warehouse downloads until a reader requests a query. **Query details** reports the worker’s mounted files, including cached inputs. The metadata counts all rows in those files. The engine can scan fewer.
+On Pages, the desktop homepage automatically starts DuckDB-Wasm and joins `financial_reports` with `financial_pairs`. Budget about 8.4 MB for those Parquet files in addition to the engine. The narrow layout defers the engine and warehouse downloads until a reader requests a query. **Query details** reports the worker’s mounted files, including cached inputs. The metadata counts all rows in those files. The engine can scan fewer.
 
-Select **Combined margin** beside datavibes and verify **Matches** against the released percentage. Compare the expression under **Project files**, then return to **SQL editor** and confirm the draft and result remain. On the compact homepage, **Open workspace** should keep the ranking order and require **Run** before executing a transferred edit. Exercise both layouts in both delivery formats. Version changed styles, scripts, and data to avoid mixed releases.
+Select **Combined margin** beside datavibes and verify **Matches** against the released percentage. Compare the expression under **Project files**, then return to **SQL editor** and confirm the draft and result remain. Confirm that **Home** from a standalone investigation and a legacy compact bookmark both restore the embedded presentation. Exercise both layouts in both delivery formats. Version changed styles, scripts, and data to avoid mixed releases.
 
 ### Which files can a visitor query?
 

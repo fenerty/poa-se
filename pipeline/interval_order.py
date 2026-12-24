@@ -14,7 +14,7 @@ from pipeline import benchmark
 
 ROOT = Path(__file__).resolve().parents[1]
 # The Silver projection can be checked independently of other warehouse files.
-PARQUET_SHA = "2b6b78784d7b3139d539a26aede0bd2a46707e71c289ca98ab18a4a3d0c333d7"
+PARQUET_SHA = "b0107b8d7deead97c422aeec627a00ffaee3586022429652a04e094727e826fb"
 PARQUET = ROOT / "data/public-warehouse" / f"quality_intervals-{PARQUET_SHA[:16]}.parquet"
 APR, MAY, AUG = "2025-04-30", "2026-05-13", "2026-08-13"
 EXPECTED = {APR: 1725, MAY: 1655, AUG: 1706}

@@ -427,6 +427,35 @@ FROM relative_size;`};
       table="quality_intervals";
       // A modeled label is a sensitivity result. Never substitute the
       // archive audit or its national benchmark for this selected trial.
+      // Pick scope, family, or one measure from a closed dictionary. The
+      // public rows have no provider keys, so only counts of labels run here.
+      if (key.startsWith("wd_")) {
+        const trial=params.get("trial"), rounded=params.get("rounded");
+        if (!["0","1","2"].includes(trial) || !["0","1"].includes(rounded)) return;
+        const match=/^wd_([a-z0-9_]+)_(changed|labels|better|worse|lost|retained|mismatches|outside_count)$/.exec(key);
+        if (!match) return;
+        const [,scope,field]=match;
+        const codes=["COMP_HIP_KNEE","Hybrid_HWM","MORT_30_AMI","MORT_30_CABG","MORT_30_COPD",
+          "MORT_30_HF","MORT_30_PN","MORT_30_STK","READM_30_AMI","READM_30_CABG","READM_30_COPD",
+          "READM_30_HF","READM_30_HIP_KNEE","READM_30_PN","EDAC_30_AMI","EDAC_30_HF","EDAC_30_PN"];
+        const code=codes.find(c=>c.toLowerCase()===scope);
+        const family=["days","readmission","complication","hybrid","mortality"].find(c=>c===scope);
+        if (!code && !family && !["all","rates"].includes(scope)) return;
+        if (trial!=="0" && (family==="hybrid" || code==="Hybrid_HWM")) return;
+        const filter=code ? " AND measure = '"+code+"'" : family ? " AND family = '"+family+"'" :
+          scope==="rates" ? " AND family <> 'days'" : "";
+        const file="warehouse/withdrawal_replay.sql";
+        const rows=model(file,"withdrawal_rows"), summary=model(file,"withdrawal_replay");
+        return {table:"warehouse.quality_intervals",
+          name:["May to August","April to August","Historical check"][trial]+" · "+(code||scope),
+          source:summary.source(" AS "+field),
+          note:"One comparison per hospital and measure. Counts reflect a scenario. "+
+            (rounded==="1"?"Round endpoints to one decimal.":"Use unrounded modeled endpoints."),
+          sql:query([cte("withdrawal_rows",rows.sql),cte("withdrawal_replay",summary.sql)],
+            "SELECT sum("+field+")::BIGINT AS "+key+", sum(labels)::BIGINT AS comparisons,\n"+
+            "       sum(better) AS new_favorable, sum(worse) AS new_adverse, sum(lost) AS now_average\n"+
+            "FROM withdrawal_replay\nWHERE trial = "+trial+" AND rounded = "+rounded+filter)};
+      }
       if (key.startsWith("ci_")) {
         const trial=params.get("trial"), rounded=params.get("rounded");
         if (!["0","1","2"].includes(trial) || !["0","1"].includes(rounded)) return;
@@ -459,6 +488,7 @@ WITH signals AS (
          round(corr(ln(cases), ln(high_estimate / low_estimate)), 3) AS association
   FROM warehouse.quality_intervals
   WHERE revision IN ('2026-05-13','2026-08-13','2026-09-30')
+    AND NOT starts_with(measure, 'EDAC_')
   GROUP BY measure, revision
 )
 SELECT measure,
