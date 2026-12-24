@@ -8,16 +8,16 @@
   <meta name="description" content="Austin P. Fenerty uses public hospital records to test a revenue ranking, check Maine’s reported surplus, and reproduce a published study.">
   <link rel="icon" href="favicon.svg">
   <script src="theme.js?v=vibes1"></script>
-  <link rel="stylesheet" href="financial.css?v=join1">
+  <link rel="stylesheet" href="financial.css?v=roster1">
   <link rel="stylesheet" href="datavibes.css?v=study1">
   <link rel="stylesheet" href="filing-trace.css?v=lab1">
   <link rel="stylesheet" href="theme.css?v=vibes1">
   <!-- One verified projection serves all chapters, even when opened offline. -->
   <script defer src="financial-release.js"></script>
   <script defer src="filing-trace.js?v=lab1"></script>
-  <script defer src="financial.js?v=join1"></script>
-  <script defer src="paired-evidence.js?v=join1"></script>
-  <script defer src="paired-story.js?v=join1"></script>
+  <script defer src="financial.js?v=roster1"></script>
+  <script defer src="paired-evidence.js?v=roster1"></script>
+  <script defer src="paired-story.js?v=roster1"></script>
 </head>
 <body class="financial">
   <header>
@@ -56,6 +56,15 @@
         <p class="intro">I check for errors <em>present on admission</em> before I worry about <em>standard error</em>. In Maine, one cost report lists $1.18&nbsp;billion twice.</p>
         <a id="tryMaine" href="paired.html?demo=maine">What if we count it once? <span aria-hidden="true">→</span></a>
       </div>
+      <!-- Each signal travels the same route, under the storage plate.
+           Keep the path inline so the root page and offline ZIP agree. -->
+      <svg class="introFlow" viewBox="0 0 420 32" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path class="lane" d="M0 32H124L154 2H266L296 32H420"/>
+        <path class="packet" pathLength="100" d="M0 32H124L154 2H266L296 32H420"/>
+        <!-- Round line caps keep the terminals circular as the gap widens. -->
+        <path class="ports" d="M0 32h0M420 32h0"/>
+        <path class="cores" d="M0 32h0M420 32h0"/>
+      </svg>
       <svg class="introTrace" viewBox="0 0 188 146" aria-hidden="true" focusable="false">
         <!-- Fine projection lines register the three plates. Keep the coordinates
              local to the artwork so the homepage and the portable copy agree. -->
@@ -91,6 +100,7 @@
           <g transform="matrix(1 .439 -1 .5 83 10)">
             <path class="columns" d="M6 6h70v9H6Z"/>
             <path class="signal" d="M6 33h70v10H6Z"/>
+            <path class="scan" pathLength="100" d="M6 38h70"/>
             <path class="grid" d="M6 6h70v47H6ZM6 15h70M6 24h70M6 33h70M6 43h70M21 6v47M51 6v47M64 6v47"/>
           </g>
         </g>

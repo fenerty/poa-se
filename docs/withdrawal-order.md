@@ -6,7 +6,7 @@ Austin P. Fenerty · Present on Admission: Standard Error
 
 **Could we be adjusting away the error?** Yes. If a program hands the first provider the uncertainty of the lowest-scoring hospital, the second provider the next lowest, and so on, that mix-up can create a smooth pattern in provider order. Removing the pattern changes the question. Do the smaller departures from that curve also line up?
 
-[Try the provider-order check beside its Python source](../site/paired.html?demo=order&v=join1). Three measures still favor rank on that narrower question. Below, higher correlations mean the remaining fluctuations in predicted and published widths line up more closely.
+[Try the provider-order check beside its Python source](../site/paired.html?demo=order&v=roster1). Three measures still favor rank on that narrower question. Below, higher correlations mean the remaining fluctuations in predicted and published widths line up more closely.
 
 | After removing the curve | By rank | Hospital’s own | By rank, reversing ties |
 | --- | ---: | ---: | ---: |
@@ -37,7 +37,7 @@ The same 12 favor rank before detrending. The same three favor rank afterward, a
 
 ## Can we match both endpoints?
 
-[Run the R comparison](../site/paired.html?demo=joins&v=join1). I reconstructed the earlier conversion, carried the duplicate-selection key with each simulated adjustment, and compared both percentiles with the public files. [See which ordering came closest](interval-join.md) and why the production question remains open.
+[Run the R comparison](../site/paired.html?demo=joins&v=roster1). I reconstructed the earlier conversion, carried the duplicate-selection key with each simulated adjustment, and compared both percentiles with the public files. [See which ordering came closest](interval-join.md) and why the production question remains open.
 
 ## What connects the measures?
 

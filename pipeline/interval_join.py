@@ -63,7 +63,7 @@ def prepare(directory, check=False):
     return sizes
 
 
-def read_result(path, size):
+def read_result(path, size, methods=METHODS):
     """Validate exact-pair counts against both marginal counts and coverage."""
     results = {}
     with path.open(newline="", encoding="utf-8") as f:
@@ -72,7 +72,7 @@ def read_result(path, size):
             raise ValueError("Unexpected output fields")
         for row in reader:
             key = row.pop("")
-            if key in results or key not in METHODS or None in row or int(row.pop("n")) != size:
+            if key in results or key not in methods or None in row or int(row.pop("n")) != size:
                 raise ValueError("Check assignment and count in " + path.name)
             r = float(row.pop("width_r"))
             metrics = {k: int(v) for k, v in row.items()}
@@ -82,7 +82,7 @@ def read_result(path, size):
                     and math.isfinite(r) and -1 <= r <= 1):
                 raise ValueError("Inconsistent interval totals")
             results[key] = {**metrics, "width_r": r}
-    if set(results) != set(METHODS):
+    if set(results) != set(methods):
         raise ValueError("Missing comparison")
     return results
 
