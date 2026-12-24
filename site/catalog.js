@@ -49,37 +49,18 @@
   }
   const size = n => n<1e6 ? Math.ceil(n/1000)+" KB" : (n/1e6).toFixed(1)+" MB";
 
-  // The embedded and standalone editors use one native, keyboard-accessible
-  // dialog. Only this session's engine and scope vary across the three builds.
+  // A paired editor delegates to the page that owns the whole viewport.
+  const stackGuide = paired ? null : createStackGuide(openStackPanel, local);
+  if (paired) $("about").removeAttribute("aria-controls");
   function openStackGuide() {
-    const guide = $("stackGuide");
     $("finder").close();
     $("queryGuide").close();
     $("planGuide").close();
-    if (!guide.open) guide.showModal();
-    guide.scrollTop = 0;
+    if (paired) parent.postMessage({type:"poa:stack-open"},parentOrigin);
+    else stackGuide.open();
   }
   window.openStackGuide = openStackGuide;
   $("about").onclick = openStackGuide;
-  // Compare one proposed architecture at a time. All content is local and
-  // changing this column never changes execution, permissions, or the draft.
-  const platforms = $("stackGuide").querySelectorAll("[data-cloud]");
-  for (const choice of platforms) choice.onclick = ()=>{
-    for (const button of platforms) button.setAttribute("aria-pressed",String(choice===button));
-    for (const cell of $("stackGuide").querySelectorAll("[data-design]"))
-      cell.hidden = cell.dataset.design!==choice.dataset.cloud;
-    $("cloudName").textContent = choice.textContent;
-  };
-  if (warehouse) {
-    $("stackSession").textContent = "Public site · DuckDB-Wasm queries 53 read-only tables in your browser.";
-    $("stackScope").textContent = "Browse Silver and Gold tables by release or medallion layer. Bronze source files stay local. Filtering warehouse.inpatient_service by year = 2024 loads one year. Joins may load all years.";
-    const notices = make("a","Software licenses");
-    notices.href = "duckdb/licenses.txt";
-    $("stackNotes").append(notices);
-  } else if (local) {
-    $("stackSession").textContent = "Local session · DuckDB queries a private, read-only copy of 53 tables on this computer.";
-    $("stackScope").textContent = "Use the warehouse schema for the complete financial, claims, inpatient, and care setting releases. Stopping the local server removes the temporary database.";
-  }
   // Documentation must never replace the editor inside the paired frame.
   if (paired) for (const link of document.querySelectorAll("dialog a[href]")) {
     link.target = "_blank";
@@ -442,16 +423,15 @@ GROUP BY year;`});
   }
   for (const tab of tabs) tab.onclick = () => showPanel(tab.dataset.panel);
   // Both shortcuts inspect the current workbench without running a query.
-  $("stackLineage").onclick = () => {
-    $("stackGuide").close();
-    $("layerBadge").click();
-    $("inspect").querySelector("h2").focus();
-  };
-  $("stackDbt").onclick = () => {
-    $("stackGuide").close();
-    showPanel("files","dbt/tests/maine_worksheet.sql",1);
-    document.querySelector('[data-panel="files"]').focus();
-  };
+  function openStackPanel(action) {
+    if (action==="lineage") {
+      $("layerBadge").click();
+      $("inspect").querySelector("h2").focus();
+    } else if (action==="dbt") {
+      showPanel("files","dbt/tests/maine_worksheet.sql",1);
+      document.querySelector('[data-panel="files"]').focus();
+    }
+  }
   $("release").textContent = "Snapshot " + catalog.release;
   // Drafts have their own entry. Opening a fresh editor never overwrites
   // another draft, reruns visitor SQL, or changes the warehouse.
@@ -963,7 +943,7 @@ GROUP BY year;`});
   const inspectOnly = studySource || (warehouse || paired) && ["columns","lineage","sample","files","dbt"].includes(panel);
   const firstQuery = preview ? "preview" : metric ? "dashboard" : examples.has(initial) ? initial : examples.keys().next().value;
   openQuery(firstQuery,false,!inspectOnly && !routeError && !preview?.draft);
-  $("stackLineage").disabled = $("stackDbt").disabled = false;
+  stackGuide?.ready();
   if (preview?.draft) $("context").textContent = preview.missing
     ? "Draft unavailable. Paste your SQL here, or select Reset to load the ranking."
     : "Draft from the homepage. Check the SQL and select Run to see results.";
@@ -1113,7 +1093,7 @@ WHERE p.year = ${year} AND p.ccn = '${ccn}';`
     if (data?.type==="poa:theme" && ["dark","light"].includes(data.theme))
       document.documentElement.dataset.theme = data.theme;
     if (data?.type==="poa:expanded" && typeof data.expanded==="boolean") showExpanded(data.expanded);
-    if (data?.type==="poa:stack") return openStackGuide();
+    if (data?.type==="poa:stack-action") return openStackPanel(data.action);
     if (data?.type!=="poa:evidence") return;
     // Close only a dialog that predates navigation. A delayed model fetch
     // must leave a guide opened while that query was loading on screen.

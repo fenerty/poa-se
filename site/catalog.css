@@ -310,57 +310,6 @@ dialog form button {float:right; font-size:20px; padding:1px 10px}
   #planGuide form span {display:none}
   #planSummary button {margin-left:0}
 }
-/* Both columns stay together, including inside the narrower paired pane.
-   Keep the close control reachable as the optional query notes expand. */
-#stackGuide {--inset:clamp(12px,3vw,22px); width:min(680px,95vw); max-height:93dvh;
-  padding:0; overscroll-behavior:contain; font-size:14px; overflow-wrap:anywhere}
-#stackGuide form {display:flex; align-items:center; gap:10px; position:sticky; top:0; z-index:2;
-  background:var(--surface); border-bottom:1px solid var(--rule); padding:12px var(--inset)}
-#stackGuide form button {margin-left:auto; flex:none; width:34px; height:34px; padding:0}
-#stackGuide h2 {font-size:clamp(17px,3.4vw,21px); line-height:1.2; letter-spacing:-.4px}
-#stackGuide h3 {font-size:14px; margin:16px 0 7px}
-.guideBody {padding:12px var(--inset) 18px}
-#stackSession {color:var(--teal); font-weight:600; margin:0}
-.stackLayers {display:grid; grid-template-columns:repeat(3,1fr); gap:8px; padding:0;
-  margin:0 0 16px; list-style:none; font-size:13px}
-.stackLayers li {padding:6px 8px; background:var(--fog); border-top:3px solid var(--layer)}
-.stackLayers strong {display:block; color:var(--tag); font-size:14px}
-.cloudChoices {display:flex;padding:3px;gap:2px;border-radius:7px;background:var(--fog);margin-bottom:10px}
-.cloudChoices button {flex:auto;background:transparent;border:1px solid transparent;padding:6px 4px;font-size:clamp(12px,2.9vw,14px)}
-.cloudChoices button[aria-pressed="true"] {color:var(--blue);background:var(--surface);border-color:var(--edge);box-shadow:0 1px 3px #07183812}
-.cloudChoices button:hover {border-color:var(--edge);color:var(--blue)}
-#stackGuide .sourceCell {font-size:13px;color:var(--quiet);margin:12px 0 0}
-.stackMap {table-layout:fixed; border:1px solid var(--rule); border-radius:8px; overflow:hidden}
-.stackMap :is(th,td) {padding:8px 12px; white-space:normal}
-.stackMap th {position:static; font:700 15px/1.35 var(--ui)}
-.stackMap th:first-child {color:var(--blue); background:var(--wash)}
-.stackMap th span {display:inline-block; font-size:12px; margin-left:4px; font-weight:500}
-.stackMap td {color:var(--quiet)}
-.stackMap td strong {color:var(--ink)}
-.stackMap tr:hover td {background:var(--fog)}
-.stackActions,#stackNotes {display:flex; flex-wrap:wrap; gap:7px 14px}
-.stackActions {margin-top:14px; gap:8px}
-.stackActions button {flex:auto; color:var(--blue)}
-#stackGuide details {margin-top:12px; border-block:1px solid var(--rule)}
-#stackGuide summary {min-height:42px; font:600 14px var(--ui); padding-left:21px}
-#stackGuide summary::before {display:none}
-#stackGuide summary::after {left:4px}
-#stackGuide details p {margin:0 0 12px}
-#stackGuide .credit,#stackNotes {font-size:13px}
-#stackGuide .credit {margin:12px 0 7px}
-@media(max-width:480px) {
-  #stackGuide form {gap:7px}
-  #stackGuide form img {width:22px; height:22px; flex:none}
-  .stackLayers {gap:4px}
-  .stackLayers li {padding:5px}
-  .stackMap {font-size:13px}
-  .stackMap :is(th,td) {padding:7px}
-  .stackMap th span {display:block; margin-left:0}
-}
-@media(max-width:360px) {
-  .cloudChoices {display:grid;grid-template-columns:repeat(2,1fr)}
-  .cloudChoices button:last-child {grid-column:1/-1}
-}
 @media(max-width:1170px) {
   .workbench {--rail:150px;--gutter-x:13px}
   nav :is(button,a) {padding-inline:6px; gap:6px; font-size:13px}

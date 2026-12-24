@@ -1,0 +1,84 @@
+/* Both homepage guides belong to the window, even with the two panes
+   visible. Standalone SQL also uses this stylesheet for its help dialog. */
+:is(#marginGuide,#stackGuide) {
+  margin:auto;max-height:92dvh;overscroll-behavior:contain;
+  background:var(--paper,var(--surface));color:var(--ink);
+  border:1px solid var(--rule);border-radius:14px;box-shadow:0 20px 70px #07183838;
+  text-align:left;font:400 15px/1.47 var(--ui);
+}
+:is(#marginGuide,#stackGuide)::backdrop {background:#08183169}
+#stackGuide {
+  --inset:clamp(12px,3vw,22px); width:min(680px,95vw); padding:0;
+  --fog:#f2f5f9; --edge:#bdcbe0; --surface:#fff; --wash:#edf3fa;
+  --bronze:#8e4516; --silver:#445870; --gold:#805500; --teal:#007367;
+  font:400 14px/1.44 var(--ui); overflow-wrap:anywhere
+}
+:root[data-theme="dark"] #stackGuide {
+  --fog:#1b2a41; --edge:#647c99; --surface:#182437; --wash:#243958;
+  --bronze:#f5b380; --silver:#c6d5e7; --gold:#ffcf65; --teal:#58deca
+}
+#stackGuide button {
+  display:block; min-height:34px; font:600 14px/1.3 var(--ui);
+  padding:6px 10px; border:1px solid var(--edge); border-radius:6px; cursor:pointer;
+  background:var(--surface); color:var(--blue)
+}
+#stackGuide button:disabled {opacity:.6; cursor:wait}
+#stackGuide button:hover {border-color:var(--blue); text-decoration:none}
+#stackGuide a {color:var(--blue); text-decoration:underline; text-underline-offset:3px}
+#stackGuide .bronze {--layer:#b06e39;--tag:var(--bronze)}
+#stackGuide .silver {--layer:#8494a8;--tag:var(--silver)}
+#stackGuide .gold {--layer:#db9f15;--tag:var(--gold)}
+/* Keep the close control reachable as the optional query notes expand. */
+#stackGuide form {display:flex; align-items:center; gap:10px; position:sticky; top:0; z-index:2;
+  background:var(--surface); border-bottom:1px solid var(--rule); padding:12px var(--inset)}
+#stackGuide form button {margin-left:auto; flex:none; width:34px; height:34px; padding:0; font-size:21px; color:var(--ink)}
+#stackGuide h2 {margin:0; font:600 clamp(17px,3.4vw,21px)/1.2 var(--ui); letter-spacing:-.4px}
+#stackGuide h3 {font-size:14px; margin:16px 0 7px}
+.guideBody {padding:12px var(--inset) 18px}
+#stackSession {color:var(--teal); font-weight:600; margin:0}
+.stackLayers {display:grid; grid-template-columns:repeat(3,1fr); gap:8px; padding:0;
+  margin:0 0 16px; list-style:none; font-size:13px}
+.stackLayers li {padding:6px 8px; background:var(--fog); border-top:3px solid var(--layer)}
+.stackLayers strong {display:block; color:var(--tag); font-size:14px}
+.cloudChoices {display:flex;padding:3px;gap:2px;border-radius:7px;background:var(--fog);margin-bottom:10px}
+#stackGuide .cloudChoices button {flex:auto;color:var(--quiet);background:transparent;border:1px solid transparent;padding:6px 4px;font-size:clamp(12px,2.9vw,14px)}
+#stackGuide .cloudChoices button[aria-pressed="true"] {color:var(--blue);background:var(--surface);border-color:var(--edge);box-shadow:0 1px 3px #07183812}
+#stackGuide .cloudChoices button:hover {border-color:var(--edge);color:var(--blue)}
+#stackGuide .sourceCell {font-size:13px;color:var(--quiet);margin:12px 0 0}
+.stackMap {table-layout:fixed; width:100%; font-size:14px; border-collapse:separate; border-spacing:0; border:1px solid var(--rule); border-radius:8px; overflow:hidden}
+.stackMap :is(th,td) {padding:8px 12px; white-space:normal; vertical-align:top;
+  text-align:left; border:0}
+.stackMap td {border-top:1px solid var(--rule)}
+.stackMap :is(th,td)+:is(th,td) {border-left:1px solid var(--rule)}
+.stackMap th {position:static; background:var(--fog); font:700 15px/1.35 var(--ui)}
+.stackMap th:first-child {color:var(--blue); background:var(--wash)}
+.stackMap th span {display:inline-block; font-size:12px; margin-left:4px; font-weight:500}
+.stackMap td {color:var(--quiet)}
+.stackMap td strong {color:var(--ink)}
+.stackMap tr:hover td {background:var(--fog)}
+.stackActions,#stackNotes {display:flex; flex-wrap:wrap; gap:7px 14px}
+.stackActions {margin-top:14px; gap:8px}
+.stackActions button {flex:auto; color:var(--blue)}
+#stackGuide details {margin-top:12px; border-block:1px solid var(--rule)}
+#stackGuide summary {display:flex; align-items:center; position:relative; min-height:42px;
+  font:600 14px var(--ui); padding:0 0 0 21px; cursor:pointer; color:var(--blue)}
+#stackGuide summary::before {display:none}
+#stackGuide summary::after {content:""; position:absolute; left:4px; width:6px; height:6px;
+  border:solid currentColor; border-width:0 1.5px 1.5px 0; transform:rotate(-45deg)}
+#stackGuide details[open] summary::after {transform:rotate(45deg)}
+#stackGuide details p {margin:0 0 12px}
+#stackGuide .credit,#stackNotes {font-size:13px}
+#stackGuide .credit {margin:12px 0 7px}
+@media(max-width:480px) {
+  #stackGuide form {gap:7px}
+  #stackGuide form img {width:22px; height:22px; flex:none}
+  .stackLayers {gap:4px}
+  .stackLayers li {padding:5px}
+  .stackMap {font-size:13px}
+  .stackMap :is(th,td) {padding:7px}
+  .stackMap th span {display:block; margin-left:0}
+}
+@media(max-width:360px) {
+  .cloudChoices {display:grid;grid-template-columns:repeat(2,1fr)}
+  #stackGuide .cloudChoices button:last-child {grid-column:1/-1}
+}

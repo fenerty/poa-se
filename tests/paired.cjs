@@ -91,14 +91,14 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
     const checkRevision=href=>assert.equal(new URL(href).searchParams.get("v"),revision,href);
     checkRevision(await page.locator("#presentation").getAttribute("src"));
     assert.equal(await page.locator("header .byline").getAttribute("href"),"https://apf.fyi/");
-    assert.match(await page.locator("#overview").innerText(),/vibe coded/);
-    assert.match(await page.locator("#overview").innerText(),/present on admission/);
-    assert.match(await page.locator("#overview").innerText(),/standard error/);
+    assert.match(await page.locator("#overview").innerText(),/vibe coding/i);
+    assert.ok((await page.locator("#overview").textContent()).includes(
+      "A small standard error won’t catch a mistake that was present on admission."));
     await chapter("dashboard");
     await shot("pair-initial");
     await result(/^1(?:\.0+)?$/);
     await story('.metric[aria-current][data-metric="pooled_margin"]').waitFor();
-    assert.ok(await work("dialog a[href]").evaluateAll(links=>
+    assert.ok(await page.locator("#stackGuide a[href]").evaluateAll(links=>
       links.length>0 && links.every(link=>link.target==="_blank" && link.relList.contains("noopener"))));
     await fits();
     await work('#metricCheck[data-state="match"]').filter({hasText:"+1.00%"}).waitFor();
@@ -165,18 +165,32 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
       assert.equal(await work("#queryDetails").isVisible(),false);
       assert.equal(await work("#queryPlan").isVisible(),false);
     }
-    await page.click("#compareStack");
-    await work("#stackGuide[open]").waitFor();
-    assert.match(await work("#stackGuide").innerText(),/Unity Catalog/);
+    // The two introductions share the full viewport. An iframe dialog
+    // could look centered within its pane and still fail these checks.
+    for (const [trigger,id] of [["#readMargin","#marginGuide"],["#compareStack","#stackGuide"]]) {
+      await page.click(trigger);
+      const modal=page.locator(id+"[open]");
+      const box=await modal.boundingBox();
+      const {width,height}=page.viewportSize();
+      assert.ok(Math.abs(box.x+box.width/2-width/2)<2 && Math.abs(box.y+box.height/2-height/2)<2);
+      assert.ok(await modal.evaluate(node=>node.matches(":modal") && node.scrollWidth<=node.clientWidth));
+      await page.keyboard.press("Escape");
+      await page.locator(trigger+":focus").waitFor();
+      await chapter("dashboard");
+    }
+    await work("#about").click();
+    await page.locator("#stackGuide[open]").waitFor();
+    assert.match(await page.locator("#stackGuide").innerText(),/Unity Catalog/);
+    assert.match(await page.locator("#stackSession").innerText(),root || live ? /DuckDB-Wasm/ : /SQLite/);
     const originalSQL=await work("#sql").inputValue();
     for (const [cloud,detail] of [["snowflake",/Snowsight/],["google",/BigQuery/],["databricks",/Unity Catalog/]]) {
-      await work('[data-cloud="'+cloud+'"]').click();
-      assert.equal(await work('.stackMap td:visible').count(),8);
-      assert.match(await work(".stackMap").innerText(),detail);
-      assert.equal(await work('[data-cloud="'+cloud+'"]').getAttribute("aria-pressed"),"true");
+      await page.locator('[data-cloud="'+cloud+'"]').click();
+      assert.equal(await page.locator('.stackMap td:visible').count(),8);
+      assert.match(await page.locator(".stackMap").innerText(),detail);
+      assert.equal(await page.locator('[data-cloud="'+cloud+'"]').getAttribute("aria-pressed"),"true");
       assert.equal(await work("#sql").inputValue(),originalSQL);
     }
-    await work('#stackGuide form button').click();
+    await page.locator('#stackGuide form button').click();
     await page.click("#toggleIntro");
     await page.locator("#overview").waitFor({state:"hidden"});
     assert.ok(Math.abs((await el("#next").boundingBox()).y-initialNav.y)<1);

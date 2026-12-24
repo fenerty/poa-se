@@ -7,16 +7,18 @@
   <meta name="description" content="Austin P. Fenerty uses public hospital records to test a revenue ranking, check Maine’s reported surplus, and reproduce a published study.">
   <link rel="icon" href="favicon.svg">
   <script src="theme.js?v=vibes1"></script>
-  <link rel="stylesheet" href="financial.css?v=width1">
+  <link rel="stylesheet" href="financial.css?v=guides1">
   <link rel="stylesheet" href="datavibes.css?v=study1">
   <link rel="stylesheet" href="filing-trace.css?v=lab1">
   <link rel="stylesheet" href="theme.css?v=vibes1">
+  <link rel="stylesheet" href="stack-guide.css?v=guides1">
+  <script defer src="stack-guide.js?v=guides1"></script>
   <!-- One verified projection serves all chapters, even when opened offline. -->
   <script defer src="financial-release.js"></script>
   <script defer src="filing-trace.js?v=lab1"></script>
-  <script defer src="financial.js?v=width1"></script>
-  <script defer src="paired-evidence.js?v=width1"></script>
-  <script defer src="paired-story.js?v=width1"></script>
+  <script defer src="financial.js?v=guides1"></script>
+  <script defer src="paired-evidence.js?v=guides1"></script>
+  <script defer src="paired-story.js?v=guides1"></script>
 </head>
 <body class="financial">
   <header>
@@ -52,8 +54,8 @@
     <section id="overview" aria-label="Explore the healthcare data warehouse">
       <div class="analysisIntro">
         <h1>Can we <em>trust</em> the numbers?</h1>
-        <p class="intro">I check for errors <em>present on admission</em> before I worry about <em>standard error</em>. Take Maine’s reported 1% margin on patient care.</p>
-        <button id="readMargin" aria-haspopup="dialog" aria-controls="marginGuide">What does 1% mean? <span aria-hidden="true">→</span></button>
+        <p class="intro">A small <em>standard error</em> won’t catch a mistake that was <em>present on admission</em>. I built this healthcare data warehouse to trace each figure back to its source.</p>
+        <button id="readMargin" aria-haspopup="dialog" aria-controls="marginGuide">What’s behind Maine’s 1%? <span aria-hidden="true">→</span></button>
       </div>
       <!-- Each signal travels the same route, under the storage plate.
            Keep the path inline so the root page and offline ZIP agree. -->
@@ -106,8 +108,8 @@
       </svg>
       <aside class="stackIntro">
         <h2 class="vibeType"><img src="datavibes.svg?v=routes1" width="43" height="43" alt="">datavibes</h2>
-        <p id="stackSummary">I vibe coded this take on Databricks SQL. <span>On the live site, DuckDB queries the warehouse in your browser. This offline edition uses SQLite.</span></p>
-        <button id="compareStack" aria-haspopup="dialog">Compare the open-source stack <span aria-hidden="true">→</span></button>
+        <p id="stackSummary">Databricks inspired this SQL workspace. Vibe coding inspired the name. <span>Pick a dashboard figure and edit its SQL. This offline edition uses SQLite.</span></p>
+        <button id="compareStack" aria-haspopup="dialog" aria-controls="stackGuide">Compare the open-source stack <span aria-hidden="true">→</span></button>
       </aside>
     </section>
     <dialog id="marginGuide" aria-labelledby="marginQuestion">

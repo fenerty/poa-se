@@ -22,7 +22,7 @@
   const embedded = window!==parent && new URLSearchParams(location.search).get("embed")==="1";
   const send = (frame,message)=>frame.contentWindow.postMessage(message,offline ? "*" : location.origin);
   const notify = data=>{ if (embedded) parent.postMessage(data,offline ? "*" : location.origin); };
-  let expected, studyResume, intro=true, stackPending=false;
+  let expected, studyResume, intro=true;
   let mode = "both", phase = "story", slide, route, sent, loaded = false;
   let previousEvidence = false;
   const modes = document.querySelectorAll("[data-mode]");
@@ -141,12 +141,14 @@
     jump();
   };
 
-  function stackGuide() {
-    if (!loaded) { stackPending=true; return; }
-    stackPending=false;
+  // Reading help preserves the layout. Only reveal the editor when the
+  // visitor explicitly requests a table's lineage or the Maine test.
+  const stack = embedded ? null : createStackGuide(openStackPanel);
+  function openStackPanel(action) {
+    if (!loaded || !["lineage","dbt"].includes(action)) return;
     if (mode==="story") choose("both");
     if (alternate()) { phase="sql"; showIntro(false); refresh(); }
-    send(right,{type:"poa:stack"});
+    send(right,{type:"poa:stack-action",action});
   }
 
   // Limit messages to these two specific windows, including the ZIP's
@@ -160,16 +162,21 @@
         refresh();
       }
       if (data.type==="poa:layout" && ["story","both","sql"].includes(data.mode)) choose(data.mode);
-      if (data.type==="poa:stack") stackGuide();
+      if (data.type==="poa:stack-action") openStackPanel(data.action);
       return;
     }
     if (source===right.contentWindow) {
+      if (data.type==="poa:stack-open") {
+        if (embedded) notify({type:"poa:stack-open"});
+        else stack.open();
+      }
       if (data.type==="poa:catalog-ready") {
         loaded=true;
         sent=null;
         syncTheme();
         refresh();
-        if (stackPending) stackGuide();
+        if (embedded) notify({type:"poa:stack-ready"});
+        else stack.ready();
       }
       if (data.type==="poa:expand") choose(mode==="sql" ? "both" : "sql");
       return;
