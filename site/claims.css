@@ -358,4 +358,10 @@ main {align-content:start}
 .wdDots {margin:8px 0;display:grid;gap:4px;grid-template-columns:repeat(14,1fr)}
 .wdDots i {display:block;border-radius:3px;background:var(--rule);height:10px}
 .wdDots .byRank {background:var(--blue)}
+.wdTest .closer {color:var(--blue);font-weight:650}
+.wdTest .checkText:last-child {margin-bottom:0}
+.wdRemoved {padding:12px;background:var(--paper);border-radius:6px;font-size:.9rem}
+.wdRemoved dl {display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}
+.wdRemoved dd {margin:0;color:var(--ink);font-size:1.18rem;font-weight:650;font-variant-numeric:tabular-nums}
+.wdRemoved dt,.wdRemoved span {font-size:.82rem;color:var(--quiet)}
 @media(max-width:480px) {.wdTest select {padding-inline:4px;font-size:.82rem}}

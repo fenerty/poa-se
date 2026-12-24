@@ -8,16 +8,16 @@
   <meta name="description" content="Austin P. Fenerty uses public hospital records to test a revenue ranking, check Maine’s reported surplus, and reproduce a published study.">
   <link rel="icon" href="favicon.svg">
   <script src="theme.js?v=vibes1"></script>
-  <link rel="stylesheet" href="financial.css?v=withdraw1">
+  <link rel="stylesheet" href="financial.css?v=sketch1">
   <link rel="stylesheet" href="datavibes.css?v=study1">
   <link rel="stylesheet" href="filing-trace.css?v=lab1">
   <link rel="stylesheet" href="theme.css?v=vibes1">
   <!-- One verified projection serves all chapters, even when opened offline. -->
   <script defer src="financial-release.js"></script>
   <script defer src="filing-trace.js?v=lab1"></script>
-  <script defer src="financial.js?v=withdraw1"></script>
-  <script defer src="paired-evidence.js?v=withdraw1"></script>
-  <script defer src="paired-story.js?v=withdraw1"></script>
+  <script defer src="financial.js?v=sketch1"></script>
+  <script defer src="paired-evidence.js?v=sketch1"></script>
+  <script defer src="paired-story.js?v=sketch1"></script>
 </head>
 <body class="financial">
   <header>
@@ -48,7 +48,7 @@
   <nav id="steps" aria-label="Dashboard"></nav>
   <footer>Austin P. Fenerty <span id="version"></span></footer>
   <!-- Keep the two introductions on the same grid as their working panes.
-       The decorative waves echo the datavibes mark. They encode no data. -->
+       A small exploded warehouse diagram shares their vertical space. -->
   <template id="intro">
     <section id="overview" aria-label="Explore the healthcare data warehouse">
       <div class="analysisIntro">
@@ -56,11 +56,44 @@
         <p class="intro">I check for errors <em>present on admission</em> before I worry about <em>standard error</em>. In Maine, one cost report lists $1.18&nbsp;billion twice.</p>
         <a id="tryMaine" href="paired.html?demo=maine">What if we count it once? <span aria-hidden="true">→</span></a>
       </div>
-      <svg class="introTrace" viewBox="0 0 380 52" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-        <path class="echo" d="M0 26H76C106 26 116 32 132 32S161 13 178 13S204 43 222 43S248 22 274 22S302 26 325 26H380"/>
-        <path class="echo" d="M0 26H62C93 26 106 18 126 18S157 38 173 38S200 7 219 7S248 32 268 32S300 26 325 26H380"/>
-        <path class="wave" d="M0 26H79C104 26 110 22 122 22S146 39 160 39S180 5 196 5S216 42 233 42S254 21 271 21S288 26 308 26H380"/>
-        <path class="signal" pathLength="100" d="M0 26H79C104 26 110 22 122 22S146 39 160 39S180 5 196 5S216 42 233 42S254 21 271 21S288 26 308 26H380"/>
+      <svg class="introTrace" viewBox="0 0 188 146" aria-hidden="true" focusable="false">
+        <!-- Fine projection lines register the three plates. Keep the coordinates
+             local to the artwork so the homepage and the portable copy agree. -->
+        <g class="guides">
+          <path d="M6 48.5 98 2.5M68 3.4 182 53.5M6 84.5 128 138M83 147 182 97.5"/>
+          <path stroke-dasharray="4 4" d="M23 22V114M165 28V120M105 70V144M83 2V79"/>
+          <path d="M18 28h10m-5-5v10M160 113h10m-5-5v10M100 140h10"/>
+        </g>
+        <g transform="translate(0 52)">
+          <g class="plate storage">
+            <path class="edge" d="M23 40v7l82 36 60-30v-7"/>
+            <path class="face" d="M23 40 83 10 165 46 105 76Z"/>
+            <path class="hatch" d="M26 42v5m4-3.3v5m4-3.2v5m4-3.2v5m4-3.3v5m4-3.2v5m4-3.3v5m4-3.2v5m4-3.2v5m4-3.3v5m4-3.2v5m4-3.3v5m4-3.2v5m4-3.3v5m4-3.2v5m4-3.2v5m4-3.3v5m4-3.2v5m4-3.3v5m4-3.2v5"/>
+            <path d="M105 76v7"/>
+            <path class="rail" d="M112 76 137 63.5m13-6.5 3-1.5m4-2 3-1.5"/>
+          </g>
+        </g>
+        <g transform="translate(0 26)">
+          <g class="plate compute">
+            <path class="edge" d="M23 40v7l82 36 60-30v-7"/>
+            <path class="face" d="M23 40 83 10 165 46 105 76Z"/>
+            <path class="contour" d="M34 40 83 15.5 154 46 105 70.5Z"/>
+            <path d="M105 76v7"/>
+            <path class="rail" d="M112 76 137 63.5m13-6.5 3-1.5m4-2 3-1.5"/>
+          </g>
+        </g>
+        <g class="plate query">
+          <path class="edge" d="M23 40v7l82 36 60-30v-7"/>
+          <path class="face" d="M23 40 83 10 165 46 105 76Z"/>
+          <path d="M105 76v7"/>
+          <path class="rail" d="M112 76 137 63.5m13-6.5 3-1.5m4-2 3-1.5"/>
+          <!-- Draw a flat table in its own axes, then project it onto the lid. -->
+          <g transform="matrix(1 .439 -1 .5 83 10)">
+            <path class="columns" d="M6 6h70v9H6Z"/>
+            <path class="signal" d="M6 33h70v10H6Z"/>
+            <path class="grid" d="M6 6h70v47H6ZM6 15h70M6 24h70M6 33h70M6 43h70M21 6v47M51 6v47M64 6v47"/>
+          </g>
+        </g>
       </svg>
       <aside class="stackIntro">
         <h2 class="vibeType"><img src="datavibes.svg?v=routes1" width="43" height="43" alt="">datavibes</h2>

@@ -208,7 +208,7 @@
     for (const b of buttons) b.onclick = ()=>send({type:"poa:layout",mode:b.dataset.layout});
     if (document.querySelector('meta[name="poa-warehouse"]')) {
       main.querySelector("#stackSummary span").textContent =
-        "Pick a figure and DuckDB runs its SQL in your browser, reading the warehouse’s Parquet files on demand.";
+        "Pick a figure. DuckDB runs its SQL in your browser and reads Parquet files on demand.";
     }
     main.querySelector("#compareStack").onclick = ()=>send({type:"poa:stack"});
     // Keep the normal link for new tabs, mobile, and very early clicks.

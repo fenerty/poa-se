@@ -4,7 +4,7 @@ Austin P. Fenerty · Present on Admission: Standard Error
 
 **The decline holds up.** From 2017 to 2024, the population covered by Original Medicare Part A shrank 12.4%. Inpatient group 470 discharges fell 87.5%. Even after adjusting for enrollment, the rate fell **85.7%**, from 1,343 to 192 discharges per 100,000 person-years.
 
-[Change the reference rate in the dashboard](../site/paired.html?demo=enrollment&v=withdraw1) or run the query below. Both use national counts. The [hospital comparison](outpatient-sources.md) explains the coding and site-of-care changes that complicate this trend.
+[Change the reference rate in the dashboard](../site/paired.html?demo=enrollment&v=sketch1) or run the query below. Both use national counts. The [hospital comparison](outpatient-sources.md) explains the coding and site-of-care changes that complicate this trend.
 
 ## Which population belongs under each count?
 
