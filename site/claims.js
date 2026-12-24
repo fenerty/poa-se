@@ -20,10 +20,12 @@
   // The portable review edition carries only the fiscal-year study rows.
   const warehouse = !!document.querySelector('meta[name="poa-warehouse"]');
   const chapters = ["coverage","mix","hospital","payment","lineage"];
+  const checks = ["quality","enrollment","spending"];
   const onward = ["Compare the Maine hospitals","Explore hospital records","Model reimbursement","Inspect the lineage","Test a published study"];
   const state = {pair:"maine", stage:0, drg:0, ccn:"200033", scope:"all", query:"", rule:0, az:"030024",
     year:2024, ...studyReplay.paper, studyMode:0, edition:"FY2014", seriesUnit:1,
     careYear:2024, careSource:0, careExtra:0,
+    checkMode:0, checkYear:2024, spendYear:2024, rateBase:0,
     get seriesClock() { return this.edition.startsWith("CY") ? 1 : 0; }};
   let totals, hospitals, groupsForYear;
   function useYear(year,source) {
@@ -334,7 +336,7 @@
   // The offline catalog has hospital rows for FY2014 only. Never let a
   // calendar-year estimate launch the superficially similar fiscal query.
   function studyMetric(row,key,text) {
-    if (state.period && !warehouse) return text;
+    if (main.className==="research" && state.period && !warehouse) return text;
     const expected=studyReplay.rounded(row[key],100);
     return '<a class="metric" href="catalog.html" data-catalog data-metric="'+key+'" data-expected="'+expected+
       '" title="Inspect this value in SQL">'+text+'</a>';
@@ -507,7 +509,8 @@
   // get an explicitly labeled home route, never an invented previous slide.
   const from = new URLSearchParams(location.search).get("from");
   const routes = new Map([["start","financial.html#start"],["further","financial.html#further"],
-    ["cases","financial.html#further"],["library","library.html"],["guide","guide.html#claims"],
+    ["cases","financial.html#further"],["checks","financial.html#further"],
+    ["library","library.html"],["guide","guide.html#claims"],
     ["tracker","tracker.html#claims"]]);
   const entry = routes.get(from);
   const pages = [coverage,mix,hospital,payment,lineage];
@@ -517,13 +520,12 @@
   // The year browser follows a separate series from both the claims roster
   // year and the editable 2014 assumptions. Returning restores all three.
   const keys = ["year","pair","stage","drg","ccn","scope","rule","az","weighting","cutoff","period","subset","rounding",
-    "studyMode","edition","seriesUnit","careYear","careSource","careExtra"];
+    "studyMode","edition","seriesUnit","careYear","careSource","careExtra",
+    "checkMode","checkYear","spendYear","rateBase"];
   const snapshot = ()=>keys.map(key=>state[key]).join(".");
   const defaults = snapshot();
-  // Study replay is the first of three investigations. Carry the same
-  // bounded selection token we use for the SQL editor across the document
-  // boundary. The next investigation can then return to the chosen edition,
-  // even if the reader changed the cutoff without triggering a full render.
+  // The first two investigations share one document. Pass both sets of
+  // controls across the boundary to the two financial investigations.
   function nextInvestigation() {
     const params = new URLSearchParams();
     if (entry) params.set("studyFrom",from);
@@ -532,7 +534,7 @@
   }
   function catalogLinks() {
     const step = main.className;
-    const example = step==="research" ? "study" : ["hospital","lineage"].includes(step) ? "bridge" : "volume";
+    const example = ["research","checks"].includes(step) ? "study" : ["hospital","lineage"].includes(step) ? "bridge" : "volume";
     const params = new URLSearchParams({from:"claims",step,example});
     if (entry) params.set("origin",from);
     // The lineage chapter can show a different year if the selected year
@@ -541,7 +543,22 @@
     if (snapshot()!==defaults) params.set("resume",snapshot());
     for (const link of document.querySelectorAll("[data-catalog]")) {
       const route = new URLSearchParams(params);
-      if (step==="research" && state.studyMode===2) {
+      if (step==="checks") {
+        // Use the opening figure for the standalone SQL button too. A
+        // metric link can ask for a different column of the same result.
+        const metric = link.dataset.metric || main.querySelector("[data-metric]")?.dataset.metric;
+        route.delete("example");
+        if (warehouse && metric) {
+          route.set("scope",checks[state.checkMode]);
+          route.set("year",state.checkMode===2 ? state.spendYear : state.checkYear);
+          route.set("scenario",String(state.rateBase));
+          route.set("metric",metric);
+        } else {
+          route.set("panel","files");
+          route.set("file","warehouse/medicare_checks.sql");
+          route.set("line","1");
+        }
+      } else if (step==="research" && state.studyMode===2) {
         route.delete("example");
         if (warehouse) {
           route.set("scope",state.careSource ? "psps" : "settings");
@@ -582,7 +599,7 @@
           route.set("weighting",state.weighting?"stay":"hospital");
         }
       }
-      if (step==="research" && window===parent) route.set("v","setting1");
+      if (example==="study" && window===parent) route.set("v","quality1");
       link.href="catalog.html?"+route;
     }
   }
@@ -591,6 +608,7 @@
     const token = params.get("resume")?.split(".");
     if (!token && params.get("study")==="years") state.studyMode=1;
     if (!token && params.get("study")==="outpatient") state.studyMode=2;
+    if (!token && checks.includes(params.get("study"))) state.checkMode=checks.indexOf(params.get("study"));
     // Earlier return links used a binary cutoff index and no rounding key.
     if (token?.length===12) {
       token[9]=token[9]==="1"?"99":"100";
@@ -598,6 +616,7 @@
     }
     if (token?.length===13) token.push("0","FY2014","1");
     if (token?.length===16) token.push("2024","0","0");
+    if (token?.length===19) token.push("0","2024","2024","0");
     if (token?.length!==keys.length) return render();
     const choice = Object.fromEntries(keys.map((key,i)=>[key,token[i]]));
     const year = annual.years.find(y=>String(y.year)===choice.year)?.year;
@@ -626,6 +645,12 @@
         state.careSource=choice.careSource==="1"?1:0;
         state.careExtra=choice.careExtra==="1"?1:0;
       }
+      // Quality and enrollment share a calendar. Spending has a longer
+      // series, so changing one selection must not move the other.
+      if (/^[0-2]$/.test(choice.checkMode)) state.checkMode=Number(choice.checkMode);
+      if (/^[0-2]$/.test(choice.rateBase)) state.rateBase=Number(choice.rateBase);
+      if (/^20(1[89]|2[0-4])$/.test(choice.checkYear)) state.checkYear=Number(choice.checkYear);
+      if (/^20(1[4-9]|2[0-4])$/.test(choice.spendYear)) state.spendYear=Number(choice.spendYear);
       for (const key of ["rule","weighting","period","subset","rounding"]) {
         if (choice[key]==="1") state[key]=1;
       }
@@ -633,26 +658,34 @@
   }
   function render(move=false) {
     const isStudy = location.hash==="#research";
+    const isCheck = location.hash==="#checks";
     const index = Math.max(0,chapters.indexOf(location.hash.slice(1)));
     const exploring = isStudy && main.querySelector("#study-options")?.open;
-    main.className = isStudy ? "research" : chapters[index];
-    main.innerHTML = '<section>'+(isStudy?research():pages[index]())+'</section>';
+    main.className = isStudy ? "research" : isCheck ? "checks" : chapters[index];
+    const content = isStudy ? research() : isCheck ? medicareChecks.render(state,{
+      heading,choose,detail,fmt,cents,studyMetric,warehouse
+    }) : pages[index]();
+    main.innerHTML = '<section>'+content+'</section>';
     if (isStudy && !state.studyMode && studyReplay.ready) {
       studyReplay.position(state);
       if (exploring) main.querySelector("#study-options").open=true;
     }
     catalogLinks();
-    document.querySelector("#progress").style.width = (isStudy?100/3:(index+1)*100/chapters.length)+"%";
-    const previous = isStudy ? (["cases","guide","tracker"].includes(from)?entry:"#lineage") :
+    const position = isStudy ? 1 : isCheck ? 2 : index+1;
+    const total = isStudy || isCheck ? 4 : chapters.length;
+    document.querySelector("#progress").style.width = position*100/total+"%";
+    const previous = isCheck ? (from==="checks" ? entry : "#research") :
+      isStudy ? (["cases","guide","tracker"].includes(from)?entry:"#lineage") :
       (index ? "#"+chapters[index-1] : entry || "financial.html");
-    const next = isStudy ? nextInvestigation() :
+    const next = isCheck ? nextInvestigation() : isStudy ? "#checks" :
       index===chapters.length-1 ? "#research" : "#"+chapters[index+1];
-    const action = index===1 && state.stage===0 && !isStudy ?
+    const label = isCheck ? "Replicate profit figures" : isStudy ? "Medicare cross-checks" : onward[index];
+    const action = index===1 && state.stage===0 ?
       '<button class="next" data-choice="stage" value="3">Hold the mix fixed</button>' :
-      '<a class="next" href="'+esc(next)+'">'+(isStudy?"Replicate profit figures":onward[index])+'</a>';
-    const back = !isStudy && index===0 && !entry ? "Warehouse" : "Back";
+      '<a class="next" href="'+esc(next)+'">'+label+'</a>';
+    const back = !isStudy && !isCheck && index===0 && !entry ? "Warehouse" : "Back";
     steps.innerHTML = '<a href="'+previous+'">← '+back+'</a><span class="caption">'+
-      (isStudy?"01 / 03":"0"+(index+1)+" / 05")+'</span>'+action;
+      '0'+position+' / 0'+total+'</span>'+action;
     if (move) {
       const title = main.querySelector("h1");
       title.tabIndex = -1;
@@ -666,7 +699,6 @@
       state.cutoff=target.valueAsNumber;
       paintStudy();
       catalogLinks();
-      steps.querySelector(".next").href=nextInvestigation();
       return;
     }
     if (target.id!=="find") return;
@@ -681,7 +713,8 @@
     if (!target.matches("select")) return;
     if (target.id==="year") return changeYear(Number(target.value));
     if (target.id==="cutoff") state.cutoff=target.value==="1"?99:100;
-    else state[target.id] = ["drg","period","subset","rounding","careYear"].includes(target.id) ? Number(target.value) : target.value;
+    else state[target.id] = ["drg","period","subset","rounding","careYear","checkYear","spendYear"].includes(target.id)
+      ? Number(target.value) : target.value;
     if (target.id==="pair") state.drg=0;
     if (target.id==="careYear" && !state.careSource && state.careYear<2020) state.careExtra=0;
     if (target.id==="scope") {

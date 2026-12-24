@@ -16,20 +16,27 @@ for (const [release, key, silver, gold] of [
   ["financial", "POA_FINANCE", 8, 5],
   ["claims", "POA_CLAIMS", 13, 7],
   ["inpatient", "POA_INPATIENT", 5, 6],
-  ["settings", "POA_SETTINGS", 4, 1]
+  ["settings", "POA_SETTINGS", 4, 1],
+  ["evidence", "POA_CHECKS", 4, 0]
 ]) {
-  // The care settings chart carries a release ID and aggregate series.
-  // Its file list lives in the separately checked public warehouse manifest.
-  load(release === "settings" ? "outpatient-data" : release + "-release");
+  // Chart assets carry a release ID and aggregate series. Their physical
+  // file lists live in the separately checked public warehouse manifest.
+  const charts = {settings:"outpatient-data", evidence:"checks-data"};
+  load(charts[release] || release + "-release");
   const receipt = context.window[key];
-  const names = release === "settings"
-    ? ["inpatient_geo", "outpatient_geo", "outpatient_provider", "claims_psps", "joint_activity"]
-    : Object.keys(receipt.manifest.tables);
-  if (release === "settings") {
+  let names;
+  if (release === "evidence") {
+    names = ["medicare_enrollment", "medicare_geography", "quality_intervals", "quality_national"];
+    assert.match(receipt.id, /^[a-f0-9]{16}$/);
+    assert.equal(receipt.coverage.length, 21);
+    assert.equal(receipt.spending.length, 11);
+    assert.equal(receipt.audit.unchanged, 1706);
+  } else if (release === "settings") {
+    names = ["inpatient_geo", "outpatient_geo", "outpatient_provider", "claims_psps", "joint_activity"];
     assert.match(receipt.id, /^[a-f0-9]{16}$/);
     assert.equal(receipt.rows.length, 25);
     assert.equal(receipt.psps.length, 24);
-  }
+  } else names = Object.keys(receipt.manifest.tables);
   const counts = {silver:0, gold:0};
   for (const name of names) {
     assert.ok(!seen.has(name), "Duplicate release table " + name);
@@ -46,7 +53,7 @@ assert.equal(layer("financial_dashboard"), "gold");
 assert.equal(layer("claims_legacy_national"), "silver");
 assert.equal(layer("inpatient_sensitivity"), "gold");
 assert.equal(layer("joint_activity"), "gold");
-assert.equal(seen.size, 49);
+assert.equal(seen.size, 53);
 assert.equal(layer("financial_unreviewed"), null);
 assert.equal(description("unreviewed"), null);
-console.log("All 49 warehouse tables accounted for. Bronze archives stay local.");
+console.log("All 53 warehouse tables accounted for. Bronze archives stay local.");

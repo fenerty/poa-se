@@ -68,7 +68,7 @@
     notices.href = "duckdb/licenses.txt";
     $("stackNotes").append(notices);
   } else if (local) {
-    $("stackSession").textContent = "Local session · DuckDB queries a private, read-only copy of 49 tables on this computer.";
+    $("stackSession").textContent = "Local session · DuckDB queries a private, read-only copy of 53 tables on this computer.";
     $("stackScope").textContent = "Use the warehouse schema for the complete financial, claims, inpatient, and care setting releases. Stopping the local server removes the temporary database.";
   }
   // Documentation must never replace the editor inside the paired frame.
@@ -84,18 +84,18 @@
   const preview = !local && from==="financial" && params.get("step")==="start" &&
     !params.has("metric") && !params.has("panel") && !params.has("example") &&
     rankingPreview.receive(params);
-  const chapters = from === "claims" ? ["coverage","mix","hospital","payment","lineage","research"] :
+  const chapters = from === "claims" ? ["coverage","mix","hospital","payment","lineage","research","checks"] :
     ["start","dashboard","ranking","filing","decision","lineage","further","research","california"];
   if (from === "financial" || from === "claims") {
     const step = params.get("step");
     const origin = params.get("origin");
     const dest = new URL(from + ".html", location.href);
     if (chapters.includes(step)) dest.hash = step;
-    if (from === "claims" && ["start","further","cases","library","guide","tracker"].includes(origin)) {
+    if (from === "claims" && ["start","further","cases","checks","library","guide","tracker"].includes(origin)) {
       dest.searchParams.set("from", origin);
     }
     const token = params.get("resume");
-    if (token && /^[a-z0-9.]{1,96}$/i.test(token)) dest.searchParams.set("resume", token);
+    if (token && /^[a-z0-9.]{1,160}$/i.test(token)) dest.searchParams.set("resume", token);
     back.href = dest.href;
     back.textContent = from === "claims" ? "← Medicare" : step==="start" ? "← Home" : "← Dashboard";
   } else if (from === "national") {
@@ -272,7 +272,7 @@ GROUP BY year;`});
   const tabs = document.querySelectorAll("[data-panel]");
   // The public folders organize releases. Every public table still
   // uses the warehouse schema, so the breadcrumb is the actual SQL name.
-  const releases = warehouse ? {claims:"Medicare claims",inpatient:"Inpatient history",settings:"Care settings",financial:"Hospital finance"} :
+  const releases = warehouse ? {claims:"Medicare claims",inpatient:"Inpatient history",settings:"Care settings",evidence:"Medicare evidence",financial:"Hospital finance"} :
     local ? {warehouse:"All selected local products"} : {bronze:"Source cells", silver:"Standardized records", gold:"Analysis tables"};
   const layers = {bronze:"Bronze",silver:"Silver",gold:"Gold"};
   const role = t => duck ? medallion.layer(t.name) : t.schema;
@@ -282,7 +282,7 @@ GROUP BY year;`});
   // Two claims_legacy tables arrived with inpatient history. Classify them
   // by their actual build receipt, independent of the physical name.
   const group = t => byLayer ? role(t) : !warehouse ? t.schema :
-    t.release===catalog.financial ? "financial" : t.release===catalog.claims ? "claims" : t.release===catalog.settings ? "settings" : "inpatient";
+    t.release===catalog.financial ? "financial" : t.release===catalog.claims ? "claims" : t.release===catalog.settings ? "settings" : t.release===catalog.evidence ? "evidence" : "inpatient";
   const openLayers = new Set(warehouse ? [] : Object.keys(releases));
   document.querySelector(".grouping").hidden = !duck;
   function regroup(next) {
@@ -952,7 +952,8 @@ GROUP BY year;`});
   // The ZIP has no CY study rows. Its standalone replay can still open
   // the model at the comparison without executing an unrelated FY query.
   const studySource = !warehouse && panel==="files" && params.get("from")==="claims" &&
-    params.get("step")==="research" && ["warehouse/inpatient_research.sql","pipeline/study_years.py","warehouse/joint_activity.sql","pipeline/psps.py"].includes(params.get("file"));
+    (params.get("step")==="checks" && params.get("file")==="warehouse/medicare_checks.sql" ||
+    params.get("step")==="research" && ["warehouse/inpatient_research.sql","pipeline/study_years.py","warehouse/joint_activity.sql","pipeline/psps.py"].includes(params.get("file")));
   const inspectOnly = studySource || (warehouse || paired) && ["columns","lineage","sample","files","dbt"].includes(panel);
   const firstQuery = preview ? "preview" : metric ? "dashboard" : examples.has(initial) ? initial : examples.keys().next().value;
   openQuery(firstQuery,false,!inspectOnly && !routeError && !preview?.draft);
@@ -967,7 +968,7 @@ GROUP BY year;`});
     fail(routeError);
   }
   if (panel === "dbt") showPanel("files","dbt/tests/maine_worksheet.sql",1);
-  else if (studySource) showPanel("files",params.get("file"),({"pipeline/study_years.py":55,"pipeline/psps.py":87,"warehouse/joint_activity.sql":1})[params.get("file")] || 39);
+  else if (studySource) showPanel("files",params.get("file"),({"pipeline/study_years.py":55,"pipeline/psps.py":87,"warehouse/medicare_checks.sql":1,"warehouse/joint_activity.sql":1})[params.get("file")] || 39);
   else if (["columns","lineage","sample","files"].includes(panel)) showPanel(panel);
 
   if (!paired) return;
@@ -1029,7 +1030,9 @@ WHERE p.year = ${year} AND p.ccn = '${ccn}';`
       query = await resolveMetric(route);
       if (!query) return;
       const financeCheck = sourcePage==="financial" && ["dashboard","decision","lineage"].includes(route.get("step"));
-      const studyCheck = sourcePage==="claims" && route.get("step")==="research" && ["replay","years","settings","psps"].includes(route.get("scope"));
+      const studyCheck = sourcePage==="claims" && (
+        route.get("step")==="research" && ["replay","years","settings","psps"].includes(route.get("scope")) ||
+        route.get("step")==="checks" && ["quality","enrollment","spending"].includes(route.get("scope")));
       if ((financeCheck || studyCheck) &&
           panel==="editor" && Number.isFinite(expected?.value) &&
           typeof expected.label==="string" && expected.label.trim() && expected.label.length<=40) {

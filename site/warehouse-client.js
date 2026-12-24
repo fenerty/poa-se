@@ -11,7 +11,7 @@ const warehouseClient = {
     const bytes = await response.arrayBuffer();
     const hash = new Uint8Array(await crypto.subtle.digest("SHA-256",bytes));
     if (Array.from(hash,b=>b.toString(16).padStart(2,"0")).join("")!==
-        "3b09cbd3c17afc30e75872c5e9d45d8519576dbaff2fdd5f7a7e270501ce1cf2")
+        "2f94508e4c99eb437bcc6ae3a82c709a3709c1737f660d185fb6bdf2bd3f56ce")
       throw Error("Warehouse verification failed. Refresh to load the current release.");
     const catalog = JSON.parse(new TextDecoder().decode(bytes));
     if (window.POA_FINANCE?.id !== catalog.financial) throw Error("Refresh to match the financial release.");
@@ -19,6 +19,6 @@ const warehouseClient = {
   },
   worker() {
     // Resolve against the site's base even when the briefing is served at /.
-    return new Worker(new URL("duckdb.js?v=setting1",document.baseURI));
+    return new Worker(new URL("duckdb.js?v=quality1",document.baseURI));
   }
 };

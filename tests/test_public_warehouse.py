@@ -8,15 +8,15 @@ from unittest.mock import patch
 
 import duckdb
 
-from pipeline import outpatient, public_warehouse as public
+from pipeline import benchmark, outpatient, public_warehouse as public
 
 
 class PublicationBoundary(unittest.TestCase):
     """These checks also run in a checkout without any retained data."""
 
     def test_projection_requires_explicit_fields(self):
-        self.assertEqual(len(public.FIELDS), 49)
-        self.assertEqual(sum(len(v.split()) for v in public.FIELDS.values()), 747)
+        self.assertEqual(len(public.FIELDS), 53)
+        self.assertEqual(sum(len(v.split()) for v in public.FIELDS.values()), 810)
         self.assertEqual(sum(map(len, public.OMITTED.values())), 5)
         for name, value in public.FIELDS.items():
             fields = value.split()
@@ -78,9 +78,9 @@ class PublicEvidence(unittest.TestCase):
         return self.db.sql(query).fetchone()
 
     def test_all_types_counts_and_partitions(self):
-        self.assertEqual(sum(len(t["files"]) for t in self.tables), 108)
-        self.assertEqual(sum(t["count"] for t in self.tables), 12_010_333)
-        self.assertEqual(sum(t["bytes"] for t in self.tables), 188_623_104)
+        self.assertEqual(sum(len(t["files"]) for t in self.tables), 112)
+        self.assertEqual(sum(t["count"] for t in self.tables), 12_327_138)
+        self.assertEqual(sum(t["bytes"] for t in self.tables), 190_803_588)
         for table in self.tables:
             name = table["name"]
             field, values = public.PARTITIONS.get(name, (None, [None]))
@@ -123,6 +123,39 @@ class PublicEvidence(unittest.TestCase):
             sum(aligned) FROM inpatient_year"""), (102_841_783, 1_298_381_530_579, 76_776_238, 14_825))
         self.assertEqual(self.row("SELECT sum(discharges) FROM claims_legacy_service"), (49_553_297,))
         self.assertEqual(self.row("SELECT sum(discharges) FROM claims_legacy_national"), (60_591_058,))
+
+    def test_medicare_evidence_scope_and_withdrawn_intervals(self):
+        # A monthly beneficiary count, an annual all-age population, and
+        # successive publication dates each need a different grouping key.
+        expected = {
+            "medicare_enrollment": (9_676, "year, month, state"),
+            "medicare_geography": (616, "year, geo_level, geography"),
+            "quality_intervals": (306_503, "revision, source_file, source_row"),
+            "quality_national": (10, "revision, measure"),
+        }
+        self.assertEqual(self.metadata["evidence"], benchmark.edition())
+        self.assertEqual({t["name"] for t in self.tables if t["release"] == self.metadata["evidence"]},
+                         set(expected))
+        for table, (count, grain) in expected.items():
+            with self.subTest(table=table):
+                self.assertEqual(self.row(f"SELECT count(*), count(DISTINCT ({grain})) FROM {table}"),
+                                 (count, count))
+        self.assertNotIn("facility", self.db.table("quality_intervals").columns)
+        self.assertEqual(self.row("""SELECT sum(original_a), sum(original_b)
+            FROM medicare_enrollment WHERE year=2024 AND geo_level='National'"""),
+                         (403_262_596, 335_785_706))
+        self.assertEqual(self.row("""SELECT count(*), count(actual_pc), count(standardized_pc)
+            FROM medicare_geography WHERE geography IN ('Territory','ZZ')"""), (22, 0, 0))
+        self.assertEqual(self.row("""SELECT beneficiaries FROM medicare_geography
+            WHERE year=2024 AND geo_level='National'"""), (27_732_177,))
+        # Retrieve August by its own CSV locator. September has a distinct
+        # record number. The rate stays available when the interval vanishes.
+        self.assertEqual(self.row("""SELECT count(*), count(a.low_estimate), count(s.low_estimate),
+            count(s.score), count_if(s.score IS DISTINCT FROM a.score)
+            FROM quality_intervals s JOIN quality_intervals a
+              ON a.revision='2026-08-13' AND a.source_file=s.source_file AND a.source_row=s.august_row
+             AND a.measure=s.measure AND a.period_start=s.period_start AND a.period_end=s.period_end
+            WHERE s.revision='2026-09-30' AND s.measure='COMP_HIP_KNEE'"""), (4790, 1706, 0, 1706, 0))
 
     def test_care_setting_grains_and_disclosure(self):
         # Aggregate levels overlap. Include geography and service levels in

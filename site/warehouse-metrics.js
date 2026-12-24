@@ -417,6 +417,75 @@ SELECT ${columns}
 FROM relative_size;`};
   }
 
+  // Reuse the exact Gold SELECT that produced each chart. No URL text
+  // becomes SQL until the value has matched the finite set of choices.
+  function checkMetric(params,key) {
+    if (params.get("from")!=="claims") return;
+    const scope=params.get("scope"), year=params.get("year"), scenario=params.get("scenario");
+    let table,name,note,view,columns,where="",field=key;
+    if (scope==="quality") {
+      table="quality_intervals";
+      // An exploratory check across differently scaled measures. Work
+      // within each measure. Missing intervals stay null after suppression.
+      if (key==="other_measures") {
+        return {table:"warehouse.quality_intervals",name:"Did the pattern repeat?",
+          source:["pipeline/benchmark.py",29,25,31],
+          note:"More negative correlations mean larger caseloads tend to have narrower intervals. OP measures provide a check outside the withdrawal. Reporting windows differ.",
+          sql:`-- Keep every measure, even if an entire release has no intervals.
+-- Compare associations within measures, never the rates across them.
+WITH signals AS (
+  SELECT measure, revision, count(low_estimate) AS intervals,
+         round(corr(ln(cases), ln(high_estimate / low_estimate)), 3) AS association
+  FROM warehouse.quality_intervals
+  WHERE revision IN ('2026-05-13','2026-08-13','2026-09-30')
+  GROUP BY measure, revision
+)
+SELECT measure,
+       max(association) FILTER (revision='2026-05-13') AS may,
+       max(association) FILTER (revision='2026-08-13') AS august,
+       max(intervals) FILTER (revision='2026-08-13') AS august_intervals,
+       max(intervals) FILTER (revision='2026-09-30') AS september_intervals
+FROM signals
+GROUP BY measure
+ORDER BY CASE WHEN measure LIKE '%HIP_KNEE' THEN 0 ELSE 1 END, measure;`};
+      }
+      const width=/^(may|august)_width_(25|50|100|200|500)$/.exec(key);
+      if (width) {
+        view="quality_widths";
+        name="Interval width by case count";
+        note="Median interval width as a percentage of the rate. May and August used different reporting windows. CMS withdrew the August intervals.";
+        field=width[1]+"_width";
+        columns="band may_width august_width may_count august_count";
+        where=" WHERE band = "+width[2];
+      } else {
+        view="quality_diff";
+        name="What did CMS withdraw?";
+        note="Matched on facility, measure, and dates before publication. August comparisons are withdrawn. Never use them to rank hospitals.";
+        columns="matched benchmark unchanged changed removed labels better worse small inconsistent touching";
+      }
+    } else if (scope==="enrollment" && /^20(1[89]|2[0-4])$/.test(year) && /^[012]$/.test(scenario)) {
+      table="medicare_enrollment";
+      view="enrollment_effect";
+      name=year+" · Original Medicare Part A";
+      note="Compare 2017 with "+year+" using "+["the 2017 rate","the later rate","the mean of both rates"][scenario]+". This is a decomposition of DRG 470 volume.";
+      columns="year scenario baseline stays decline part_a_2017 part_a rate_2017 rate_now exposure_drop rate_drop fewer share residual";
+      where=" WHERE year = "+year+" AND scenario = "+scenario;
+    } else if (scope==="spending" && /^20(1[4-9]|2[0-4])$/.test(year)) {
+      table="medicare_geography";
+      view="spending_ranks";
+      name=year+" · Actual and standardized spending";
+      note="All ages, by residence. Rank all 50 states and DC first. CMS standardizes payments, but health needs can still differ.";
+      columns="year jurisdictions moved ca_actual fl_actual ca_standard fl_standard actual_gap standard_gap ca_before fl_before ca_after fl_after ca_stays fl_stays actual_spread standard_spread";
+      where=" WHERE year = "+year;
+    } else return;
+    const allowed=columns.split(" ");
+    if (!allowed.includes(field)) return;
+    const body=model("warehouse/medicare_checks.sql",view);
+    const output=[field===key ? field : field+" AS "+key,...allowed.filter(x=>x!==field)];
+    return {table:"warehouse."+table,name,note,source:body.source(field),
+      sql:query([cte(view,body.sql)],"SELECT "+output.join(", ")+"\nFROM "+view+where)};
+  }
+
   function metric(params) {
     const key = params.get("metric");
     if (!key || params.get("from")==="national") return;
@@ -424,6 +493,7 @@ FROM relative_size;`};
       case "dashboard": return dashboard(params,key);
       case "decision": return scenario(params,key);
       case "coverage": return coverage(params,key);
+      case "checks": return checkMetric(params,key);
       case "research":
         if (["psps","settings"].includes(params.get("scope"))) return careSettings(params,key);
         if (params.get("scope")==="years") return annualStudy(params,key);

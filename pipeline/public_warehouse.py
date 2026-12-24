@@ -18,12 +18,23 @@ HOME = ROOT / "data/public-warehouse"
 RELEASES = dict(financial="594e952b3ec457b4", claims="ea7a36c7fa228737", release="fe51b73094277b21")
 # Review this independently of the candidate. The manifest binds the schema,
 # sample rows, parents, and SHA-256 digest of every content-addressed file.
-MANIFEST_SHA256 = "3b09cbd3c17afc30e75872c5e9d45d8519576dbaff2fdd5f7a7e270501ce1cf2"
+MANIFEST_SHA256 = "2f94508e4c99eb437bcc6ae3a82c709a3709c1737f660d185fb6bdf2bd3f56ce"
 
 # Positive list of public fields. See docs/public-fields.md for the audit.
 # Selecting by name also prevents excluded columns reaching Parquet metadata
 # (e.g., column statistics), previews, or the browser's information schema.
 FIELDS = {
+    "medicare_enrollment": ("year month geo_level state fips geography total original ma_other total_a "
+                            "original_a ma_other_a total_b original_b ma_other_b total_ab original_ab "
+                            "ma_other_ab source_row"),
+    "medicare_geography": ("year geo_level geography fips beneficiaries actual_total standardized_total "
+                           "actual_pc standardized_pc ip_actual_pc ip_standardized_pc ip_stays_per_1000 "
+                           "op_actual_pc op_standardized_pc op_visits_per_1000 asc_actual_pc "
+                           "asc_standardized_pc asc_events_per_1000 source_row"),
+    "quality_intervals": ("revision source_file source_row measure period_start period_end cases score "
+                          "low_estimate high_estimate comparison footnote august_row interval_status"),
+    "quality_national": ("revision source_file source_row measure period_start period_end national_rate "
+                         "better same worse too_few"),
     "inpatient_geo": "year geo_level fips geography drg discharges avg_charge avg_total avg_medicare source_row",
     "outpatient_geo": ("year geo_level fips geography service_level hcpcs apc beneficiaries services "
                        "service_charge service_allowed service_payment source_row"),
@@ -297,7 +308,7 @@ def check_suppression(db):
 
 def checked_sources(db):
     """Validate the selected release chain, including all original Parquet hashes."""
-    from pipeline import claims, financial, inpatient, outpatient
+    from pipeline import benchmark, claims, financial, inpatient, outpatient
 
     key, history = inpatient.attach(db)
     require(dict(release=key, financial=history["financial"], claims=history["claims"]) == RELEASES,
@@ -314,6 +325,9 @@ def checked_sources(db):
     for name, count in outpatient.attach(db).items():
         require(name not in products, "Duplicate setting table")
         products[name] = (outpatient.edition(), count)
+    for name, count in benchmark.attach(db).items():
+        require(name not in products, "Duplicate Medicare evidence table")
+        products[name] = (benchmark.edition(), count)
     require(products.keys() == FIELDS.keys(), "Review changed warehouse tables")
     check_suppression(db)
     return products
@@ -345,8 +359,8 @@ def export(db, stage, name, select, partition, value):
     # A positional comparison avoids a large hash aggregation on the ZIP tables.
     result.create_view("exported_part", replace=True)
     count, differences = db.sql(f"""
-        SELECT count(*), count_if(original IS DISTINCT FROM exported)
-        FROM ({select}) AS original POSITIONAL JOIN exported_part AS exported
+        SELECT count(*), count_if(source_record IS DISTINCT FROM exported)
+        FROM ({select}) AS source_record POSITIONAL JOIN exported_part AS exported
     """).fetchone()
     require(count and not differences, "Changed values in " + stem)
     digest = sha256(output.read_bytes()).hexdigest()
@@ -397,7 +411,8 @@ def build(stage):
             if partition:
                 table["partition"] = partition
             tables.append(table)
-    manifest = dict(**RELEASES, settings=products["joint_activity"][0], tables=tables)
+    manifest = dict(**RELEASES, settings=products["joint_activity"][0],
+                    evidence=products["quality_intervals"][0], tables=tables)
     (stage / "manifest.json").write_bytes(workspace.encode(manifest) + b"\n")
     return manifest
 

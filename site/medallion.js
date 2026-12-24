@@ -31,7 +31,8 @@ const medallion = (() => {
     // distinct from the calendar series and the study's matched input rows.
     "claims_legacy_service", "claims_legacy_national", "inpatient_provider",
     "inpatient_service", "inpatient_study",
-    "inpatient_geo", "outpatient_geo", "outpatient_provider", "claims_psps"
+    "inpatient_geo", "outpatient_geo", "outpatient_provider", "claims_psps",
+    "medicare_enrollment", "medicare_geography", "quality_intervals", "quality_national"
   ]);
   const gold = new Set([
     "financial_dashboard", "financial_comparisons", "financial_maine",

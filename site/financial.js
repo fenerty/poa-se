@@ -493,6 +493,7 @@
       '<p class="intro">Next I’ll compare Medicare payments in Bangor and Portland. You can give both hospitals the same mix of cases and see how much of the gap remains.</p>'+
       '<div class="block"><h2>Skip ahead to an investigation</h2><div class="space">'+
       '<a class="route" href="claims.html?from=cases#research">Would you budget for $70.5 million in Medicare savings?</a>'+
+      '<a class="route" href="claims.html?from=checks#checks">What went wrong with the hip and knee complication benchmarks?</a>'+
       '<a class="route" href="#research">Why did three published profit figures stop matching?</a>'+
       '<a class="route" href="#california">How did one filing turn California’s surplus into a loss?</a></div></div>'+
       detail("Archive and source notes",'<p>These links open the earlier site.</p>'+
@@ -544,23 +545,23 @@
   // Hash routes support the browser's Back button and direct chapter links
   // under both file and HTTPS URLs. Controls change only the current chapter.
   const views = {dashboard:executive, ranking:compare, filing, decision, lineage, further, research, california};
-  // The last three picker entries form a single sequence across two files.
+  // The last four picker entries form a single sequence across two files.
   // Preserve the Medicare controls on Back, but never follow a URL received
   // from the query string. The claims renderer checks each selection again.
   function previousStudy() {
     const params = new URLSearchParams(location.search);
-    const link = new URL("claims.html#research",document.baseURI);
+    const link = new URL("claims.html#checks",document.baseURI);
     const from = params.get("studyFrom"), token = params.get("studyResume");
-    if (["start","further","cases","library","guide","tracker"].includes(from)) link.searchParams.set("from",from);
+    if (["start","further","cases","checks","library","guide","tracker"].includes(from)) link.searchParams.set("from",from);
     if (token && /^[a-z0-9.]{1,160}$/i.test(token)) link.searchParams.set("resume",token);
     return link.href;
   }
   const investigations = new Map([
-    ["research", {number:2,previous:previousStudy(),next:"#california",label:"California surplus"}],
-    ["california", {number:3,previous:"#research",next:"financial.html#start",label:"Return to start"}]
+    ["research", {number:3,previous:previousStudy(),next:"#california",label:"California surplus"}],
+    ["california", {number:4,previous:"#research",next:"financial.html#start",label:"Return to start"}]
   ]);
   // Back retraces a shortcut from the Medicare preview. A direct link or
-  // chapter selection follows the normal order of the three investigations.
+  // chapter selection follows the normal order of the four investigations.
   let shortcut;
   // Keep the live region mounted while the rest of the chapter is replaced.
   const announcement = document.createElement("div");
@@ -585,7 +586,7 @@
     // keeping #start as a real destination for Back and shared links.
     const investigation = investigations.get(page);
     if (!investigation || (page==="research" && shortcut==="california")) shortcut=undefined;
-    const total = investigation ? 3 : chapters.length - 1;
+    const total = investigation ? 4 : chapters.length - 1;
     const position = investigation?.number ?? i;
     nav.hidden = i===0;
     document.querySelector("#progress").style.width = position*100/total+"%";

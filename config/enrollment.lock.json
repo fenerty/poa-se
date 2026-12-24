@@ -1,0 +1,15 @@
+{
+  "catalog": "https://data.cms.gov/data.json",
+  "dataset": "https://data.cms.gov/summary-statistics-on-beneficiary-enrollment/medicare-and-medicaid-reports/medicare-monthly-enrollment",
+  "files": [
+    {
+      "edition": "2026-08",
+      "modified": "2026-11-24",
+      "retrieved": "2026-12-24T00:41:47.149535+00:00",
+      "url": "https://data.cms.gov/sites/default/files/2026-11/8c142282-f324-449e-8002-cd9ee6fadc95/Medicare%20Monthly%20Enrollment%20Data_August%202026.csv",
+      "rows": 590454,
+      "bytes": 217145420,
+      "sha256": "d838710e40aae5a56d8de9c831a53bc9f619104f3db1eb1a5a00389329374689"
+    }
+  ]
+}
