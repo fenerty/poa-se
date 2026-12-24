@@ -64,8 +64,9 @@
     if (data?.type==="poa:chapter" && /^[a-z]+$/.test(data.step)) location.hash=data.step;
     if (data?.type!=="poa:navigate") return;
     if (data.direction==="next") steps.querySelector(".next")?.click();
-    // Optional financial studies have a single return link to the briefing.
-    if (data.direction==="back") (steps.querySelector("a:first-child") || steps.querySelector("a.next"))?.click();
+    // Standalone and paired presentations follow the same explicit links.
+    // A missing Back link must never act as a request to go forward.
+    if (data.direction==="back") steps.querySelector("a:first-child:not(.next)")?.click();
   });
   document.addEventListener("click",event=>{
     const link = event.target.closest("a[href]");

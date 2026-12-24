@@ -16,23 +16,25 @@ The selected local [financial release](docs/financial.md) `594e952b3ec457b4` and
 
 ## Can you reproduce the result?
 
-[Does the payment gap hold up over time?](https://apf.fyi/poa-se/site/paired.html?demo=years&v=years1) At the same 100-stay cutoff, the FY2014 gap survives a geographic adjustment. By calendar 2024, the observed gap and the comparison using equal state shares point in opposite directions. Explore each year and [check the populations and methods](docs/claims-research.md#does-the-payment-gap-hold-up-over-time).
+[Did the missing inpatient joint replacements move outpatient?](https://apf.fyi/poa-se/site/paired.html?demo=outpatient&v=setting1) Medicare’s national count of inpatient discharges in group 470 fell by 450,436 between 2017 and 2024. CMS reports 317,419 hospital outpatient hip and knee replacement services in 2024, equivalent to **70.5% of that decline**. Compare the [hospital files](docs/outpatient-sources.md) with [surgeons’ bills](docs/psps.md). An operation can appear in both. These summaries cannot trace individual patients or reproduce the payment study across settings.
 
-[Replay the Medicare study](https://apf.fyi/poa-se/site/paired.html?demo=medicare). What happens if every discharge gets equal weight? The same 458,259 stays give a hypothetical payment difference of $57.2 million instead of the published $70.5 million. Move the volume cutoff, compare the financial matches, and check the calculation in SQL. Neither estimate establishes what Medicare would save by moving patients.
+[Does the payment gap hold up over time?](https://apf.fyi/poa-se/site/paired.html?demo=years&v=setting1) At the same 100-stay cutoff, the FY2014 gap survives a geographic adjustment. By calendar 2024, the observed gap and the comparison using equal state shares point in opposite directions. Explore each year and [check the populations and methods](docs/claims-research.md#does-the-payment-gap-hold-up-over-time).
 
-[Try the Maine simulator](https://apf.fyi/poa-se/site/paired.html?demo=maine). I found the same $1.18 billion on two lines in Bangor’s filing. Switch from **As filed** to **Count once**. Bangor falls from first to second on the published list, and the combined patient-service margin for Maine’s 17 eligible short-term hospitals falls from +1.00% to −19.83%. That’s a reason to ask the hospital about those two lines. The original figures stay intact.
+[Replay the Medicare study](https://apf.fyi/poa-se/site/paired.html?demo=medicare&v=setting1). What happens if every discharge gets equal weight? The same 458,259 stays give a hypothetical payment difference of $57.2 million instead of the published $70.5 million. Move the volume cutoff, compare the financial matches, and check the calculation in SQL. Neither estimate establishes what Medicare would save by moving patients.
+
+[Try the Maine simulator](https://apf.fyi/poa-se/site/paired.html?demo=maine&v=setting1). I found the same $1.18 billion on two lines in Bangor’s filing. Switch from **As filed** to **Count once**. Bangor falls from first to second on the published list, and the combined patient-service margin for Maine’s 17 eligible short-term hospitals falls from +1.00% to −19.83%. That’s a reason to ask the hospital about those two lines. The original figures stay intact.
 
 Choose **Query plan** to see where DuckDB spent time during a measured rerun in your browser. Choose **Trace the filing** and **Play trace** to follow the revenue from the original summary row through the worksheet checks to the dashboard.
 
-On wide screens, the [homepage](https://apf.fyi/poa-se/) opens the analysis on the left and a larger datavibes workspace on the right. Select **Combined margin** to run the model with your filters. **Matches** means the SQL reproduced the dashboard value. The Maine investigation shows why a filing can still be wrong. Use the chapter picker to jump to the ranking or Medicare claims.
+On wide screens, the [homepage](https://apf.fyi/poa-se/) opens the analysis on the left and a larger datavibes workspace on the right. Select **Combined margin** to run the model with your filters. **Matches** means the SQL reproduced the dashboard value. The Maine investigation shows why a filing can still be wrong. Continue from the Medicare study to the [profit replication](https://apf.fyi/poa-se/site/paired.html?demo=profit&v=setting1) and the [California surplus](https://apf.fyi/poa-se/site/paired.html?demo=california&v=setting1). Back restores the study selection.
 
-On a phone, start with the [compact view](site/financial.html?view=compact#start). Switch the source for the Maine ranking, take its SQL into datavibes, or [alternate each chapter with its evidence](site/paired.html).
+On a phone, start with the [compact view](site/financial.html?view=compact#start). Switch the source for the Maine ranking, take its SQL into datavibes, or [alternate each chapter with its evidence](site/paired.html). Tap the step counter to open the chapter picker.
 
-The catalog groups the 44 tables by release or [medallion layer](https://apf.fyi/poa-se/site/catalog.html?group=medallion&panel=lineage). DuckDB-Wasm reads the [public fields](docs/public-fields.md) from Parquet as needed. The 9,909,766 stored rows overlap across analyses.
+The catalog groups the 49 tables by release or [medallion layer](https://apf.fyi/poa-se/site/catalog.html?group=medallion&panel=lineage). DuckDB-Wasm reads the [public fields](docs/public-fields.md) from Parquet as needed. The 12,010,333 stored rows overlap across analyses.
 
-Select the file count beside the result to open **Query details**. Switch between **SQL editor** and [Project files](site/catalog.html?panel=files) to inspect the SQL, dbt tests, and Python code. The [workspace guide](docs/catalog.md) explains which calculations started in Python and how the offline edition works.
+Select the file count beside the result to open **Query details**. Switch between **SQL editor** and [Project files](site/catalog.html?panel=files) to inspect 30 files covering SQL, dbt tests, and Python code. The offline ZIP includes the care settings summary and the calculation code. On the live site, DuckDB runs the query against Parquet in your browser. The [workspace guide](docs/catalog.md) explains which calculations started in Python and how the offline edition works.
 
-With the retained releases, run `python -B -m pipeline.local_workspace --open` for all 44 tables in a private DuckDB session. The [local application](https://github.com/fenerty/poa-se/blob/main/pipeline/local_workspace.py) requires the original build environment. No local service is required to use the public website.
+With the retained releases, run `python -B -m pipeline.local_workspace --open` for all 49 tables in a private DuckDB session. The [local application](https://github.com/fenerty/poa-se/blob/main/pipeline/local_workspace.py) requires the original build environment. No local service is required to use the public website.
 
 ## What changes when each stay gets equal weight?
 
@@ -56,7 +58,7 @@ The [claims comparison](site/claims.html) separates Medicare’s share from tota
 
 ## How I built the Medicare warehouse
 
-I preserved **15 archive editions, 92,299 filings and 967,098 selected S-3 worksheet cells**. The financial layer adds 2,941,625 current G-2 and G-3 cells. The claims layer links calendar years to actual fiscal dates. Of 3,044 providers in the 2024 inpatient file, only 1,207 had an eligible financial report covering precisely the same dates.
+I preserved **15 archive editions, 92,299 filings, and 967,098 selected S-3 worksheet cells**. The financial layer adds 2,941,625 current G-2 and G-3 cells. The claims layer links calendar years to actual fiscal dates. Of 3,044 providers in the 2024 inpatient file, only 1,207 had an eligible financial report covering precisely the same dates.
 
 At the University of Washington, a later cost report omitted **$34,505,484 and 221,660 hours** of physician administration. Six Medicare wage releases retained the entry. I traced all 119 discrepancies in the comparison to individual worksheet lines. The arithmetic identifies what changed. Whether a payment was wrong is a separate question.
 

@@ -1,0 +1,325 @@
+{
+  "catalog": "https://data.cms.gov/data.json",
+  "files": [
+    {
+      "table": "inpatient_geo",
+      "year": 2013,
+      "modified": "2023-05-10",
+      "url": "https://data.cms.gov/sites/default/files/2023-05/dbee128c-28d2-4c64-b711-9c2528eed2f0/MUP_IHP_RY23_P03_V10_DY13_GEO.CSV",
+      "encoding": "utf-8",
+      "bytes": 3279881,
+      "sha256": "a8a483ca0c5a175790c5c992cc61a5bb4a87978f757bdd6b84af14b6901f56bc",
+      "rows": 28487
+    },
+    {
+      "table": "inpatient_geo",
+      "year": 2014,
+      "modified": "2023-05-10",
+      "url": "https://data.cms.gov/sites/default/files/2023-05/8938c5bd-da0f-4810-b696-cdad9a6b7ed8/MUP_IHP_RY23_P03_V10_DY14_GEO.CSV",
+      "encoding": "utf-8",
+      "bytes": 3283748,
+      "sha256": "4905b2c1ae6b2ff991b92d5920d284b449cc83862e28612ef9497fcd368b4561",
+      "rows": 28493
+    },
+    {
+      "table": "inpatient_geo",
+      "year": 2015,
+      "modified": "2023-05-10",
+      "url": "https://data.cms.gov/sites/default/files/2023-05/b3cb61a4-7b3f-4508-ba0c-a3ffe3a1001e/MUP_IHP_RY23_P03_V10_DY15_GEO.CSV",
+      "encoding": "utf-8",
+      "bytes": 3312977,
+      "sha256": "58f91537542d9db9c0d3c96eb09bc94d705dba7ccd8920fb9694255297f1d469",
+      "rows": 28727
+    },
+    {
+      "table": "inpatient_geo",
+      "year": 2016,
+      "modified": "2023-05-10",
+      "url": "https://data.cms.gov/sites/default/files/2023-05/37a92da8-fe11-4f52-b96c-04211cfafb2a/MUP_IHP_RY23_P03_V10_DY16_GEO.CSV",
+      "encoding": "utf-8",
+      "bytes": 3302763,
+      "sha256": "2f4732569bf69e6531091956a831764b3041139d40c1c3c7bda8faa2402b7b5b",
+      "rows": 28601
+    },
+    {
+      "table": "inpatient_geo",
+      "year": 2017,
+      "modified": "2023-05-10",
+      "url": "https://data.cms.gov/sites/default/files/2023-05/997006a4-cc2b-48ed-8b59-4c7ed6d2833f/MUP_IHP_RY23_P03_V10_DY17_GEO.CSV",
+      "encoding": "utf-8",
+      "bytes": 3265921,
+      "sha256": "49c4bde3f849be23366244a8cad5938f5821bb6e789143f4259b407557cce22c",
+      "rows": 28280
+    },
+    {
+      "table": "inpatient_geo",
+      "year": 2018,
+      "modified": "2023-05-10",
+      "url": "https://data.cms.gov/sites/default/files/2023-05/9c685ed4-a63c-4d22-9027-f225ce631c56/MUP_IHP_RY23_P03_V10_DY18_GEO.CSV",
+      "encoding": "utf-8",
+      "bytes": 3254502,
+      "sha256": "4b1e3c432a50982965d53d6416d8cd44e65acce4c09924c88431c57dda57e30c",
+      "rows": 28197
+    },
+    {
+      "table": "inpatient_geo",
+      "year": 2019,
+      "modified": "2023-05-10",
+      "url": "https://data.cms.gov/sites/default/files/2023-05/f07177de-e932-4b1a-a754-eac7bdfc4b28/MUP_IHP_RY23_P03_V10_DY19_GEO.CSV",
+      "encoding": "utf-8",
+      "bytes": 3224776,
+      "sha256": "95e18e101c524ce1ffb905183e8e8e7f34111908c4b3c89c5df493b6f40211b8",
+      "rows": 27936
+    },
+    {
+      "table": "inpatient_geo",
+      "year": 2020,
+      "modified": "2023-05-10",
+      "url": "https://data.cms.gov/sites/default/files/2023-05/ef9ecf4c-ad7c-4112-881e-ccb9a83acb1c/MUP_IHP_RY23_P03_V10_DY20_GEO.CSV",
+      "encoding": "utf-8",
+      "bytes": 3103480,
+      "sha256": "ddf4d5aaf5f22a4c6859b32757d381020aa8ec13a5cbb8ca77e0af21cb28c683",
+      "rows": 26859
+    },
+    {
+      "table": "inpatient_geo",
+      "year": 2021,
+      "modified": "2023-05-10",
+      "url": "https://data.cms.gov/sites/default/files/2023-05/ee35f629-d386-426e-b51e-70451cf896d2/MUP_IHP_RY23_P03_V10_DY21_GEO.CSV",
+      "encoding": "utf-8",
+      "bytes": 3067709,
+      "sha256": "ea8aa2f23b23a11d5b286c63897b2e10fe498ee734f509ce63a3ecc536c3ca0a",
+      "rows": 26574
+    },
+    {
+      "table": "inpatient_geo",
+      "year": 2022,
+      "modified": "2024-06-04",
+      "url": "https://data.cms.gov/sites/default/files/2024-05/a9f5e5e4-b214-4a3f-97f6-b4f3d7e34cfa/MUP_INP_RY24_P03_V10_DY22_Geo.CSV",
+      "encoding": "utf-8",
+      "bytes": 3033505,
+      "sha256": "f5960b3a96699e7b24e9b2c0f04d04b9170a0d27a6db3bbf1d969e15456c280a",
+      "rows": 26260
+    },
+    {
+      "table": "inpatient_geo",
+      "year": 2023,
+      "modified": "2025-05-22",
+      "url": "https://data.cms.gov/sites/default/files/2025-05/e76f04f1-58da-450e-9f2f-129223992821/MUP_INP_RY25_P03_V10_DY23_Geo.CSV",
+      "encoding": "utf-8",
+      "bytes": 3060177,
+      "sha256": "f03afdcd099b58b1e5dcdac388d6bcbe02714a0b24ffdb7d6fd5753e0bf42102",
+      "rows": 26479
+    },
+    {
+      "table": "inpatient_geo",
+      "year": 2024,
+      "modified": "2026-04-23",
+      "url": "https://data.cms.gov/sites/default/files/2026-04/4517a6a1-adeb-4345-9f3d-a95391a470db/MUP_INP_RY26_P03_V10_DY24_Geo.CSV",
+      "encoding": "utf-8",
+      "bytes": 3066131,
+      "sha256": "5a969e72a231f70f8087cf8f3efce329369c02d9069ddfbe2765122fb5411728",
+      "rows": 26571
+    },
+    {
+      "table": "outpatient_geo",
+      "year": 2015,
+      "modified": "2021-01-11",
+      "url": "https://data.cms.gov/sites/default/files/2020-06/MUP_OHP_R19_P04_V40_D15_Geo.csv",
+      "encoding": "utf-8",
+      "bytes": 1868096,
+      "sha256": "00f57ffc2885652ffebf11f58c8030e31c0f5442fe9d0935005385bbd7eba13b",
+      "rows": 9902
+    },
+    {
+      "table": "outpatient_geo",
+      "year": 2016,
+      "modified": "2020-07-10",
+      "url": "https://data.cms.gov/sites/default/files/2020-06/MUP_OHP_R19_P04_V40_D16_Geo.csv",
+      "encoding": "utf-8",
+      "bytes": 4609469,
+      "sha256": "22b2801c2176b5c3f494d63bd3362957ca5123c845b1ea3f7dfa062980a1fc49",
+      "rows": 27828
+    },
+    {
+      "table": "outpatient_geo",
+      "year": 2017,
+      "modified": "2020-10-15",
+      "url": "https://data.cms.gov/sites/default/files/2020-06/MUP_OHP_R19_P04_V40_D17_Geo.csv",
+      "encoding": "utf-8",
+      "bytes": 13973146,
+      "sha256": "1e1690e8d23372a3e49b2ba720bc16c6ddae5533ade33a675362c1456cf54b9e",
+      "rows": 86083
+    },
+    {
+      "table": "outpatient_geo",
+      "year": 2018,
+      "modified": "2021-06-07",
+      "url": "https://data.cms.gov/sites/default/files/2020-11/MUP_OHP_R20_P04_V10_D18_Geo_0.csv",
+      "encoding": "utf-8",
+      "bytes": 14371743,
+      "sha256": "b381e60ae1fba990a09458183c8656957a59326fe1cbb68d7e95a2b640a49124",
+      "rows": 87913
+    },
+    {
+      "table": "outpatient_geo",
+      "year": 2019,
+      "modified": "2021-08-31",
+      "url": "https://data.cms.gov/sites/default/files/2021-08/MUP_OUT_RY21_P04_V10_DY19_Geo.csv",
+      "encoding": "utf-8",
+      "bytes": 15096790,
+      "sha256": "64a978eccd21217e31f562b52f204b9440b22591c8336ecd8a3e5df13108dca0",
+      "rows": 92481
+    },
+    {
+      "table": "outpatient_geo",
+      "year": 2020,
+      "modified": "2024-06-04",
+      "url": "https://data.cms.gov/sites/default/files/2024-06/2b035ff9-f248-4fe5-a51e-1a756729e1de/MUP_OUT_RY24_P04_V10_DY20_Geo.csv",
+      "encoding": "utf-8",
+      "bytes": 14649089,
+      "sha256": "655133333841aa6b463069b1161ed60d17a4521b672e6dbd517a89b26aebcec7",
+      "rows": 90183
+    },
+    {
+      "table": "outpatient_geo",
+      "year": 2021,
+      "modified": "2024-06-04",
+      "url": "https://data.cms.gov/sites/default/files/2024-06/ced83326-3281-4132-bbf2-b33bef69a4a6/MUP_OUT_RY24_P04_V10_DY21_Geo.csv",
+      "encoding": "utf-8",
+      "bytes": 16084506,
+      "sha256": "e003189983e1675bf213c3e18ff8205ef88ef6c04debd158924b41fed8dbb7f3",
+      "rows": 94740
+    },
+    {
+      "table": "outpatient_geo",
+      "year": 2022,
+      "modified": "2024-06-04",
+      "url": "https://data.cms.gov/sites/default/files/2024-06/8fae8166-71cc-41d1-bb7e-4fb6a43a5ce2/MUP_OUT_RY24_P04_V10_DY22_Geo.csv",
+      "encoding": "utf-8",
+      "bytes": 14673378,
+      "sha256": "cb92befef6da46d2bbcec77b9e5031edaa07b0b5531aa89291fb32ceea290a91",
+      "rows": 90591
+    },
+    {
+      "table": "outpatient_geo",
+      "year": 2023,
+      "modified": "2025-06-26",
+      "url": "https://data.cms.gov/sites/default/files/2025-06/469ced3a-3abe-4c56-96d5-4e36fc2460ef/MUP_OUT_RY25_P04_V10_DY23_Geo.csv",
+      "encoding": "utf-8",
+      "bytes": 14534260,
+      "sha256": "8e4cb5ec69139528f4148ae257c7aa79d294e94ed1085756518eabd4ef58c966",
+      "rows": 90034
+    },
+    {
+      "table": "outpatient_geo",
+      "year": 2024,
+      "modified": "2026-06-25",
+      "url": "https://data.cms.gov/sites/default/files/2026-06/32491150-3e8f-4feb-95e4-3f66a355951a/MUP_OUT_RY26_P04_V10_DY24_Geo.csv",
+      "encoding": "utf-8",
+      "bytes": 14443527,
+      "sha256": "2681715054b7292666e19fecf13115efc3faf2b126cd02c6f96965249c81d281",
+      "rows": 89021
+    },
+    {
+      "table": "outpatient_provider",
+      "year": 2015,
+      "modified": "2021-01-11",
+      "url": "https://data.cms.gov/sites/default/files/2020-06/MUP_OHP_R19_P04_V40_D15_Prov_Svc.csv",
+      "encoding": "utf-8",
+      "bytes": 7829599,
+      "sha256": "2f7f351768d9bf803f81874898781e334ac34d5e498bbff2e1f62096d157a7f3",
+      "rows": 33326
+    },
+    {
+      "table": "outpatient_provider",
+      "year": 2016,
+      "modified": "2020-07-10",
+      "url": "https://data.cms.gov/sites/default/files/2020-06/MUP_OHP_R19_P04_V40_D16_Prov_Svc.csv",
+      "encoding": "utf-8",
+      "bytes": 13006635,
+      "sha256": "e5c3e82c2ed6750723283d06d493284d4ae7c7084589192fcfd37b37a5f54626",
+      "rows": 54909
+    },
+    {
+      "table": "outpatient_provider",
+      "year": 2017,
+      "modified": "2020-10-28",
+      "url": "https://data.cms.gov/sites/default/files/2020-06/MUP_OHP_R19_P04_V40_D17_Prov_Svc.csv",
+      "encoding": "utf-8",
+      "bytes": 26658032,
+      "sha256": "4531f1444905d980e3244967e18bb008a7e8a8bcae3ffc3131e0e3ec4558ccb3",
+      "rows": 110462
+    },
+    {
+      "table": "outpatient_provider",
+      "year": 2018,
+      "modified": "2021-06-07",
+      "url": "https://data.cms.gov/sites/default/files/2020-11/MUP_OHP_R20_P04_V10_D18_Prov_Svc.csv",
+      "encoding": "utf-8",
+      "bytes": 26846994,
+      "sha256": "78bf77864e6d1365de0d784de5aabbbcd0d53a60ecd0945d14e6cfbb023b3ac1",
+      "rows": 110477
+    },
+    {
+      "table": "outpatient_provider",
+      "year": 2019,
+      "modified": "2021-08-31",
+      "url": "https://data.cms.gov/sites/default/files/2021-08/MUP_OUT_RY21_P04_V10_DY19_Prov_Svc.csv",
+      "encoding": "cp1252",
+      "bytes": 28024272,
+      "sha256": "2ca7579cdf18615ff0e675637c7a1d4f658c29fc8f9669246dd7459b257b9a61",
+      "rows": 115507
+    },
+    {
+      "table": "outpatient_provider",
+      "year": 2020,
+      "modified": "2024-06-04",
+      "url": "https://data.cms.gov/sites/default/files/2024-06/62b3e7e6-674f-4f74-8c52-c1e32d3905eb/MUP_OUT_RY24_P04_V10_DY20_Prov_Svc.csv",
+      "encoding": "cp1252",
+      "bytes": 28256068,
+      "sha256": "dce72a27cf17fdee9195b36c1bc13d04e9499e6b2c0f485b65102e0e5764f62f",
+      "rows": 116767
+    },
+    {
+      "table": "outpatient_provider",
+      "year": 2021,
+      "modified": "2024-06-04",
+      "url": "https://data.cms.gov/sites/default/files/2024-06/657f3480-6e15-4978-8e4d-78bfa03b7a79/MUP_OUT_RY24_P04_V10_DY21_Prov_Svc.csv",
+      "encoding": "cp1252",
+      "bytes": 28422219,
+      "sha256": "c663874c34b3714e587a0ec8c395f19d376ac01cc825e83b5a87cbd0828c03aa",
+      "rows": 118087
+    },
+    {
+      "table": "outpatient_provider",
+      "year": 2022,
+      "modified": "2024-06-04",
+      "url": "https://data.cms.gov/sites/default/files/2024-06/860428c0-6102-4fff-812d-57c7860613e5/MUP_OUT_RY24_P04_V10_DY22_Prov_Svc.csv",
+      "encoding": "cp1252",
+      "bytes": 28215534,
+      "sha256": "a30571f24dc482267488621f1e1e1f5982ee30c7f8a36ef56b726f3dbbe49cea",
+      "rows": 116459
+    },
+    {
+      "table": "outpatient_provider",
+      "year": 2023,
+      "modified": "2025-08-22",
+      "url": "https://data.cms.gov/sites/default/files/2025-08/bceaa5e1-e58c-4109-9f05-832fc5e6bbc8/MUP_OUT_RY25_P04_V10_DY23_Prov_Svc.csv",
+      "encoding": "utf-8",
+      "bytes": 28172823,
+      "sha256": "0f61ed6800ca0b4f8344975c2ce9eae708f6cc795734b57dd329a7efc30d91aa",
+      "rows": 116799
+    },
+    {
+      "table": "outpatient_provider",
+      "year": 2024,
+      "modified": "2026-06-25",
+      "url": "https://data.cms.gov/sites/default/files/2026-06/794975f5-e335-4cbf-8e87-982c834a9639/MUP_OUT_RY26_P04_V10_DY24_Prov_Svc.csv",
+      "encoding": "utf-8",
+      "bytes": 28075954,
+      "sha256": "f293918edbf675190c5ea76bbd1cdad06cca8ed4aea6ea922e34b5f28288aca7",
+      "rows": 116182
+    }
+  ]
+}

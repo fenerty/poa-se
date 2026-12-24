@@ -23,6 +23,7 @@
   const onward = ["Compare the Maine hospitals","Explore hospital records","Model reimbursement","Inspect the lineage","Test a published study"];
   const state = {pair:"maine", stage:0, drg:0, ccn:"200033", scope:"all", query:"", rule:0, az:"030024",
     year:2024, ...studyReplay.paper, studyMode:0, edition:"FY2014", seriesUnit:1,
+    careYear:2024, careSource:0, careExtra:0,
     get seriesClock() { return this.edition.startsWith("CY") ? 1 : 0; }};
   let totals, hospitals, groupsForYear;
   function useYear(year,source) {
@@ -444,7 +445,10 @@
 
   function research() {
     if (!studyReplay.ready) return '<p role="alert">The study and warehouse releases differ. Refresh to load a matching edition.</p>';
-    const modes='<div class="studyViews">'+choose("studyMode",["2014 replay","Across years"],"Study view")+'</div>';
+    const modes='<div class="studyViews">'+choose("studyMode",["2014 replay","Across years","Outpatient"],"Study view")+'</div>';
+    if (state.studyMode===2) return modes+outpatient.render(state,{
+      heading,choose,detail,fmt,cents,studyMetric,warehouse
+    });
     if (state.studyMode) return modes+studyYears.render(state,{
       heading,choose,detail,fmt,cents,signedGap,studyMetric,warehouse
     });
@@ -513,9 +517,19 @@
   // The year browser follows a separate series from both the claims roster
   // year and the editable 2014 assumptions. Returning restores all three.
   const keys = ["year","pair","stage","drg","ccn","scope","rule","az","weighting","cutoff","period","subset","rounding",
-    "studyMode","edition","seriesUnit"];
+    "studyMode","edition","seriesUnit","careYear","careSource","careExtra"];
   const snapshot = ()=>keys.map(key=>state[key]).join(".");
   const defaults = snapshot();
+  // Study replay is the first of three investigations. Carry the same
+  // bounded selection token we use for the SQL editor across the document
+  // boundary. The next investigation can then return to the chosen edition,
+  // even if the reader changed the cutoff without triggering a full render.
+  function nextInvestigation() {
+    const params = new URLSearchParams();
+    if (entry) params.set("studyFrom",from);
+    if (snapshot()!==defaults) params.set("studyResume",snapshot());
+    return "financial.html"+(params.size ? "?"+params : "")+"#research";
+  }
   function catalogLinks() {
     const step = main.className;
     const example = step==="research" ? "study" : ["hospital","lineage"].includes(step) ? "bridge" : "volume";
@@ -527,7 +541,19 @@
     if (snapshot()!==defaults) params.set("resume",snapshot());
     for (const link of document.querySelectorAll("[data-catalog]")) {
       const route = new URLSearchParams(params);
-      if (step==="research" && state.studyMode) {
+      if (step==="research" && state.studyMode===2) {
+        route.delete("example");
+        if (warehouse) {
+          route.set("scope",state.careSource ? "psps" : "settings");
+          route.set("year",state.careYear);
+          route.set("scenario",outpatient.extra(state) ? "expanded" : "base");
+          route.set("metric",link.dataset.metric || "relative_pct");
+        } else {
+          route.set("panel","files");
+          route.set("file",state.careSource ? "pipeline/psps.py" : "warehouse/joint_activity.sql");
+          route.set("line",state.careSource ? "87" : "1");
+        }
+      } else if (step==="research" && state.studyMode) {
         const row=studyYears.lookup(state.edition);
         route.delete("example");
         if (warehouse && row) {
@@ -556,7 +582,7 @@
           route.set("weighting",state.weighting?"stay":"hospital");
         }
       }
-      if (step==="research" && window===parent) route.set("v","years1");
+      if (step==="research" && window===parent) route.set("v","setting1");
       link.href="catalog.html?"+route;
     }
   }
@@ -564,12 +590,14 @@
     const params = new URLSearchParams(location.search);
     const token = params.get("resume")?.split(".");
     if (!token && params.get("study")==="years") state.studyMode=1;
+    if (!token && params.get("study")==="outpatient") state.studyMode=2;
     // Earlier return links used a binary cutoff index and no rounding key.
     if (token?.length===12) {
       token[9]=token[9]==="1"?"99":"100";
       token.push("0");
     }
     if (token?.length===13) token.push("0","FY2014","1");
+    if (token?.length===16) token.push("2024","0","0");
     if (token?.length!==keys.length) return render();
     const choice = Object.fromEntries(keys.map((key,i)=>[key,token[i]]));
     const year = annual.years.find(y=>String(y.year)===choice.year)?.year;
@@ -593,7 +621,10 @@
       if (studyYears.lookup(choice.edition)) {
         state.edition=choice.edition;
         state.seriesUnit=choice.seriesUnit==="0"?0:1;
-        state.studyMode=choice.studyMode==="1"?1:0;
+        state.studyMode=choice.studyMode==="2"?2:choice.studyMode==="1"?1:0;
+        if (/^20(1[89]|2[0-4])$/.test(choice.careYear)) state.careYear=Number(choice.careYear);
+        state.careSource=choice.careSource==="1"?1:0;
+        state.careExtra=choice.careExtra==="1"?1:0;
       }
       for (const key of ["rule","weighting","period","subset","rounding"]) {
         if (choice[key]==="1") state[key]=1;
@@ -611,17 +642,17 @@
       if (exploring) main.querySelector("#study-options").open=true;
     }
     catalogLinks();
-    document.querySelector("#progress").style.width = (isStudy?100:(index+1)*100/chapters.length)+"%";
+    document.querySelector("#progress").style.width = (isStudy?100/3:(index+1)*100/chapters.length)+"%";
     const previous = isStudy ? (["cases","guide","tracker"].includes(from)?entry:"#lineage") :
       (index ? "#"+chapters[index-1] : entry || "financial.html");
-    const next = isStudy ? (from==="cases"?"claims.html?from=further":"financial.html") :
+    const next = isStudy ? nextInvestigation() :
       index===chapters.length-1 ? "#research" : "#"+chapters[index+1];
     const action = index===1 && state.stage===0 && !isStudy ?
       '<button class="next" data-choice="stage" value="3">Hold the mix fixed</button>' :
-      '<a class="next" href="'+next+'">'+(isStudy?(from==="cases"?"Explore Medicare claims":"Return to the warehouse"):onward[index])+'</a>';
+      '<a class="next" href="'+esc(next)+'">'+(isStudy?"Replicate profit figures":onward[index])+'</a>';
     const back = !isStudy && index===0 && !entry ? "Warehouse" : "Back";
     steps.innerHTML = '<a href="'+previous+'">← '+back+'</a><span class="caption">'+
-      (isStudy?"Study replay":"0"+(index+1)+" / 05")+'</span>'+action;
+      (isStudy?"01 / 03":"0"+(index+1)+" / 05")+'</span>'+action;
     if (move) {
       const title = main.querySelector("h1");
       title.tabIndex = -1;
@@ -635,6 +666,7 @@
       state.cutoff=target.valueAsNumber;
       paintStudy();
       catalogLinks();
+      steps.querySelector(".next").href=nextInvestigation();
       return;
     }
     if (target.id!=="find") return;
@@ -649,8 +681,9 @@
     if (!target.matches("select")) return;
     if (target.id==="year") return changeYear(Number(target.value));
     if (target.id==="cutoff") state.cutoff=target.value==="1"?99:100;
-    else state[target.id] = ["drg","period","subset","rounding"].includes(target.id) ? Number(target.value) : target.value;
+    else state[target.id] = ["drg","period","subset","rounding","careYear"].includes(target.id) ? Number(target.value) : target.value;
     if (target.id==="pair") state.drg=0;
+    if (target.id==="careYear" && !state.careSource && state.careYear<2020) state.careExtra=0;
     if (target.id==="scope") {
       const rows=matches();
       if (!rows.some(h=>h.ccn===state.ccn)) state.ccn=rows[0]?.ccn || "";
@@ -684,6 +717,7 @@
       const key = button.dataset.choice;
       // Each calendar has its own anchor. Never infer an overlapping
       // fiscal year from a calendar selection with the same printed date.
+      if (key==="careSource" && state.careSource!==Number(button.value)) state.careExtra=0;
       if (key==="seriesClock") {
         const calendar=button.value==="1"?"CY":"FY";
         if (!state.edition.startsWith(calendar)) state.edition=calendar==="CY"?"CY2024":"FY2014";

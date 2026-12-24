@@ -22,12 +22,13 @@
   const embedded = window!==parent && new URLSearchParams(location.search).get("embed")==="1";
   const send = (frame,message)=>frame.contentWindow.postMessage(message,offline ? "*" : location.origin);
   const notify = data=>{ if (embedded) parent.postMessage(data,offline ? "*" : location.origin); };
-  let expected, intro=true, stackPending=false;
+  let expected, studyResume, intro=true, stackPending=false;
   let mode = "both", phase = "story", slide, route, sent, loaded = false;
   let previousEvidence = false;
   const modes = document.querySelectorAll("[data-mode]");
   const picker = get("chapters");
   const topics = document.querySelectorAll("[data-topic]");
+  const studies = document.querySelector('[data-topic="claims.research"]');
   const first = ()=>embedded && !narrow.matches && slide?.family==="financial" && slide.step==="dashboard";
   const showIntro = visible=>notify({type:"poa:intro",visible});
   if (embedded) {
@@ -63,17 +64,25 @@
     const params = new URLSearchParams(route);
     const files = ["files","dbt"].includes(params.get("panel"));
     const evidence = files ? "Source" : "SQL";
-    const part = slide.family==="claims" ? "Medicare" : "Finance";
     picker.value = slide.family+"."+slide.step;
     picker.disabled = false;
-    const topic = slide.family==="financial" ? "financial.dashboard" :
-      slide.step==="research" ? "claims.research" : "claims.coverage";
+    // A financial source can belong to the same investigation sequence as
+    // the Medicare replay. Use the chapter group, not the document name.
+    const group = picker.selectedOptions[0].parentElement;
+    const topic = group.firstElementChild.value;
+    studies.textContent = topic===studies.dataset.topic && slide.family==="financial" ? group.label : "Study replay";
     for (const tab of topics) {
       if (tab.dataset.topic===topic) tab.setAttribute("aria-current","true");
       else tab.removeAttribute("aria-current");
     }
-    get("status").textContent = alternate() ? (phase==="story" ? "Dashboard" : evidence)+" · "+slide.number :
-      mode==="sql" ? part+" · "+slide.number : slide.number;
+    const prefix = alternate() ? (phase==="story" ? group.dataset.section : evidence) :
+      mode==="sql" ? group.dataset.section : "";
+    const status = get("status");
+    if (prefix) {
+      const context=document.createElement("span");
+      context.textContent=prefix;
+      status.replaceChildren(context,slide.number);
+    } else status.textContent=slide.number;
     get("next").textContent = (alternate() && phase==="story" ? (files ? "View source" : "View SQL") : slide.next)+" →";
     get("back").textContent = first() && !intro ? "← Intro" :
       alternate() && phase==="sql" ? "← Dashboard" : "← Back";
@@ -114,8 +123,18 @@
     const [family,step] = picker.value.split(".");
     previousEvidence=false;
     showIntro(false);
-    if (family===slide.family) send(left,{type:"poa:chapter",step});
-    else left.src = presentationURL((family==="financial" ? "financial.html?paired=1" : "claims.html?from=further&paired=1")+"#"+step);
+    if (family===slide.family) return send(left,{type:"poa:chapter",step});
+    // A jump from the picker bypasses the study's Next link. Supply the
+    // same selection token whichever investigation the visitor picks.
+    const claims=family==="claims";
+    const target=new URL(claims ? "claims.html" : "financial.html",document.baseURI);
+    target.searchParams.set("paired","1");
+    if (claims) target.searchParams.set("from","further");
+    if (studyResume && (step==="research" || step==="california")) {
+      target.searchParams.set(claims ? "resume" : "studyResume",studyResume);
+    }
+    target.hash=step;
+    left.src=presentationURL(target);
   }
   picker.onchange=jump;
   for (const tab of topics) tab.onclick=()=>{
@@ -174,6 +193,7 @@
     if (data.type==="poa:home") {
       if (!embedded) return location.assign(presentationURL("financial.html#start"));
       if (narrow.matches) return notify({type:"poa:exit"});
+      studyResume=null;
       showIntro(true);
       choose("both");
       left.src=presentationURL("financial.html?paired=1#dashboard");
@@ -186,6 +206,7 @@
       // Resetting the study can restore the same assumptions after the
       // visitor inspected a group mean. Follow the highlighted total again.
       const replay = data.family==="claims" && data.step==="research";
+      if (replay) studyResume=new URLSearchParams(data.route).get("resume");
       if (changed || previousEvidence || slide.route!==data.route || (replay && route!==data.route)) {
         phase=previousEvidence ? "sql" : "story";
         previousEvidence=false;
@@ -209,8 +230,11 @@
   refresh();
   // Install the listeners first, so cached pages cannot miss their handshake.
   const demo=new URLSearchParams(location.search).get("demo");
-  left.src=presentationURL(demo==="years" ? "claims.html?paired=1&study=years#research" :
+  left.src=presentationURL(demo==="outpatient" ? "claims.html?paired=1&study=outpatient#research" :
+    demo==="years" ? "claims.html?paired=1&study=years#research" :
     demo==="medicare" ? "claims.html?paired=1#research" :
+    demo==="profit" ? "financial.html?paired=1#research" :
+    demo==="california" ? "financial.html?paired=1#california" :
     "financial.html?paired=1#"+(demo==="maine" ? "decision" : "dashboard"));
   right.src=presentationURL("catalog.html?paired=1&panel=columns");
   notify({type:"poa:player-ready"});

@@ -144,7 +144,7 @@ const viewport = width => ({width, height:width === 320 ? 568 : 850});
       const result = await el("#results").innerText();
       if (hosted) {
         assert.match(await el("#connection").innerText(),/DuckDB/);
-        assert.equal(await el("#tree [data-table]").count(),44);
+        assert.equal(await el("#tree [data-table]").count(),49);
         assert.equal(await el("script[src*='offline-metrics'],script[src*='catalog-data']").count(),0);
         assert.doesNotMatch(await el("#sourceRoute").innerText(),/SQLite/);
       }

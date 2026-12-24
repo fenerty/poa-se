@@ -62,14 +62,14 @@
   window.openStackGuide = openStackGuide;
   $("about").onclick = openStackGuide;
   if (warehouse) {
-    $("stackSession").textContent = "Public site · DuckDB-Wasm queries 44 read-only tables in your browser.";
+    $("stackSession").textContent = "Public site · DuckDB-Wasm queries 49 read-only tables in your browser.";
     $("stackScope").textContent = "Browse Silver and Gold tables by release or medallion layer. Bronze source files stay local. Filtering warehouse.inpatient_service by year = 2024 loads one year. Joins may load all years.";
     const notices = make("a","Software licenses");
     notices.href = "duckdb/licenses.txt";
     $("stackNotes").append(notices);
   } else if (local) {
-    $("stackSession").textContent = "Local session · DuckDB queries a private, read-only copy of 44 tables on this computer.";
-    $("stackScope").textContent = "Use the warehouse schema for the complete financial, claims, and inpatient releases. Stopping the local server removes the temporary database.";
+    $("stackSession").textContent = "Local session · DuckDB queries a private, read-only copy of 49 tables on this computer.";
+    $("stackScope").textContent = "Use the warehouse schema for the complete financial, claims, inpatient, and care setting releases. Stopping the local server removes the temporary database.";
   }
   // Documentation must never replace the editor inside the paired frame.
   if (paired) for (const link of document.querySelectorAll("dialog a[href]")) {
@@ -270,9 +270,9 @@ GROUP BY year;`});
     rankingPreview.connect(back,preview.state,()=>active==="preview" ? editor.value : saved.get("preview"));
   }
   const tabs = document.querySelectorAll("[data-panel]");
-  // The three public folders organize releases. Every public table still
+  // The public folders organize releases. Every public table still
   // uses the warehouse schema, so the breadcrumb is the actual SQL name.
-  const releases = warehouse ? {claims:"Medicare claims",inpatient:"Inpatient history",financial:"Hospital finance"} :
+  const releases = warehouse ? {claims:"Medicare claims",inpatient:"Inpatient history",settings:"Care settings",financial:"Hospital finance"} :
     local ? {warehouse:"All selected local products"} : {bronze:"Source cells", silver:"Standardized records", gold:"Analysis tables"};
   const layers = {bronze:"Bronze",silver:"Silver",gold:"Gold"};
   const role = t => duck ? medallion.layer(t.name) : t.schema;
@@ -282,7 +282,7 @@ GROUP BY year;`});
   // Two claims_legacy tables arrived with inpatient history. Classify them
   // by their actual build receipt, independent of the physical name.
   const group = t => byLayer ? role(t) : !warehouse ? t.schema :
-    t.release===catalog.financial ? "financial" : t.release===catalog.claims ? "claims" : "inpatient";
+    t.release===catalog.financial ? "financial" : t.release===catalog.claims ? "claims" : t.release===catalog.settings ? "settings" : "inpatient";
   const openLayers = new Set(warehouse ? [] : Object.keys(releases));
   document.querySelector(".grouping").hidden = !duck;
   function regroup(next) {
@@ -952,7 +952,7 @@ GROUP BY year;`});
   // The ZIP has no CY study rows. Its standalone replay can still open
   // the model at the comparison without executing an unrelated FY query.
   const studySource = !warehouse && panel==="files" && params.get("from")==="claims" &&
-    params.get("step")==="research" && ["warehouse/inpatient_research.sql","pipeline/study_years.py"].includes(params.get("file"));
+    params.get("step")==="research" && ["warehouse/inpatient_research.sql","pipeline/study_years.py","warehouse/joint_activity.sql","pipeline/psps.py"].includes(params.get("file"));
   const inspectOnly = studySource || (warehouse || paired) && ["columns","lineage","sample","files","dbt"].includes(panel);
   const firstQuery = preview ? "preview" : metric ? "dashboard" : examples.has(initial) ? initial : examples.keys().next().value;
   openQuery(firstQuery,false,!inspectOnly && !routeError && !preview?.draft);
@@ -967,7 +967,7 @@ GROUP BY year;`});
     fail(routeError);
   }
   if (panel === "dbt") showPanel("files","dbt/tests/maine_worksheet.sql",1);
-  else if (studySource) showPanel("files",params.get("file"),params.get("file")==="pipeline/study_years.py"?55:39);
+  else if (studySource) showPanel("files",params.get("file"),({"pipeline/study_years.py":55,"pipeline/psps.py":87,"warehouse/joint_activity.sql":1})[params.get("file")] || 39);
   else if (["columns","lineage","sample","files"].includes(panel)) showPanel(panel);
 
   if (!paired) return;
@@ -1029,7 +1029,7 @@ WHERE p.year = ${year} AND p.ccn = '${ccn}';`
       query = await resolveMetric(route);
       if (!query) return;
       const financeCheck = sourcePage==="financial" && ["dashboard","decision","lineage"].includes(route.get("step"));
-      const studyCheck = sourcePage==="claims" && route.get("step")==="research" && ["replay","years"].includes(route.get("scope"));
+      const studyCheck = sourcePage==="claims" && route.get("step")==="research" && ["replay","years","settings","psps"].includes(route.get("scope"));
       if ((financeCheck || studyCheck) &&
           panel==="editor" && Number.isFinite(expected?.value) &&
           typeof expected.label==="string" && expected.label.trim() && expected.label.length<=40) {
@@ -1052,7 +1052,7 @@ WHERE p.year = ${year} AND p.ccn = '${ccn}';`
         note:"The published revenue puts Eastern Maine first. Order by state_usd to compare the state accounts.",
         sql:query.sql.replace("ORDER BY state_usd DESC","ORDER BY published_usd DESC")};
     } else if (!route.has("panel")) return;
-    return {query,panel,file,line,group,check,replay:["replay","years"].includes(route.get("scope"))};
+    return {query,panel,file,line,group,check,replay:["replay","years","settings","psps"].includes(route.get("scope"))};
   }
 
   // Distinct filters may select the same measure. Use the verified model

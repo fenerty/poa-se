@@ -35,6 +35,16 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
     const work = selector=>player.frameLocator("#catalogFrame").locator(selector);
     const chapter = step=>story("#story."+step).waitFor();
     const next = async step=>{ await el("#next").click(); if (step) await chapter(step); };
+    // Both source documents use #research. A picker changes immediately,
+    // so wait for the chapter's own label after its frame has rendered.
+    const investigation = async (value,number,title)=>{
+      await el("#next").filter({hasText:title}).waitFor();
+      await el('#chapters option:checked[value="'+value+'"]').waitFor({state:"attached"});
+      assert.ok((await el("#status").innerText()).endsWith("0"+number+" / 03"));
+      assert.equal(await el("#next").innerText(),title+" →");
+      assert.equal(await el('.topics [aria-current]').getAttribute("data-topic"),"claims.research");
+      await fits();
+    };
     const result = async text=>{
       await work("#results tbody tr").first().filter({hasText:text}).waitFor();
       await work("#run:not(.stop):enabled").waitFor();
@@ -223,6 +233,7 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
     assert.equal(await story(".ft-check").count(),0);
     await fits();
     await next("further");
+    assert.equal(await el("#chapters option:checked").textContent(),"Medicare preview");
     for (const [step,file] of [["research","financial_research"],["california","financial_gold"]]) {
       await story('a[href="#'+step+'"]').click();
       await chapter(step);
@@ -248,6 +259,7 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
     const provider = await story("[data-hospital][data-year]").getAttribute("data-hospital");
     await result(new RegExp(provider));
     await next("research");
+    await investigation("claims.research",1,"Replicate profit figures");
     // Verify the actual SQL in each edition, in addition to the instant
     // chart. The signed estimate can reverse in the smaller matched set.
     const matchesStudy = async (total,label)=>{
@@ -325,6 +337,41 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
     if (root || live) await matchesStudy(/-4\.39/,"−$4.39");
     await story('[data-choice="seriesUnit"][value="0"]').click();
     if (root || live) await matchesStudy(/234\.5/,"+$234.50");
+    await next();
+    await investigation("financial.research",2,"California surplus");
+    await work('#workfiles[data-path="warehouse/financial_research.sql"]').waitFor();
+    await next("california");
+    await investigation("financial.california",3,"Return to start");
+    await work('#workfiles[data-path="warehouse/financial_gold.sql"]').waitFor();
+    await el("#back").click();
+    await investigation("financial.research",2,"California surplus");
+    await el("#back").click();
+    await investigation("claims.research",1,"Replicate profit figures");
+    await story('[data-edition="CY2023"][aria-pressed="true"]').waitFor();
+    assert.equal(await story('[data-choice="seriesUnit"][aria-pressed="true"]').getAttribute("value"),"0");
+    // Professional submissions are separate from the hospital bills.
+    const care = (key,i)=>story('[data-choice="'+key+'"][value="'+i+'"]').click();
+    const checkCare = async text=>{
+      assert.ok((await story(".careLead").innerText()).includes(text));
+      if (root || live) await matchesStudy(text.slice(0,-1),text);
+    };
+    await story('.studyViews [value="2"]').click();
+    await checkCare("70.5%");
+    if (root || live) {
+      await story('#outpatientStudy details summary').first().click();
+      await story('[data-metric="adjusted_gap"]').click();
+      await matchesStudy(/2,782\.69/,"$2,782.69");
+      await story('[data-metric="blended"]').click();
+      await matchesStudy(/11,381\.09/,"$11,381.09");
+    } else await work('#workfiles[data-path="warehouse/joint_activity.sql"]').waitFor();
+    await care("careExtra",1);
+    await checkCare("77.8%");
+    await care("careSource",1);
+    await checkCare("88.6%");
+    if (!(root || live)) await work('#workfiles[data-path="pipeline/psps.py"]').waitFor();
+    await care("careExtra",1);
+    await checkCare("107.5%");
+    await fits();
     await story('[data-choice="studyMode"][value="0"]').click();
     assert.equal(await story("#period").inputValue(),"1");
     assert.equal(await story("#rounding").inputValue(),"1");
@@ -399,7 +446,36 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
     await story('[data-choice="seriesClock"][value="1"]').click();
     await story("#annualStudy details summary").last().click();
     await yearLabelsFit();
+    await story('.studyViews [value="2"]').click();
+    await story('#outpatientStudy details summary').first().click();
     await fits();
+    await care("careSource",1);
+    await care("careExtra",1);
+    await fits();
+    await story('.studyViews [value="1"]').click();
+    await fits();
+    await page.click('[data-mode="story"]');
+    await investigation("claims.research",1,"Replicate profit figures");
+    const phoneNext = await el("#next").boundingBox();
+    const phonePicker = await el("#chapters").boundingBox();
+    assert.ok(phonePicker.width>44 && phonePicker.height>=40);
+    // The compact picker used to disappear entirely on phones. Verify
+    // direct jumps to both financial studies and a return to the same year.
+    await el("#chapters").selectOption("financial.california");
+    await investigation("financial.california",3,"Return to start");
+    await el("#chapters").selectOption("financial.research");
+    await investigation("financial.research",2,"California surplus");
+    await el("#back").click();
+    await investigation("claims.research",1,"Replicate profit figures");
+    await story('[data-edition="CY2024"][aria-pressed="true"]').waitFor();
+    await next();
+    await investigation("financial.research",2,"California surplus");
+    assert.deepEqual(await el("#next").boundingBox(),phoneNext);
+    await next("california");
+    await investigation("financial.california",3,"Return to start");
+    assert.deepEqual(await el("#next").boundingBox(),phoneNext);
+    await next();
+    await page.locator(".primaryRoute").waitFor();
     assert.equal(requests.slice(mobileStart).filter(s=>/\.parquet|\.wasm\.gz/.test(s)).length,0);
     // Include chapter links, picker jumps, and the two alternate phone routes.
     for (const href of requests) {

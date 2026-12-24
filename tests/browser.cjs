@@ -96,7 +96,11 @@ const shots=process.env.MOC_SCREENSHOTS;
     await page.click('a[href="#california"]');
     await page.waitForSelector("#story.california");
     await noOverflow();
-    await page.click("#steps .next");
+    assert.equal(await value("#steps .caption"),"03 / 03");
+    assert.equal(await value("#steps .next"),"Return to start");
+    // A shortcut goes back to its source. The next button always advances.
+    await page.click("#steps a:first-child");
+    await page.waitForSelector("#story.further");
     await page.click('a[href="#research"]');
     for (const [i,n] of [10,9,7,7].entries()) {
       await choice("edition",i);
@@ -239,6 +243,23 @@ const shots=process.env.MOC_SCREENSHOTS;
     await page.selectOption("#period","1");
     await page.selectOption("#cutoff","1");
     await noOverflow();
+    // The two studies use the same hash in different documents. Verify
+    // the actual controls as well as the step and the restored assumptions.
+    assert.equal(await value("#steps .caption"),"01 / 03");
+    assert.equal(await value("#steps .next"),"Replicate profit figures");
+    await page.click("#steps .next");
+    await page.locator("#story.research #row").waitFor();
+    assert.equal(await value("#steps .caption"),"02 / 03");
+    await noOverflow();
+    await page.click("#steps .next");
+    await page.locator("#story.california").waitFor();
+    assert.equal(await value("#steps .caption"),"03 / 03");
+    await page.click("#steps a:first-child");
+    await page.locator("#story.research #row").waitFor();
+    await page.click("#steps a:first-child");
+    await page.locator("#story.research #cutoff").waitFor({state:"attached"});
+    assert.equal(await page.locator("#volumeLimit").inputValue(),"99");
+    assert.equal(await page.locator("#period").inputValue(),"1");
     await page.click("#steps a:first-child");
     await page.locator("#story.lineage").waitFor();
     await inspect(/Unity Catalog/);

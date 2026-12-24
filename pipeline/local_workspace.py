@@ -37,6 +37,12 @@ MIME = {".html": "text/html", ".js": "text/javascript", ".css": "text/css",
 # by attach(), and never derive the set of published tables from SHOW TABLES.
 # Edges include matching and selection as well as arithmetic inputs.
 TABLES = {
+    "inpatient_geo": ("One national or state MS-DRG per calendar year", ""),
+    "outpatient_geo": ("One national or state APC total or procedure within an APC per year. Choose one level", ""),
+    "outpatient_provider": ("One hospital and comprehensive APC per year. No procedure breakdown", ""),
+    "joint_activity": ("One selected billing code per geography and year. Keep settings distinct",
+                       "inpatient_geo outpatient_geo"),
+    "claims_psps": ("One orthopedic surgery procedure and place group per year. Submitted professional services", ""),
     "financial_reports": ("One CMS summary per file year and report ID", ""),
     "financial_statements": ("One current statement per filing", ""),
     "financial_pairs": ("One matched period or unpaired record", "financial_reports financial_statements"),
@@ -92,6 +98,18 @@ TABLES = {
     "inpatient_sensitivity": ("One weighting method per period, cutoff, and cohort", "inpatient_results"),
 }
 NOTES = {
+    "geo_level": "Use National OR State rows. They cover overlapping populations.",
+    "service_level": "APC is the total. APC-HCPCS is the procedure detail. Never add both.",
+    "apc": "Comprehensive ambulatory payment classification, not an individual surgery.",
+    "hcpcs": "Procedure code. Blank for APC totals.",
+    "services": "Outpatient facility services. Blank means undisclosed.",
+    "service_payment": "Mean Medicare payment per outpatient service in dollars.",
+    "service_charge": "Mean submitted charge per outpatient service in dollars.",
+    "service_allowed": "Mean allowed amount per outpatient service in dollars.",
+    "unit_payment": "Mean Medicare payment per stay (IP) or service (OP).",
+    "units": "Stays for DRGs and services for outpatient procedures. No patient linkage.",
+    "submitted": "Sum of disclosed submitted professional service counts. Includes denials.",
+    "sensitivity": "Disclosed submissions after additional modifier and error filters.",
     "ccn": "CMS Certification Number. Retain leading zeros.",
     "report_id": "Cost report ID. Check the edition, provider, and fiscal dates.",
     "source_row": "Record locator within the source file or archive member.",
@@ -135,8 +153,8 @@ def _result(relation, limit):
 
 
 def materialize(path):
-    """Freeze the exact selected release and its two parents in a clean file."""
-    from pipeline import claims, financial, inpatient
+    """Freeze the selected releases and care setting inputs in a clean file."""
+    from pipeline import claims, financial, inpatient, outpatient
 
     if path.exists():
         raise FileExistsError(path)
@@ -150,6 +168,10 @@ def materialize(path):
                 if name in products:
                     raise ValueError("Ambiguous warehouse table")
                 products[name] = key, receipt
+        for name, count in outpatient.attach(db).items():
+            if name in products:
+                raise ValueError("Duplicate setting table")
+            products[name] = outpatient.edition(), {"rows": count}
         if set(products) != set(TABLES):
             raise ValueError("Review the changed set of warehouse tables before launching.")
 
@@ -167,7 +189,8 @@ def materialize(path):
             if count != receipt["rows"]:
                 raise ValueError("Row count changed for " + name)
             relation = db.sql(f"SELECT * FROM {target}")
-            columns = [[col, str(kind), NOTES.get(col, col.replace("_", " ").capitalize())]
+            notes = NOTES if name != "claims_psps" else dict(NOTES, suppressed="Count of withheld cells.")
+            columns = [[col, str(kind), notes.get(col, col.replace("_", " ").capitalize())]
                        for col, kind in zip(relation.columns, relation.types)]
             grain, parents = TABLES[name]
             tables.append(dict(schema="warehouse", name=name, columns=columns, count=count,

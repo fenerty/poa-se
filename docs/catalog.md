@@ -53,11 +53,11 @@ On the [national dashboard](../site/dashboard.html), the four headline figures u
 3. Choose **Which stays line up with cost reports?** Change 2024 to 2019. Only 1,193 of 3,198 providers match that year. The left join keeps the excluded providers visible. The all-payer margin uses only matched reports.
 4. Choose **What changes the $70.5M estimate?** Change the cutoff from 100 to 99. Eleven hospitals change groups. Select the estimate in the [research walkthrough](../site/claims.html#research) to run the underlying model for the chosen weighting and period. A hypothetical difference does not show what patients or Medicare would save.
 
-## Query all 44 tables online
+## Query all 49 tables online
 
-Open the [hosted warehouse](https://apf.fyi/poa-se/site/catalog.html?mode=warehouse). Select **What drives Medicare volume in Maine?** and change the state or year. Try **Can we link stays to the same fiscal year?** to join hospital payments and cost reports with the original provider and date restrictions. The [field review](public-fields.md) lists each exclusion, the three releases, and the coverage limits. The 44 tables represent 9,909,766 rows at different levels of aggregation. Never add those counts to estimate unique people or stays.
+Open the [hosted warehouse](https://apf.fyi/poa-se/site/catalog.html?mode=warehouse). Select **What drives Medicare volume in Maine?** and change the state or year. Try **Can we link stays to the same fiscal year?** to join hospital payments and cost reports with the original provider and date restrictions. The [field review](public-fields.md) lists each exclusion, the four releases, and the coverage limits. The 49 tables represent 12,010,333 rows at different levels of aggregation. Never add those counts to estimate unique people or stays.
 
-The catalog and five-row previews open from a 99 KB manifest. On Pages, the wide homepage starts DuckDB-Wasm in a dedicated browser worker and joins `warehouse.financial_reports` with `warehouse.financial_pairs` for the opening margin. These Parquet files total about 8.4 MB. The compressed engine, bindings, and two signed extensions add 12.9 MB before additional HTTP compression. The compact homepage defers those downloads. Its ranking query needs just 3,235 bytes of Parquet.
+The catalog and five-row previews open from a 114 KB manifest. On Pages, the wide homepage starts DuckDB-Wasm in a dedicated browser worker and joins `warehouse.financial_reports` with `warehouse.financial_pairs` for the opening margin. These Parquet files total about 8.4 MB. The compressed engine, bindings, and two signed extensions add 12.9 MB before additional HTTP compression. The compact homepage defers those downloads. Its ranking query needs just 3,235 bytes of Parquet.
 
 Select the file count and elapsed time to open **Query details**. Expand a table to see which Parquet files the worker mounted for the query, including files already in memory. The row count comes from file metadata. DuckDB may skip row groups or entire files, so this count cannot tell you how many records it scanned. The following 2024 query uses one 3.58 MB file and returns 4,952,481 disclosed stays.
 
@@ -67,9 +67,24 @@ FROM warehouse.inpatient_service
 WHERE year = 2024
 ```
 
-The [worker](../site/duckdb.js) parses one SELECT or WITH query and checks table references against the export. A simple equality on one table's partition key can restrict the download. Use `year` on inpatient services, `fiscal_year` on legacy services, or `edition` on worksheet cells. Joins, sampling, subqueries, and broader filters can read entire tables. Each downloaded file must match its SHA-256 digest. The editor reports newly registered data bytes, which can include browser cache hits. The server sees asset requests. SQL stays on the device.
+The [worker](../site/duckdb.js) parses one SELECT or WITH query and checks table references against the export. A simple equality on one table's partition key can restrict the download. Use `year` on inpatient services, inpatient geography, outpatient geography, and outpatient providers. Use `fiscal_year` on legacy services or `edition` on worksheet cells. Joins, sampling, subqueries, and broader filters can read entire tables. Each downloaded file must match its SHA-256 digest. The editor reports newly registered data bytes, which can include browser cache hits. The server sees asset requests. SQL stays on the device.
 
 DuckDB uses one thread and a 256 MB buffer budget. Total browser memory use can be higher. The editor stops a query after 60 seconds, including file transfers. It displays the first 200 rows across at most 150 columns. Sort explicitly for reproducible results. Narrow a large query on a phone.
+
+### Did the inpatient cases move elsewhere?
+
+Open **Care settings** in the catalog and select `joint_activity`. Its [Gold SQL](../warehouse/joint_activity.sql) preserves the source row for each setting. Try this check for 2024, then change the year to 2017.
+
+```sql
+-- Keep discharges and outpatient services separate.
+-- The national rows already include the reported states.
+SELECT setting, code, units, unit_payment, source_row
+FROM warehouse.joint_activity
+WHERE year = 2024 AND geo_level = 'National'
+ORDER BY setting, code
+```
+
+The two outpatient rows show 112,568 hip and 204,851 knee replacements. The [hospital files](outpatient-sources.md) identify the specific procedures at national and state levels. Individual hospitals report broader payment groups. The [professional billing check](psps.md) in `warehouse.claims_psps` adds a view of ambulatory surgery centers. A surgeon and a hospital can bill for the same operation, so compare their trends separately.
 
 ### Reproduce the public build
 
@@ -130,7 +145,8 @@ In [datavibes](../site/catalog.html?group=medallion&panel=lineage), select **Med
 | Hospital finance | 8 | 5 |
 | Medicare claims | 13 | 7 |
 | Inpatient history | 5 | 6 |
-| Total | 26 | 18 |
+| Care settings | 4 | 1 |
+| Total | 30 | 19 |
 
 Bronze preserves original source files and capture receipts locally. The typed worksheet mirror `warehouse.financial_cells` belongs to Silver. Gold includes `warehouse.financial_ranking`. The offline ZIP separately labels 459 selected worksheet values `bronze.worksheet_cells`. Its three schema names describe that smaller projection.
 
@@ -141,20 +157,21 @@ I vibe coded datavibes so you could try a [Databricks SQL editor](https://docs.d
 | The live catalog groups tables by release. Use `warehouse.financial_ranking` online or `gold.financial_ranking` in the offline ZIP. | [Catalog Explorer](https://docs.databricks.com/aws/en/catalog-explorer/) can expose tables registered in Unity Catalog with a three-part name such as `poa_se.gold.financial_ranking`. |
 | **Columns**, **Sample data**, and **Lineage** show types, row definitions, and reviewed table relationships. Links include checks and cohort restrictions. | An enterprise team could publish Delta tables and use platform lineage, ownership, and access controls. Here the relationships are curated from the build code. |
 | [The editor](../site/catalog.js) runs DuckDB-Wasm against Parquet on the live site or SQLite against the portable snapshot. | The [Databricks SQL editor](https://docs.databricks.com/aws/en/sql/user/sql-editor/) can run queries on a SQL warehouse. A production deployment would need compute, identity, and governance. |
-| [Project files](../site/catalog.html?panel=files) includes 27 verified files, with line numbers, search, downloads, and source hashes. | A [workspace browser](https://docs.databricks.com/aws/en/workspace/workspace-browser) lets teams navigate shared code. The public reader here is read-only. |
+| [Project files](../site/catalog.html?panel=files) includes verified source files, with line numbers, search, downloads, and source hashes. | A [workspace browser](https://docs.databricks.com/aws/en/workspace/workspace-browser) lets teams navigate shared code. The public reader here is read-only. |
 
 ## Query every table locally
 
-From the repository root, use the Python environment with DuckDB and the three verified local releases. Run `python -B -m pipeline.local_workspace --open`. Without `--open`, the command prints a private browser address. Keep the terminal open while querying. Press Ctrl+C to stop the session and remove its temporary copy. The GitHub checkout and offline review ZIP omit the original analytical releases, so they cannot start this mode by themselves.
+From the repository root, use the Python environment with DuckDB, the three parent releases, and the retained care setting inputs. Run `python -B -m pipeline.local_workspace --open`. Without `--open`, the command prints a private browser address. Keep the terminal open while querying. Press Ctrl+C to stop the session and remove its temporary copy. The GitHub checkout and offline review ZIP omit the original analytical releases, so they cannot start this mode by themselves.
 
-The [local application](https://github.com/fenerty/poa-se/blob/main/pipeline/local_workspace.py) validates the three manifests, materializes a temporary DuckDB database, and compares every row count. It binds to a random loopback port and serves the same editor with a single `warehouse` schema. Each query runs on a separate read-only connection with external access disabled. The local path is temporary and private. Never share it or expose this server externally.
+The [local application](https://github.com/fenerty/poa-se/blob/main/pipeline/local_workspace.py) validates the three manifests and the pinned care setting inputs, materializes a temporary DuckDB database, and compares every row count. It binds to a random loopback port and serves the same editor with a single `warehouse` schema. Each query runs on a separate read-only connection with external access disabled. The local path is temporary and private. Never share it or expose this server externally.
 
-| Selected release | Physical tables | Rows across tables | Parquet bytes |
+| Selected release | Physical tables | Rows across tables | Local Parquet bytes |
 | --- | ---: | ---: | ---: |
 | Financial · 594e952b3ec457b4 | 13 | 3,203,250 | 36,897,811 |
 | Medicare · ea7a36c7fa228737 | 20 | 3,214,070 | 30,909,585 |
 | Inpatient history · fe51b73094277b21 | 11 | 3,492,446 | 84,389,315 |
-| Total | 44 | 9,909,766 | 152,196,711 |
+| Care settings · 1f78aa31cf99b6da | 5 | 2,100,567 | Built from CSV and JSON |
+| Total | 49 | 12,010,333 | 152,196,711 |
 
 These are storage counts. The rows include overlapping claims summaries, source cells, lookup records, and analysis outputs. For example, this DuckDB query counts only disclosed provider and diagnosis rows in the calendar series.
 
@@ -165,7 +182,7 @@ GROUP BY year
 ORDER BY year
 ```
 
-The private session includes the five fields withheld from the public export. All 44 public tables can be queried online without starting the local server. Anyone can download the static files, so access restrictions must be applied before export.
+The private session includes the five fields withheld from the public export. All 49 public tables can be queried online without starting the local server. The [public Parquet projection](public-fields.md) includes the care setting tables and totals 188,623,104 bytes. Anyone can download the static files, so access restrictions must be applied before export.
 
 ## Rebuild and verify
 

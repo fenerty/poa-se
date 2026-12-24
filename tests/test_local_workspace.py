@@ -108,7 +108,8 @@ class SessionChecks(unittest.TestCase):
         self.assertIn("Stopped", result["error"])
 
 
-@unittest.skipUnless((workspace.ROOT / "data/inpatient/fe51b73094277b21").is_dir(),
+@unittest.skipUnless(all((workspace.ROOT / path).is_dir() for path in (
+                     "data/inpatient/fe51b73094277b21", "data/outpatient/bronze", "data/psps")),
                      "Requires the private warehouse and all its parents")
 class WarehouseChecks(unittest.TestCase):
     def test_only_reconciled_products_are_queryable(self):
@@ -116,8 +117,12 @@ class WarehouseChecks(unittest.TestCase):
             path = Path(folder) / "session.duckdb"
             data = workspace.materialize(path)
             self.assertEqual(data["release"], "fe51b73094277b21")
-            self.assertEqual(len(data["tables"]), 44)
-            self.assertEqual(sum(t["count"] for t in data["tables"]), 9_909_766)
+            self.assertEqual(len(data["tables"]), 49)
+            self.assertEqual(sum(t["count"] for t in data["tables"]), 12_010_333)
+            # The local schema retains the five fields withheld from Pages.
+            self.assertEqual(sum(len(t["columns"]) for t in data["tables"]), 752)
+            activity = next(t for t in data["tables"] if t["name"] == "joint_activity")
+            self.assertEqual(set(activity["parents"]), {"warehouse.inpatient_geo", "warehouse.outpatient_geo"})
             names = {"warehouse." + t["name"] for t in data["tables"]}
             for t in data["tables"]:
                 self.assertEqual(t["schema"], "warehouse")
@@ -135,4 +140,9 @@ class WarehouseChecks(unittest.TestCase):
             self.assertEqual(workspace.select(path, """SELECT reports, service_losses, round(pooled_margin*100,2)
                 FROM warehouse.financial_dashboard WHERE region='ME' AND kind='STH' AND file_year=2022""")["rows"],
                              [[17, 16, 1.0]])
+            self.assertEqual(workspace.select(path, """SELECT code, units FROM warehouse.joint_activity
+                WHERE year=2024 AND geo_level='National' ORDER BY code""")["rows"],
+                             [["27130", 112568], ["27447", 204851], ["470", 64419], ["522", 42552]])
+            self.assertEqual(workspace.select(path, """SELECT sum(submitted), sum(suppressed)
+                FROM warehouse.claims_psps WHERE year=2024 AND setting='ASC'""")["rows"], [[70455, 945]])
         self.assertFalse(path.exists())

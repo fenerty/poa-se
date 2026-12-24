@@ -18,6 +18,7 @@ __pycache__/
 !/site/catalog-data.js
 !/site/study-replay-data.js
 !/site/study-years-data.js
+!/site/outpatient-data.js
 !/site/investigations-data.js
 !/site/labor-data.js
 !/site/staffing-data.js

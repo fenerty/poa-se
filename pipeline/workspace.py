@@ -64,6 +64,12 @@ FILES = {
         "Build Medicare claims summaries and payment models against a specific financial release.",
     "pipeline/inpatient.py":
         "Build the multi-year inpatient tables, reconcile annual totals, and prepare the study comparison.",
+    "warehouse/joint_activity.sql":
+        "Separate facility stays, fracture coding, and outpatient procedures. Keep overlapping geography levels apart.",
+    "pipeline/outpatient.py":
+        "Trace each national or state estimate to its CMS file and check for suppressed counts.",
+    "pipeline/psps.py":
+        "Compare professional billing across inpatient hospitals, outpatient departments, and surgery centers.",
     "pipeline/study_years.py":
         "Recalculate the DRG 470 payment gap for each fiscal and calendar year, then give both groups the same state mix.",
     "tests/test_public_warehouse.py":

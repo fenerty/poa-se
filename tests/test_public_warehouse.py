@@ -8,15 +8,15 @@ from unittest.mock import patch
 
 import duckdb
 
-from pipeline import public_warehouse as public
+from pipeline import outpatient, public_warehouse as public
 
 
 class PublicationBoundary(unittest.TestCase):
     """These checks also run in a checkout without any retained data."""
 
     def test_projection_requires_explicit_fields(self):
-        self.assertEqual(len(public.FIELDS), 44)
-        self.assertEqual(sum(len(v.split()) for v in public.FIELDS.values()), 695)
+        self.assertEqual(len(public.FIELDS), 49)
+        self.assertEqual(sum(len(v.split()) for v in public.FIELDS.values()), 747)
         self.assertEqual(sum(map(len, public.OMITTED.values())), 5)
         for name, value in public.FIELDS.items():
             fields = value.split()
@@ -78,9 +78,9 @@ class PublicEvidence(unittest.TestCase):
         return self.db.sql(query).fetchone()
 
     def test_all_types_counts_and_partitions(self):
-        self.assertEqual(sum(len(t["files"]) for t in self.tables), 74)
-        self.assertEqual(sum(t["count"] for t in self.tables), 9_909_766)
-        self.assertEqual(sum(t["bytes"] for t in self.tables), 151_048_229)
+        self.assertEqual(sum(len(t["files"]) for t in self.tables), 108)
+        self.assertEqual(sum(t["count"] for t in self.tables), 12_010_333)
+        self.assertEqual(sum(t["bytes"] for t in self.tables), 188_623_104)
         for table in self.tables:
             name = table["name"]
             field, values = public.PARTITIONS.get(name, (None, [None]))
@@ -123,6 +123,59 @@ class PublicEvidence(unittest.TestCase):
             sum(aligned) FROM inpatient_year"""), (102_841_783, 1_298_381_530_579, 76_776_238, 14_825))
         self.assertEqual(self.row("SELECT sum(discharges) FROM claims_legacy_service"), (49_553_297,))
         self.assertEqual(self.row("SELECT sum(discharges) FROM claims_legacy_national"), (60_591_058,))
+
+    def test_care_setting_grains_and_disclosure(self):
+        # Aggregate levels overlap. Include geography and service levels in
+        # the key so a national total cannot silently replace a state row.
+        expected = {
+            "inpatient_geo": (331_464, "year, geo_level, fips, drg"),
+            "outpatient_geo": (758_776, "year, geo_level, fips, service_level, apc, hcpcs"),
+            "outpatient_provider": (1_008_975, "year, ccn, apc"),
+            "claims_psps": (64, "year, hcpcs, setting"),
+            "joint_activity": (1_288, "year, geo_level, fips, setting, code"),
+        }
+        self.assertEqual(self.metadata["settings"], outpatient.edition())
+        self.assertEqual({t["name"] for t in self.tables if t["release"] == self.metadata["settings"]},
+                         set(expected))
+        for table, (count, grain) in expected.items():
+            with self.subTest(table=table):
+                self.assertEqual(self.row(f"SELECT count(*), count(DISTINCT ({grain})) FROM {table}"),
+                                 (count, count))
+        # A reported zero survives even when the average payment is missing.
+        for table, missing, zero in (("outpatient_geo", 461_431, 1), ("outpatient_provider", 461_802, 4)):
+            with self.subTest(table=table):
+                self.assertEqual(self.row(f"""SELECT count_if(services IS NULL), count_if(services=0),
+                    count_if((services IS NULL OR services=0) <> (service_payment IS NULL))
+                    FROM {table}"""), (missing, zero, 0))
+        self.assertEqual(self.row("""SELECT sum(cells), sum(suppressed), sum(submitted),
+            count_if((submitted IS NULL) <> (cells=suppressed)),
+            count_if((denied IS NULL) <> (cells=denied_suppressed))
+            FROM claims_psps"""), (62_917, 45_639, 3_584_443, 0, 0))
+
+    def test_joint_activity_excludes_other_surgeries_and_professional_bills(self):
+        # National 5115 counts many procedures. Only two primary HCPCS codes
+        # enter this study. The separate physician submissions must stay out.
+        self.assertEqual(self.row("""SELECT services FROM outpatient_geo WHERE year=2024
+            AND geo_level='National' AND service_level='APC' AND apc='5115'"""), (364_964,))
+        self.assertEqual(self.row("""SELECT sum(units) FILTER (geo_level='National'),
+            sum(units) FILTER (geo_level='State') FROM joint_activity
+            WHERE year=2024 AND setting='OP'"""), (317_419, 317_284))
+        self.assertEqual(self.row("""SELECT count(*), count(services) FROM outpatient_geo
+            WHERE year=2019 AND geo_level='National' AND apc='5881' AND hcpcs='27130'"""), (1, 0))
+        # Check every national and state row against its source, including
+        # the source locator and payment precision. EXCEPT ALL catches repeats.
+        self.assertEqual(self.row("""WITH selected AS (
+                SELECT year, geo_level, fips, geography, 'IP', drg, discharges, avg_medicare, source_row
+                FROM inpatient_geo WHERE year>=2017 AND drg IN ('470','522')
+                UNION ALL
+                SELECT year, geo_level, fips, geography, 'OP', hcpcs, services, service_payment, source_row
+                FROM outpatient_geo WHERE year>=2017 AND apc='5115' AND service_level='APC-HCPCS'
+                    AND hcpcs IN ('27130','27447')
+            ) SELECT count(*) FROM (
+                (SELECT * FROM selected EXCEPT ALL SELECT * FROM joint_activity)
+                UNION ALL
+                (SELECT * FROM joint_activity EXCEPT ALL SELECT * FROM selected)
+            )"""), (0,))
 
     def test_financial_scope_and_published_identifiers(self):
         expected = (61_603, 13_486_736_186_033)

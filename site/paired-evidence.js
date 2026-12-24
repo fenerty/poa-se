@@ -77,6 +77,7 @@ function pairedEvidence() {
       case "research":
         // The annual comparison has a separate source and a fixed cutoff.
         // Its offline route opens the annual Python calculation.
+        if (story.querySelector("#outpatientStudy")) return metric('[data-metric="relative_pct"]') || params;
         if (story.querySelector("#annualStudy")) return metric('.yearFigures [data-metric$="_mix"]') || params;
         // Only the live warehouse has both FY and CY study rows. With the
         // offline calendar option, show the model instead of an FY result.

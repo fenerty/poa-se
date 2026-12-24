@@ -29,7 +29,7 @@
   const selection = {...first, report:bangor.report_id, source:0, scenario:1, layer:0, edition:3, row:1};
   const chapters = ["start","dashboard","ranking","filing","decision","lineage","further"];
   const labels = [null,"Check the ranking","Inspect the filing","Try the simulator",
-                  "Trace the filing","Continue","Explore Medicare claims"];
+                  "Trace the filing","Medicare preview","Explore Medicare claims"];
   const treatments = ["as_filed","count_once","omit_report"];
   const kinds = {STH:"Short-term", CAH:"Critical access"};
 
@@ -491,10 +491,10 @@
   function further() {
     return heading("Next  /  Medicare claims","Do the same hospitals get paid differently?")+
       '<p class="intro">Next I’ll compare Medicare payments in Bangor and Portland. You can give both hospitals the same mix of cases and see how much of the gap remains.</p>'+
-      '<div class="block"><h2>More investigations</h2><div class="space">'+
+      '<div class="block"><h2>Skip ahead to an investigation</h2><div class="space">'+
+      '<a class="route" href="claims.html?from=cases#research">Would you budget for $70.5 million in Medicare savings?</a>'+
       '<a class="route" href="#research">Why did three published profit figures stop matching?</a>'+
-      '<a class="route" href="#california">How did one filing turn California’s surplus into a loss?</a>'+
-      '<a class="route" href="claims.html?from=cases#research">Would you budget for $70.5 million in Medicare savings?</a></div></div>'+
+      '<a class="route" href="#california">How did one filing turn California’s surplus into a loss?</a></div></div>'+
       detail("Archive and source notes",'<p>These links open the earlier site.</p>'+
         caption('<a href="library.html">Study archive</a> · <a href="tracker.html#milestones">Source checks</a>'));
   }
@@ -544,6 +544,24 @@
   // Hash routes support the browser's Back button and direct chapter links
   // under both file and HTTPS URLs. Controls change only the current chapter.
   const views = {dashboard:executive, ranking:compare, filing, decision, lineage, further, research, california};
+  // The last three picker entries form a single sequence across two files.
+  // Preserve the Medicare controls on Back, but never follow a URL received
+  // from the query string. The claims renderer checks each selection again.
+  function previousStudy() {
+    const params = new URLSearchParams(location.search);
+    const link = new URL("claims.html#research",document.baseURI);
+    const from = params.get("studyFrom"), token = params.get("studyResume");
+    if (["start","further","cases","library","guide","tracker"].includes(from)) link.searchParams.set("from",from);
+    if (token && /^[a-z0-9.]{1,160}$/i.test(token)) link.searchParams.set("resume",token);
+    return link.href;
+  }
+  const investigations = new Map([
+    ["research", {number:2,previous:previousStudy(),next:"#california",label:"California surplus"}],
+    ["california", {number:3,previous:"#research",next:"financial.html#start",label:"Return to start"}]
+  ]);
+  // Back retraces a shortcut from the Medicare preview. A direct link or
+  // chapter selection follows the normal order of the three investigations.
+  let shortcut;
   // Keep the live region mounted while the rest of the chapter is replaced.
   const announcement = document.createElement("div");
   announcement.className="changeSummary";
@@ -565,17 +583,19 @@
     });
     // The front page belongs to both paths. Count only the guided screens,
     // keeping #start as a real destination for Back and shared links.
-    const total = chapters.length - 1;
+    const investigation = investigations.get(page);
+    if (!investigation || (page==="research" && shortcut==="california")) shortcut=undefined;
+    const total = investigation ? 3 : chapters.length - 1;
+    const position = investigation?.number ?? i;
     nav.hidden = i===0;
-    document.querySelector("#progress").style.width = (i<0 ? 100 : i*100/total)+"%";
+    document.querySelector("#progress").style.width = position*100/total+"%";
 
-    const back = i>0 ? '<a href="#'+chapters[i-1]+'">← Back</a>' : "";
+    const previous = shortcut===page ? "#further" : investigation?.previous ?? "#"+chapters[i-1];
     const compareNext = page==="ranking" && selection.source===0;
-    const next = i<0 ? "#further" : chapters[i+1] ? "#"+chapters[i+1] : "claims.html?from=further";
+    const next = investigation?.next ?? (chapters[i+1] ? "#"+chapters[i+1] : "claims.html?from=further");
     const forward = compareNext ? '<button class="next" data-set="source" value="1">Compare sources</button>' :
-      '<a class="next" href="'+next+'">'+(i<0?"More investigations":labels[i])+'</a>';
-    nav.innerHTML = i===0 ? "" : back+'<span class="caption">'+(i<0 ? (page==="research"?"Research replication":"California comparison") :
-      "0"+i+" / 0"+total)+'</span>'+forward;
+      '<a class="next" href="'+next+'">'+(investigation?.label ?? labels[i])+'</a>';
+    nav.innerHTML = i===0 ? "" : '<a href="'+esc(previous)+'">← Back</a><span class="caption">0'+position+' / 0'+total+'</span>'+forward;
     if (changedPage) {
       const headline = main.querySelector("h1");
       headline.tabIndex = -1;
@@ -592,6 +612,8 @@
   });
   document.addEventListener("click", event=>{
     const button = event.target.closest("button");
+    const link = event.target.closest("a.route");
+    if (main.className==="further" && link?.getAttribute("href").startsWith("#")) shortcut=link.hash.slice(1);
     if (button?.id==="reset") {
       Object.assign(selection,first);
       render();

@@ -17,16 +17,31 @@ Both records, 7,399,690 and 7,399,694, show $1,179,340,387. Adding a subtotal to
 
 ## What is public?
 
-Anyone can download these files. The [field list](https://github.com/fenerty/poa-se/blob/main/pipeline/public_warehouse.py) names 695 of 700 fields across all 44 physical tables in the three selected releases. The [manifest](https://apf.fyi/poa-se/site/warehouse/manifest.json) records each public table’s columns, types, sample rows, dependencies, source edition, and file hashes. Counts describe storage. A stay can contribute to a provider total, a diagnosis group, and a study result.
+Anyone can download these files. The [field list](https://github.com/fenerty/poa-se/blob/main/pipeline/public_warehouse.py) names 747 of 752 fields across all 49 physical tables in the four selected releases. The [manifest](https://apf.fyi/poa-se/site/warehouse/manifest.json) records each public table’s columns, types, sample rows, dependencies, source edition, and file hashes. Counts describe storage. A stay can contribute to a provider total, a diagnosis group, and a study result.
 
 | Source release | Tables | Fields | Rows | Parquet files | Parquet bytes |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [Financial](https://github.com/fenerty/poa-se/blob/main/docs/financial.md) · `594e952b3ec457b4` | 13 | 201 | 3,203,250 | 26 | 34,667,994 |
 | [Medicare](https://github.com/fenerty/poa-se/blob/main/docs/claims.md) · `ea7a36c7fa228737` | 20 | 327 | 3,214,070 | 20 | 31,711,182 |
 | [Inpatient history](https://github.com/fenerty/poa-se/blob/main/docs/inpatient-history.md) · `fe51b73094277b21` | 11 | 167 | 3,492,446 | 28 | 84,669,053 |
-| **Total** | **44** | **695** | **9,909,766** | **74** | **151,048,229** |
+| [Care settings](outpatient-sources.md) · `1f78aa31cf99b6da` | 5 | 52 | 2,100,567 | 34 | 37,574,875 |
+| **Total** | **49** | **747** | **12,010,333** | **108** | **188,623,104** |
 
-The largest file is 12,046,256 bytes. Three tables use one file per edition or year. Use `financial_cells.edition` for 2011–2024 worksheet editions, `inpatient_service.year` for 2013–2024 calendar years, and `claims_legacy_service.fiscal_year` for federal fiscal years 2011–2017. The two inpatient series overlap. Federal FY2011–2013 include just the 100 most common groups. Compare reporting dates before combining sources.
+The largest file is 12,046,256 bytes. Six tables use one file per edition or year. Use `financial_cells.edition` for 2011–2024 worksheet editions and `claims_legacy_service.fiscal_year` for federal fiscal years 2011–2017. Filter on `year` for the inpatient service and geography tables (2013–2024) and the outpatient geography and provider tables (2015–2024). The fiscal and calendar inpatient series overlap. Federal FY2011–2013 include just the 100 most common groups. Compare reporting dates before combining sources.
+
+### Can I count joint replacements at a hospital?
+
+The [facility files](outpatient-sources.md) and [professional billing summary](psps.md) describe different parts of care. The Silver inputs feed distinct analyses. Only the two geography tables contribute to the Gold comparison.
+
+| Table | Rows | How to interpret a row |
+| --- | ---: | --- |
+| `inpatient_geo` | 331,464 | A national or state diagnosis group in a calendar year. National volume can exceed the sum of disclosed hospital records. |
+| `outpatient_geo` | 758,776 | Choose national or state data and one service level. A comprehensive ambulatory payment classification (APC) total overlaps its primary HCPCS procedure rows. |
+| `outpatient_provider` | 1,008,975 | A hospital CCN and APC in a calendar year. CMS withholds procedure detail at this level. The entire APC cannot stand in for hip and knee replacements. |
+| `claims_psps` | 64 | One year, procedure, and place-of-service group. `submitted` sums disclosed orthopedic surgery bills. `suppressed` counts withheld cells. Keep these submissions separate from facility volumes. |
+| `joint_activity` | 1,288 | One selected billing code per setting, geography, and year. `units` means inpatient discharges or outpatient services. `source_row` traces the record to the corresponding facility file. |
+
+The outpatient geography table has 461,431 missing service counts and one reported zero. The provider table has 461,802 missing counts and four reported zeros. All five zeros have null average payments. A blank count stays unknown. The public projection retains numeric codes as text to preserve leading zeros and omits the original procedure descriptions.
 
 ### Five fields stay local
 
@@ -51,4 +66,4 @@ This is an independent analysis. See [CMS reuse guidance](https://data.cms.gov/a
 
 From the full build environment with the selected releases and DuckDB 1.5.6, run `python -B -m pipeline.public_warehouse` to create the reviewed export and `python -B -m pipeline.public_warehouse --verify` to replay it. The public checkout alone lacks the parent archives. Run `python -B -m unittest tests.test_public_warehouse` for the [field, suppression, and reconciliation checks](https://github.com/fenerty/poa-se/blob/main/tests/test_public_warehouse.py).
 
-The builder validates the three releases, requires a decision on each input field, checks suppressed values and their allocations, and writes fresh Parquet from named columns. It compares every typed row with the selected projection in source order, verifies row counts across partitions, and derives sample rows from those new files. The release step checks a separately pinned manifest digest and every listed file hash. Unlisted files never enter the selection. Review each new source edition, its terms, field inventory, suppression, totals, and generated hashes before changing the pins.
+The builder validates the three parent releases, checks the [32 hospital files](../config/outpatient.lock.json) and [16 professional billing extracts](../config/psps.lock.json), requires a decision on each input field, and writes fresh Parquet from named columns. It checks suppressed values and their allocations, compares every typed row with the selected projection in source order, verifies row counts across partitions, and derives sample rows from those new files. The release step checks a separately pinned manifest digest and every listed file hash. Unlisted files never enter the selection. Review each new source edition, its terms, field inventory, suppression, totals, and generated hashes before changing the pins.
