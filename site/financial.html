@@ -8,18 +8,18 @@
   <meta name="description" content="Austin P. Fenerty uses public hospital records to test a revenue ranking, check Maine’s reported surplus, and reproduce a published study.">
   <link rel="icon" href="favicon.svg">
   <script src="theme.js?v=vibes1"></script>
-  <link rel="stylesheet" href="financial.css?v=study1">
+  <link rel="stylesheet" href="financial.css?v=interval1">
   <link rel="stylesheet" href="datavibes.css?v=study1">
   <link rel="stylesheet" href="filing-trace.css?v=lab1">
   <link rel="stylesheet" href="theme.css?v=vibes1">
   <!-- One verified projection serves all chapters, even when opened offline. -->
   <script defer src="financial-release.js"></script>
-  <script defer src="warehouse-client.js?v=quality1"></script>
+  <script defer src="warehouse-client.js?v=interval1"></script>
   <script defer src="launchpad.js?v=stage1"></script>
   <script defer src="filing-trace.js?v=lab1"></script>
-  <script defer src="financial.js?v=quality1"></script>
-  <script defer src="paired-evidence.js?v=quality1"></script>
-  <script defer src="paired-story.js?v=quality1"></script>
+  <script defer src="financial.js?v=interval1"></script>
+  <script defer src="paired-evidence.js?v=interval1"></script>
+  <script defer src="paired-story.js?v=interval1"></script>
 </head>
 <body class="financial">
   <header>
@@ -56,11 +56,11 @@
       <div>
         <p class="eyebrow">A public healthcare data warehouse</p>
         <h1>Can we <em>trust</em> the numbers?</h1>
-        <p class="intro">Before I worry about the <em>standard error</em> of an estimate, I look for errors that were <em>present on admission</em>. In Maine, I found the same $1.18 billion on two lines of a hospital’s cost report.</p>
+        <p class="intro">Before I worry about <em>standard error</em>, I check for errors <em>present on admission</em>. In Maine, I found $1.18 billion on two lines of one hospital’s cost report.</p>
         <a id="tryMaine" href="paired.html?demo=maine">What if we count it once? <span aria-hidden="true">→</span></a>
         <p id="scale"></p>
       </div>
-      <figure aria-label="Hospital data flows into a shared warehouse and out to three analyses">
+      <figure class="compactFlow" aria-label="Hospital data flows into a shared warehouse and out to three analyses">
         <div class="ends"><span>CMS cost<br>reports</span><span>State hospital<br>accounts</span><span>Medicare claims<br>summaries</span></div>
         <svg viewBox="0 0 450 288" aria-hidden="true">
           <defs>
@@ -84,7 +84,7 @@
           <g fill="var(--teal)"><circle cx="75" cy="276" r="4"/><circle cx="225" cy="276" r="4"/><circle cx="375" cy="276" r="4"/></g>
           <use href="#plate" y="54" fill="#007567"/>
           <use href="#plate" y="27" fill="#90addd"/>
-          <use href="#plate" fill="url(#top)"/>
+          <use href="#plate" fill="url(#top) #1c4da4"/>
           <g fill="none" stroke="white" stroke-width="2">
             <ellipse cx="225" cy="79" rx="18" ry="6"/>
             <path d="M207 79v18a18 6 0 0 0 36 0V79m-36 9a18 6 0 0 0 36 0"/>
@@ -93,9 +93,44 @@
         </svg>
         <div class="ends"><span>Executive<br>dashboard</span><span>Independent<br>investigations</span><span>Research<br>replication</span></div>
       </figure>
+      <!-- The wide view uses the same three warehouse plates as the compact
+           diagram. The paths run left to right, including the output side.
+           Labels remain visible without motion or JavaScript timers. -->
+      <figure class="warehouseRibbon" aria-label="Public healthcare records flow through a shared warehouse into dashboards, investigations, and research">
+        <svg viewBox="-26 0 1012 92" aria-hidden="true">
+          <defs>
+            <linearGradient id="ribbonTop" x1="0" x2="1" y1="0" y2="1">
+              <stop stop-color="#326dd2"/><stop offset="1" stop-color="#123779"/>
+            </linearGradient>
+            <path id="incoming" d="M200 19H322C367 19 372 43 423 43H461 M200 46H461 M200 73H322C367 73 372 49 423 49H461"/>
+            <path id="outgoing" d="M499 43H537C588 43 593 19 638 19H760 M499 46H760 M499 49H537C588 49 593 73 638 73H760"/>
+          </defs>
+          <g fill="var(--quiet)" font-size="14.5" font-weight="500">
+            <g text-anchor="end"><text x="186" y="24">CMS cost reports</text><text x="186" y="51">State hospital accounts</text><text x="186" y="78">Medicare claims summaries</text></g>
+            <text x="774" y="24">Executive dashboard</text><text x="774" y="51">Independent investigations</text><text x="774" y="78">Research replication</text>
+          </g>
+          <g class="streamIn">
+            <use class="conduit" href="#incoming"/><use class="packet" href="#incoming"/>
+            <circle cx="200" cy="19" r="3"/><circle cx="200" cy="46" r="3"/><circle cx="200" cy="73" r="3"/>
+          </g>
+          <g class="streamOut">
+            <use class="conduit" href="#outgoing"/><use class="packet" href="#outgoing"/>
+            <circle cx="760" cy="19" r="3"/><circle cx="760" cy="46" r="3"/><circle cx="760" cy="73" r="3"/>
+          </g>
+          <g transform="translate(381 -18) scale(.44)">
+            <use href="#plate" y="54" fill="#007567"/>
+            <use href="#plate" y="27" fill="#90addd"/>
+            <use href="#plate" fill="url(#ribbonTop) #1c4da4"/>
+            <g transform="translate(225 110)" fill="none" stroke="white" stroke-width="3.6">
+              <ellipse cy="-17" rx="30" ry="10"/>
+              <path d="M-30-17V17a30 10 0 0 0 60 0V-17M-30 0a30 10 0 0 0 60 0"/>
+            </g>
+          </g>
+        </svg>
+      </figure>
       <aside class="stackIntro">
         <h2 class="vibeType"><img src="datavibes.svg?v=routes1" width="43" height="43" alt="">datavibes</h2>
-        <p id="stackSummary">I vibe coded a lightweight simulation of Databricks SQL. <span>The public site runs DuckDB in your browser. This offline edition uses SQLite.</span></p>
+        <p id="stackSummary">I vibe coded a lightweight take on Databricks SQL. <span>On the live site, DuckDB queries the warehouse in your browser. This offline edition uses SQLite.</span></p>
         <button id="compareStack">Compare the open-source stack <span aria-hidden="true">→</span></button>
       </aside>
     </section>
@@ -113,7 +148,7 @@
         </div>
         <div class="entryPath">
           <div>
-            <p class="routeKind">Analysis</p>
+            <p class="routeKind">Analytics</p>
             <h2 id="briefingName">Dashboard</h2>
           </div>
           <a class="primaryRoute" href="#dashboard" aria-describedby="briefingNote">Open dashboard <span aria-hidden="true">→</span></a>

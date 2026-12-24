@@ -952,7 +952,7 @@ GROUP BY year;`});
   // The ZIP has no CY study rows. Its standalone replay can still open
   // the model at the comparison without executing an unrelated FY query.
   const studySource = !warehouse && panel==="files" && params.get("from")==="claims" &&
-    (params.get("step")==="checks" && params.get("file")==="warehouse/medicare_checks.sql" ||
+    (params.get("step")==="checks" && ["warehouse/medicare_checks.sql","warehouse/interval_replay.sql","pipeline/interval_order.py"].includes(params.get("file")) ||
     params.get("step")==="research" && ["warehouse/inpatient_research.sql","pipeline/study_years.py","warehouse/joint_activity.sql","pipeline/psps.py"].includes(params.get("file")));
   const inspectOnly = studySource || (warehouse || paired) && ["columns","lineage","sample","files","dbt"].includes(panel);
   const firstQuery = preview ? "preview" : metric ? "dashboard" : examples.has(initial) ? initial : examples.keys().next().value;
@@ -968,14 +968,14 @@ GROUP BY year;`});
     fail(routeError);
   }
   if (panel === "dbt") showPanel("files","dbt/tests/maine_worksheet.sql",1);
-  else if (studySource) showPanel("files",params.get("file"),({"pipeline/study_years.py":55,"pipeline/psps.py":87,"warehouse/medicare_checks.sql":1,"warehouse/joint_activity.sql":1})[params.get("file")] || 39);
+  else if (studySource) showPanel("files",params.get("file"),({"pipeline/study_years.py":55,"pipeline/psps.py":87,"warehouse/medicare_checks.sql":1,"warehouse/interval_replay.sql":1,"pipeline/interval_order.py":53,"warehouse/joint_activity.sql":1})[params.get("file")] || 39);
   else if (["columns","lineage","sample","files"].includes(panel)) showPanel(panel);
 
   if (!paired) return;
   // The parent sends ordinary briefing selection keys, never SQL. A file
   // target must also belong to this release's verified source bundle.
   const fields = new Set(("from step example panel group mode year kind region report scenario scope metric "+
-    "period cutoff cohort weighting origin resume screen file line source ccn").split(" "));
+    "period cutoff cohort weighting origin resume screen file line source ccn trial rounded").split(" "));
   const panels = new Set(["editor","columns","lineage","sample","files","dbt"]);
   // The live Gold row retains offset reports with their actual dates.
   // The ZIP carries only aligned financials, so keep all provider rows

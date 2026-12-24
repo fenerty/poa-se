@@ -16,7 +16,67 @@ const medicareChecks = (() => {
   const notice=n=>'<a href="https://www.qualityreportingcenter.com/globalassets/listserves/2026/iqr/2026-'+
     n+'-ip-508.pdf" target="_blank" rel="noopener">CMS notice 2026-'+n+'-IP ↗</a>';
 
-  function quality({heading,detail,metric,warehouse}) {
+  // The controls choose an earlier fit and the precision of the endpoint
+  // comparison. The rate, benchmark, and case count stay as CMS printed them.
+  function replay(state,{heading,metric,detail}) {
+    const trial=state.intervalTrial, rounded=state.intervalRounding;
+    const row=window.POA_INTERVALS.rows.find(r=>r.trial===trial && r.rounded===rounded);
+    const historical=trial===2, earlier=trial===0?"May 2026":"April 2025";
+    const target=historical?"May":"August";
+    // Prefix the URL metric so the editor can distinguish a modeled result
+    // from a field of the original archive audit, even for duplicate names.
+    const value=(field,format)=>{
+      const key="ci_"+field;
+      return metric({[key]:row[field]},key,format);
+    };
+    const select=(key,label,choices)=>'<label>'+label+'<select id="'+key+'">'+choices.map((name,i)=>
+      '<option value="'+i+'"'+(state[key]===i?' selected':'')+'>'+name+'</option>').join("")+'</select></label>';
+    const cell=(field,variant)=>'<td><div class="ciBar '+variant+'"><i aria-hidden="true" style="--fraction:'+
+      (row[field]/40)+'"></i>'+value(field)+'</div></td>';
+    const pair=(label,key)=>'<tr><th scope="row">'+label+'</th>'+cell("prior_"+key,"oldFlag")+cell("new_"+key,"modeledFlag")+'</tr>';
+    return heading("Hip and knee complications · Care Compare",historical?
+      "How close do we get on an earlier release?" : "Could the same rates tell a different story?")+
+      text(historical?
+        'I used April 2025 to estimate May 2026 intervals, then checked the labels against what CMS published. The two periods overlap.':
+        'CMS withdrew 1,706 hospital comparisons but kept the complication rates. What if confidence intervals still narrowed as hospitals treated more cases?')+
+      '<div class="ciControls">'+select("intervalTrial","Estimate intervals using",
+        ["May ’26 → Aug ’26","Apr ’25 → Aug ’26","Test on May ’26"])+
+        select("intervalRounding","Compare endpoints",["Before rounding","To one decimal"])+'</div>'+
+      '<div class="ciReport" role="status" aria-atomic="true">'+
+        '<div class="ciHeadline"><strong>'+value("different")+'</strong><div><b>'+
+        (historical?'labels disagree with CMS':'hospital labels would change')+'</b>'+
+        caption(historical?'Historical check · overlapping periods':'Scenario only · official corrections unknown')+'</div></div>'+
+        '<table class="ciChart"><thead><tr><th>vs. '+value("national",percent)+'</th><th>'+target+
+          (historical?' · CMS':' · withdrawn')+'</th><th>Estimated</th></tr></thead><tbody>'+
+          pair("Better","better")+pair("Worse","worse")+'</tbody></table>'+
+        text(historical?'The model recovered '+value("retained")+' of the 40 published flags. It missed '+value("lost")+
+          ' and added '+value("gained_better")+'. A high overall match rate can hide errors among the hospitals that stand out.':
+          'All '+value("retained")+' original flags remain. Among hospitals labeled “no different,” '+value("gained_better")+
+          ' would move to better and '+value("gained_worse")+' to worse. Hospitals with at least 200 cases account for '+
+          value("large_changes")+' of these changes.')+'</div>'+
+      detail("Could one line of R mix up hospitals’ uncertainty?",
+        text('I found a revealing edit in a Databricks notebook published by CMS. In R, an ID can look like a number but behave like a position in a sorted list.')+
+        '<div class="ciCode"><code>as.integer(grp)</code><span aria-hidden="true">→</span><code>as.integer(as.character(grp))</code></div>'+
+        text('Imagine the model sorts hospitals into the order 2, 3, 1. Hospital 2 sits in position 1. A join on position could give hospital 1 the uncertainty meant for hospital 2. Reading the actual ID keeps them straight.')+
+        text('I tried both assignments in 1,000 resamples. In August, the published widths tracked the rank assignment much more closely. In May, the opposite happened.')+
+        '<table class="checkTable"><thead><tr><th>Width correlation</th><th>May</th><th>August</th></tr></thead><tbody>'+
+        '<tr><th>Keep own width</th><td>+0.948</td><td>−0.003</td></tr>'+
+        '<tr><th>Assign by score rank</th><td>−0.028</td><td>+0.773</td></tr></tbody></table>'+
+        text('I used published scores to stand in for the model’s hidden effects. The simulation missed a sharp drop in the file, and the code change is undated. We don’t know which version ran in production.')+
+        '<a href="catalog.html" data-catalog data-simulation>Inspect the Python simulation</a>'+
+        '<div class="usage">'+source("interval-order","Check the simulation")+
+        '<a href="https://qualitynet.cms.gov/inpatient/measures/complication/resources" target="_blank" rel="noopener">CMS R package ↗</a></div>')+
+      detail("How much should I trust this estimate?",
+        text('I used '+value("train_n")+' hospital intervals from '+earlier+' to estimate how precision varied with case count and complication rate. I kept each '+target+' rate fixed, estimated a new interval around it, and compared both ends with the national rate.')+
+        text('The original CMS model needs individual admissions, risk factors, and fitted hospital effects. We have rounded summaries. Medicare Advantage coverage, the reporting window, and the risk model changed in August. Try “Test on May ’26” to see where this shortcut fails.')+
+        text('One clue is the order of the rows. In '+earlier+', neighboring hospitals in the file had an interval width correlation of '+
+          value("train_adjacent",n=>n.toFixed(3))+'. In '+target+' 2026 it was '+value("target_adjacent",n=>n.toFixed(3))+
+          '. The file is organized by provider ID, which also groups hospitals geographically.')+
+        '<div class="usage">'+source("benchmark","See the math and evidence")+'</div>');
+  }
+
+  function quality(state,helpers) {
+    const {detail,metric,warehouse}=helpers;
     const a=data.audit;
     const value=(key,format)=>metric(a,key,format);
     // Use the same zero and maximum on both sides. A full bar is 150%
@@ -27,9 +87,9 @@ const medicareChecks = (() => {
         '%"></i>'+metric({[key]:width},key,percent)+'</div></td>';
     };
     const bands=["25–49","50–99","100–199","200–499","500+"];
-    return heading("Hip and knee replacements · Care Compare","Why did 1,706 hospital comparisons disappear?")+
-      text('In August 2026, CMS compared '+value("unchanged")+' hospitals with the national complication rate. It labeled '+value("better")+
-        ' better and '+value("worse")+' worse. In September, it withdrew the comparisons.')+
+    return replay(state,helpers)+
+      detail("What changed between the original CMS files?",
+      text('CMS compared '+value("unchanged")+' hospitals with the national rate in August 2026 and withdrew the comparisons in September.')+
       '<div class="checkStats">'+stat("Hospital records paired",value("matched"))+
       stat("Intervals removed",value("removed"))+stat("Rates or counts changed",value("changed"))+'</div>'+
       '<figure class="widthChart"><figcaption><b>Did more cases mean a narrower interval?</b>'+
@@ -37,7 +97,7 @@ const medicareChecks = (() => {
       '<table><thead><tr><th scope="col">Cases</th><th scope="col">May 2026</th><th scope="col">August · withdrawn</th></tr></thead><tbody>'+
       data.widths.map((row,i)=>'<tr><th scope="row">'+bands[i]+'</th>'+bar(row,"may")+bar(row,"august")+'</tr>').join("")+
       '</tbody></table></figure>'+
-      text('In May, intervals narrowed as case counts rose. In August, they barely budged. The methods and reporting window changed, too. I’d keep the rates and leave the comparisons out of any ranking.')+
+      text('In May, intervals narrowed as case counts rose. In August, they barely budged. The methods and reporting window changed, too. I’d keep the rates and leave the comparisons out of any ranking.'))+
       detail("Could the labels simply be wrong?",text('Compare the entire interval with the national rate of '+value("benchmark",percent)+
         '. Below it means better, above it means worse, and overlap means no detectable difference. I found '+value("inconsistent")+
         ' mismatches in '+value("unchanged")+' published rates at displayed precision. '+value("touching")+
@@ -110,7 +170,7 @@ const medicareChecks = (() => {
       api.studyMetric(row,key,format(row[key])) : format(row[key]);
     const helpers={...api,metric};
     return '<div class="checkTabs">'+tabs+'</div>'+
-      (state.checkMode===0 ? quality(helpers) : state.checkMode===1 ?
+      (state.checkMode===0 ? quality(state,helpers) : state.checkMode===1 ?
         enrollment(state,helpers) : spending(state,helpers))+
       '<div class="usage">'+(api.warehouse ? 'Select a figure to run its SQL.' :
         '<a data-catalog href="catalog.html">Inspect the original SQL</a>')+'</div>';

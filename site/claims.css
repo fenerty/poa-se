@@ -296,3 +296,35 @@ main {align-content:start}
   .intervalBar {padding:3px}
   .checkTable small {font-size:.76rem}
 }
+
+/* Only exceptional labels are charted. Both columns share one 0–40 scale.
+   The numeric cells remain usable with motion, backgrounds, or color off. */
+.ciControls {display:grid;grid-template-columns:1.13fr 1fr;gap:12px;margin:15px 0}
+.ciControls select {display:block;width:100%;margin-top:4px}
+.ciReport {background:var(--wash);border-radius:11px;padding:15px 19px;margin:0 0 15px}
+.ciReport .checkText {margin:8px 0 0;font-size:.95rem}
+.ciHeadline {display:flex;align-items:center;gap:14px}
+.ciHeadline strong {flex:none;white-space:nowrap;font:600 clamp(37px,5vw,49px)/1.15 var(--ui, "Segoe UI", sans-serif);letter-spacing:-.04em}
+.ciHeadline b {font-size:1.1rem}
+.ciChart {margin:12px 0 8px;table-layout:fixed}
+.ciChart th,.ciChart td {text-align:left;padding:7px 0 7px 8px}
+.ciChart th:first-child {width:21%;padding-left:0}
+.ciChart tr:first-child th {vertical-align:bottom}
+.ciChart tbody th {font-weight:500}
+.ciBar {display:flex;align-items:center;gap:8px;white-space:nowrap}
+.ciBar i {display:block;flex:none;width:calc((100% - 2em) * var(--fraction));height:12px;border-radius:0 3px 3px 0;background:var(--blue)}
+.ciBar.oldFlag i {background:var(--quiet);opacity:.55}
+.ciCode {display:flex;flex-wrap:wrap;align-items:center;gap:7px 11px;padding:12px 14px;background:var(--wash);border-radius:8px}
+.ciCode code {font-size:.83rem}
+@media(max-width:520px) {
+  .ciReport {padding:12px}
+  .ciHeadline {gap:9px}
+  .ciHeadline b {font-size:.98rem}
+  .ciControls {gap:7px;margin-block:12px}
+  .ciControls label {font-size:.77rem;display:flex;flex-direction:column;justify-content:end}
+  .ciControls select {font-size:.79rem;padding-inline:4px}
+  .ciChart th,.ciChart td {font-size:.8rem;padding-left:5px}
+  .ciChart th:first-child {width:24%}
+  .ciChart th {white-space:normal}
+  .ciCode code {font-size:.74rem}
+}
