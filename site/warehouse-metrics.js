@@ -425,6 +425,27 @@ FROM relative_size;`};
     let table,name,note,view,columns,where="",field=key;
     if (scope==="quality") {
       table="quality_intervals";
+      // A modeled label is a sensitivity result. Never substitute the
+      // archive audit or its national benchmark for this selected trial.
+      if (key.startsWith("ci_")) {
+        const trial=params.get("trial"), rounded=params.get("rounded");
+        if (!["0","1","2"].includes(trial) || !["0","1"].includes(rounded)) return;
+        const field=key.slice(3);
+        const fields=["different","hospitals","national","prior_better","prior_worse",
+          "new_better","new_worse","gained_better","gained_worse","lost","retained",
+          "reversals","large_changes","large_hospitals","rule_misses","train_n",
+          "train_adjacent","target_adjacent"];
+        if (!fields.includes(field)) return;
+        const replay=model("warehouse/interval_replay.sql","interval_replay");
+        const select=[field+" AS "+key,...fields.filter(k=>k!==field),"train_r2","target_r2","slope","intercept"];
+        return {table:"warehouse."+table,name:["May to August · 2026","April 2025 to August 2026",
+              "Historical check · May 2026"][trial],
+          note:"Sensitivity only. The public data lack individual claims and fitted hospital effects. "+
+            (rounded==="1"?"Round interval endpoints to 0.1 percentage point before comparing.":"Compare modeled endpoints before rounding."),
+          source:replay.source(" AS "+field),
+          sql:query([cte("interval_replay",replay.sql)],
+            "SELECT "+select.join(", ")+"\nFROM interval_replay\nWHERE trial = "+trial+" AND rounded = "+rounded)};
+      }
       // An exploratory check across differently scaled measures. Work
       // within each measure. Missing intervals stay null after suppression.
       if (key==="other_measures") {

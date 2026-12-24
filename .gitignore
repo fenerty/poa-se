@@ -20,6 +20,7 @@ __pycache__/
 !/site/study-years-data.js
 !/site/outpatient-data.js
 !/site/checks-data.js
+!/site/interval-data.js
 !/site/investigations-data.js
 !/site/labor-data.js
 !/site/staffing-data.js

@@ -64,6 +64,12 @@ FILES = {
         "Build Medicare claims summaries and payment models against a specific financial release.",
     "pipeline/inpatient.py":
         "Build the multi-year inpatient tables, reconcile annual totals, and prepare the study comparison.",
+    "warehouse/interval_replay.sql":
+        "Model the precision of earlier hospital intervals and compare the hypothetical labels with the archive.",
+    "pipeline/interval_replay.py":
+        "Verify both sides of every label change before publishing the six aggregate scenarios.",
+    "pipeline/interval_order.py":
+        "Test whether assigning uncertainty by rank can reproduce the pattern in the withdrawn intervals.",
     "warehouse/medicare_checks.sql":
         "Audit the withdrawn intervals, change the enrollment baseline, and rank spending before and after standardization.",
     "pipeline/benchmark.py":

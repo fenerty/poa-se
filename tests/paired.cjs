@@ -108,7 +108,13 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
       const question=await page.locator("#overview h1").boundingBox();
       const logo=await page.locator(".stackIntro h2").boundingBox();
       assert.ok(analysis.x+analysis.width<=catalog.x && catalog.width>analysis.width);
-      assert.ok(question.x+question.width/2<catalog.x && logo.x>=catalog.x);
+      for (const [caption,frame] of [[question,analysis],[logo,catalog]]) {
+        const offset=caption.x+caption.width/2-frame.x-frame.width/2;
+        assert.ok(Math.abs(offset)<1,"Introduction should center on its pane");
+      }
+      const ribbon=await page.locator(".warehouseRibbon").boundingBox();
+      assert.ok(ribbon.width>7*ribbon.height && ribbon.y+ribbon.height<question.y);
+      assert.ok(await page.locator("#overview").evaluate(n=>n.scrollHeight<=n.clientHeight+1));
     }
     assert.deepEqual(await page.locator("#homeModes button").evaluateAll(buttons=>buttons.map(b=>b.dataset.layout)),
       ["story","both","sql"]);
@@ -366,6 +372,23 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
         await work("#results th").filter({hasText:params.get("metric")}).first().waitFor();
         await work('#metricCheck[data-state="match"]').waitFor();
         if (!mode) {
+          await matchesStudy(/31/,"31");
+          await story("#intervalRounding").selectOption("0");
+          await matchesStudy(/32/,"32");
+          await story("#intervalTrial").selectOption("1");
+          await matchesStudy(/36/,"36");
+          await story("#intervalRounding").selectOption("1");
+          await matchesStudy(/31/,"31");
+          await story("#intervalTrial").selectOption("2");
+          await matchesStudy(/8/,"8");
+          await story('[data-metric="ci_retained"]').click();
+          await matchesStudy(/37/,"37");
+          await story("#intervalTrial").selectOption("0");
+          await matchesStudy(/31/,"31");
+          await story("details summary").filter({hasText:"one line of R"}).click();
+          await story("[data-simulation]").click();
+          await work('#workfiles[data-path="pipeline/interval_order.py"]').waitFor();
+          await story("details summary").filter({hasText:"between the original"}).click();
           await story('[data-metric="august_width_500"]').click();
           await matchesStudy(/133\.3/,"133.3%");
           await story("details summary").filter({hasText:"beyond joint"}).click();
@@ -374,7 +397,10 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
           await work("#results tbody tr").nth(18).waitFor();
           assert.match(await work("#results tbody tr").first().innerText(),/COMP_HIP_KNEE.*-0\.898.*0\.042/);
         }
-      } else await work('#workfiles[data-path="warehouse/medicare_checks.sql"]').waitFor();
+      } else {
+        const path=mode ? "medicare_checks" : "interval_replay";
+        await work('#workfiles[data-path="warehouse/'+path+'.sql"]').waitFor();
+      }
       await fits();
     }
     await story("#spendYear").selectOption("2014");
@@ -534,6 +560,8 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
       await page.goto(direct.href);
       await chapter("checks");
       await story('[data-choice="checkMode"][value="'+mode+'"][aria-pressed="true"]').waitFor();
+      if (!mode) assert.ok(await story(".ciHeadline strong").evaluate(n=>
+        n.offsetHeight < 1.5 * parseFloat(getComputedStyle(n).lineHeight)), "Keep both digits on one line");
       await el("#next").filter({hasText:/View (SQL|source)/}).waitFor();
       await fits();
     }

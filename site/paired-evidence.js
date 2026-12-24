@@ -76,7 +76,7 @@ function pairedEvidence() {
         return model("claims_payment",53);
       case "checks":
         // Each cross-check has a different lead figure and source grain.
-        return metric("[data-metric]") || model("medicare_checks",1);
+        return metric("[data-metric]") || params;
       case "research":
         // The annual comparison has a separate source and a fixed cutoff.
         // Its offline route opens the annual Python calculation.
