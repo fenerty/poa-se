@@ -29,6 +29,7 @@
   const picker = get("chapters");
   const topics = document.querySelectorAll("[data-topic]");
   const studies = document.querySelector('[data-topic="claims.research"]');
+  const claimsStudies = ["research","bayonne","income","checks"];
   const first = ()=>embedded && !(alternate() && phase==="sql") && slide?.family==="financial" && slide.step==="dashboard";
   const showIntro = visible=>notify({type:"poa:intro",visible});
   if (embedded) {
@@ -129,7 +130,7 @@
     const target=new URL(claims ? "claims.html" : "financial.html",document.baseURI);
     target.searchParams.set("paired","1");
     if (claims) target.searchParams.set("from","further");
-    if (studyResume && ["research","checks","california"].includes(step)) {
+    if (studyResume) {
       target.searchParams.set(claims ? "resume" : "studyResume",studyResume);
     }
     target.hash=step;
@@ -199,7 +200,7 @@
       if (slide && changed && data.step!=="dashboard") showIntro(false);
       // Resetting the study can restore the same assumptions after the
       // visitor inspected a group mean. Follow the highlighted total again.
-      const replay = data.family==="claims" && ["research","checks"].includes(data.step);
+      const replay = data.family==="claims" && claimsStudies.includes(data.step);
       if (replay) studyResume=new URLSearchParams(data.route).get("resume");
       if (changed || previousEvidence || slide.route!==data.route || (replay && route!==data.route)) {
         phase=previousEvidence ? "sql" : "story";
@@ -224,6 +225,9 @@
   // Install the listeners first, so cached pages cannot miss their handshake.
   const demo=new URLSearchParams(location.search).get("demo");
   left.src=presentationURL(["quality","withdrawals","order","joins","roster","widths","enrollment","spending"].includes(demo) ? "claims.html?paired=1&study="+demo+"#checks" :
+    demo==="bayonne" ? "claims.html?paired=1#bayonne" :
+    demo==="markup" ? "claims.html?paired=1&study=markup#bayonne" :
+    demo==="income" ? "claims.html?paired=1#income" :
     demo==="outpatient" ? "claims.html?paired=1&study=outpatient#research" :
     demo==="years" ? "claims.html?paired=1&study=years#research" :
     demo==="medicare" ? "claims.html?paired=1#research" :

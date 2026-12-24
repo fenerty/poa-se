@@ -20,12 +20,18 @@
   // The portable review edition carries only the fiscal-year study rows.
   const warehouse = !!document.querySelector('meta[name="poa-warehouse"]');
   const chapters = ["coverage","mix","hospital","payment","lineage"];
+  // The last two investigations live in financial.html. Keep this order
+  // in sync with the chapter picker so a jump and a Next click agree.
+  const investigations = ["research","bayonne","income","checks"];
+  const investigateNext = ["Bayonne billing","Hospital income","Medicare cross-checks","Replicate profit figures"];
+  const storyDefaults = hospitalStories.defaults();
   const checks = ["quality","enrollment","spending"];
   const onward = ["Compare the Maine hospitals","Explore hospital records","Model reimbursement","Inspect the lineage","Test a published study"];
   const state = {pair:"maine", stage:0, drg:0, ccn:"200033", scope:"all", query:"", rule:0, az:"030024",
     year:2024, ...studyReplay.paper, studyMode:0, edition:"FY2014", seriesUnit:1,
     careYear:2024, careSource:0, careExtra:0,
     checkMode:0, checkYear:2024, spendYear:2024, rateBase:0, intervalTrial:0, intervalRounding:1, intervalScope:0, includeDays:0,
+    ...storyDefaults,
     get seriesClock() { return this.edition.startsWith("CY") ? 1 : 0; }};
   let totals, hospitals, groupsForYear;
   function useYear(year,source) {
@@ -499,7 +505,7 @@
         '<p><b>Gold.</b> Within each group I average the hospital payments, or weight them by discharges. I multiply the difference by the lower group’s disclosed stays.</p>'+
         '<div class="usage"><a href="../warehouse/inpatient_research.sql">Reproduction SQL</a><a href="../docs/claims-research.md">Research notes and next studies</a></div>')+
       receipts("legacy-service-2014","service-2014")+
-      detail("Two more studies to investigate",'<p>Bai and Anderson’s charge ranking raises a question about worksheet definitions. Park, Kim, and Werner studied what hospitals charge for the same conditions.</p>'+
+      detail("How do other studies compare?",'<p>Next, try Bayonne’s payment ranking and the national extension of Bai and Anderson’s markup study. Park, Kim, and Werner studied what hospitals charge for the same conditions.</p>'+
         '<a class="details-link" href="../docs/claims-research.md">See the evidence and missing inputs</a>')+
       '<div class="usage">'+(state.period && !warehouse ? '<span class="caption">Calendar-year SQL needs the hosted warehouse. This ZIP includes the fiscal-year rows.</span>' :
       '<a class="query-link" data-catalog data-metric="'+studyReplay.metric(state)+'" href="catalog.html">Run this '+period+'2014 comparison in SQL</a>')+
@@ -511,6 +517,7 @@
   const from = new URLSearchParams(location.search).get("from");
   const routes = new Map([["start","financial.html#start"],["further","financial.html#further"],
     ["cases","financial.html#further"],["checks","financial.html#further"],
+    ["bayonne","financial.html#further"],["income","financial.html#further"],
     ["library","library.html"],["guide","guide.html#claims"],
     ["tracker","tracker.html#claims"]]);
   const entry = routes.get(from);
@@ -522,11 +529,11 @@
   // year and the editable 2014 assumptions. Returning restores all three.
   const keys = ["year","pair","stage","drg","ccn","scope","rule","az","weighting","cutoff","period","subset","rounding",
     "studyMode","edition","seriesUnit","careYear","careSource","careExtra",
-    "checkMode","checkYear","spendYear","rateBase","intervalTrial","intervalRounding","intervalScope","includeDays"];
+    "checkMode","checkYear","spendYear","rateBase","intervalTrial","intervalRounding","intervalScope","includeDays",
+    ...Object.keys(storyDefaults)];
   const snapshot = ()=>keys.map(key=>state[key]).join(".");
   const defaults = snapshot();
-  // The first two investigations share one document. Pass both sets of
-  // controls across the boundary to the two financial investigations.
+  // Keep all the claims controls when crossing into financial.html.
   function nextInvestigation() {
     const params = new URLSearchParams();
     if (entry) params.set("studyFrom",from);
@@ -535,7 +542,7 @@
   }
   function catalogLinks() {
     const step = main.className;
-    const example = ["research","checks"].includes(step) ? "study" : ["hospital","lineage"].includes(step) ? "bridge" : "volume";
+    const example = investigations.includes(step) ? "study" : ["hospital","lineage"].includes(step) ? "bridge" : "volume";
     const params = new URLSearchParams({from:"claims",step,example});
     if (entry) params.set("origin",from);
     // The lineage chapter can show a different year if the selected year
@@ -544,7 +551,10 @@
     if (snapshot()!==defaults) params.set("resume",snapshot());
     for (const link of document.querySelectorAll("[data-catalog]")) {
       const route = new URLSearchParams(params);
-      if (step==="checks") {
+      if (step==="bayonne" || step==="income") {
+        route.delete("example");
+        hospitalStories.route(step,state,route,link,warehouse);
+      } else if (step==="checks") {
         // Use the opening figure for the standalone SQL button too. A
         // metric link can ask for a different column of the same result.
         const metric = link.dataset.metric || main.querySelector("[data-metric]")?.dataset.metric;
@@ -617,7 +627,7 @@
           route.set("weighting",state.weighting?"stay":"hospital");
         }
       }
-      if (example==="study" && window===parent) route.set("v","guides1");
+      if (example==="study" && window===parent) route.set("v","stories1");
       link.href="catalog.html?"+route;
     }
   }
@@ -626,6 +636,7 @@
     const token = params.get("resume")?.split(".");
     if (!token && params.get("study")==="years") state.studyMode=1;
     if (!token && params.get("study")==="outpatient") state.studyMode=2;
+    if (!token && params.get("study")==="markup") state.bayView=2;
     if (!token && checks.includes(params.get("study"))) state.checkMode=checks.indexOf(params.get("study"));
     // Earlier return links used a binary cutoff index and no rounding key.
     if (token?.length===12) {
@@ -637,6 +648,8 @@
     if (token?.length===19) token.push("0","2024","2024","0");
     if (token?.length===23) token.push("0","1");
     if (token?.length===25) token.push("0","0");
+    // Links created before the two hospital studies still carry 27 values.
+    if (token?.length===27) token.push(...Object.values(storyDefaults).map(String));
     if (!token && ["withdrawals","order","joins","roster","widths"].includes(params.get("study"))) state.intervalScope=1;
     // Deep links open the requested experiment once.
     // Further changes to the label scenario behave like any other visit.
@@ -692,39 +705,44 @@
       if (/^[0-2]$/.test(choice.rateBase)) state.rateBase=Number(choice.rateBase);
       if (/^20(1[89]|2[0-4])$/.test(choice.checkYear)) state.checkYear=Number(choice.checkYear);
       if (/^20(1[4-9]|2[0-4])$/.test(choice.spendYear)) state.spendYear=Number(choice.spendYear);
+      hospitalStories.restore(state,choice);
       for (const key of ["rule","weighting","period","subset","rounding"]) {
         if (choice[key]==="1") state[key]=1;
       }
     });
   }
   function render(move=false) {
-    const isStudy = location.hash==="#research";
-    const isCheck = location.hash==="#checks";
-    const index = Math.max(0,chapters.indexOf(location.hash.slice(1)));
+    const step = location.hash.slice(1);
+    const studyIndex = investigations.indexOf(step);
+    const investigating = studyIndex>=0;
+    const isStudy = step==="research";
+    const index = Math.max(0,chapters.indexOf(step));
     const exploring = isStudy && main.querySelector("#study-options")?.open;
-    main.className = isStudy ? "research" : isCheck ? "checks" : chapters[index];
-    const content = isStudy ? research() : isCheck ? medicareChecks.render(state,{
+    main.className = investigating ? step : chapters[index];
+    const content = isStudy ? research() : step==="checks" ? medicareChecks.render(state,{
       heading,choose,detail,fmt,cents,studyMetric,warehouse
-    }) : pages[index]();
+    }) : investigating ? hospitalStories.render(step,state,{warehouse,heading,choose,detail,fmt}) : pages[index]();
     main.innerHTML = '<section>'+content+'</section>';
     if (isStudy && !state.studyMode && studyReplay.ready) {
       studyReplay.position(state);
       if (exploring) main.querySelector("#study-options").open=true;
     }
     catalogLinks();
-    const position = isStudy ? 1 : isCheck ? 2 : index+1;
-    const total = isStudy || isCheck ? 4 : chapters.length;
+    const position = investigating ? studyIndex+1 : index+1;
+    const total = investigating ? investigations.length+2 : chapters.length;
     document.querySelector("#progress").style.width = position*100/total+"%";
-    const previous = isCheck ? (from==="checks" ? entry : "#research") :
-      isStudy ? (["cases","guide","tracker"].includes(from)?entry:"#lineage") :
+    // A shortcut returns to its source only on that chapter. Direct bookmarks
+    // and ordinary navigation use the previous investigation in the picker.
+    const previous = isStudy ? (["cases","guide","tracker"].includes(from)?entry:"#lineage") :
+      investigating ? (from===step ? entry : "#"+investigations[studyIndex-1]) :
       (index ? "#"+chapters[index-1] : entry || "financial.html");
-    const next = isCheck ? nextInvestigation() : isStudy ? "#checks" :
+    const next = investigating ? (studyIndex===investigations.length-1 ? nextInvestigation() : "#"+investigations[studyIndex+1]) :
       index===chapters.length-1 ? "#research" : "#"+chapters[index+1];
-    const label = isCheck ? "Replicate profit figures" : isStudy ? "Medicare cross-checks" : onward[index];
+    const label = investigating ? investigateNext[studyIndex] : onward[index];
     const action = index===1 && state.stage===0 ?
       '<button class="next" data-choice="stage" value="3">Hold the mix fixed</button>' :
       '<a class="next" href="'+esc(next)+'">'+label+'</a>';
-    const back = !isStudy && !isCheck && index===0 && !entry ? "Warehouse" : "Back";
+    const back = !investigating && index===0 && !entry ? "Warehouse" : "Back";
     steps.innerHTML = '<a href="'+previous+'">← '+back+'</a><span class="caption">'+
       '0'+position+' / 0'+total+'</span>'+action;
     if (move) {
@@ -768,7 +786,7 @@
     }
     if (target.id==="year") return changeYear(Number(target.value));
     if (target.id==="cutoff") state.cutoff=target.value==="1"?99:100;
-    else state[target.id] = ["drg","period","subset","rounding","careYear","checkYear","spendYear","intervalTrial","intervalRounding","intervalScope","includeDays"].includes(target.id)
+    else state[target.id] = ["drg","bayDrg","incomeProvider","period","subset","rounding","careYear","checkYear","spendYear","intervalTrial","intervalRounding","intervalScope","includeDays"].includes(target.id)
       ? Number(target.value) : target.value;
     if (target.id==="pair") state.drg=0;
     if (target.id==="careYear" && !state.careSource && state.careYear<2020) state.careExtra=0;
@@ -812,6 +830,7 @@
       } else state[key] = Number(button.value);
       render();
       main.querySelector('[data-choice="'+key+'"][aria-pressed="true"]').focus({preventScroll:true});
+      if (key==="bayView" || key==="incomeView") main.scrollIntoView({block:"start"});
     }
     const link = event.target.closest("[data-hospital]");
     if (link) {

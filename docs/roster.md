@@ -4,7 +4,7 @@ Austin P. Fenerty · Present on Admission: Standard Error
 
 **Closer on average, with fewer exact matches.** Adding 12,636 low-volume entries in public provider order cut average endpoint error by 15.7% in August. Both ends matched on 729 of 28,514 intervals (2.56%), down from 851 (2.98%). A smaller typical miss can coexist with fewer hits at the exact published tenth. For example, moving two misses from 0 and 0.5 points to 0.1 and 0.2 reduces the total error while losing the exact hit.
 
-[Try the 1–24 slider](../site/paired.html?demo=roster&v=guides1) · [Original join experiment](interval-join.md) · [R simulation](../pipeline/roster.R) · [Reviewed aggregates](../site/roster-data.js)
+[Try the 1–24 slider](../site/paired.html?demo=roster&v=stories1) · [Original join experiment](interval-join.md) · [R simulation](../pipeline/roster.R) · [Reviewed aggregates](../site/roster-data.js)
 
 [Why did mortality and readmissions split?](interval-width.md) The follow-up traces the 25-case rule in both CMS packages and compares simulated and published widths on the same 28,514 August intervals.
 
