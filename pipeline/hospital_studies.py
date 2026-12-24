@@ -176,6 +176,10 @@ def check_projection(data):
                       ("first_medicare", "medicare_rank")):
         leaders = sum(r[rank] == 1 for r in groups)
         require(all(r[key] == leaders and 1 <= r[rank] <= r["reporting_providers"] for r in groups), key)
+    # Compare ranks within the same DRGs, each with its own reporting count.
+    for key, rank in (("high_total", "total_rank"), ("high_medicare", "medicare_rank")):
+        count = sum(r["charge_rank"] == 1 and r[rank] <= r["reporting_providers"] // 2 for r in groups)
+        require(all(r[key] == count for r in groups), key)
     require([r["year"] for r in data["timeline"]] == list(range(2013, 2025)), "calendar years")
     for r in data["filings"]:
         require(r["revenue"] == r["calculated_revenue"]

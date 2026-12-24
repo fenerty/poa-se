@@ -4,7 +4,7 @@ Austin P. Fenerty · Present on Admission: Standard Error
 
 **The mixed simulation widened every measure’s average interval.** That helped where the simulation had started too narrow. Four readmission measures were already too wide, and a fifth overshot. I found no evidence of different 25-case sampling rules in the two published CMS packages.
 
-[Compare the six pairs](../site/paired.html?demo=widths&v=stories1) · [Try the original slider](roster.md) · [R diagnostic](../pipeline/interval_width.R) · [Aggregate results](../site/interval-width-data.js)
+[Compare the six pairs](../site/paired.html?demo=widths&v=rosters2) · [Try the original slider](roster.md) · [R diagnostic](../pipeline/interval_width.R) · [Aggregate results](../site/interval-width-data.js)
 
 ## Did the two CMS programs apply 25 differently?
 

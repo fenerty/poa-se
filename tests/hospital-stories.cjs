@@ -33,7 +33,7 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
     const story = q=>page.frameLocator("#storyFrame").locator(q);
     const work = q=>page.frameLocator("#catalogFrame").locator(q);
     const view = async name=>{
-      await page.goto(site+"paired.html?demo="+name+"&v=stories1");
+      await page.goto(site+"paired.html?demo="+name+"&v=rosters2");
       await story(".hs").waitFor();
     };
     const press = async (key,value)=>{
@@ -74,6 +74,10 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
       if (index) await press("bayMeasure",index);
       assert.equal(await story(".hsRank strong").innerText(),rank);
       await matches("bayonne");
+      if (index) {
+        assert.match(await story(".hsRank").innerText(),/top half in all 23/);
+        await drill("bayonne",index===1?"high_total":"high_medicare");
+      }
     }
     await story("#bayDrg").selectOption("69");
     await matches("bayonne");
@@ -93,16 +97,40 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
     await press("bayYear",2014);
     await matches("bayonne");
     await story(".hsMore").click();
-    assert.match(await story(".hsNational").innerText(),/72\.2%/);
-    await matches("markup_study");
+    // Start on the paper's named roster. Texas General remains visible
+    // in the list but has no rows in this specific public claims file.
+    const compare = async (gap,coverage)=>{
+      assert.ok((await story(".hsNational").innerText()).includes(gap),gap);
+      assert.ok((await story(".hsCoverage").innerText()).includes(coverage),coverage);
+      await matches("markup_study");
+    };
+    const published="49 hospitals · 125,558 stays", independent="50 hospitals · 127,080 stays";
+    await compare("+72.16%",published);
+    await story(".hs summary").filter({hasText:"Which hospitals changed?"}).click();
+    assert.equal(await story(".hsRoster").first().locator("tbody tr").count(),4);
+    await story(".hs summary").filter({hasText:"publication order"}).click();
+    const rows=story(".hsRoster").last().locator("tbody tr");
+    assert.equal(await rows.count(),50);
+    assert.match(await rows.nth(10).innerText(),/670083.*Unknown/s);
+    assert.match(await rows.last().innerText(),/450596.*51.*608/s);
     await press("markupMeasure",1);
-    assert.match(await story(".hsNational").innerText(),/−2\.9%/);
-    await matches("markup_study");
+    await compare("−3.03%",published);
     await press("markupMode",1);
-    assert.match(await story(".hsNational").innerText(),/−15\.8%/);
-    await matches("markup_study");
+    await compare("−16.05%",published);
     await press("markupMeasure",2);
-    await matches("markup_study");
+    await compare("−14.97%",published);
+    await press("markupMode",0);
+    await compare("−2.92%",published);
+    await press("markupRoster",1);
+    await compare("−2.76%",independent);
+    await press("markupMeasure",0);
+    await compare("+72.21%",independent);
+    await press("markupMeasure",1);
+    await compare("−2.91%",independent);
+    await press("markupMode",1);
+    await compare("−15.82%",independent);
+    await press("markupMeasure",2);
+    await compare("−14.75%",independent);
     await page.locator("#next").click();
     await story(".hsCurve").waitFor();
     await matches("hospital_income");
@@ -131,7 +159,7 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
     assert.equal(await story("#incomeProvider option").count(),301);
     await page.locator("#back").click();
     await story(".hsNational").waitFor();
-    assert.match(await story(".hsNational").innerText(),/−14\.8%/);
+    assert.match(await story(".hsNational").innerText(),/−14\.75%/);
     await view("markup");
     await story(".hsNational").waitFor();
     await matches("markup_study");
@@ -152,6 +180,11 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
           await press(chapter==="bayonne"?"bayView":"incomeView",i);
           await fits();
           await shot(chapter+"-"+width+"-"+i);
+          if (chapter==="bayonne" && i===2) {
+            await story(".hs summary").filter({hasText:"Which hospitals changed?"}).click();
+            await story(".hs summary").filter({hasText:"publication order"}).click();
+            await fits();
+          }
         }
       }
     }

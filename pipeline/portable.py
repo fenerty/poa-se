@@ -415,7 +415,7 @@ def collect():
             "warehouse/bayonne.sql","warehouse/hospital_income.sql","pipeline/hospital_studies.py",
             "tests/test_hospital_studies.py","config/hospital-studies.sha256","docs/hospital-studies.md",
             "site/markup-data.js","warehouse/markup_study.sql","pipeline/markup_study.py",
-            "config/worksheet.lock.json","config/markup-study.sha256","tests/test_markup_study.py","docs/markup-study.md"]
+            "config/worksheet.lock.json","config/markup-crosswalk.json","config/markup-study.sha256","tests/test_markup_study.py","docs/markup-study.md"]
     paths+=[interval_width.OUTPUT,interval_width.MODEL,interval_width.RECEIPT,
             "pipeline/interval_width.py","docs/interval-width.md","tests/test_interval_width.py"]
     paths+=[roster.OUTPUT,roster.MODEL,"pipeline/roster.py","docs/roster.md",

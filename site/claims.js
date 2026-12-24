@@ -627,7 +627,7 @@
           route.set("weighting",state.weighting?"stay":"hospital");
         }
       }
-      if (example==="study" && window===parent) route.set("v","stories1");
+      if (example==="study" && window===parent) route.set("v","rosters2");
       link.href="catalog.html?"+route;
     }
   }
@@ -650,6 +650,8 @@
     if (token?.length===25) token.push("0","0");
     // Links created before the two hospital studies still carry 27 values.
     if (token?.length===27) token.push(...Object.values(storyDefaults).map(String));
+    // The original national view had only our independently ranked hospitals.
+    if (token?.length===37) token.push("1");
     if (!token && ["withdrawals","order","joins","roster","widths"].includes(params.get("study"))) state.intervalScope=1;
     // Deep links open the requested experiment once.
     // Further changes to the label scenario behave like any other visit.

@@ -30,6 +30,12 @@ class HospitalStudiesTest(unittest.TestCase):
         self.assertEqual((r["first_charges"], r["first_total"], r["first_medicare"]), (23, 0, 0))
         self.assertEqual((r["charge_rank"], r["total_rank"], r["medicare_rank"]), (1, 497, 820))
         self.assertEqual((r["charge_usd"], r["total_usd"], r["medicare_usd"]), (99689.65, 5690.19, 4045.83))
+        # A rank below first place does not imply below-average payment.
+        first = [row for row in groups.values() if row["charge_rank"] == 1]
+        self.assertEqual((len(first), r["high_total"], r["high_medicare"]), (23, 23, 23))
+        for row in first:
+            self.assertLessEqual(max(row["total_rank"], row["medicare_rank"]),
+                                 row["reporting_providers"] // 2)
         r = groups["069"]
         self.assertEqual((r["discharges"], r["source_row"], r["times_total"], r["times_medicare"]),
                          (11, 9118, 23.61, 28.12))

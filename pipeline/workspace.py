@@ -32,11 +32,11 @@ FILES = {
     "warehouse/hospital_income.sql":
         "Match five full calendar years of claims and cost reports. Trace pandemic funding to Worksheet G-3.",
     "warehouse/markup_study.sql":
-        "Compare the same mix of Medicare stays at high-markup hospitals and their peers.",
+        "Switch between the published 50 and our own ranking, then compare payments for the same mix of stays.",
     "pipeline/hospital_studies.py":
         "Check the public queries, the continuity of the hospital panel, and both sides of each income statement.",
     "pipeline/markup_study.py":
-        "Trace the national markup sample to Worksheet C, check reporting dates, and reconcile disclosed stays.",
+        "Match Appendix A to Medicare provider IDs, audit the Worksheet C ranking, and reconcile disclosed stays.",
     "warehouse/financial_research.sql":
         "Recreate patient-care profit for ten hospitals across four file editions in the Bai and Anderson study.",
     "warehouse/inpatient_history.sql":
