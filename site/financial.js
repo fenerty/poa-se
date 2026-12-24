@@ -44,7 +44,7 @@
   };
   const snapshot = ()=>Object.keys(controls).map(key=>selection[key]).join(".");
   const defaults = snapshot();
-  let closePreview;
+  let unmountHome;
   const resume = new URLSearchParams(location.search).get("resume")?.split(".");
   if (resume?.length===Object.keys(controls).length) {
     Object.entries(controls).forEach(([key,options],i)=>{
@@ -158,102 +158,80 @@
 
   // The paired player owns the two working documents, their scroll positions,
   // and the query worker. Resizing or hiding this introduction must never
-  // replace the player. Keep the compact launchpad for phones and for
-  // same-tab ranking drafts returning from the standalone workspace.
+  // replace the player. The same embedded player alternates on narrow
+  // screens, so changing width can never reopen the retired preview.
   function mountHome() {
-    const screen = matchMedia("(min-width:1100px)");
-    const params = new URLSearchParams(location.search);
-    const compact = window!==parent || params.get("view")==="compact" || params.has("preview");
-    const launchpad = main.querySelector(".launchpad");
+    // The paired story bridge delegates #start to the outer document.
+    // Never mount a second player inside the story frame.
+    if (window!==parent && new URLSearchParams(location.search).get("paired")==="1") return;
+    const url=new URL(location.href);
+    if (url.searchParams.get("view")==="compact") {
+      url.searchParams.delete("view");
+      try { history.replaceState(history.state,"",url.href); } catch {}
+    }
     for (const link of main.querySelectorAll("a[href^='paired.html']")) {
       link.href = presentationURL(link.href);
     }
-    let release, touched=false;
-    const markUsed = ()=>{ touched=true; };
-    const activate = ()=>{
-      if (compact || touched || !screen.matches) return;
-      screen.removeEventListener("change",activate);
-      release?.();
-      launchpad.remove();
-      document.body.classList.add("presenting");
-      const frame = document.createElement("iframe");
-      frame.id = "presentation";
-      frame.title = "datavibes and the dashboard";
-      const local = location.protocol==="file:";
-      const send = data=>frame.contentWindow?.postMessage(data,local ? "*" : location.origin);
-      const toggle = document.getElementById("toggleIntro");
-      const brand = document.querySelector("header .brand");
-      const overview = main.querySelector("#overview");
-      const buttons = document.querySelectorAll("#homeModes [data-layout]");
-      const state = ()=>send({type:"poa:home-state",intro:!overview.hidden,theme:document.documentElement.dataset.theme});
-      const theme = new MutationObserver(state);
-      theme.observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
-      function introduce(visible) {
-        overview.hidden = !visible;
-        toggle.setAttribute("aria-expanded",String(visible));
-        toggle.textContent = visible ? "Hide intro" : "Show intro";
-        state();
-      }
-      let ready=false;
-      function receive({source,origin,data}) {
-        if (source!==frame.contentWindow || origin!==(local ? "null" : location.origin) || !data) return;
-        if (data.type==="poa:player-ready") { ready=true; state(); }
-        if (data.type==="poa:exit") location.assign(presentationURL("financial.html?view=compact#start"));
-        if (data.type==="poa:intro") introduce(data.visible===true);
-        if (data.type==="poa:mode") {
-          for (const b of buttons) b.setAttribute("aria-pressed",String(b.dataset.layout===data.mode));
-        }
-      }
-      window.addEventListener("message",receive);
-      brand.onclick = e=>{ e.preventDefault(); introduce(true); };
-      toggle.onclick = ()=>introduce(overview.hidden);
-      for (const b of buttons) b.onclick = ()=>send({type:"poa:layout",mode:b.dataset.layout});
-      if (document.querySelector('meta[name="poa-warehouse"]')) {
-        main.querySelector("#stackSummary span").textContent =
-          "DuckDB queries the warehouse in your browser, reading Parquet files on demand.";
-      }
-      main.querySelector("#compareStack").onclick = ()=>send({type:"poa:stack"});
-      // Keep the normal link for new tabs, mobile, and very early clicks.
-      main.querySelector("#tryMaine").onclick = event=>{
-        if (!ready || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-        event.preventDefault();
-        send({type:"poa:simulate"});
-      };
-      frame.src = presentationURL("paired.html?embed=1");
-      main.append(frame);
-      release = ()=>{
-        theme.disconnect();
-        window.removeEventListener("message",receive);
-        document.body.classList.remove("presenting");
-        toggle.onclick = brand.onclick = null;
-        for (const b of buttons) b.onclick = null;
-        frame.remove();
-      };
-    };
-    if (!compact && screen.matches) activate();
-    else {
-      release=mountRanking(ranking);
-      // Keep any edited preview in place when rotating a tablet.
-      if (!compact) {
-        launchpad.addEventListener("input",markUsed);
-        launchpad.addEventListener("click",markUsed);
-        screen.addEventListener("change",activate);
+    document.body.classList.add("presenting");
+    const frame = document.createElement("iframe");
+    frame.id = "presentation";
+    frame.title = "datavibes and the dashboard";
+    const local = location.protocol==="file:";
+    const send = data=>frame.contentWindow?.postMessage(data,local ? "*" : location.origin);
+    const toggle = document.getElementById("toggleIntro");
+    const brand = document.querySelector("header .brand");
+    const overview = main.querySelector("#overview");
+    const buttons = document.querySelectorAll("#homeModes [data-layout]");
+    const state = ()=>send({type:"poa:home-state",intro:!overview.hidden,theme:document.documentElement.dataset.theme});
+    const theme = new MutationObserver(state);
+    theme.observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+    function introduce(visible) {
+      overview.hidden = !visible;
+      toggle.setAttribute("aria-expanded",String(visible));
+      toggle.textContent = visible ? "Hide intro" : "Show intro";
+      state();
+    }
+    let ready=false;
+    function receive({source,origin,data}) {
+      if (source!==frame.contentWindow || origin!==(local ? "null" : location.origin) || !data) return;
+      if (data.type==="poa:player-ready") { ready=true; state(); }
+
+      if (data.type==="poa:intro") introduce(data.visible===true);
+      if (data.type==="poa:mode") {
+        document.body.dataset.pane=data.pane;
+        for (const b of buttons) b.setAttribute("aria-pressed",String(b.dataset.layout===data.mode));
       }
     }
-    return ()=>{ screen.removeEventListener("change",activate); release?.(); };
+    window.addEventListener("message",receive);
+    brand.onclick = e=>{ e.preventDefault(); introduce(true); };
+    toggle.onclick = ()=>introduce(overview.hidden);
+    for (const b of buttons) b.onclick = ()=>send({type:"poa:layout",mode:b.dataset.layout});
+    if (document.querySelector('meta[name="poa-warehouse"]')) {
+      main.querySelector("#stackSummary span").textContent =
+        "Pick a figure and DuckDB runs its SQL in your browser, reading the warehouse’s Parquet files on demand.";
+    }
+    main.querySelector("#compareStack").onclick = ()=>send({type:"poa:stack"});
+    // Keep the normal link for new tabs, mobile, and very early clicks.
+    main.querySelector("#tryMaine").onclick = event=>{
+      if (!ready || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      send({type:"poa:simulate"});
+    };
+    frame.src = presentationURL("paired.html?embed=1");
+    main.append(frame);
+    return ()=>{
+      theme.disconnect();
+      window.removeEventListener("message",receive);
+      document.body.classList.remove("presenting");
+      toggle.onclick = brand.onclick = null;
+      for (const b of buttons) b.onclick = null;
+      frame.remove();
+    };
   }
 
   function start() {
     main.replaceChildren(document.querySelector("#intro").content.cloneNode(true));
-    // Pages serves the briefing at the project root with a base pointing
-    // into site/. Keep SVG references inside this document on both routes.
-    if (document.querySelector("base")) {
-      main.querySelectorAll("use").forEach(shape=>{
-        shape.setAttribute("href",new URL(shape.getAttribute("href"),location.href).href);
-      });
-    }
-    main.querySelector("#scale").innerHTML = '<b>'+whole(silver.reports)+'</b> CMS summary reports · 2011–24';
-    closePreview = mountHome();
+    unmountHome = mountHome();
   }
 
   function executive() {
@@ -569,8 +547,8 @@
   announcement.setAttribute("role","status");
   main.after(announcement);
   function render(changedPage=false) {
-    closePreview?.();
-    closePreview = undefined;
+    unmountHome?.();
+    unmountHome = undefined;
     const hash = location.hash.slice(1);
     const page = Object.hasOwn(views,hash) ? hash : "start";
     const i = chapters.indexOf(page);

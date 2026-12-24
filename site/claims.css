@@ -328,3 +328,34 @@ main {align-content:start}
   .ciChart th {white-space:normal}
   .ciCode code {font-size:.74rem}
 }
+
+/* Keep the scope and period selectors compact in the paired viewport.
+   Tables still print the values when the small share bars are hidden. */
+.studyScope,.wdModes label {display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.studyScope {margin-bottom:16px}
+.wdModes {margin:-2px 0 14px}
+.studyScope select,.wdModes select {min-width:0;max-width:100%}
+.wdReport .caption {margin-block:4px 0}
+.wdTable th,.wdTable td {padding-block:6px;vertical-align:middle}
+.wdTable .wdGroup th {font-weight:650;padding-top:13px;color:var(--blue)}
+.wdTable tr>:first-child {max-width:none}
+.wdTrack {display:inline-block;width:clamp(42px,8vw,115px);margin-right:10px;
+  height:7px;border-radius:3px;background:var(--rule);vertical-align:middle;text-align:left}
+.wdTrack i {display:block;background:var(--blue);height:100%;min-width:1px;border-radius:3px}
+.wdTable tr>td:last-child {white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:530px) {
+  .wdTrack {display:none}
+  .studyScope,.wdModes label {gap:4px 9px}
+  .studyScope select,.wdModes select {flex:auto}
+  .wdReport .ciHeadline {flex-wrap:wrap;gap:3px 12px}
+  .wdReport .ciHeadline strong {font-size:33px}
+  .wdReport .ciHeadline b {font-size:1rem}
+  .wdReport .wdTable tr>:first-child {width:45%;max-width:none}
+}
+
+.wdTest {background:var(--wash);padding:14px;border-radius:10px}
+.wdTest select {display:block;margin:4px 0 15px;max-width:100%}
+.wdDots {margin:8px 0;display:grid;gap:4px;grid-template-columns:repeat(14,1fr)}
+.wdDots i {display:block;border-radius:3px;background:var(--rule);height:10px}
+.wdDots .byRank {background:var(--blue)}
+@media(max-width:480px) {.wdTest select {padding-inline:4px;font-size:.82rem}}

@@ -62,12 +62,13 @@ nav button {min-height:42px}
 }
 @media(min-width:1100px) {
   body[data-mode="both"] main {grid-template-columns:minmax(0,1fr) minmax(0,1.32fr)}
+}
   /* The homepage supplies the masthead, mode selector, and theme switch.
      Keep both frames mounted while the intro opens and closes above. */
   body.embedded {grid-template-rows:minmax(0,1fr) auto;padding-top:10px}
   .embedded > header {display:none}
   .embedded nav {padding-block:8px}
-}
+@media(max-width:1099px) {body.embedded {padding-top:6px}}
 @media(max-width:720px) {
   /* Keep the same native, grouped picker on phones. Its compact face is
      the progress label, with the select covering the whole tap target. */

@@ -27,20 +27,22 @@ const shots=process.env.MOC_SCREENSHOTS;
   for(const width of [1376,390,320]){
     await page.setViewportSize({width,height:960});
     await open("financial.html");
-    if(width>=1100){
-      // A desktop ZIP must start with the actual dashboard and working
-      // editor, including when all external requests are blocked.
-      const pair=page.frameLocator("#story.start iframe#presentation");
-      const story=pair.frameLocator("#storyFrame"),catalog=pair.frameLocator("#catalogFrame");
-      await story.locator('#story.dashboard .kpis [data-metric="pooled_margin"]').filter({hasText:/\+1\.00%/}).waitFor({timeout:15000});
-      await catalog.locator("#results tbody tr").first().filter({hasText:/^1(?:\.0+)?$/}).waitFor({timeout:15000});
-      assert.match(await catalog.locator("#sql").inputValue(),/pooled_margin|margin_pct/);
-      await noOverflow();
-      await shot("finance-paired-"+width);
-      await open("financial.html?view=compact#start");
+    // The same two working documents are available in every ZIP. On a
+    // phone the user requests the SQL step before the first query runs.
+    const pair=page.frameLocator("#story.start iframe#presentation");
+    const story=pair.frameLocator("#storyFrame"),catalog=pair.frameLocator("#catalogFrame");
+    await story.locator('#story.dashboard .kpis [data-metric="pooled_margin"]').filter({hasText:/\+1\.00%/}).waitFor({timeout:15000});
+    assert.equal(await pair.locator("header").isVisible(),false);
+    await noOverflow();
+    await shot("finance-paired-"+width);
+    if(width<1100){
+      assert.equal(await pair.locator("#catalogFrame").isVisible(),false);
+      await page.click('#homeModes [data-layout="sql"]');
+      await page.locator('body[data-pane="sql"]').waitFor();
     }
-    await page.locator("#story.start .primaryRoute").waitFor();
-    assert.equal(await page.locator("#presentation:visible").count(),0);
+    await catalog.locator("#results tbody tr").first().filter({hasText:/^1(?:\.0+)?$/}).waitFor({timeout:15000});
+    assert.match(await catalog.locator("#sql").inputValue(),/pooled_margin|margin_pct/);
+    assert.equal(await page.locator(".launchpad").count(),0);
     const next=async()=>{
       const href=await page.getAttribute("#steps .next","href");
       await page.click("#steps .next");
@@ -51,7 +53,8 @@ const shots=process.env.MOC_SCREENSHOTS;
     await noOverflow();
     await shot("finance-"+width);
     assert.equal(await page.locator("#steps").isVisible(),false);
-    await page.click(".primaryRoute");
+    // Standalone chapters are still valid bookmarks after the home redesign.
+    await open("financial.html#dashboard");
     await page.locator("#story.dashboard").waitFor();
     assert.equal(await value("#steps .caption"),"01 / 06");
     await noOverflow();

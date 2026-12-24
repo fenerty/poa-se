@@ -24,7 +24,7 @@ class PagesEdition(unittest.TestCase):
                 b'<script defer src="offline-metrics.js"></script>'
                 b'<script defer src="duckdb.js?v=1"></script></head>'
             ),
-            "site/financial.html": b'<head><script defer src="catalog-engine.js?v=1"></script></head>',
+            "site/financial.html": b"<head></head>",
             "site/claims.html": b"<head></head>",
             **{"site/" + name.decode(): b"offline only" for name in pages.SNAPSHOT},
             "site/vendor/sql-js-license.md": b"license",
@@ -59,7 +59,8 @@ class PagesEdition(unittest.TestCase):
             self.assertNotIn("site/"+name.decode(), edition)
             self.assertNotIn(name, hosted)
         for page in ("index.html", "site/financial.html","site/catalog.html"):
-            self.assertIn(pages.CLIENT, edition[page])
+            self.assertEqual(pages.CLIENT in edition[page], page == "site/catalog.html")
+            self.assertIn(pages.META, edition[page])
             self.assertNotIn(b"catalog-engine.js", edition[page])
         self.assertIn(b'warehouse-metrics.js',hosted)
         self.assertIn(b'national-metrics.js',hosted)

@@ -119,7 +119,7 @@ class WarehouseChecks(unittest.TestCase):
             data = workspace.materialize(path)
             self.assertEqual(data["release"], "fe51b73094277b21")
             self.assertEqual(len(data["tables"]), 53)
-            self.assertEqual(sum(t["count"] for t in data["tables"]), 12_327_138)
+            self.assertEqual(sum(t["count"] for t in data["tables"]), 12_441_675)
             # The local schema retains the five fields withheld from Pages.
             self.assertEqual(sum(len(t["columns"]) for t in data["tables"]), 815)
             activity = next(t for t in data["tables"] if t["name"] == "joint_activity")

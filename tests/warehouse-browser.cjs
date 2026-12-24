@@ -59,18 +59,21 @@ const address = base+"site/catalog.html?mode=warehouse";
     const shot = async file=>{
       if (process.env.MOC_SCREENSHOTS) await page.screenshot({path:resolve(process.env.MOC_SCREENSHOTS,file+".png"),fullPage:true});
     };
-    // Measure the compact preview's single Parquet request in isolation.
-    // The desktop home runs the full dashboard query in its own editor.
+    // Analytics on a small screen should not download Parquet before a
+    // query is requested. Then exercise an existing ranking bookmark in
+    // isolation, so it cannot pass by reusing the dashboard’s downloads.
     await page.setViewportSize({width:1024,height:850});
     await page.goto(base);
-    const preview = await page.inputValue("#quickSql");
-    assert.match(preview,/ORDER BY published_revenue DESC/i);
+    const pair=page.frameLocator("#presentation");
+    await pair.frameLocator("#storyFrame").locator("#story.dashboard").waitFor();
+    await pair.frameLocator("#catalogFrame").locator("#inspect table").waitFor({state:"attached"});
+    assert.equal(await pair.locator("#catalogFrame").isVisible(),false);
+    assert.equal(await page.locator(".launchpad").count(),0);
     assert.equal(parts().length,0);
-    await page.click(".openRoute");
-    await page.waitForURL(u=>u.searchParams.get("mode")==="warehouse");
+    await page.goto(address+"&from=financial&step=start&preview=published");
     const published = await ready();
     await page.setViewportSize({width:1366,height:850});
-    assert.equal(await page.inputValue("#sql"),preview);
+    assert.match(await page.inputValue("#sql"),/ORDER BY published_revenue DESC/i);
     assert.match(published,/Eastern Maine\s+2049507129[\s\S]*Maine Medical Center\s+1711879407/);
     assert.equal(await page.locator("#tree [data-table]").count(),53);
     assert.deepEqual(await page.locator("#tree summary span").allTextContents(),["20","11","5","4","13"]);
@@ -150,7 +153,8 @@ const address = base+"site/catalog.html?mode=warehouse";
     assert.match(await sql("SELECT sum(original_a) FROM warehouse.medicare_enrollment WHERE year=2024 AND geo_level='National'"),/403262596/);
     assert.match(await sql("SELECT beneficiaries FROM warehouse.medicare_geography WHERE year=2024 AND geo_level='National'"),/27732177/);
     assert.match(await sql("SELECT count(score), count(low_estimate) FROM warehouse.quality_intervals WHERE revision='2026-09-30' AND measure='COMP_HIP_KNEE'"),/1706\s+0\b/);
-    assert.match(await sql("SELECT count(*) FROM warehouse.quality_national"),/\b10\b/);
+    assert.match(await sql("SELECT count(*) FROM warehouse.quality_national"),/\b76\b/);
+    assert.match(await sql("SELECT count(*) FROM warehouse.quality_intervals"),/\b420974\b/);
     assert.match(await sql("SELECT 3; SELECT 4"),/one read-only/);
     assert.match(await sql("DELETE FROM warehouse.inpatient_service"),/read-only/);
     assert.match(await sql("SELECT * FROM read_csv('https://example.org/test')"),/disabled/);
@@ -185,6 +189,7 @@ const address = base+"site/catalog.html?mode=warehouse";
       // Every production table must bind with the pinned engine, including
       // dates, wide decimals, and sparse tables outside the starter queries.
       const manifest = JSON.parse(fs.readFileSync(resolve(root,"site/warehouse/manifest.json")));
+      assert.equal(manifest.tables.reduce((n,t)=>n+t.count,0),12441675);
       for (const t of manifest.tables) {
         const count = await sql("SELECT count(*) AS records FROM warehouse."+t.name);
         assert.equal(Number(count.split(/\s/).at(-1)),t.count,t.name+" returned "+count);

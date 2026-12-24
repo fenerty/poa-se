@@ -112,8 +112,9 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
         const offset=caption.x+caption.width/2-frame.x-frame.width/2;
         assert.ok(Math.abs(offset)<1,"Introduction should center on its pane");
       }
-      const ribbon=await page.locator(".warehouseRibbon").boundingBox();
-      assert.ok(ribbon.width>7*ribbon.height && ribbon.y+ribbon.height<question.y);
+      const trace=await page.locator(".introTrace").boundingBox();
+      assert.ok(trace.x>=question.x+question.width && trace.x+trace.width<=logo.x);
+      assert.ok(trace.y<=question.y+question.height/2 && trace.y+trace.height>=question.y+question.height/2);
       assert.ok(await page.locator("#overview").evaluate(n=>n.scrollHeight<=n.clientHeight+1));
     }
     assert.deepEqual(await page.locator("#homeModes button").evaluateAll(buttons=>buttons.map(b=>b.dataset.layout)),
@@ -391,6 +392,25 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
           await story("details summary").filter({hasText:"between the original"}).click();
           await story('[data-metric="august_width_500"]').click();
           await matchesStudy(/133\.3/,"133.3%");
+          await story("#intervalScope").selectOption("1");
+          await matchesStudy(/1,699/,"1,699");
+          await story("details summary").filter({hasText:"coding problem"}).click();
+          for (const [index,count] of [12,6,3].entries()) {
+            await story("#orderAdjustment").selectOption(String(index));
+            assert.equal(await story(".wdTest [data-control]:visible b").innerText(),count+" of 14 rates favor rank");
+            assert.equal(await story(".wdTest [data-control]:visible .byRank").count(),count);
+          }
+          await work('#metricCheck[data-state="match"]').filter({hasText:"1,699"}).waitFor();
+          await story("#includeDays").selectOption("1");
+          await matchesStudy(/4,842/,"4,842");
+          await story('[data-withdrawal="ids"]').click();
+          await work('#workfiles[data-path="pipeline/withdrawal.py"]').waitFor();
+          await story("#intervalTrial").selectOption("1");
+          await matchesStudy(/3,247/,"3,247");
+          await story("#intervalTrial").selectOption("2");
+          await matchesStudy(/1,628/,"1,628");
+          await story("#intervalTrial").selectOption("0");
+          await story("#intervalScope").selectOption("0");
           await story("details summary").filter({hasText:"beyond joint"}).click();
           await story('[data-metric="other_measures"]').click();
           await work("#results th").filter({hasText:"september_intervals"}).waitFor();
@@ -468,11 +488,10 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
     await page.setViewportSize({width:390,height:844});
     const boundary=requests.length;
     await page.goto(url);
-    assert.equal(await page.locator("#presentation").count(),0);
-    await page.click(".pairedRoute");
-    player=page;
     await chapter("dashboard");
-    checkRevision(page.url());
+    checkRevision(await page.locator("#presentation").getAttribute("src"));
+    assert.equal(await el("header").isVisible(),false);
+    assert.equal(await page.locator(".launchpad").count(),0);
     await el("#next").filter({hasText:"View SQL"}).waitFor();
     assert.equal(await el("#catalogFrame").isVisible(),false);
     assert.equal(requests.slice(boundary).filter(s=>s.includes(".parquet")).length,0);
@@ -488,12 +507,12 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
     await chapter("dashboard");
     for (const width of [320,390,768,1099,1100,1280]) {
       await page.setViewportSize({width,height:760});
-      await checkSwitcher(".modes");
-      await page.click('[data-mode="story"]');
+      await checkSwitcher("#homeModes");
+      await page.click('[data-layout="story"]');
       await fits();
-      await page.click('[data-mode="sql"]');
+      await page.click('[data-layout="sql"]');
       await fits();
-      await page.click('[data-mode="both"]');
+      await page.click('[data-layout="both"]');
       await fits();
     }
     // The intro has a shareable, direct route. On a phone it can operate
@@ -502,10 +521,11 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
     await page.emulateMedia({reducedMotion:"reduce"});
     const mobileStart=requests.length;
     await page.goto(url);
+    await chapter("dashboard");
     await page.click("#tryMaine");
     await chapter("decision");
-    checkRevision(page.url());
-    const direct = new URL(page.url());
+    const direct = new URL(await page.locator("#presentation").getAttribute("src"));
+    direct.searchParams.delete("embed");
     await treatment(0).click();
     assert.equal(await story(".race").evaluate(el=>el.getAnimations({subtree:true}).length),0);
     await story("details summary").first().click();
@@ -527,7 +547,7 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
     await fits();
     await story('.studyViews [value="1"]').click();
     await fits();
-    await page.click('[data-mode="story"]');
+    await page.click('[data-layout="story"]');
     await investigation("claims.research",1,"Medicare cross-checks");
     const phoneNext = await el("#next").boundingBox();
     const phonePicker = await el("#chapters").boundingBox();
@@ -553,7 +573,10 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
     await investigation("financial.california",4,"Return to start");
     assert.deepEqual(await el("#next").boundingBox(),phoneNext);
     await next();
-    await page.locator(".primaryRoute").waitFor();
+    await page.locator("#overview:visible").waitFor();
+    await chapter("dashboard");
+    assert.equal(await page.locator(".launchpad").count(),0);
+    player=page;
     // Mobile deep links should reach an analysis before loading DuckDB.
     for (const [mode,demo] of ["quality","enrollment","spending"].entries()) {
       direct.searchParams.set("demo",demo);
@@ -565,7 +588,21 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
       await el("#next").filter({hasText:/View (SQL|source)/}).waitFor();
       await fits();
     }
-    assert.equal(requests.slice(mobileStart).filter(s=>/\.parquet|\.wasm\.gz/.test(s)).length,0);
+    direct.searchParams.set("demo","withdrawals");
+    await page.goto(direct.href);
+    await chapter("checks");
+    await story(".wdReport").waitFor();
+    await story("#includeDays").selectOption("1");
+    await story(".wdReport").filter({hasText:"4,842"}).waitFor();
+    await fits();
+    const afterPhone=requests.length;
+    await page.setViewportSize({width:1280,height:800});
+    await page.getByRole("link",{name:"Home",exact:true}).click();
+    await page.locator("#overview:visible").waitFor();
+    assert.equal(await page.locator(".launchpad").count(),0);
+    assert.equal(new URL(page.url()).searchParams.has("view"),false);
+    assert.equal(await page.locator(".introTrace .signal").evaluate(n=>getComputedStyle(n).animationName),"none");
+    assert.equal(requests.slice(mobileStart,afterPhone).filter(s=>/\.parquet|\.wasm\.gz/.test(s)).length,0);
     // Include chapter links, picker jumps, and the two alternate phone routes.
     for (const href of requests) {
       const {pathname,searchParams}=new URL(href);

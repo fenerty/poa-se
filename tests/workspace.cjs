@@ -45,83 +45,76 @@ const viewport = width => ({width, height:width === 320 ? 568 : 850});
       await page.click("#return");
       await el("#story." + step).waitFor();
       assert.equal(new URL(page.url()).hash, "#" + step);
-      if (step==="start") await el("#story.start #quickSql").waitFor();
+      if (step==="start") await page.frameLocator("#presentation").frameLocator("#storyFrame").locator("#story.dashboard").waitFor();
       await fits();
     };
 
-    // The landing-page query should execute edited SQL even when
-    // the full catalog has never been requested. Reverse the ranking, then
-    // supply a query whose shape differs from either of the two presets.
+    // The landing page now embeds the real editor. Editing SQL, checking
+    // access limits, and changing modes must reuse that same workspace.
     await page.setViewportSize(viewport(1024));
     await page.goto(url("financial.html#start"));
-    await el("#story.start #quickSql").waitFor();
-    const firstLeader = async (first, second) => page.waitForFunction(([first, second]) => {
-      const output = document.querySelector("#quickOutput").innerText;
-      return output.includes(first) && output.indexOf(first) < output.indexOf(second);
-    }, [first, second]);
-    await firstLeader("Eastern Maine", "Maine Medical Center");
+    const pair=page.frameLocator("#presentation");
+    const work=selector=>pair.frameLocator("#catalogFrame").locator(selector);
+    await pair.frameLocator("#storyFrame").locator("#story.dashboard").waitFor();
+    await page.click('#homeModes [data-layout="sql"]');
+    await work("#results tbody td").first().waitFor();
     const ranking=hosted ? "warehouse.financial_ranking" : "gold.financial_ranking";
-    assert.ok((await el("#quickSql").inputValue()).includes(ranking));
-    await page.click("#quickSwitch");
-    await firstLeader("Maine Medical Center", "Eastern Maine");
-    assert.match(await el("#quickSql").inputValue(), /state_revenue/i);
-    await page.fill("#quickSql", "DELETE FROM "+ranking+";");
-    await page.click("#quickRun");
-    await el("#quickOutput").filter({hasText:/read-only/i}).waitFor();
-    await page.fill("#quickSql", "SELECT SUM(published_revenue) AS top_ten FROM "+ranking+";");
-    await page.click("#quickRun");
-    await page.waitForFunction(() => document.querySelector("#quickOutput").innerText.replaceAll(",", "").includes("6025809731"));
-    await page.fill("#quickSql", "SELECT COUNT(*) AS matching_rows FROM "+ranking+" WHERE state_revenue IS NOT NULL;");
-    await page.press("#quickSql", "Control+Enter");
-    await page.waitForFunction(() => /matching_rows[\s\S]*2\b/i.test(document.querySelector("#quickOutput").innerText));
+    await work("#sql").fill("DELETE FROM "+ranking+";");
+    await work("#run").click();
+    await work("#results").filter({hasText:/read-only/i}).waitFor();
+    await work("#sql").fill("SELECT SUM(published_revenue) AS top_ten FROM "+ranking+";");
+    await work("#run").click();
+    await work("#results tbody td").filter({hasText:/6,?025,?809,?731/}).waitFor();
+    const edited="SELECT COUNT(*) AS matching_rows FROM "+ranking+" WHERE state_revenue IS NOT NULL;";
+    await work("#sql").fill(edited);
+    await page.click('#homeModes [data-layout="story"]');
+    await pair.locator("#catalogFrame").waitFor({state:"hidden"});
+    await page.click('#homeModes [data-layout="sql"]');
+    await work("#sql").waitFor();
+    assert.equal(await work("#sql").inputValue(),edited);
+    await work("#sql").press("Control+Enter");
+    await work("#results tbody td").filter({hasText:/^2$/}).waitFor();
     assert.equal(await el("script[src*='catalog-data.js']").count(), 0);
 
-    // Preserve both the order and the actual SQL when a visitor opens the
-    // preview in the editor. The direct catalog has a separate comparison.
-    await page.click("#quickSwitch");
+    // Existing bookmark links still open one of the two reviewed queries.
+    // Returning from either must never resurrect a second preview editor.
+    const presetURL=source=>url("catalog.html?from=financial&step=start&mode=warehouse&preview="+source);
     for (const [source,first,second] of [
       ["published","Eastern Maine","Maine Medical Center"],
       ["state","Maine Medical Center","Eastern Maine"]
     ]) {
-      if (source==="state") await page.click("#quickSwitch");
-      await firstLeader(first,second);
-      const preset = await el("#quickSql").inputValue();
-      assert.ok(preset.includes("ORDER BY "+source+"_revenue DESC"));
-      await page.click(".openRoute");
+      await page.goto(presetURL(source));
       await el("#results tbody tr").first().waitFor();
-      assert.equal(new URL(page.url()).searchParams.get("preview"),source);
-      assert.equal(await el("#sql").inputValue(),preset);
+      assert.ok((await el("#sql").inputValue()).includes("ORDER BY "+source+"_revenue DESC"));
       assert.deepEqual(await el("#results tbody td:first-child").allTextContents(),[first,second]);
       await returned("start");
-      await firstLeader(first,second);
-      assert.equal(await el("#quickSql").inputValue(),preset);
+      assert.equal(await el(".launchpad").count(),0);
     }
 
-    // A custom draft is single-use text in this tab. Neither direction
-    // should put SQL in an address or execute it as a trusted preset.
+    // Simulate following a link created in the previous version. The token
+    // is consumed once, the SQL stays out of the URL, and only Run executes it.
     const draft = "SELECT COUNT(*) AS rows_from_home FROM "+ranking+";";
-    const revised = "SELECT COUNT(*) AS rows_from_editor FROM "+ranking+" WHERE state_revenue IS NOT NULL;";
     const transfers = [];
     const capture = request => { if (request.isNavigationRequest()) transfers.push(request.url()); };
     page.on("request",capture);
-    await page.fill("#quickSql",draft);
-    await page.click(".openRoute");
+    await page.evaluate(sql=>sessionStorage.setItem("poa-se.ranking-draft",
+      JSON.stringify({token:"oldbookmark",sql})),draft);
+    const oldLink=presetURL("published")+"&draft=oldbookmark";
+    await page.goto(oldLink);
     await el("#run:enabled").waitFor();
+    assert.equal(new URL(page.url()).searchParams.has("draft"),false);
     assert.equal(await el("#sql").inputValue(),draft);
     assert.equal(await el("#results tbody").count(),0);
-    assert.match(await el("#metrics").innerText(),/Run/i);
+    assert.match(await el("#context").innerText(),/Run/i);
     await page.click("#run");
-    assert.equal(await el("#results tbody td").innerText(),"10");
-    await page.fill("#sql",revised);
-    await returned("start");
+    await el("#results tbody td").filter({hasText:/^10$/}).waitFor();
+    await page.goto(oldLink);
+    await el("#context").filter({hasText:/draft unavailable/i}).waitFor();
+    assert.equal(await el("#sql").inputValue(),"");
+    assert.equal(await el("#results tbody").count(),0);
     page.off("request",capture);
-    assert.equal(await el("#quickSql").inputValue(),revised);
-    assert.match(await el("#quickOutput").innerText(),/Run/i);
-    assert.equal(await el("#quickOutput tbody").count(),0);
-    assert.doesNotMatch(transfers.map(decodeURIComponent).join("\n"),/rows_from_home|rows_from_editor|SELECT/i);
-    await page.click("#quickRun");
-    assert.equal(await el("#quickOutput tbody td").innerText(),"2");
-    console.log("Preview SQL, ranking order, and explicit Run for transferred drafts passed.");
+    assert.doesNotMatch(transfers.map(decodeURIComponent).join("\n"),/rows_from_home|SELECT/i);
+    console.log("Embedded SQL, ranking bookmarks, and explicit Run for one-use drafts passed.");
     for (const width of widths) await navigation(width);
     console.log("Guided controls remained fixed on all four viewport sizes.");
     await page.setViewportSize(viewport(1366));
@@ -182,13 +175,14 @@ const viewport = width => ({width, height:width === 320 ? 568 : 850});
         const reviewed = readFileSync(resolve(site, "workspace-files.js"), "utf8");
         const expected = JSON.parse(reviewed.slice("window.POA_WORKSPACE = ".length, -2));
         const actual = await page.evaluate(() => window.POA_WORKSPACE);
-        assert.equal(actual.length, 37);
+        assert.equal(actual.length, 40);
         assert.equal(actual.length, expected.length);
         for (const [i, file] of expected.entries()) assert.deepEqual(actual[i], file, file.path);
         for (const file of ["dbt/models/maine_revenue.sql", "dbt/tests/maine_worksheet.sql",
           "pipeline/enrollment.py", "pipeline/geography.py", "pipeline/benchmark.py",
           "warehouse/medicare_checks.sql", "warehouse/interval_replay.sql",
-          "pipeline/interval_replay.py", "pipeline/interval_order.py", "pipeline/public_warehouse.py"]) {
+          "pipeline/interval_replay.py", "pipeline/interval_order.py", "warehouse/withdrawal_replay.sql",
+          "pipeline/withdrawal.py", "pipeline/withdrawal_order.py", "pipeline/public_warehouse.py"]) {
           if (!await el("#ws-find").isVisible()) await page.click("#ws-browse");
           await page.fill("#ws-find", file);
           await page.click('#ws-tree button[data-file="' + file + '"]');
@@ -350,19 +344,14 @@ const viewport = width => ({width, height:width === 320 ? 568 : 850});
     async function navigation(width) {
       await page.setViewportSize(viewport(width));
       await page.goto(url("financial.html?view=compact#start"));
-      await el("#story.start .primaryRoute").waitFor();
+      await pair.frameLocator("#storyFrame").locator("#story.dashboard").waitFor();
       assert.equal(await el("#steps").isVisible(),false);
+      assert.equal(await el(".launchpad").count(),0);
+      assert.equal(await pair.locator("#catalogFrame").isVisible(),width>=1100);
+      assert.equal(new URL(page.url()).searchParams.has("view"),false);
       await fits();
-      // The landing page belongs to both paths. The fixed chapter rail
-      // begins only after choosing the briefing, even at phone widths.
-      await page.evaluate(()=>document.fonts.ready);
-      const [briefing,workspace] = await Promise.all(
-        [".primaryRoute",".openRoute"].map(selector=>el(selector).boundingBox()));
-      assert.ok(briefing && workspace && briefing.height>=44 && workspace.x<briefing.x);
-      for (const side of ["width","height","y"]) {
-        assert.ok(Math.abs(briefing[side]-workspace[side])<=1,"Unequal landing buttons at "+width+"px: "+side);
-      }
-      await page.click(".primaryRoute");
+      // Keep testing standalone slide URLs as well as the embedded tour.
+      await page.goto(url("financial.html#dashboard"));
       await el("#story.dashboard").waitFor();
       assert.equal(await el("#steps .caption").innerText(),"01 / 06");
       assert.equal(await el("#steps a:first-child").getAttribute("href"),"#start");
@@ -406,12 +395,11 @@ const viewport = width => ({width, height:width === 320 ? 568 : 850});
     // Direct shortcuts must land on the requested panel, without a
     // detour through the default ranking query or the older archive.
     await page.setViewportSize(viewport(1024));
-    await page.goto(url("financial.html#start"));
-    await page.click('.workspaceStrip a[href*="panel=files"]');
+    await page.goto(url("catalog.html?from=financial&step=start&panel=files"));
     await el("#workfiles #ws-code").waitFor();
     await fits();
     await returned("start");
-    await page.click('.workspaceStrip a[href*="panel=columns"]');
+    await page.goto(url("catalog.html?from=financial&step=start&mode=warehouse&panel=columns"));
     await el("#inspect table").waitFor();
     await fits();
     await returned("start");

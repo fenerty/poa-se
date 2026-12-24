@@ -40,7 +40,7 @@ TABLES = {
     "medicare_enrollment": ("One month per national or state area. Part A and Part B overlap", ""),
     "medicare_geography": ("One year and residence area, all ages. Use state or national rows separately", ""),
     "quality_intervals": ("One hospital measure per archive. Check interval_status before using a comparison", ""),
-    "quality_national": ("One national hip and knee complication summary per archive. August labels withdrawn", ""),
+    "quality_national": ("One national measure summary per edition. EDAC uses fewer, average, and more days. August labels withdrawn", ""),
     "inpatient_geo": ("One national or state MS-DRG per calendar year", ""),
     "outpatient_geo": ("One national or state APC total or procedure within an APC per year. Choose one level", ""),
     "outpatient_provider": ("One hospital and comprehensive APC per year. No procedure breakdown", ""),

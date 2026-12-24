@@ -66,6 +66,12 @@ FILES = {
         "Build the multi-year inpatient tables, reconcile annual totals, and prepare the study comparison.",
     "warehouse/interval_replay.sql":
         "Model the precision of earlier hospital intervals and compare the hypothetical labels with the archive.",
+    "warehouse/withdrawal_replay.sql":
+        "Fit earlier intervals by measure and count changes for rates and signed excess days separately.",
+    "pipeline/withdrawal.py":
+        "Verify the withdrawal against September and count distinct CMS reporting IDs without publishing them.",
+    "pipeline/withdrawal_order.py":
+        "Test a coding hypothesis against location, provider order, and four outpatient comparisons.",
     "pipeline/interval_replay.py":
         "Verify both sides of every label change before publishing the six aggregate scenarios.",
     "pipeline/interval_order.py":

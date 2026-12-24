@@ -25,14 +25,14 @@ Anyone can download these files. The [field list](https://github.com/fenerty/poa
 | [Medicare](https://github.com/fenerty/poa-se/blob/main/docs/claims.md) · `ea7a36c7fa228737` | 20 | 327 | 3,214,070 | 20 | 31,711,182 |
 | [Inpatient history](https://github.com/fenerty/poa-se/blob/main/docs/inpatient-history.md) · `fe51b73094277b21` | 11 | 167 | 3,492,446 | 28 | 84,669,053 |
 | [Care settings](outpatient-sources.md) · `1f78aa31cf99b6da` | 5 | 52 | 2,100,567 | 34 | 37,574,875 |
-| [Medicare evidence](benchmark.md) · `4f6229c5d12a1713` | 4 | 63 | 316,805 | 4 | 2,180,484 |
-| **Total** | **53** | **810** | **12,327,138** | **112** | **190,803,588** |
+| [Medicare evidence](benchmark.md) · `52b20140953dd1b8` | 4 | 63 | 431,342 | 4 | 3,130,709 |
+| **Total** | **53** | **810** | **12,441,675** | **112** | **191,753,813** |
 
 The largest file is 12,046,256 bytes. Six tables use one file per edition or year. Use `financial_cells.edition` for 2011–2024 worksheet editions and `claims_legacy_service.fiscal_year` for federal fiscal years 2011–2017. Filter on `year` for the inpatient service and geography tables (2013–2024) and the outpatient geography and provider tables (2015–2024). The fiscal and calendar inpatient series overlap. Federal FY2011–2013 include just the 100 most common groups. Compare reporting dates before combining sources.
 
 ### Can I use the historical quality comparisons?
 
-Only to audit the withdrawal. `quality_intervals` retains archive date, reporting dates, measure, case count, rate, interval, comparison, footnote, and publication status. The four outpatient controls use their own units. Select one measure and one edition. `quality_national` holds separate CMS aggregate counts for hip and knee complications. The August 2026 labels were withdrawn. Keep them out of hospital comparisons and never substitute zeros for withheld values.
+Only to audit the withdrawal. `quality_intervals` retains archive date, reporting dates, measure, case count, rate, interval, comparison, footnote, and publication status. The four outpatient controls use their own units. Select one measure and one edition. `quality_national` holds separate CMS aggregate counts by measure and reporting window. The three excess-days measures use favorable, average, and adverse day counts with a null national rate. Their reference is zero. [Compare like measures](withdrawal.md) and keep each unit separate. The August 2026 labels were withdrawn. Keep them out of hospital comparisons and never substitute zeros for withheld values.
 
 The build pairs records locally on facility ID, measure, and dates. It discards facility details before creating Silver. A September record can point to its August CSV record through `source_file` and `august_row`. These locators support verification against the public archive. They do not guarantee anonymity. Patient-level files are outside this project.
 

@@ -17,16 +17,18 @@ BRONZE = ROOT / "data/benchmark/bronze"
 INPUTS = ("config/benchmark.lock.json", "config/enrollment.lock.json",
           "config/medicare-geography.lock.json", "warehouse/medicare_checks.sql",
           "config/outpatient.lock.json", "warehouse/joint_activity.sql")
-LOCK_SHA = "66f53366246fcb0e39fdc2e73376e9ef88ace7c4c6e9cf98f2455a64a56e1cc6"
+LOCK_SHA = "63f820ca76f7212a7900f845ed2685926e40105d35d3ce54904d5fbf7b54dedb"
 OUTPUT = "site/checks-data.js"
 PREFIX = b"window.POA_CHECKS = "
-REVIEWED_SHA = "077e7f8a1d93d6fa2ab0dab3a086c4d666c6d2e5411851e75b2bae6ac82f09f6"
+REVIEWED_SHA = "31206ddb08bebe2a5f82f52a3023c80a40d7cfdd861abf38cdd1fa06718582f4"
 TABLES = ("quality_intervals", "quality_national", "medicare_enrollment", "medicare_geography")
 HIP = "COMP_HIP_KNEE"
+APR = "2025-04-30"
 MAY, AUG, SEP = "2026-05-13", "2026-08-13", "2026-09-30"
 # Preselect every conventional mortality and readmission measure in these
 # two files, both hybrids, and all four outpatient controls. OP units differ.
-MEASURES = {HIP, "Hybrid_HWM", "Hybrid_HWR", "OP_32", "OP_35_ADM", "OP_35_ED", "OP_36",
+EDAC = {"EDAC_30_AMI", "EDAC_30_HF", "EDAC_30_PN"}
+MEASURES = {HIP, *EDAC, "Hybrid_HWM", "Hybrid_HWR", "OP_32", "OP_35_ADM", "OP_35_ED", "OP_36",
             *("MORT_30_" + k for k in ("AMI", "CABG", "COPD", "HF", "PN", "STK")),
             *("READM_30_" + k for k in ("AMI", "CABG", "COPD", "HF", "HIP_KNEE", "PN"))}
 
@@ -72,6 +74,12 @@ NATIONAL = PERIOD + """,
     "Number of Hospitals Same"::INTEGER AS same,
     "Number of Hospitals Worse"::INTEGER AS worse,
     "Number of Hospitals Too Few"::INTEGER AS too_few"""
+# EDAC national records use different headings. Keep the rate null, and
+# normalize fewer/average/more days into the three favorable-to-adverse bins.
+VISIT_COUNTS = NATIONAL
+for rate_label, days_label in (("Better", "Fewer"), ("Same", "Average"), ("Worse", "More"), ("Too Few", "Too Small")):
+    heading = f'"Number of Hospitals {rate_label}"'
+    VISIT_COUNTS = VISIT_COUNTS.replace(heading, f'coalesce({heading}, "Number of Hospitals {days_label}")')
 HOSPITAL = PERIOD + """,
     "Facility ID" AS facility, "Denominator"::INTEGER AS cases,
     "Score"::DECIMAL(9,3) AS score, "Lower Estimate"::DECIMAL(9,3) AS low_estimate,
@@ -91,23 +99,26 @@ def load(db, directory):
                 # Never extract a publisher-supplied path into the filesystem.
                 path = directory / "selected.csv"
                 path.write_bytes(raw.decode(member["encoding"]).encode())
-                national = kind == "national"
-                measures = MEASURES if revision in (MAY, AUG, SEP) and not national else {HIP}
+                national = kind.endswith("national")
+                projection = VISIT_COUNTS if kind == "visits_national" else NATIONAL if national else HOSPITAL
+                measures = MEASURES if revision in (APR, MAY, AUG, SEP) else {HIP}
+                if national or revision == APR:
+                    measures = {m for m in measures if not m.startswith("OP_")}
                 table = "quality_national" if national else "facility_archive"
                 statement = "INSERT INTO " + table if table in created else "CREATE TEMP TABLE " + table + " AS"
                 db.execute(f"""
                     {statement}
                     SELECT ?::DATE AS revision, ? AS source_file, source_row,
-                           {NATIONAL if national else HOSPITAL}
+                           {projection}
                     FROM (SELECT *, (row_number() OVER () + 1)::INTEGER AS source_row
                           FROM read_csv(?, header=true, all_varchar=true, parallel=false,
-                                        nullstr=['', 'Not Available']))
+                                        nullstr=['', 'Not Available', 'Not Applicable']))
                     WHERE "Measure ID" IN (SELECT unnest(?))
                 """, [revision, kind, str(path), sorted(measures)])
                 created.add(table)
 
 
-def quality(db):
+def quality(db, *, retain_ids=False):
     """Verify a full one-to-one match before projecting any cross-release link."""
     with TemporaryDirectory() as directory:
         load(db, Path(directory))
@@ -116,11 +127,11 @@ def quality(db):
         count_if(facility IS NULL OR period_start IS NULL OR period_end IS NULL
                  OR (low_estimate IS NULL) <> (high_estimate IS NULL))
         FROM facility_archive GROUP BY revision ORDER BY revision""").fetchall()
-    require(len(counts) == 10 and all(m == (19 if d in (MAY, AUG, SEP) else 1)
+    require(len(counts) == 10 and all(m == (22 if d in (MAY, AUG, SEP) else 16 if d == APR else 1)
             and n == distinct and not bad for d, m, n, distinct, bad in counts),
             "Review hospital keys and interval coverage")
     require(db.sql("""SELECT count(*), count(DISTINCT revision) FROM quality_national""")
-            .fetchone() == (10, 10), "Review national revisions")
+            .fetchone() == (76, 10), "Review national revisions")
     # August and September cover the same period. Link by the full key,
     # never by CSV position. Keep a locator instead of a hospital ranking.
     db.execute("""
@@ -148,7 +159,8 @@ def quality(db):
     require(db.sql("""SELECT count_if(august_row IS NULL), count_if(low_estimate IS NOT NULL
         OR comparison IS NOT NULL) FROM quality_intervals WHERE revision='2026-09-30'
         AND measure='COMP_HIP_KNEE'""").fetchone() == (0, 0), "Review withdrawn comparisons")
-    db.execute("DROP TABLE facility_archive")
+    if not retain_ids:
+        db.execute("DROP TABLE facility_archive")
 
 
 def attach(db):

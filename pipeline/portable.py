@@ -7,9 +7,9 @@ import zipfile
 import re
 import posixpath
 if __package__:
-    from . import capture, catalog, claims_receipt, financial_receipt, inpatient_receipt, ledger_inputs, portfolio_inputs, study_replay, study_years, outpatient, benchmark, interval_replay, workspace
+    from . import capture, catalog, claims_receipt, financial_receipt, inpatient_receipt, ledger_inputs, portfolio_inputs, study_replay, study_years, outpatient, benchmark, interval_replay, withdrawal, workspace
 else:
-    import capture, catalog, claims_receipt, financial_receipt, inpatient_receipt, ledger_inputs, portfolio_inputs, study_replay, study_years, outpatient, benchmark, interval_replay, workspace
+    import capture, catalog, claims_receipt, financial_receipt, inpatient_receipt, ledger_inputs, portfolio_inputs, study_replay, study_years, outpatient, benchmark, interval_replay, withdrawal, workspace
 
 ROOT=Path(__file__).resolve().parents[1]
 PAGES="library dashboard reconciliation relationships observatory dempsey retirement connecticut federal wage payments ancillary retained arizona staffing labor holy-family profitability california origins trace campus editions news explore proof reversals national profile integrity signals community events index history mission study transitions guide tracker".split()
@@ -408,6 +408,9 @@ def collect():
             "dbt/README.md","dbt/models/maine_revenue.sql","dbt/tests/maine_worksheet.sql",*dbt_config]
     paths+=[path for path,_ in inpatient_receipt.shards(history["manifest"])]
     paths+=[study_replay.OUTPUT,"site/study-replay.js","site/state-mix.js","pipeline/study_replay.py","tests/test_study_replay.py"]
+    paths+=[withdrawal.OUTPUT,"site/withdrawal.js","warehouse/withdrawal_replay.sql","pipeline/withdrawal.py",
+            "pipeline/withdrawal_order.py","docs/withdrawal.md","docs/withdrawal-order.md","docs/edac.md",
+            "tests/test_withdrawal.py","tests/test_withdrawal_order.py","tests/test_withdrawal_days.py"]
     paths+=[interval_replay.OUTPUT,"warehouse/interval_replay.sql","pipeline/interval_replay.py",
             "pipeline/interval_order.py","docs/interval-order.md","tests/test_interval_replay.py",
             "tests/test_interval_order.py"]
@@ -461,6 +464,7 @@ def collect():
     outpatient.verify_public(assets)
     benchmark.verify_public(assets)
     interval_replay.verify_public(assets)
+    withdrawal.verify_public(assets)
     catalog.verify_public(assets)
     workspace.verify_public(assets)
     for path, digest in {

@@ -25,7 +25,7 @@
   const state = {pair:"maine", stage:0, drg:0, ccn:"200033", scope:"all", query:"", rule:0, az:"030024",
     year:2024, ...studyReplay.paper, studyMode:0, edition:"FY2014", seriesUnit:1,
     careYear:2024, careSource:0, careExtra:0,
-    checkMode:0, checkYear:2024, spendYear:2024, rateBase:0, intervalTrial:0, intervalRounding:1,
+    checkMode:0, checkYear:2024, spendYear:2024, rateBase:0, intervalTrial:0, intervalRounding:1, intervalScope:0, includeDays:0,
     get seriesClock() { return this.edition.startsWith("CY") ? 1 : 0; }};
   let totals, hospitals, groupsForYear;
   function useYear(year,source) {
@@ -522,7 +522,7 @@
   // year and the editable 2014 assumptions. Returning restores all three.
   const keys = ["year","pair","stage","drg","ccn","scope","rule","az","weighting","cutoff","period","subset","rounding",
     "studyMode","edition","seriesUnit","careYear","careSource","careExtra",
-    "checkMode","checkYear","spendYear","rateBase","intervalTrial","intervalRounding"];
+    "checkMode","checkYear","spendYear","rateBase","intervalTrial","intervalRounding","intervalScope","includeDays"];
   const snapshot = ()=>keys.map(key=>state[key]).join(".");
   const defaults = snapshot();
   // The first two investigations share one document. Pass both sets of
@@ -549,13 +549,18 @@
         // metric link can ask for a different column of the same result.
         const metric = link.dataset.metric || main.querySelector("[data-metric]")?.dataset.metric;
         route.delete("example");
-        if (link.hasAttribute("data-simulation")) {
+        if (link.hasAttribute("data-withdrawal")) {
+          const order=link.dataset.withdrawal==="order";
+          route.set("panel","files");
+          route.set("file",order?"pipeline/withdrawal_order.py":"pipeline/withdrawal.py");
+          route.set("line",order?"86":"51");
+        } else if (link.hasAttribute("data-simulation")) {
           route.set("panel","files");
           route.set("file","pipeline/interval_order.py");
           route.set("line","53");
         } else if (warehouse && metric) {
           route.set("scope",checks[state.checkMode]);
-          if (state.checkMode===0 && metric.startsWith("ci_")) {
+          if (state.checkMode===0 && /^(?:ci_|wd_)/.test(metric)) {
             route.set("trial",state.intervalTrial);
             route.set("rounded",state.intervalRounding);
           }
@@ -564,7 +569,7 @@
           route.set("metric",metric);
         } else {
           route.set("panel","files");
-          route.set("file",state.checkMode===0 ? "warehouse/interval_replay.sql" : "warehouse/medicare_checks.sql");
+          route.set("file",state.checkMode===0 ? (state.intervalScope ? "warehouse/withdrawal_replay.sql" : "warehouse/interval_replay.sql") : "warehouse/medicare_checks.sql");
           route.set("line","1");
         }
       } else if (step==="research" && state.studyMode===2) {
@@ -608,7 +613,7 @@
           route.set("weighting",state.weighting?"stay":"hospital");
         }
       }
-      if (example==="study" && window===parent) route.set("v","interval1");
+      if (example==="study" && window===parent) route.set("v","withdraw1");
       link.href="catalog.html?"+route;
     }
   }
@@ -627,6 +632,8 @@
     if (token?.length===16) token.push("2024","0","0");
     if (token?.length===19) token.push("0","2024","2024","0");
     if (token?.length===23) token.push("0","1");
+    if (token?.length===25) token.push("0","0");
+    if (!token && params.get("study")==="withdrawals") state.intervalScope=1;
     if (token?.length!==keys.length) return render();
     const choice = Object.fromEntries(keys.map((key,i)=>[key,token[i]]));
     const year = annual.years.find(y=>String(y.year)===choice.year)?.year;
@@ -659,6 +666,8 @@
       // series, so changing one selection must not move the other.
       if (/^[0-2]$/.test(choice.intervalTrial)) state.intervalTrial=Number(choice.intervalTrial);
       if (choice.intervalRounding==="0") state.intervalRounding=0;
+      if (choice.intervalScope==="1") state.intervalScope=1;
+      if (choice.includeDays==="1") state.includeDays=1;
       if (/^[0-2]$/.test(choice.checkMode)) state.checkMode=Number(choice.checkMode);
       if (/^[0-2]$/.test(choice.rateBase)) state.rateBase=Number(choice.rateBase);
       if (/^20(1[89]|2[0-4])$/.test(choice.checkYear)) state.checkYear=Number(choice.checkYear);
@@ -723,9 +732,16 @@
   });
   main.addEventListener("change",({target})=>{
     if (!target.matches("select")) return;
+    if (target.id==="orderAdjustment") {
+      // The ordering test has its own fixed August cohort. Its control
+      // should never rerun the SQL or reset the open disclosures.
+      for (const panel of target.closest(".wdTest").querySelectorAll("[data-control]"))
+        panel.hidden=panel.dataset.control!==target.value;
+      return;
+    }
     if (target.id==="year") return changeYear(Number(target.value));
     if (target.id==="cutoff") state.cutoff=target.value==="1"?99:100;
-    else state[target.id] = ["drg","period","subset","rounding","careYear","checkYear","spendYear","intervalTrial","intervalRounding"].includes(target.id)
+    else state[target.id] = ["drg","period","subset","rounding","careYear","checkYear","spendYear","intervalTrial","intervalRounding","intervalScope","includeDays"].includes(target.id)
       ? Number(target.value) : target.value;
     if (target.id==="pair") state.drg=0;
     if (target.id==="careYear" && !state.careSource && state.careYear<2020) state.careExtra=0;
