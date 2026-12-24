@@ -248,8 +248,7 @@ body.presenting header {
 #toggleIntro[aria-expanded="false"]::after {transform:rotate(135deg);margin-top:-3px}
 
 /* Use the same 12px inset, 10px gutter, and 1 : 1.32 split as paired.css.
-   The two fonts share one row and the two links share another. The wave
-   occupies the whitespace between the headings without adding a third row. */
+   The two fonts share one row and the two links share another. */
 #overview {
   --title:clamp(28px,2.45vw,42px);
   display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.32fr);
@@ -277,23 +276,41 @@ body.presenting header {
   font:600 clamp(.9rem,1vw,1rem)/1.35 var(--ui);text-decoration:none
 }
 #tryMaine:hover,#compareStack:hover {text-decoration:underline;text-underline-offset:4px}
-.introTrace {
-  grid-column:1/-1;grid-row:1;place-self:center;pointer-events:none;fill:none;
-  width:min(480px,calc(43% - 9.6 * var(--title)));height:calc(1.12 * var(--title));
-  mask-image:linear-gradient(to right,transparent,#000 24%,#000 76%,transparent)
-}
-.introTrace .wave {stroke:var(--blue);stroke-width:1.5;opacity:.68}
-.introTrace .echo {stroke:var(--teal);stroke-width:1.25;opacity:.31}
-.introTrace .echo:first-child {stroke:var(--blue)}
-.introTrace .signal {opacity:0;stroke:var(--blue);stroke-width:2.6;stroke-linecap:round}
-@media(prefers-reduced-motion:no-preference) {
-  /* A single sweep on opening the intro. No endless movement beside the SQL. */
-  .introTrace .signal {stroke-dasharray:10 104;animation:traceSignal 3.8s .15s ease-in-out both}
-  @keyframes traceSignal {
-    0% {stroke-dashoffset:11;opacity:0}
-    22%,78% {opacity:1}
-    100% {stroke-dashoffset:-100;opacity:0}
+/* Center the sketch halfway between the pane centers, with a clear margin
+   on both sides. It uses the existing three rows, even on a short screen. */
+#overview {--drawing:clamp(128px,12vw,208px)}
+@media(min-width:1100px) {
+  body:not([data-pane="story"],[data-pane="sql"]) #overview :is(.intro,#stackSummary) {
+    max-width:min(62ch,calc(50vw - var(--drawing) - 50px))
   }
+}
+.introTrace {
+  grid-column:1/-1;grid-row:1/4;place-self:center;pointer-events:none;
+  position:relative;right:3.45vw;width:var(--drawing);height:auto;max-height:min(100%,18vh);
+  fill:none;stroke:var(--ink);stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round;
+  --row:#3986f5
+}
+.introTrace .guides {stroke:var(--quiet);stroke-width:.85;opacity:.52}
+.introTrace .face {fill:var(--paper)}
+.introTrace .edge {fill:var(--wash)}
+.introTrace .storage .face {fill:var(--wash)}
+.introTrace .contour,.introTrace .hatch {stroke:var(--quiet);stroke-width:.95}
+.introTrace .grid {stroke-width:1.1;stroke:var(--quiet)}
+.introTrace .columns {fill:var(--track);stroke:none}
+.introTrace .rail {stroke:var(--blue);stroke-width:2.6}
+.introTrace .storage .rail {stroke:var(--teal)}
+.introTrace .signal {fill:var(--row);stroke:none}
+@media(prefers-reduced-motion:no-preference) {
+  /* Seat each layer once. Leave a single selected row when the query lands. */
+  .introTrace .plate {animation:seatPlate .85s cubic-bezier(.2,.7,.25,1) both}
+  .introTrace .compute {animation-delay:.22s}
+  .introTrace .query {animation-delay:.44s}
+  .introTrace .signal {transform-origin:6px 33px;animation:selectRow .75s 1.12s ease-in-out both}
+  @keyframes seatPlate {
+    from {transform:translateY(-10px);opacity:0}
+    to {transform:translateY(0);opacity:1}
+  }
+  @keyframes selectRow {from {transform:scaleX(0)} to {transform:scaleX(1)}}
   #tryMaine span,#compareStack span {transition:transform .2s}
   #tryMaine:hover span,#compareStack:hover span {transform:translateX(3px)}
 }

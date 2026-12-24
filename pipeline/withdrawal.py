@@ -13,7 +13,7 @@ MODEL = "warehouse/withdrawal_replay.sql"
 INPUTS = ("config/benchmark.lock.json", MODEL, "pipeline/withdrawal_order.py", "pipeline/interval_order.py")
 OUTPUT = "site/withdrawal-data.js"
 PREFIX = b"window.POA_WITHDRAWAL = "
-REVIEWED_SHA = "a146150a0668dfe48c90b2b4c484debb88ffc5d4733bd2b7838bc98186cbea30"
+REVIEWED_SHA = "600ff532522365aa18e694ebb6dd2244bebe02776f613180471030af55a926ad"
 
 
 def edition(assets):

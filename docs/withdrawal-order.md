@@ -4,7 +4,36 @@ Austin P. Fenerty · Present on Admission: Standard Error
 
 **For 12 of 14 August rate measures, assigning uncertainty in score order fit the published widths better than letting hospitals keep their own.** That includes all six readmission measures, five mortality measures, and hip and knee complications. Stroke mortality and hybrid hospital-wide mortality went the other way. Hybrid hospital-wide readmission had no August intervals to test.
 
-A second check gives me pause. Once I remove a smooth trend in provider order, just **three** still favor ascending rank. They are hip and knee complications, readmissions after hip or knee replacement, and readmissions after coronary bypass surgery. In the bypass comparison, even the stronger correlation is only +0.106.
+**Could we be adjusting away the error?** Yes. If a program hands the first provider the uncertainty of the lowest-scoring hospital, the second provider the next lowest, and so on, that mix-up can create a smooth pattern in provider order. Removing the pattern changes the question. Do the smaller departures from that curve also line up?
+
+[Try the provider-order check beside its Python source](../site/paired.html?demo=order&v=sketch1). Three measures still favor rank on that narrower question. Below, higher correlations mean the remaining fluctuations in predicted and published widths line up more closely.
+
+| After removing the curve | By rank | Hospital’s own | By rank, reversing ties |
+| --- | ---: | ---: | ---: |
+| Hip and knee readmissions | +0.500 | −0.085 | +0.476 |
+| Hip and knee complications | +0.397 | +0.018 | +0.347 |
+| Coronary bypass readmissions | +0.106 | −0.005 | +0.171 |
+
+The two joint replacement measures are the clearest leads. The bypass readmission correlation is weak. I would investigate all 12 original matches and keep the three as clues about finer patterns. A higher correlation alone cannot identify a faulty measure.
+
+## How much of the pattern disappears?
+
+For each measure and each series, I divided the variance of the residuals by the original variance across hospitals, then subtracted that fraction from one. The table shows the median percentage removed across the 14 August rates, weighting each measure equally. I measured width as `ln(upper / lower)`. Each adjustment starts from the original values.
+
+| Adjustment | Assigned by rank | Hospital’s own | Published |
+| --- | ---: | ---: | ---: |
+| Remove a smooth curve in provider order | 73.1% | 0.5% | 59.1% |
+| Subtract state means | 87.8% | 11.6% | 72.3% |
+
+**Heart failure readmissions show the tradeoff.** Rank fits the unadjusted widths better (+0.846 versus +0.149). Removing the curve absorbs 89.9% of the rank simulation’s variance and 0.3% of the hospital’s own. The remaining correlation favors own (+0.365 versus +0.100). The original comparison has a limitation too. Assigning the highest score first fits almost as well (+0.840). Several orderings could explain the broad pattern.
+
+These percentages describe variation in widths. They cannot tell us how many errors occurred or how many classifications would change. The [label replay](withdrawal.md) uses a separate calculation.
+
+### Would a different tie break change the result?
+
+The public scores are rounded. For each of the 14 rate measures, I kept the original 1,000 samples, provider positions, and handling of repeated draws. I reversed the order of providers **only within equal scores**. All unequal scores still run from low to high. This is different from reversing the entire ranking.
+
+The same 12 favor rank before detrending. The same three favor rank afterward, and bypass mortality moves just ahead (+0.105 versus +0.093, up from +0.035). The exact count depends on an ordering we cannot reconstruct from rounded scores.
 
 ## What connects the measures?
 

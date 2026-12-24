@@ -1,7 +1,7 @@
 """Did other withdrawn intervals also track the order of the hospital IDs?
 
 Reuse the hip and knee resampling diagnostic, with different units for
-signed excess days. The public outputs are correlations within a measure.
+signed excess days. Publish correlations and variance shares by measure.
 They neither identify individual hospitals nor change their classifications.
 """
 import argparse
@@ -17,7 +17,7 @@ from pipeline.interval_order import APR, AUG, MAY, METHODS, _assign
 # Three editions are needed to test August and check the same method on May.
 # No prior hybrid rates appear in April, and August has no Hybrid_HWR intervals.
 EXCLUDED = {APR: {"Hybrid_HWM", "Hybrid_HWR"}, MAY: set(), AUG: {"Hybrid_HWR"}}
-REVIEWED = "148cc23426ce1bce555f02eafdeea1b90aa50448774182a5a7d09980bff9cc1e"
+REVIEWED = "38f663254ec4ea0da80f09624de4a24d2ca44987a5c9cdd808eed1e7a8b7f981"
 
 
 def _panels():
@@ -102,6 +102,32 @@ def _correlation(x, y):
     return round(value, 3)
 
 
+def _removed(original, residual):
+    """Percent of cross-hospital variance absorbed by one adjustment.
+
+    Compare the same hospitals in both arrays. This is descriptive, with no
+    degrees-of-freedom correction. It cannot estimate the share of errors.
+    """
+    import numpy as np
+
+    variance = np.var(original)
+    if not np.isfinite(variance) or variance <= 0:
+        raise ValueError("Undefined baseline variance")
+    share = 100 * (1 - np.var(residual) / variance)
+    if not np.isfinite(share) or not -1e-8 <= share <= 100:
+        raise ValueError("Review residual variance")
+    return round(max(0., float(share)), 5)
+
+
+def _reverse_ties(scores):
+    """Rank scores low to high, putting later providers first within a tie."""
+    import numpy as np
+
+    # Invert the sorted index to get a sort key at each original position.
+    # Repeat draws of the same provider still get the same key.
+    return np.argsort(np.lexsort((-np.arange(len(scores)), scores)))
+
+
 def _compare(panels, measure, training, target):
     """Fit precision only on the earlier file. Check rank against alternatives."""
     import numpy as np
@@ -115,16 +141,31 @@ def _compare(panels, measure, training, target):
         raise ValueError("Nonpositive modeled precision")
     # A 95% span is about 3.92 standard errors. The factor cancels from the
     # fitted widths, so this comparison of patterns is independent of scale.
-    assignments = _assign(3.92 / np.sqrt(precision), score)
+    modeled = 3.92 / np.sqrt(precision)
+    assignments = _assign(modeled, score)
     row = dict(measure=measure, target=target, n=len(x),
                adjacent=_correlation(actual[:-1], actual[1:]))
     for method, assigned in zip(METHODS, assignments.T, strict=True):
         row[method] = _correlation(actual, assigned)
-        if method in ("own", "ascending", "descending"):
-            # These are separate stress tests. Both also remove some of the
-            # pattern an actual order error would produce.
-            row["within_" + method] = _correlation(_center(actual, state), _center(assigned, state))
-            row["trend_" + method] = _correlation(_detrend(actual), _detrend(assigned))
+    series = {m: assignments[:, METHODS.index(m)] for m in ("own", "ascending", "descending")}
+    if target == AUG and not days and not measure.startswith("OP_"):
+        # The published rates are rounded. Repeat the fourteen primary tests
+        # with identical draws and recipient positions, changing only which
+        # donor goes first when different hospitals have the same score.
+        alternate = _assign(modeled, _reverse_ties(score))[:, METHODS.index("ascending")]
+        series["reverse_ties"] = alternate
+        row["reverse_ties"] = _correlation(actual, alternate)
+
+    # Start from the unadjusted series each time. An ordering error could
+    # itself generate a smooth trend, so quantify what each check removes.
+    for prefix, adjust in (("within_", lambda a: _center(a, state)), ("trend_", _detrend)):
+        observed = adjust(actual)
+        row[prefix + "removed_actual"] = _removed(actual, observed)
+        for method, assigned in series.items():
+            residual = adjust(assigned)
+            row[prefix + method] = _correlation(observed, residual)
+            if method in ("own", "ascending"):
+                row[prefix + "removed_" + method] = _removed(assigned, residual)
     return row
 
 
@@ -138,7 +179,7 @@ def audit():
 
 
 def verify(results):
-    """Pin all assignment and control correlations, counts, and edition keys."""
+    """Pin correlations, variance shares, counts, and edition keys."""
     raw = json.dumps(results, sort_keys=True, allow_nan=False, separators=(",", ":")).encode()
     if sha256(raw).hexdigest() != REVIEWED:
         raise ValueError("Review changed withdrawal order diagnostics")

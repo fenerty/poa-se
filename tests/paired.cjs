@@ -102,7 +102,7 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
       links.length>0 && links.every(link=>link.target==="_blank" && link.relList.contains("noopener"))));
     await fits();
     await work('#metricCheck[data-state="match"]').filter({hasText:"+1.00%"}).waitFor();
-    for (const [width,height] of [[1920,1050],[1440,900]]) {
+    for (const [width,height] of [[1100,675],[1280,720],[1920,1050],[1440,900]]) {
       await page.setViewportSize({width,height});
       const catalog = await el("#catalogFrame").boundingBox(), analysis = await el("#reading").boundingBox();
       const question=await page.locator("#overview h1").boundingBox();
@@ -114,7 +114,11 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
       }
       const trace=await page.locator(".introTrace").boundingBox();
       assert.ok(trace.x>=question.x+question.width && trace.x+trace.width<=logo.x);
-      assert.ok(trace.y<=question.y+question.height/2 && trace.y+trace.height>=question.y+question.height/2);
+      const leftCopy=await page.locator(".analysisIntro .intro").boundingBox();
+      const rightCopy=await page.locator("#stackSummary").boundingBox();
+      assert.ok(trace.x>=leftCopy.x+leftCopy.width+10 && trace.x+trace.width+10<=rightCopy.x);
+      assert.ok(trace.y<=leftCopy.y && trace.y+trace.height>=leftCopy.y+leftCopy.height);
+      assert.equal(await page.locator(".introTrace .plate").count(),3);
       assert.ok(await page.locator("#overview").evaluate(n=>n.scrollHeight<=n.clientHeight+1));
     }
     assert.deepEqual(await page.locator("#homeModes button").evaluateAll(buttons=>buttons.map(b=>b.dataset.layout)),
@@ -395,10 +399,19 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
           await story("#intervalScope").selectOption("1");
           await matchesStudy(/1,699/,"1,699");
           await story("details summary").filter({hasText:"coding problem"}).click();
-          for (const [index,count] of [12,6,3].entries()) {
+          for (const [index,count] of [12,6,3,4].entries()) {
             await story("#orderAdjustment").selectOption(String(index));
             assert.equal(await story(".wdTest [data-control]:visible b").innerText(),count+" of 14 rates favor rank");
             assert.equal(await story(".wdTest [data-control]:visible .byRank").count(),count);
+            const panel=story(".wdTest [data-control]:visible");
+            const removed=[[],["87.8%","11.6%","72.3%"],["73.1%","0.5%","59.1%"],[]];
+            assert.deepEqual(await panel.locator(".wdRemoved dd").allTextContents(),removed[index]);
+            if (index>=2) {
+              const closer=panel.locator("tbody tr:has(td.closer:last-child) th");
+              const names=["Hip and knee readmission","Hip and knee complications","Bypass readmission"];
+              if (index===3) names.push("Bypass mortality");
+              assert.deepEqual(await closer.allTextContents(),names);
+            }
           }
           await work('#metricCheck[data-state="match"]').filter({hasText:"1,699"}).waitFor();
           await story("#includeDays").selectOption("1");
@@ -595,8 +608,15 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
     await story("#includeDays").selectOption("1");
     await story(".wdReport").filter({hasText:"4,842"}).waitFor();
     await fits();
+    direct.searchParams.set("demo","order");
+    await page.goto(direct.href);
+    await chapter("checks");
+    await story(".wdRemoved:visible").filter({hasText:"73.1%"}).waitFor();
+    assert.equal(await story("#orderAdjustment").inputValue(),"2");
+    await fits();
     const afterPhone=requests.length;
     await page.setViewportSize({width:1280,height:800});
+    await work('#workfiles[data-path="pipeline/withdrawal_order.py"]').waitFor();
     await page.getByRole("link",{name:"Home",exact:true}).click();
     await page.locator("#overview:visible").waitFor();
     assert.equal(await page.locator(".launchpad").count(),0);

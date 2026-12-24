@@ -42,29 +42,49 @@ function withdrawalReport(state,{heading,detail,metric,fmt}) {
   const rows=groups.map(f=>'<tr class="wdGroup"><th colspan="3" scope="colgroup">'+families[f]+'</th></tr>'+
     measures.filter(m=>m.family===f).map(m=>'<tr><th scope="row">'+name(m.measure)+'</th><td>'+
       value(m.measure,"labels",m.labels)+'</td><td>'+value(m.measure,"changed",m.changed)+'</td></tr>').join("")).join("");
-  // Precompute each possible control so toggling the diagnostic only
-  // changes this disclosure. The label scenario and SQL draft stay put.
-  const mechanisms=[
-    ["","Compare as published","The same test favored rank in none of the 13 historical rate checks or four outpatient controls."],
-    ["within_","Compare within states","Provider IDs group hospitals geographically. Subtracting each state’s mean removes differences between states."],
-    ["trend_","Remove the provider order trend","I removed a smooth curve through the provider list. This can also remove part of a real ordering error. The bypass correlation is weak at +0.106."]
-  ];
+  // These are independent stress tests on the same August hospitals. In
+  // particular, removing the provider trend can erase the modeled signal.
   const august=data.order.filter(r=>r.target==="2026-08-13" && !/^(OP_|EDAC_)/.test(r.measure));
+  const mechanisms=[
+    ["","Compare as published","Rank won none of the 13 May rate comparisons or four August outpatient checks. For three of the 12 August wins, assigning the highest score first fit even better."],
+    ["within_","Compare within states","Provider IDs cluster by state. Subtracting state averages removes geographic differences and can hide an ordering error that follows state lines."],
+    ["trend_","Remove the provider order trend","Both hip and knee measures still favor rank. The bypass readmission result is weak. Heart failure flips after the curve removes 89.9% of the variation in its rank simulation."],
+    ["trend_","Remove trend and reverse ties","CMS publishes rounded rates. I kept the same draws and put the last hospital first within each tie. The same three still favor rank, and bypass mortality barely joins them."]
+  ];
+  const examples=[
+    ["READM_30_HIP_KNEE","Hip and knee readmission"],["COMP_HIP_KNEE","Hip and knee complications"],
+    ["READM_30_CABG","Bypass readmission"],["MORT_30_CABG","Bypass mortality"],
+    ["READM_30_HF","Heart failure readmission"]
+  ];
+  // Each measure gets one vote, even when hospital counts differ. Average
+  // the middle pair after sorting, then round once for the readout.
+  const medianRemoved=(prefix,series)=>{
+    const shares=august.map(r=>r[prefix+"removed_"+series]).sort((a,b)=>a-b);
+    const mid=shares.length/2;
+    return ((shares[Math.ceil(mid)-1]+shares[Math.floor(mid)])/2).toFixed(1)+"%";
+  };
   const result=([prefix,_,note],i)=>{
-    const stronger=r=>r[prefix+"ascending"]>r[prefix+"own"];
+    const rank=prefix+(i===3?"reverse_ties":"ascending");
+    const own=prefix+"own";
+    const stronger=r=>r[rank]>r[own];
     const dots=august.map(r=>'<i class="'+(stronger(r)?'byRank':'byHospital')+'"></i>').join("");
     const correlation=n=>(n<0?"−":"+")+Math.abs(n).toFixed(3);
-    const selected=["COMP_HIP_KNEE","READM_30_HIP_KNEE","READM_30_CABG","READM_30_HF"];
-    const labels=["Hip and knee complications","Hip and knee readmission","Bypass readmission","Heart failure readmission"];
-    const cells=selected.map((code,j)=>{
+    const cells=examples.map(([code,label])=>{
       const r=august.find(m=>m.measure===code);
-      return '<tr><th scope="row">'+labels[j]+'</th><td>'+correlation(r[prefix+"own"])+'</td><td>'+
-        correlation(r[prefix+"ascending"])+'</td></tr>';
+      const cell=key=>'<td'+(r[key]>r[key===own?rank:own]?' class="closer"':'')+'>'+correlation(r[key])+'</td>';
+      return '<tr><th scope="row">'+label+'</th>'+cell(own)+cell(rank)+'</tr>';
     }).join("");
+    // The variance shares describe the original simulation, so keep them
+    // off the alternate tie-order comparison and the unadjusted view.
+    const removed=prefix && i!==3?'<div class="wdRemoved">'+
+      '<strong>How much variation did we remove?</strong>'+
+      '<dl>'+[["ascending","By rank"],["own","Own"],["actual","Published"]].map(([key,label])=>
+        '<div><dt>'+label+'</dt><dd>'+medianRemoved(prefix,key)+'</dd></div>').join("")+'</dl>'+
+      '<span>Median share of variance in log interval widths across 14 measures.</span></div>':"";
     return '<div data-control="'+i+'"'+(i?' hidden':'')+'><b>'+august.filter(stronger).length+
       ' of 14 rates favor rank</b><div class="wdDots" aria-hidden="true">'+dots+'</div>'+
-      '<table class="checkTable wdTable"><thead><tr><th>Width correlation</th><th>Own</th><th>By rank</th></tr></thead>'+
-      '<tbody>'+cells+'</tbody></table>'+p(note)+'</div>';
+      '<table class="checkTable wdTable"><thead><tr><th>Five examples</th><th>Own</th><th>By rank</th></tr></thead>'+
+      '<tbody>'+cells+'</tbody></table>'+removed+p(note)+'</div>';
   };
   const link='<a data-catalog href="catalog.html" data-withdrawal="ids">'+fmt(total.affected)+'</a>';
   return heading("Care Compare · 18 measures",historical?"How close do we get on May’s labels?":"Which labels could change?")+
@@ -90,13 +110,13 @@ function withdrawalReport(state,{heading,detail,metric,fmt}) {
       "The three excess-days measures use a different scale. Add them above to see how much they change the estimate.")+
     p(trial===0?"Hospital-wide readmission had no August intervals. There’s no comparison to recreate for that measure.":
       "April had neither hybrid measure. Compare the same 13 rates across models before judging the difference.")+
-    detail("Did the same coding problem show up elsewhere?",
-      p("The mortality, readmission, and excess-days packages contain the same R notebook. An undated edit changes how hospital IDs are read when assigning uncertainty.")+
-      p("I ran 1,000 resamples per measure. Did a hospital’s August interval width track its own predicted uncertainty or the uncertainty assigned by score rank? Higher correlations mean a closer match.")+
+    detail("Could one coding problem explain several measures?",
+      p("Three CMS packages share an R notebook. Could a hospital have received another hospital’s uncertainty because of where it fell in a sorted list?")+
+      p("In 1,000 resamples, I compared each hospital’s own predicted interval width with one assigned by score rank. The first provider gets the lowest scorer’s width, and so on. Higher correlations fit August better.")+
       '<div class="wdTest"><label>Test the August pattern<select id="orderAdjustment">'+
       mechanisms.map((m,i)=>'<option value="'+i+'">'+m[1]+'</option>').join("")+'</select></label>'+
       '<div aria-live="polite">'+mechanisms.map(result).join("")+'</div></div>'+
-      p("Hip and knee complications, hip and knee readmissions, and bypass readmissions still favor rank in the last test. We can’t tell which code ran in production.")+
+      p("If the code mixed up hospitals by position, a smooth curve through the provider list could capture the error itself. Removing that curve tests what the finer details have in common. We still need the production code to explain what happened.")+
       '<div class="usage"><a data-catalog href="catalog.html" data-withdrawal="order">Inspect the simulation</a>'+
       source("withdrawal-order","Review all 41 tests")+'</div>')+
     detail("Which measures contribute the most?",
