@@ -75,9 +75,10 @@ function pairedEvidence() {
         params.delete("year");
         return model("claims_payment",53);
       case "checks":
-        // A direct visit to the order diagnostic should show its Python
-        // model. The separate label totals still open their own SQL.
-        return metric('details[open] [data-withdrawal="order"]') || metric("[data-metric]") || params;
+        // Deep links open the active experiment's R or Python source.
+        // The separate label totals still open their own SQL.
+        return metric('details[open] [data-withdrawal="joins"]') ||
+          metric('details[open] [data-withdrawal="order"]') || metric("[data-metric]") || params;
       case "research":
         // The annual comparison has a separate source and a fixed cutoff.
         // Its offline route opens the annual Python calculation.

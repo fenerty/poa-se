@@ -550,10 +550,10 @@
         const metric = link.dataset.metric || main.querySelector("[data-metric]")?.dataset.metric;
         route.delete("example");
         if (link.hasAttribute("data-withdrawal")) {
-          const order=link.dataset.withdrawal==="order";
+          const order=link.dataset.withdrawal==="order", joins=link.dataset.withdrawal==="joins";
           route.set("panel","files");
-          route.set("file",order?"pipeline/withdrawal_order.py":"pipeline/withdrawal.py");
-          route.set("line",order?"159":"51");
+          route.set("file",joins?"pipeline/interval_join.R":order?"pipeline/withdrawal_order.py":"pipeline/withdrawal.py");
+          route.set("line",joins?"12":order?"159":"51");
         } else if (link.hasAttribute("data-simulation")) {
           route.set("panel","files");
           route.set("file","pipeline/interval_order.py");
@@ -613,7 +613,7 @@
           route.set("weighting",state.weighting?"stay":"hospital");
         }
       }
-      if (example==="study" && window===parent) route.set("v","sketch1");
+      if (example==="study" && window===parent) route.set("v","join1");
       link.href="catalog.html?"+route;
     }
   }
@@ -633,16 +633,18 @@
     if (token?.length===19) token.push("0","2024","2024","0");
     if (token?.length===23) token.push("0","1");
     if (token?.length===25) token.push("0","0");
-    if (!token && ["withdrawals","order"].includes(params.get("study"))) state.intervalScope=1;
-    // A shared link to the order check opens the actual control once.
+    if (!token && ["withdrawals","order","joins"].includes(params.get("study"))) state.intervalScope=1;
+    // Deep links open the requested experiment once.
     // Further changes to the label scenario behave like any other visit.
-    if (!token && params.get("study")==="order" && location.hash==="#checks") {
+    if (!token && ["order","joins"].includes(params.get("study")) && location.hash==="#checks") {
       render();
-      const control=main.querySelector("#orderAdjustment");
+      const control=main.querySelector(params.get("study")==="order"?"#orderAdjustment":"#joinTarget");
       const section=control.closest("details");
       section.open=true;
-      control.value="2";
-      control.dispatchEvent(new Event("change",{bubbles:true}));
+      if (control.id==="orderAdjustment") {
+        control.value="2";
+        control.dispatchEvent(new Event("change",{bubbles:true}));
+      }
       document.fonts.ready.then(()=>{
         if (section.isConnected && section.open) section.scrollIntoView({block:"start"});
       });
@@ -746,6 +748,7 @@
   });
   main.addEventListener("change",({target})=>{
     if (!target.matches("select")) return;
+    if (target.closest(".joinReplay")) return intervalJoin.change(target.closest(".joinReplay"));
     if (target.id==="orderAdjustment") {
       // The ordering test has its own fixed August cohort. Its control
       // should never rerun the SQL or reset the open disclosures.

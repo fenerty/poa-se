@@ -4,6 +4,66 @@
  * Only counts by measure can run against the public tables that omit facility IDs.
  */
 "use strict";
+// R runs offline. The two controls only pool reviewed rows and never change
+// the separate SQL label scenario or the reader's draft in datavibes.
+const intervalJoin=(()=>{
+  const labels={
+    COMP_HIP_KNEE:"Hip and knee complications",MORT_30_AMI:"Heart attack mortality",
+    MORT_30_CABG:"Bypass mortality",MORT_30_COPD:"COPD mortality",
+    MORT_30_HF:"Heart failure mortality",MORT_30_PN:"Pneumonia mortality",
+    READM_30_AMI:"Heart attack readmission",READM_30_CABG:"Bypass readmission",
+    READM_30_COPD:"COPD readmission",READM_30_HF:"Heart failure readmission",
+    READM_30_HIP_KNEE:"Hip and knee readmission",READM_30_PN:"Pneumonia readmission",
+    MORT_30_STK:"Stroke mortality (extra check)"
+  };
+  const methods={earlier:"Earlier join",revised:"Revised join",descending:"Highest first",random:"Shuffle"};
+  const count=n=>n.toLocaleString("en-US");
+  function result(date,measure) {
+    const data=window.POA_INTERVAL_JOIN;
+    const rows=data.rows.filter(r=>r.target===date &&
+      (measure==="all" ? r.measure!==data.control : r.measure===measure));
+    const n=rows.reduce((total,r)=>total+r.n,0);
+    // Sum the absolute deviations before dividing by the two endpoints
+    // per interval. The R export stores units of 0.1 percentage point.
+    const totals=Object.keys(methods).map(key=>{
+      const sum=field=>rows.reduce((total,r)=>total+r[key][field],0);
+      return {key,both:sum("both"),miss:sum("error_tenths")/(20*n)};
+    });
+    const closest=Math.min(...totals.map(t=>t.miss));
+    const table=totals.map(t=>'<tr><th scope="row">'+methods[t.key]+'</th><td>'+count(t.both)+
+      '<span> ('+(100*t.both/n).toFixed(2)+'%)</span></td><td'+(t.miss===closest?' class="closest"':'')+'>'+
+      t.miss.toFixed(3)+'</td></tr>').join("");
+    const earlier=totals[0], revised=totals[1];
+    const title=measure==="all"?(date==="2026-08-13"?
+      "Earlier beats revised on average error for all 12.":"Revised beats earlier on average error for all 12."):
+      methods[totals.find(t=>t.miss===closest).key]+" has the smallest average miss.";
+    const note=measure==="all"?(date==="2026-08-13"?
+      "Even shuffling beats the revised join. The earlier join fits best on nine measures. Reversing the order wins the other three.":
+      "The revised join beats all three alternatives here. These earlier reporting periods overlap."):
+      earlier.both<revised.both && earlier.miss<revised.miss?
+        "The earlier join comes closer on average, yet the revised join matches more pairs exactly.":
+        "Matching both bounds after rounding can happen by chance. This comparison cannot identify the production code.";
+    return '<h3>'+title+'</h3><p class="caption">'+count(n)+' published intervals · '+(date==="2026-08-13"?
+      'Estimated from May 2026':'Estimated from April 2025')+'</p>'+
+      '<table class="checkTable wdTable"><thead><tr><th>Assignment</th><th>Both match</th><th>Avg. miss</th></tr></thead>'+
+      '<tbody>'+table+'</tbody></table>'+
+      '<p class="caption">Both bounds must match to one decimal place. Average miss is the absolute error per endpoint in percentage points.</p>'+
+      '<p class="checkText">'+note+'</p>';
+  }
+  function render() {
+    return '<div class="joinReplay"><div class="joinPick"><label>Published in<select id="joinTarget">'+
+      '<option value="2026-08-13">August 2026</option><option value="2026-05-13">May 2026</option></select></label>'+
+      '<label>Measure<select id="joinMeasure"><option value="all">All 12 selected measures</option>'+
+      Object.entries(labels).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join("")+
+      '</select></label></div><div class="joinResult" aria-live="polite">'+result("2026-08-13","all")+'</div></div>';
+  }
+  function change(form) {
+    form.querySelector(".joinResult").innerHTML=result(form.querySelector("#joinTarget").value,
+      form.querySelector("#joinMeasure").value);
+  }
+  return {render,change};
+})();
+
 function withdrawalReport(state,{heading,detail,metric,fmt}) {
   const data=window.POA_WITHDRAWAL;
   const trial=state.intervalTrial, rounded=state.intervalRounding;
@@ -119,6 +179,13 @@ function withdrawalReport(state,{heading,detail,metric,fmt}) {
       p("If the code mixed up hospitals by position, a smooth curve through the provider list could capture the error itself. Removing that curve tests what the finer details have in common. We still need the production code to explain what happened.")+
       '<div class="usage"><a data-catalog href="catalog.html" data-withdrawal="order">Inspect the simulation</a>'+
       source("withdrawal-order","Review all 41 tests")+'</div>')+
+    detail("Can we recreate the published intervals in R?",
+      p("I tried the earlier ID conversion described in CMS’s code on three imaginary hospitals. Every ID matched. Every adjustment went to the wrong hospital.")+
+      p("In my R simulation, the earlier join assigns uncertainty by score rank. The revised join keeps it with each hospital. I tried both on 4,500 resamples per measure. Switch to May to see what changes.")+
+      intervalJoin.render()+
+      p("I chose these 12 measures because rank fit their August widths better in the first test. Patient records, the full provider list, and the production revision are missing. This is an approximation.")+
+      '<div class="usage"><a data-catalog href="catalog.html" data-withdrawal="joins">Inspect the R code</a>'+
+      source("interval-join","Check the results and sources")+'</div>')+
     detail("Which measures contribute the most?",
       '<table class="checkTable wdTable"><thead><tr><th>Condition</th><th>Labels</th><th>Different</th></tr></thead><tbody>'+
       rows+'</tbody></table>'+p("Each facility can appear once per measure. I counted distinct IDs before removing identifiers from the public tables."))+

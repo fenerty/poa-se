@@ -19,6 +19,6 @@ const warehouseClient = {
   },
   worker() {
     // Resolve against the site's base even when the briefing is served at /.
-    return new Worker(new URL("duckdb.js?v=sketch1",document.baseURI));
+    return new Worker(new URL("duckdb.js?v=join1",document.baseURI));
   }
 };

@@ -13,6 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = "site/workspace-files.js"
 PREFIX = b"window.POA_WORKSPACE = "
+LANGUAGES = {".py": "Python", ".R": "R", ".sql": "DuckDB SQL"}
 
 # The keys are also the browser's navigation order. Do not walk the project
 # directory or include automatically discovered files. Every key must already
@@ -72,6 +73,8 @@ FILES = {
         "Verify the withdrawal against September and count distinct CMS reporting IDs without publishing them.",
     "pipeline/withdrawal_order.py":
         "Test a coding hypothesis against location, provider order, and four outpatient comparisons.",
+    "pipeline/interval_join.R":
+        "Reconstruct the two hospital joins in base R and compare simulated bounds with the published intervals.",
     "pipeline/interval_replay.py":
         "Verify both sides of every label change before publishing the six aggregate scenarios.",
     "pipeline/interval_order.py":
@@ -108,7 +111,7 @@ def build(assets):
         if path not in assets:
             raise ValueError("Missing public workspace source " + path)
         raw = assets[path]
-        language = "Python" if path.endswith(".py") else "dbt SQL" if path.startswith("dbt/") else "DuckDB SQL"
+        language = "dbt SQL" if path.startswith("dbt/") else LANGUAGES[Path(path).suffix]
         files.append(dict(path=path, purpose=purpose, language=language, bytes=len(raw),
                           sha256=sha256(raw).hexdigest(), text=raw.decode("utf-8")))
     # A local script works even under file://. The file contents are JSON
