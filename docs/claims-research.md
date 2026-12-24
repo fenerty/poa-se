@@ -4,7 +4,7 @@ Austin P. Fenerty · Present on Admission: Standard Error
 
 **Start with the joint replacement study.** Its published Medicare payment comparison holds up. The size of its hypothetical savings depends on what gets equal weight. Counting each hospital equally reproduces **$70.5 million**. Counting each discharge equally gives **$57.2 million** for the same hospitals and stays. Neither calculation establishes what Medicare would save by redirecting patients.
 
-[Replay the paper alongside the SQL](../site/paired.html?demo=medicare&v=join1), [compare all years](../site/paired.html?demo=years&v=join1), or [inspect the model](../warehouse/inpatient_research.sql).
+[Replay the paper alongside the SQL](../site/paired.html?demo=medicare&v=roster1), [compare all years](../site/paired.html?demo=years&v=roster1), or [inspect the model](../warehouse/inpatient_research.sql).
 
 ## Which studies are worth rebuilding?
 
@@ -54,7 +54,7 @@ Of 2,679 provider numbers present in both editions, 60 switch sides of the cutof
 
 ### Can the direction change?
 
-**I picked 225 after seeing the result.** The useful finding is how easily a change in the hospital mix can change the answer. For the paper’s payment question, keep all 2,702 hospitals and reproduce Table 2 at 100. In the [replay](../site/paired.html?demo=medicare&v=join1), open **Test the cutoff, dates, financial match, and rounding**, start with **428 hospitals at 100**, then **Explore 225 stays**. Both examples weight discharges equally. A positive gap means Medicare paid more per stay at lower-volume hospitals.
+**I picked 225 after seeing the result.** The useful finding is how easily a change in the hospital mix can change the answer. For the paper’s payment question, keep all 2,702 hospitals and reproduce Table 2 at 100. In the [replay](../site/paired.html?demo=medicare&v=roster1), open **Test the cutoff, dates, financial match, and rounding**, start with **428 hospitals at 100**, then **Explore 225 stays**. Both examples weight discharges equally. A positive gap means Medicare paid more per stay at lower-volume hospitals.
 
 **Why 100?** [Courtney and colleagues, page 3](https://www.nickfrischmd.com/pdf/improving-value-in-total-hip-and-knee-arthroplasty.pdf#page=3) describe using their plot of average Medicare payments against hospital volume to choose 100. That makes it a useful replication target. The data here do not establish a clinical threshold. A [separate study of length of stay](https://pmc.ncbi.nlm.nih.gov/articles/PMC3138906/) used 225 or more hip replacements for its highest volume quartile and a different threshold for knees. That definition cannot validate a split above 225 combined Medicare DRG 470 stays. The 75th percentile of hospital volume in our full FY2014 sample is 222. At 222 the gap is +$448.64 nationally and −$106.29 among the fiscal matches. Checking this nearby cutoff after inspecting the results is still exploratory.
 
@@ -102,7 +102,7 @@ Across all 226 integers from 25 through 250, the FY discharge-weighted gap stays
 
 ### Does the payment gap hold up over time?
 
-**The FY2014 payment finding survives the state adjustment. Its size changes substantially in later years.** Open [Across years](../site/paired.html?demo=years&v=join1). The initial comparison gives each discharge equal weight. Select **Each hospital** for the paper’s weighting. Click a figure to run the annual SQL in datavibes. Select **Calendar 2013–24**, then 2023 and 2024, to see why a national average can be misleading.
+**The FY2014 payment finding survives the state adjustment. Its size changes substantially in later years.** Open [Across years](../site/paired.html?demo=years&v=roster1). The initial comparison gives each discharge equal weight. Select **Each hospital** for the paper’s weighting. Click a figure to run the annual SQL in datavibes. Select **Calendar 2013–24**, then 2023 and 2024, to see why a national average can be misleading.
 
 **Comparison rule.** In each edition independently, take every hospital with disclosed MS-DRG 470 stays. Split volume at 100 or fewer versus more than 100, following [Table 2](https://www.nickfrischmd.com/pdf/improving-value-in-total-hip-and-knee-arthroplasty.pdf#page=4). Use Medicare payments per stay. Keep the two groups’ means at full precision until subtraction. Positive means the lower-volume group received more. The annual cohorts can change. We do not require a financial match or follow a fixed list of 2014 hospitals.
 
@@ -151,7 +151,7 @@ Across all 226 integers from 25 through 250, the FY discharge-weighted gap stays
 
 ### Did joint replacements move outpatient?
 
-[Compare facilities and surgeons](../site/paired.html?demo=outpatient&v=join1). Keep the 2017 baseline fixed. The national inpatient summaries include discharges that do not appear in the disclosed hospital rows. That changes the decline through 2024 from 454,578 to 450,436. The [facility comparison](outpatient-sources.md) identifies 317,419 outpatient hip and knee services. Those services are 70.5% as large as the inpatient decline. Restricting both series to the same jurisdictions gives 72.1%. No episode identifiers connect the two.
+[Compare facilities and surgeons](../site/paired.html?demo=outpatient&v=roster1). Keep the 2017 baseline fixed. The national inpatient summaries include discharges that do not appear in the disclosed hospital rows. That changes the decline through 2024 from 454,578 to 450,436. The [facility comparison](outpatient-sources.md) identifies 317,419 outpatient hip and knee services. Those services are 70.5% as large as the inpatient decline. Restricting both series to the same jurisdictions gives 72.1%. No episode identifiers connect the two.
 
 **What does that do to the study?** The original conclusion concerns hospitals grouped by inpatient volume. CMS publishes outpatient hip and knee procedure detail at the national and state levels. The hospital file combines those operations with other procedures. We cannot classify hospitals by their combined volume, even if we hold the cutoff at 100. Applying a national outpatient share to every hospital would impose the very pattern we want to measure.
 

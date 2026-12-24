@@ -61,7 +61,58 @@ const intervalJoin=(()=>{
     form.querySelector(".joinResult").innerHTML=result(form.querySelector("#joinTarget").value,
       form.querySelector("#joinMeasure").value);
   }
-  return {render,change};
+  // Every scenario is scored against the same published endpoints. The
+  // August-only slider selects a verified R run. It never imputes an
+  // individual facility in the browser or refits the model on August.
+  const august="2026-08-13";
+  const setting=k=>k?k+(k===1?" case each":" cases each"):"Mix of 1–24";
+  function compareRoster(measure,k) {
+    const rows=window.POA_ROSTER.rows.filter(r=>r.target===august && (measure==="all" || r.measure===measure));
+    const base=window.POA_INTERVAL_JOIN.rows.filter(r=>r.target===august && rows.some(x=>x.measure===r.measure));
+    const sum=fn=>rows.reduce((total,r)=>total+fn(r),0);
+    const n=sum(r=>r.n);
+    const score=items=>({
+      both:items.reduce((v,x)=>v+x.both,0),
+      error:items.reduce((v,x)=>v+x.error_tenths,0)/(20*n)
+    });
+    const original=score(base.map(r=>r.earlier));
+    const mixed=score(rows.map(r=>r.mixed));
+    const trial=k?score(rows.map(r=>r.counts[k-1])):mixed;
+    const delta=100*(trial.error/original.error-1);
+    // Reposition the mixed cohort 12 times. Pool within each placement
+    // before taking the range, so every point describes a single run.
+    const range=values=>Math.min(...values).toFixed(3)+"–"+Math.max(...values).toFixed(3);
+    const moved=rows[0].placements.map((_,i)=>score(rows.map(r=>r.placements[i])).error);
+    const fixed=rows[0].counts.map((_,i)=>score(rows.map(r=>r.counts[i])).error);
+    const better=moved.filter(error=>error<mixed.error).length;
+    const difference=trial.both-original.both;
+    const pairs=difference?count(Math.abs(difference))+(difference<0?" fewer":" more")+" exact matches":"the same number of exact matches";
+    const line=(label,t,active=false)=>'<tr'+(active?' class="selectedRun"':'')+'><th scope="row">'+
+      label+'</th><td>'+count(t.both)+'</td><td>'+t.error.toFixed(3)+'</td></tr>';
+    return '<h3>'+Math.abs(delta).toFixed(1)+'% '+(delta<0?'less':'more')+' average error · '+pairs+'</h3>'+
+      '<p class="caption">August 2026 · '+count(sum(r=>r.small))+' positions added · '+count(n)+' intervals tested</p>'+
+      '<table class="checkTable wdTable"><thead><tr><th>Provider list</th><th>Both match</th><th>Avg. miss</th></tr></thead><tbody>'+
+      line("Published only",original)+line("Added · mix of 1–24",mixed,!k)+(k?line("Added · "+setting(k),trial,true):"")+
+      '</tbody></table><p class="caption">Both bounds must match to one decimal. Average miss is the absolute error in percentage points. Lower is closer.</p>'+
+      '<p class="checkText">Average miss across 24 fixed counts was '+range(fixed)+
+      '. When I shuffled only the added positions in the mixed run, '+better+' of 12 shuffles came closer than the public order. Their errors spanned '+range(moved)+'.</p>';
+  }
+  function roster() {
+    return '<div class="rosterReplay"><label>Measure<select id="rosterMeasure"><option value="all">All 12 selected measures</option>'+
+      Object.entries(labels).filter(([m])=>m!==window.POA_INTERVAL_JOIN.control)
+        .map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join("")+'</select></label>'+
+      '<label for="rosterCount" class="volumeLabel">Simulated cases <output for="rosterCount">'+setting(0)+'</output></label>'+
+      '<input type="range" id="rosterCount" min="0" max="24" step="1" value="0" aria-valuetext="'+setting(0)+'">'+
+      '<div class="rosterTicks" aria-hidden="true"><span>Mix</span><span>6</span><span>12</span><span>18</span><span>24</span></div>'+
+      '<div class="rosterResult" aria-live="polite">'+compareRoster("all",0)+'</div></div>';
+  }
+  function changeRoster(form) {
+    const slider=form.querySelector("#rosterCount"), k=slider.valueAsNumber;
+    form.querySelector("output").value=setting(k);
+    slider.setAttribute("aria-valuetext",setting(k));
+    form.querySelector(".rosterResult").innerHTML=compareRoster(form.querySelector("#rosterMeasure").value,k);
+  }
+  return {render,change,roster,changeRoster};
 })();
 
 function withdrawalReport(state,{heading,detail,metric,fmt}) {
@@ -186,6 +237,13 @@ function withdrawalReport(state,{heading,detail,metric,fmt}) {
       p("I chose these 12 measures because rank fit their August widths better in the first test. Patient records, the full provider list, and the production revision are missing. This is an approximation.")+
       '<div class="usage"><a data-catalog href="catalog.html" data-withdrawal="joins">Inspect the R code</a>'+
       source("interval-join","Check the results and sources")+'</div>')+
+    detail("Do low-volume hospitals help us match CMS’s intervals?",
+      p("CMS flags hospitals with fewer than 25 cases but hides their counts and scores. I put them back in provider order, assigned uncertainty by score rank, and checked the same published intervals.")+
+      p("Start with a random mix of 1 to 24 cases. Move the slider to give every added entry the same count. Try hip and knee complications, then switch to readmissions.")+
+      intervalJoin.roster()+
+      p("I simulated the missing counts and scores in R with 4,500 resamples per measure. We still need the full provider list, patient histories, and original code to verify the cause.")+
+      '<div class="usage"><a data-catalog href="catalog.html" data-withdrawal="roster">Inspect the R simulation</a>'+
+      source("roster","Check the assumptions and results")+'</div>')+
     detail("Which measures contribute the most?",
       '<table class="checkTable wdTable"><thead><tr><th>Condition</th><th>Labels</th><th>Different</th></tr></thead><tbody>'+
       rows+'</tbody></table>'+p("Each facility can appear once per measure. I counted distinct IDs before removing identifiers from the public tables."))+

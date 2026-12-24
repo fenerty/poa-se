@@ -353,19 +353,23 @@ main {align-content:start}
   .wdReport .wdTable tr>:first-child {width:45%;max-width:none}
 }
 
-.joinReplay {margin:12px 0;background:var(--wash);border-radius:10px;padding:14px}
+.joinReplay,.rosterReplay {margin:12px 0;background:var(--wash);border-radius:10px;padding:14px}
 .joinPick {display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px}
 .joinPick select {width:100%}
-.joinResult h3 {font-size:1.08rem;line-height:1.35;margin:16px 0 6px}
-.joinResult .wdTable {margin:8px 0}
-.joinResult td {font-variant-numeric:tabular-nums}
+.joinResult h3,.rosterResult h3 {font-size:1.08rem;line-height:1.35;margin:16px 0 6px}
+.joinResult .wdTable,.rosterResult .wdTable {margin:8px 0}
+.joinResult td,.rosterResult td {font-variant-numeric:tabular-nums}
 .joinResult td span {display:inline-block;color:var(--quiet);font-size:.9em;min-width:5.1em}
 .joinResult .closest {color:var(--blue);font-weight:700}
-.joinResult .checkText {margin-bottom:0}
+.joinResult .checkText,.rosterResult .checkText {margin-bottom:0}
+.rosterReplay select,#rosterCount {display:block;width:100%}
+#rosterCount {height:24px;margin:2px 0 0;padding:0;cursor:pointer;accent-color:var(--blue)}
+.rosterTicks {display:flex;justify-content:space-between;color:var(--quiet);font-size:.78rem}
+.rosterResult .selectedRun :is(th,td) {color:var(--blue);font-weight:650}
 @media(max-width:450px) {
   .joinPick {grid-template-columns:1fr;gap:6px}
   .joinResult td span {display:block}
-  .joinReplay {padding:10px}
+  .joinReplay,.rosterReplay {padding:10px}
 }
 .wdTest {background:var(--wash);padding:14px;border-radius:10px}
 .wdTest select {display:block;margin:4px 0 15px;max-width:100%}

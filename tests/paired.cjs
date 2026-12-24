@@ -119,6 +119,12 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
       assert.ok(trace.x>=leftCopy.x+leftCopy.width+10 && trace.x+trace.width+10<=rightCopy.x);
       assert.ok(trace.y<=leftCopy.y && trace.y+trace.height>=leftCopy.y+leftCopy.height);
       assert.equal(await page.locator(".introTrace .plate").count(),3);
+      const lane=await page.locator(".introFlow").boundingBox();
+      const leftLink=await page.locator("#tryMaine").boundingBox();
+      const rightLink=await page.locator("#compareStack").boundingBox();
+      assert.ok(lane.x>leftLink.x+leftLink.width && lane.x+lane.width<rightLink.x);
+      assert.deepEqual(await page.locator(".introTrace .scan,.introFlow .packet").evaluateAll(nodes=>
+        nodes.map(n=>getComputedStyle(n).animationIterationCount)),["infinite","infinite"]);
       assert.ok(await page.locator("#overview").evaluate(n=>n.scrollHeight<=n.clientHeight+1));
     }
     assert.deepEqual(await page.locator("#homeModes button").evaluateAll(buttons=>buttons.map(b=>b.dataset.layout)),
@@ -426,6 +432,20 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
           await work('#metricCheck[data-state="match"]').filter({hasText:"1,699"}).waitFor();
           await story('[data-withdrawal="joins"]').click();
           await work('#workfiles[data-path="pipeline/interval_join.R"]').waitFor();
+          await story("details summary").filter({hasText:"low-volume hospitals help"}).click();
+          await story(".rosterResult").filter({hasText:"12,636 positions added"}).waitFor();
+          assert.match(await story(".rosterResult").innerText(),/729.*0\.260/);
+          await story("#rosterMeasure").selectOption("COMP_HIP_KNEE");
+          assert.match(await story(".rosterResult").innerText(),/117.*0\.151/);
+          await story("#rosterCount").press("ArrowRight");
+          assert.match(await story(".rosterResult").innerText(),/113.*0\.164/);
+          await story("#rosterCount").press("End");
+          assert.equal(await story("#rosterCount").getAttribute("aria-valuetext"),"24 cases each");
+          await story("#rosterCount").press("Home");
+          await story("#rosterMeasure").selectOption("READM_30_HIP_KNEE");
+          assert.match(await story(".rosterResult").innerText(),/18.*0\.274/);
+          await story('[data-withdrawal="roster"]').click();
+          await work('#workfiles[data-path="pipeline/roster.R"]').waitFor();
           await story("#includeDays").selectOption("1");
           await matchesStudy(/4,842/,"4,842");
           await story('[data-withdrawal="ids"]').click();
@@ -627,6 +647,13 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
     await story("#joinMeasure").selectOption("READM_30_HIP_KNEE");
     await story(".joinResult").filter({hasText:"1,695"}).waitFor();
     await fits();
+    direct.searchParams.set("demo","roster");
+    await page.goto(direct.href);
+    await chapter("checks");
+    await story(".rosterResult").filter({hasText:"28,514"}).waitFor();
+    await story("#rosterCount").press("End");
+    assert.match(await story(".rosterResult").innerText(),/682.*0\.268/);
+    await fits();
     direct.searchParams.set("demo","order");
     await page.goto(direct.href);
     await chapter("checks");
@@ -640,7 +667,8 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
     await page.locator("#overview:visible").waitFor();
     assert.equal(await page.locator(".launchpad").count(),0);
     assert.equal(new URL(page.url()).searchParams.has("view"),false);
-    assert.equal(await page.locator(".introTrace .signal").evaluate(n=>getComputedStyle(n).animationName),"none");
+    assert.deepEqual(await page.locator(".introTrace .signal,.introTrace .scan,.introFlow .packet")
+      .evaluateAll(nodes=>nodes.map(n=>getComputedStyle(n).animationName)),["none","none","none"]);
     assert.equal(requests.slice(mobileStart,afterPhone).filter(s=>/\.parquet|\.wasm\.gz/.test(s)).length,0);
     // Include chapter links, picker jumps, and the two alternate phone routes.
     for (const href of requests) {

@@ -22,6 +22,7 @@ __pycache__/
 !/site/checks-data.js
 !/site/interval-data.js
 !/site/interval-join-data.js
+!/site/roster-data.js
 !/site/withdrawal-data.js
 !/site/investigations-data.js
 !/site/labor-data.js
