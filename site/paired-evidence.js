@@ -74,6 +74,11 @@ function pairedEvidence() {
         // The FY2019 payment scenario does not use the calendar-year picker.
         params.delete("year");
         return model("claims_payment",53);
+      case "bayonne":
+      case "income":
+        // A study may switch both the calculation and its evidence file.
+        // The header carries the active source when the ZIP has no live SQL.
+        return metric("[data-study-primary]") || params;
       case "checks":
         // Deep links open the active experiment's R or Python source.
         // The separate label totals still open their own SQL.

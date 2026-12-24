@@ -7,9 +7,9 @@ import zipfile
 import re
 import posixpath
 if __package__:
-    from . import capture, catalog, claims_receipt, financial_receipt, inpatient_receipt, ledger_inputs, portfolio_inputs, study_replay, study_years, outpatient, benchmark, interval_replay, withdrawal, interval_join, roster, interval_width, workspace
+    from . import capture, catalog, claims_receipt, financial_receipt, inpatient_receipt, ledger_inputs, portfolio_inputs, study_replay, study_years, outpatient, benchmark, interval_replay, withdrawal, interval_join, roster, interval_width, hospital_studies, markup_study, workspace
 else:
-    import capture, catalog, claims_receipt, financial_receipt, inpatient_receipt, ledger_inputs, portfolio_inputs, study_replay, study_years, outpatient, benchmark, interval_replay, withdrawal, interval_join, roster, interval_width, workspace
+    import capture, catalog, claims_receipt, financial_receipt, inpatient_receipt, ledger_inputs, portfolio_inputs, study_replay, study_years, outpatient, benchmark, interval_replay, withdrawal, interval_join, roster, interval_width, hospital_studies, markup_study, workspace
 
 ROOT=Path(__file__).resolve().parents[1]
 PAGES="library dashboard reconciliation relationships observatory dempsey retirement connecticut federal wage payments ancillary retained arizona staffing labor holy-family profitability california origins trace campus editions news explore proof reversals national profile integrity signals community events index history mission study transitions guide tracker".split()
@@ -409,6 +409,13 @@ def collect():
             "dbt/README.md","dbt/models/maine_revenue.sql","dbt/tests/maine_worksheet.sql",*dbt_config]
     paths+=[path for path,_ in inpatient_receipt.shards(history["manifest"])]
     paths+=[study_replay.OUTPUT,"site/study-replay.js","site/state-mix.js","pipeline/study_replay.py","tests/test_study_replay.py"]
+    # The two new chapters share the pinned Parquet releases. Their small
+    # display rows and the actual SQL are also available to offline readers.
+    paths+=["site/hospital-stories.js","site/hospital-stories.css","site/hospital-studies-data.js",
+            "warehouse/bayonne.sql","warehouse/hospital_income.sql","pipeline/hospital_studies.py",
+            "tests/test_hospital_studies.py","config/hospital-studies.sha256","docs/hospital-studies.md",
+            "site/markup-data.js","warehouse/markup_study.sql","pipeline/markup_study.py",
+            "config/worksheet.lock.json","config/markup-study.sha256","tests/test_markup_study.py","docs/markup-study.md"]
     paths+=[interval_width.OUTPUT,interval_width.MODEL,interval_width.RECEIPT,
             "pipeline/interval_width.py","docs/interval-width.md","tests/test_interval_width.py"]
     paths+=[roster.OUTPUT,roster.MODEL,"pipeline/roster.py","docs/roster.md",
@@ -448,7 +455,8 @@ def collect():
     assets={"START.html":HOME.encode(),"index.html":HOME.encode(),"READ ME.txt":NOTE.encode()}
     for name in paths:
         p=ROOT/name
-        allowed=name in (interval_join.MODEL,"tests/interval_join.R",roster.MODEL,"tests/roster.R",interval_width.MODEL,interval_width.RECEIPT) or p.suffix in (".svg",".js",".html",".json",".md",".css",".py",".sql") or name==base+"drivers.csv" or name in extra_csv or name=="workflows/news.yml" or name in dbt_config or name in companion
+        allowed=name in (interval_join.MODEL,"tests/interval_join.R",roster.MODEL,"tests/roster.R",interval_width.MODEL,interval_width.RECEIPT,
+                         "config/hospital-studies.sha256","config/markup-study.sha256") or p.suffix in (".svg",".js",".html",".json",".md",".css",".py",".sql") or name==base+"drivers.csv" or name in extra_csv or name=="workflows/news.yml" or name in dbt_config or name in companion
         if p.resolve()!=p.absolute() or p.is_symlink() or not allowed:
             raise ValueError("Unexpected review artifact "+name)
         b=p.read_bytes()
@@ -475,6 +483,8 @@ def collect():
     interval_join.verify_public(assets)
     roster.verify_public(assets)
     interval_width.verify_public(assets)
+    hospital_studies.verify_public(assets)
+    markup_study.verify_public(assets)
     catalog.verify_public(assets)
     workspace.verify_public(assets)
     for path, digest in {

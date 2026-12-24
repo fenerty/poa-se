@@ -106,11 +106,13 @@ const byline="Austin P. Fenerty";
    await p.locator("#story.research").waitFor();
    await p.click("#steps a:first-child");
    await p.waitForURL(base+"site/financial.html#further");
-   await p.click('#story a[href*="from=checks"]');
-   await p.locator("#story.checks").waitFor();
-   await checkWidth();
-   await p.click("#steps a:first-child");
-   await p.waitForURL(base+"site/financial.html#further");
+   for (const step of ["bayonne","income","checks"]) {
+    await p.click('#story a[href*="from='+step+'"]');
+    await p.locator("#story."+step).waitFor();
+    await checkWidth();
+    await p.click("#steps a:first-child");
+    await p.waitForURL(base+"site/financial.html#further");
+   }
    await p.click('#steps .next[href="claims.html?from=further"]');
    await p.waitForURL(base+"site/claims.html?from=further");
    assert.equal(await p.locator("#steps a:first-child").getAttribute("href"),"financial.html#further");

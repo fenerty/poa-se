@@ -74,18 +74,18 @@
   const preview = !local && from==="financial" && params.get("step")==="start" &&
     !params.has("metric") && !params.has("panel") && !params.has("example") &&
     rankingPreview.receive(params);
-  const chapters = from === "claims" ? ["coverage","mix","hospital","payment","lineage","research","checks"] :
+  const chapters = from === "claims" ? ["coverage","mix","hospital","payment","lineage","research","bayonne","income","checks"] :
     ["start","dashboard","ranking","filing","decision","lineage","further","research","california"];
   if (from === "financial" || from === "claims") {
     const step = params.get("step");
     const origin = params.get("origin");
     const dest = new URL(from + ".html", location.href);
     if (chapters.includes(step)) dest.hash = step;
-    if (from === "claims" && ["start","further","cases","checks","library","guide","tracker"].includes(origin)) {
+    if (from === "claims" && ["start","further","cases","bayonne","income","checks","library","guide","tracker"].includes(origin)) {
       dest.searchParams.set("from", origin);
     }
     const token = params.get("resume");
-    if (token && /^[a-z0-9.]{1,160}$/i.test(token)) dest.searchParams.set("resume", token);
+    if (token && /^[a-z0-9.]{1,256}$/i.test(token)) dest.searchParams.set("resume", token);
     back.href = dest.href;
     back.textContent = from === "claims" ? "← Medicare" : step==="start" ? "← Home" : "← Dashboard";
   } else if (from === "national") {
@@ -935,12 +935,23 @@ GROUP BY year;`});
   const aliases = new Map([["volume","totals"],["rebuild","study"],["finance","hospitals"]]);
   const initial = warehouse ? aliases.get(requested) || requested : requested;
   const panel = params.get("panel");
-  // The ZIP has no CY study rows. Its standalone replay can still open
-  // the model at the comparison without executing an unrelated FY query.
+  // Also support a source link opened outside the paired workspace. Only
+  // navigate to a chapter’s own bundled files and an existing source line.
+  const hospitalFiles = new Map([
+    ["bayonne",["warehouse/bayonne.sql","warehouse/markup_study.sql","pipeline/markup_study.py"]],
+    ["income",["warehouse/hospital_income.sql"]]
+  ]);
+  const hospitalFile = panel==="files" && params.get("from")==="claims" &&
+    hospitalFiles.get(params.get("step"))?.includes(params.get("file")) &&
+    window.POA_WORKSPACE.find(f=>f.path===params.get("file"));
+  const targetLine = Number(params.get("line"));
+  const hospitalSource = hospitalFile && Number.isInteger(targetLine) && targetLine>=1 &&
+    targetLine<=hospitalFile.text.trimEnd().split("\n").length;
+  // In the ZIP, open a study source without running an unrelated query.
   const studySource = !warehouse && panel==="files" && params.get("from")==="claims" &&
     (params.get("step")==="checks" && ["warehouse/medicare_checks.sql","warehouse/interval_replay.sql","pipeline/interval_order.py","warehouse/withdrawal_replay.sql","pipeline/withdrawal.py","pipeline/withdrawal_order.py"].includes(params.get("file")) ||
     params.get("step")==="research" && ["warehouse/inpatient_research.sql","pipeline/study_years.py","warehouse/joint_activity.sql","pipeline/psps.py"].includes(params.get("file")));
-  const inspectOnly = studySource || (warehouse || paired) && ["columns","lineage","sample","files","dbt"].includes(panel);
+  const inspectOnly = hospitalSource || studySource || (warehouse || paired) && ["columns","lineage","sample","files","dbt"].includes(panel);
   const firstQuery = preview ? "preview" : metric ? "dashboard" : examples.has(initial) ? initial : examples.keys().next().value;
   openQuery(firstQuery,false,!inspectOnly && !routeError && !preview?.draft);
   stackGuide?.ready();
@@ -954,6 +965,7 @@ GROUP BY year;`});
     fail(routeError);
   }
   if (panel === "dbt") showPanel("files","dbt/tests/maine_worksheet.sql",1);
+  else if (hospitalSource) showPanel("files",hospitalFile.path,targetLine);
   else if (studySource) showPanel("files",params.get("file"),({"pipeline/study_years.py":55,"pipeline/psps.py":87,"warehouse/medicare_checks.sql":1,"warehouse/interval_replay.sql":1,"pipeline/interval_order.py":53,"warehouse/withdrawal_replay.sql":1,"pipeline/withdrawal.py":51,"pipeline/withdrawal_order.py":86,"warehouse/joint_activity.sql":1})[params.get("file")] || 39);
   else if (["columns","lineage","sample","files"].includes(panel)) showPanel(panel);
 
@@ -1018,6 +1030,7 @@ WHERE p.year = ${year} AND p.ccn = '${ccn}';`
       const financeCheck = sourcePage==="financial" && ["dashboard","decision","lineage"].includes(route.get("step"));
       const studyCheck = sourcePage==="claims" && (
         route.get("step")==="research" && ["replay","years","settings","psps"].includes(route.get("scope")) ||
+        ["income","bayonne"].includes(route.get("step")) ||
         route.get("step")==="checks" && ["quality","enrollment","spending"].includes(route.get("scope")));
       if ((financeCheck || studyCheck) &&
           panel==="editor" && Number.isFinite(expected?.value) &&
@@ -1041,7 +1054,7 @@ WHERE p.year = ${year} AND p.ccn = '${ccn}';`
         note:"The published revenue puts Eastern Maine first. Order by state_usd to compare the state accounts.",
         sql:query.sql.replace("ORDER BY state_usd DESC","ORDER BY published_usd DESC")};
     } else if (!route.has("panel")) return;
-    return {query,panel,file,line,group,check,replay:["replay","years","settings","psps"].includes(route.get("scope"))};
+    return {query,panel,file,line,group,check,replay:["replay","years","settings","psps","groups","timeline","filings","forefront","markup","income","funding"].includes(route.get("scope"))};
   }
 
   // Distinct filters may select the same measure. Use the verified model

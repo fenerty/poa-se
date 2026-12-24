@@ -87,7 +87,7 @@ const studyYears = (() => {
       '<p class="yearFinding">'+(byStay ?
         'After adjusting for geography, the gap stays positive in all seven fiscal files and 11 of 12 calendar files. The lone exception is 2023 at −$4.39 per stay.' :
         'The unadjusted hospital comparison turns negative in 2022–24. With a common state mix, all seven fiscal and all 12 calendar files show a positive gap.')+'</p>'+
-      (warehouse?'':'<p class="caption">This ZIP includes the annual results and Python source. Running each year’s SQL requires the <a href="https://apf.fyi/poa-se/site/paired.html?demo=years&amp;v=guides1">hosted warehouse</a>.</p>')+
+      (warehouse?'':'<p class="caption">This ZIP includes the annual results and Python source. Running each year’s SQL requires the <a href="https://apf.fyi/poa-se/site/paired.html?demo=years&amp;v=stories1">hosted warehouse</a>.</p>')+
       '<button type="button" class="details-link" data-choice="studyMode" value="2">Where did the missing inpatient stays go? →</button>'+
       detail("How do the three numbers differ?",
         '<p><b>Observed.</b> Use every hospital that disclosed this diagnosis group. There is no financial reporting date filter. '+method+'</p>'+

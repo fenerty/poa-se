@@ -40,7 +40,7 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
     const investigation = async (value,number,title)=>{
       await el("#next").filter({hasText:title}).waitFor();
       await el('#chapters option:checked[value="'+value+'"]').waitFor({state:"attached"});
-      assert.ok((await el("#status").innerText()).endsWith("0"+number+" / 04"));
+      assert.ok((await el("#status").innerText()).endsWith("0"+number+" / 06"));
       assert.equal(await el("#next").innerText(),title+" →");
       assert.equal(await el('.topics [aria-current]').getAttribute("data-topic"),"claims.research");
       await fits();
@@ -313,7 +313,7 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
     const provider = await story("[data-hospital][data-year]").getAttribute("data-hospital");
     await result(new RegExp(provider));
     await next("research");
-    await investigation("claims.research",1,"Medicare cross-checks");
+    await investigation("claims.research",1,"Bayonne billing");
     // Verify the actual SQL in each edition, in addition to the instant
     // chart. The signed estimate can reverse in the smaller matched set.
     const matchesStudy = async (total,label)=>{
@@ -391,8 +391,12 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
     if (root || live) await matchesStudy(/-4\.39/,"−$4.39");
     await story('[data-choice="seriesUnit"][value="0"]').click();
     if (root || live) await matchesStudy(/234\.5/,"+$234.50");
+    await next("bayonne");
+    await investigation("claims.bayonne",2,"Hospital income");
+    await next("income");
+    await investigation("claims.income",3,"Medicare cross-checks");
     await next("checks");
-    await investigation("claims.checks",2,"Replicate profit figures");
+    await investigation("claims.checks",4,"Replicate profit figures");
     // Each tab should pair its first visible figure with the current
     // calculation, including the change in exposure and calendar window.
     for (const [mode,scope] of ["quality","enrollment","spending"].entries()) {
@@ -497,18 +501,22 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
     }
     await story("#spendYear").selectOption("2014");
     await next();
-    await investigation("financial.research",3,"California surplus");
+    await investigation("financial.research",5,"California surplus");
     await work('#workfiles[data-path="warehouse/financial_research.sql"]').waitFor();
     await next("california");
-    await investigation("financial.california",4,"Return to start");
+    await investigation("financial.california",6,"Return to start");
     await work('#workfiles[data-path="warehouse/financial_gold.sql"]').waitFor();
     await el("#back").click();
-    await investigation("financial.research",3,"California surplus");
+    await investigation("financial.research",5,"California surplus");
     await el("#back").click();
-    await investigation("claims.checks",2,"Replicate profit figures");
+    await investigation("claims.checks",4,"Replicate profit figures");
     assert.equal(await story("#spendYear").inputValue(),"2014");
     await el("#back").click();
-    await investigation("claims.research",1,"Medicare cross-checks");
+    await investigation("claims.income",3,"Medicare cross-checks");
+    await el("#back").click();
+    await investigation("claims.bayonne",2,"Hospital income");
+    await el("#back").click();
+    await investigation("claims.research",1,"Bayonne billing");
     await story('[data-edition="CY2023"][aria-pressed="true"]').waitFor();
     assert.equal(await story('[data-choice="seriesUnit"][aria-pressed="true"]').getAttribute("value"),"0");
     // Professional submissions are separate from the hospital bills.
@@ -634,29 +642,39 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
     await story('.studyViews [value="1"]').click();
     await fits();
     await page.click('[data-layout="story"]');
-    await investigation("claims.research",1,"Medicare cross-checks");
+    await investigation("claims.research",1,"Bayonne billing");
     const phoneNext = await el("#next").boundingBox();
     const phonePicker = await el("#chapters").boundingBox();
     assert.ok(phonePicker.width>44 && phonePicker.height>=40);
     // The compact picker used to disappear entirely on phones. Verify
     // direct jumps to both financial studies and a return to the same year.
     await el("#chapters").selectOption("financial.california");
-    await investigation("financial.california",4,"Return to start");
+    await investigation("financial.california",6,"Return to start");
     await el("#chapters").selectOption("financial.research");
-    await investigation("financial.research",3,"California surplus");
+    await investigation("financial.research",5,"California surplus");
     await el("#back").click();
-    await investigation("claims.checks",2,"Replicate profit figures");
+    await investigation("claims.checks",4,"Replicate profit figures");
     await el("#back").click();
-    await investigation("claims.research",1,"Medicare cross-checks");
+    await investigation("claims.income",3,"Medicare cross-checks");
+    await el("#back").click();
+    await investigation("claims.bayonne",2,"Hospital income");
+    await el("#back").click();
+    await investigation("claims.research",1,"Bayonne billing");
     await story('[data-edition="CY2024"][aria-pressed="true"]').waitFor();
     await next();
-    await investigation("claims.checks",2,"Replicate profit figures");
+    await investigation("claims.bayonne",2,"Hospital income");
     assert.deepEqual(await el("#next").boundingBox(),phoneNext);
     await next();
-    await investigation("financial.research",3,"California surplus");
+    await investigation("claims.income",3,"Medicare cross-checks");
+    assert.deepEqual(await el("#next").boundingBox(),phoneNext);
+    await next();
+    await investigation("claims.checks",4,"Replicate profit figures");
+    assert.deepEqual(await el("#next").boundingBox(),phoneNext);
+    await next();
+    await investigation("financial.research",5,"California surplus");
     assert.deepEqual(await el("#next").boundingBox(),phoneNext);
     await next("california");
-    await investigation("financial.california",4,"Return to start");
+    await investigation("financial.california",6,"Return to start");
     assert.deepEqual(await el("#next").boundingBox(),phoneNext);
     await next();
     await page.locator("#overview:visible").waitFor();

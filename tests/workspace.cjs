@@ -189,7 +189,7 @@ const viewport = width => ({width, height:width === 320 ? 568 : 850});
         const reviewed = readFileSync(resolve(site, "workspace-files.js"), "utf8");
         const expected = JSON.parse(reviewed.slice("window.POA_WORKSPACE = ".length, -2));
         const actual = await page.evaluate(() => window.POA_WORKSPACE);
-        assert.equal(actual.length, 43);
+        assert.equal(actual.length, 48);
         assert.equal(actual.length, expected.length);
         for (const [i, file] of expected.entries()) assert.deepEqual(actual[i], file, file.path);
         for (const file of ["dbt/models/maine_revenue.sql", "dbt/tests/maine_worksheet.sql",
@@ -343,7 +343,11 @@ const viewport = width => ({width, height:width === 320 ? 568 : 850});
     } else assert.equal(await el(".major a").count(), 0, "A CY figure must not open a fiscal query");
 
     // Cross-checks use their own calendar and assumptions. Returning from
-    // the SQL editor or offline source must preserve both investigation steps.
+    // the SQL editor or offline source must preserve every investigation.
+    for (const step of ["bayonne","income"]) {
+      await page.click("#steps .next");
+      await el("#story."+step).waitFor();
+    }
     await page.click("#steps .next");
     await page.click('[data-choice="checkMode"][value="1"]');
     await page.selectOption("#checkYear","2023");
@@ -358,6 +362,10 @@ const viewport = width => ({width, height:width === 320 ? 568 : 850});
     await returned("checks");
     assert.equal(await el("#checkYear").inputValue(),"2023");
     await el('[data-choice="rateBase"][value="2"][aria-pressed=true]').waitFor();
+    for (const step of ["income","bayonne"]) {
+      await page.click("#steps a:first-child");
+      await el("#story."+step).waitFor();
+    }
     await page.click("#steps a:first-child");
     await el("#story.research #period").waitFor({state:"attached"});
     assert.equal(await el("#period").inputValue(),"1");
@@ -402,7 +410,7 @@ const viewport = width => ({width, height:width === 320 ? 568 : 850});
         }
       }
       for (const step of ["dashboard","ranking","filing","decision","lineage","further",
-                          "coverage","mix","hospital","payment","lineage","research","checks"]) {
+                          "coverage","mix","hospital","payment","lineage","research","bayonne","income","checks"]) {
         await check(step);
         if (step === "ranking" || step === "mix") {
           await page.click("#steps .next");
@@ -411,10 +419,10 @@ const viewport = width => ({width, height:width === 320 ? 568 : 850});
         }
         if (step !== "checks") await page.click("#steps .next");
       }
-      await page.click("#steps a:first-child");
-      await check("research");
-      await page.click("#steps a:first-child");
-      await check("lineage");
+      for (const step of ["income","bayonne","research","lineage"]) {
+        await page.click("#steps a:first-child");
+        await check(step);
+      }
     }
     // Direct shortcuts must land on the requested panel, without a
     // detour through the default ranking query or the older archive.

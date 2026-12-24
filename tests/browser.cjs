@@ -99,7 +99,7 @@ const shots=process.env.MOC_SCREENSHOTS;
     await page.click('a[href="#california"]');
     await page.waitForSelector("#story.california");
     await noOverflow();
-    assert.equal(await value("#steps .caption"),"04 / 04");
+    assert.equal(await value("#steps .caption"),"06 / 06");
     assert.equal(await value("#steps .next"),"Return to start");
     // A shortcut goes back to its source. The next button always advances.
     await page.click("#steps a:first-child");
@@ -248,11 +248,18 @@ const shots=process.env.MOC_SCREENSHOTS;
     await noOverflow();
     // The two studies use the same hash in different documents. Verify
     // the actual controls as well as the step and the restored assumptions.
-    assert.equal(await value("#steps .caption"),"01 / 04");
+    assert.equal(await value("#steps .caption"),"01 / 06");
+    for (const [step,label,position] of [["bayonne","Bayonne billing",2],["income","Hospital income",3]]) {
+      assert.equal(await value("#steps .next"),label);
+      await page.click("#steps .next");
+      await page.locator("#story."+step).waitFor();
+      assert.equal(await value("#steps .caption"),"0"+position+" / 06");
+      await noOverflow();
+    }
     assert.equal(await value("#steps .next"),"Medicare cross-checks");
     await page.click("#steps .next");
     await page.locator("#story.checks").waitFor();
-    assert.equal(await value("#steps .caption"),"02 / 04");
+    assert.equal(await value("#steps .caption"),"04 / 06");
     await choose("checkMode",1);
     await page.selectOption("#checkYear","2023");
     await choose("rateBase",1);
@@ -262,11 +269,11 @@ const shots=process.env.MOC_SCREENSHOTS;
     assert.equal(await value("#steps .next"),"Replicate profit figures");
     await page.click("#steps .next");
     await page.locator("#story.research #row").waitFor();
-    assert.equal(await value("#steps .caption"),"03 / 04");
+    assert.equal(await value("#steps .caption"),"05 / 06");
     await noOverflow();
     await page.click("#steps .next");
     await page.locator("#story.california").waitFor();
-    assert.equal(await value("#steps .caption"),"04 / 04");
+    assert.equal(await value("#steps .caption"),"06 / 06");
     await page.click("#steps a:first-child");
     await page.locator("#story.research #row").waitFor();
     await page.click("#steps a:first-child");
@@ -275,6 +282,10 @@ const shots=process.env.MOC_SCREENSHOTS;
     await choose("checkMode",1);
     assert.equal(await page.inputValue("#checkYear"),"2023");
     assert.equal(await page.locator('[data-choice="rateBase"][aria-pressed=true]').getAttribute("value"),"1");
+    for (const step of ["income","bayonne"]) {
+      await page.click("#steps a:first-child");
+      await page.locator("#story."+step).waitFor();
+    }
     await page.click("#steps a:first-child");
     await page.locator("#story.research #cutoff").waitFor({state:"attached"});
     assert.equal(await page.locator("#volumeLimit").inputValue(),"99");
