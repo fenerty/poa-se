@@ -98,6 +98,11 @@ const byline="Austin P. Fenerty";
    await p.locator("#story.research").waitFor();
    await p.click("#steps a:first-child");
    await p.waitForURL(base+"site/financial.html#further");
+   await p.click('#story a[href*="from=checks"]');
+   await p.locator("#story.checks").waitFor();
+   await checkWidth();
+   await p.click("#steps a:first-child");
+   await p.waitForURL(base+"site/financial.html#further");
    await p.click('#steps .next[href="claims.html?from=further"]');
    await p.waitForURL(base+"site/claims.html?from=further");
    assert.equal(await p.locator("#steps a:first-child").getAttribute("href"),"financial.html#further");
@@ -616,7 +621,11 @@ const byline="Austin P. Fenerty";
     await p.locator("#results tbody tr").first().waitFor();
     assert.match(await p.locator("#results").innerText(),/1,179,340,386/);
     const warehouse = !!await p.locator('meta[name="poa-warehouse"]').count();
-    assert.equal(await p.locator("#tree [data-table]").count(),warehouse ? 44 : 11);
+    // The manifest is independently pinned and checked by the warehouse
+    // tests. Verify that the release's entire catalog is reachable here.
+    const tableCount=warehouse ?
+      JSON.parse(fs.readFileSync(resolve(root,"site/warehouse/manifest.json"),"utf8")).tables.length : 11;
+    assert.equal(await p.locator("#tree [data-table]").count(),tableCount);
    } else if(f==="claims.html"){
     assert.equal(await p.locator("#steps .next").getAttribute("href"),"#mix");
     assert.match(await p.locator("#story").innerText(),/1,952,023/);

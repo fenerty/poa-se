@@ -40,7 +40,7 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
     const investigation = async (value,number,title)=>{
       await el("#next").filter({hasText:title}).waitFor();
       await el('#chapters option:checked[value="'+value+'"]').waitFor({state:"attached"});
-      assert.ok((await el("#status").innerText()).endsWith("0"+number+" / 03"));
+      assert.ok((await el("#status").innerText()).endsWith("0"+number+" / 04"));
       assert.equal(await el("#next").innerText(),title+" →");
       assert.equal(await el('.topics [aria-current]').getAttribute("data-topic"),"claims.research");
       await fits();
@@ -54,6 +54,18 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
         const delta = await frame.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
         assert.ok(delta<=1,frame.url()+" overflows by "+delta+"px");
       }
+    };
+    const checkSwitcher = async selector=>{
+      const buttons=page.locator(selector+" button");
+      assert.deepEqual((await buttons.allTextContents()).map(text=>text.trim()),
+        ["Analytics","Side by side","Engineering"]);
+      // Page width alone misses truncated text and a center button that wraps.
+      assert.ok(await buttons.evaluateAll(nodes=>nodes.every(button=>{
+        const text=document.createRange();
+        text.selectNodeContents(button.lastChild); // Ignore the decorative split-view icon.
+        const lines=new Set(Array.from(text.getClientRects(),r=>Math.round(r.top)));
+        return lines.size===1 && button.scrollWidth<=button.clientWidth+1;
+      })), "View names should fit in one row at "+page.viewportSize().width+"px");
     };
     const yearLabelsFit = async()=>{
       const labels=await story(".yearPlot button span").evaluateAll(nodes=>nodes.map(node=>{
@@ -100,6 +112,7 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
     }
     assert.deepEqual(await page.locator("#homeModes button").evaluateAll(buttons=>buttons.map(b=>b.dataset.layout)),
       ["story","both","sql"]);
+    await checkSwitcher("#homeModes");
     assert.doesNotMatch(await el(".titlebar").innerText(),/Dashboard/);
     assert.equal(await el(".titlebar [data-topic]").count(),3);
     const initialNav = await el("#next").boundingBox();
@@ -160,8 +173,10 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
     await page.locator('#overview').waitFor({state:"hidden"});
     await work("#expandCatalog").click();
     await chapter("dashboard");
+    assert.equal(await el("#expandStory").getAttribute("aria-label"),"Expand analytics");
     await el("#expandStory").click();
     await el("#catalogFrame").waitFor({state:"hidden"});
+    assert.equal(await el("#expandStory").getAttribute("aria-label"),"Restore both views");
     await el("#expandStory").click();
     assert.equal(await work("#sql").inputValue(),draft);
     await page.click(".theme-toggle");
@@ -259,7 +274,7 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
     const provider = await story("[data-hospital][data-year]").getAttribute("data-hospital");
     await result(new RegExp(provider));
     await next("research");
-    await investigation("claims.research",1,"Replicate profit figures");
+    await investigation("claims.research",1,"Medicare cross-checks");
     // Verify the actual SQL in each edition, in addition to the instant
     // chart. The signed estimate can reverse in the smaller matched set.
     const matchesStudy = async (total,label)=>{
@@ -337,16 +352,45 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
     if (root || live) await matchesStudy(/-4\.39/,"−$4.39");
     await story('[data-choice="seriesUnit"][value="0"]').click();
     if (root || live) await matchesStudy(/234\.5/,"+$234.50");
+    await next("checks");
+    await investigation("claims.checks",2,"Replicate profit figures");
+    // Each tab should pair its first visible figure with the current
+    // calculation, including the change in exposure and calendar window.
+    for (const [mode,scope] of ["quality","enrollment","spending"].entries()) {
+      if (mode) await story('[data-choice="checkMode"][value="'+mode+'"]').click();
+      if (root || live) {
+        const metric = story('#story [data-metric]').first();
+        const params = new URL(await metric.evaluate(link=>link.href)).searchParams;
+        assert.equal(params.get("scope"),scope);
+        assert.equal(params.get("metric"),await metric.getAttribute("data-metric"));
+        await work("#results th").filter({hasText:params.get("metric")}).first().waitFor();
+        await work('#metricCheck[data-state="match"]').waitFor();
+        if (!mode) {
+          await story('[data-metric="august_width_500"]').click();
+          await matchesStudy(/133\.3/,"133.3%");
+          await story("details summary").filter({hasText:"beyond joint"}).click();
+          await story('[data-metric="other_measures"]').click();
+          await work("#results th").filter({hasText:"september_intervals"}).waitFor();
+          await work("#results tbody tr").nth(18).waitFor();
+          assert.match(await work("#results tbody tr").first().innerText(),/COMP_HIP_KNEE.*-0\.898.*0\.042/);
+        }
+      } else await work('#workfiles[data-path="warehouse/medicare_checks.sql"]').waitFor();
+      await fits();
+    }
+    await story("#spendYear").selectOption("2014");
     await next();
-    await investigation("financial.research",2,"California surplus");
+    await investigation("financial.research",3,"California surplus");
     await work('#workfiles[data-path="warehouse/financial_research.sql"]').waitFor();
     await next("california");
-    await investigation("financial.california",3,"Return to start");
+    await investigation("financial.california",4,"Return to start");
     await work('#workfiles[data-path="warehouse/financial_gold.sql"]').waitFor();
     await el("#back").click();
-    await investigation("financial.research",2,"California surplus");
+    await investigation("financial.research",3,"California surplus");
     await el("#back").click();
-    await investigation("claims.research",1,"Replicate profit figures");
+    await investigation("claims.checks",2,"Replicate profit figures");
+    assert.equal(await story("#spendYear").inputValue(),"2014");
+    await el("#back").click();
+    await investigation("claims.research",1,"Medicare cross-checks");
     await story('[data-edition="CY2023"][aria-pressed="true"]').waitFor();
     assert.equal(await story('[data-choice="seriesUnit"][aria-pressed="true"]').getAttribute("value"),"0");
     // Professional submissions are separate from the hospital bills.
@@ -409,6 +453,7 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
     await shot("pair-phone");
     await next();
     await result(/^1(?:\.0+)?$/);
+    assert.equal(await el("#back").innerText(),"← Analytics");
     await shot("pair-phone-sql");
     await next("ranking");
     await el("#back").click();
@@ -417,6 +462,7 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
     await chapter("dashboard");
     for (const width of [320,390,768,1099,1100,1280]) {
       await page.setViewportSize({width,height:760});
+      await checkSwitcher(".modes");
       await page.click('[data-mode="story"]');
       await fits();
       await page.click('[data-mode="sql"]');
@@ -433,6 +479,7 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
     await page.click("#tryMaine");
     await chapter("decision");
     checkRevision(page.url());
+    const direct = new URL(page.url());
     await treatment(0).click();
     assert.equal(await story(".race").evaluate(el=>el.getAnimations({subtree:true}).length),0);
     await story("details summary").first().click();
@@ -455,27 +502,41 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
     await story('.studyViews [value="1"]').click();
     await fits();
     await page.click('[data-mode="story"]');
-    await investigation("claims.research",1,"Replicate profit figures");
+    await investigation("claims.research",1,"Medicare cross-checks");
     const phoneNext = await el("#next").boundingBox();
     const phonePicker = await el("#chapters").boundingBox();
     assert.ok(phonePicker.width>44 && phonePicker.height>=40);
     // The compact picker used to disappear entirely on phones. Verify
     // direct jumps to both financial studies and a return to the same year.
     await el("#chapters").selectOption("financial.california");
-    await investigation("financial.california",3,"Return to start");
+    await investigation("financial.california",4,"Return to start");
     await el("#chapters").selectOption("financial.research");
-    await investigation("financial.research",2,"California surplus");
+    await investigation("financial.research",3,"California surplus");
     await el("#back").click();
-    await investigation("claims.research",1,"Replicate profit figures");
+    await investigation("claims.checks",2,"Replicate profit figures");
+    await el("#back").click();
+    await investigation("claims.research",1,"Medicare cross-checks");
     await story('[data-edition="CY2024"][aria-pressed="true"]').waitFor();
     await next();
-    await investigation("financial.research",2,"California surplus");
+    await investigation("claims.checks",2,"Replicate profit figures");
+    assert.deepEqual(await el("#next").boundingBox(),phoneNext);
+    await next();
+    await investigation("financial.research",3,"California surplus");
     assert.deepEqual(await el("#next").boundingBox(),phoneNext);
     await next("california");
-    await investigation("financial.california",3,"Return to start");
+    await investigation("financial.california",4,"Return to start");
     assert.deepEqual(await el("#next").boundingBox(),phoneNext);
     await next();
     await page.locator(".primaryRoute").waitFor();
+    // Mobile deep links should reach an analysis before loading DuckDB.
+    for (const [mode,demo] of ["quality","enrollment","spending"].entries()) {
+      direct.searchParams.set("demo",demo);
+      await page.goto(direct.href);
+      await chapter("checks");
+      await story('[data-choice="checkMode"][value="'+mode+'"][aria-pressed="true"]').waitFor();
+      await el("#next").filter({hasText:/View (SQL|source)/}).waitFor();
+      await fits();
+    }
     assert.equal(requests.slice(mobileStart).filter(s=>/\.parquet|\.wasm\.gz/.test(s)).length,0);
     // Include chapter links, picker jumps, and the two alternate phone routes.
     for (const href of requests) {

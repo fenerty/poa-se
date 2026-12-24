@@ -51,7 +51,7 @@ with TemporaryDirectory() as folder:
       return page.locator("#results").innerText();
     };
     assert.match(await done(),/6,904,504/);
-    assert.equal(await page.locator("#tree [data-table]").count(),49);
+    assert.equal(await page.locator("#tree [data-table]").count(),53);
     assert.match(await page.locator("#connection").innerText(),/DuckDB/);
     assert.equal(await page.locator("script[src*=catalog-data]").count(),0);
     await page.selectOption("#examples","periods");
@@ -72,6 +72,8 @@ with TemporaryDirectory() as folder:
     assert.match(await query("SELECT count(*) FROM warehouse.financial_cells"),/2,941,625/);
     assert.match(await query("SELECT SUM(units) FROM warehouse.joint_activity WHERE year=2024 AND geo_level='National' AND setting='OP'"),/317,419/);
     assert.match(await query("SELECT SUM(submitted) FROM warehouse.claims_psps WHERE year=2024 AND setting='ASC'"),/70,455/);
+    assert.match(await query("SELECT beneficiaries FROM warehouse.medicare_geography WHERE year=2024 AND geo_level='National'"),/27,732,177/);
+    assert.match(await query("SELECT count(score) FROM warehouse.quality_intervals WHERE revision='2026-09-30' AND measure='COMP_HIP_KNEE'"),/1,706/);
     assert.match(await query("DELETE FROM warehouse.inpatient_service"),/read-only/);
     await page.click("[data-panel=files]");
     await page.locator("#ws-code").waitFor();

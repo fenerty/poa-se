@@ -72,8 +72,11 @@ const address = base+"site/catalog.html?mode=warehouse";
     await page.setViewportSize({width:1366,height:850});
     assert.equal(await page.inputValue("#sql"),preview);
     assert.match(published,/Eastern Maine\s+2049507129[\s\S]*Maine Medical Center\s+1711879407/);
-    assert.equal(await page.locator("#tree [data-table]").count(),49);
-    assert.deepEqual(await page.locator("#tree summary span").allTextContents(),["20","11","5","13"]);
+    assert.equal(await page.locator("#tree [data-table]").count(),53);
+    assert.deepEqual(await page.locator("#tree summary span").allTextContents(),["20","11","5","4","13"]);
+    const evidence=page.locator("#tree details").filter({hasText:"Medicare evidence"});
+    assert.deepEqual((await evidence.locator("[data-table]").allTextContents()).sort(),
+      ["medicare_enrollment","medicare_geography","quality_intervals","quality_national"]);
     const settings=page.locator("#tree details").filter({hasText:"Care settings"});
     assert.deepEqual((await settings.locator("[data-table]").allTextContents()).sort(),
       ["claims_psps","inpatient_geo","joint_activity","outpatient_geo","outpatient_provider"]);
@@ -97,9 +100,9 @@ const address = base+"site/catalog.html?mode=warehouse";
     await page.click(".theme-toggle");
     assert.equal(await page.getAttribute("html","data-theme"),"dark");
     await page.click("#byLayer");
-    assert.deepEqual(await page.locator("#tree summary span").allTextContents(),["Local archive","30","19"]);
+    assert.deepEqual(await page.locator("#tree summary span").allTextContents(),["Local archive","34","19"]);
     assert.equal(await page.locator("#tree .bronze [data-table]").count(),0);
-    assert.equal(await page.locator("#tree [data-table]").count(),49);
+    assert.equal(await page.locator("#tree [data-table]").count(),53);
     assert.equal(await text("#layerBadge"),"Gold");
     await shot("datavibes-dark");
     await page.click("#layerBadge");
@@ -138,11 +141,16 @@ const address = base+"site/catalog.html?mode=warehouse";
     const n=parts().length;
     assert.match(await sql("SELECT SUM(discharges) FROM warehouse.inpatient_service WHERE year=2024;"),/4952481/);
     assert.equal(parts().length,n);
-    assert.match(await sql("SELECT count(*) FROM information_schema.tables WHERE table_schema='warehouse'"),/\b49\b/);
-    assert.match(await sql("SELECT count(*) FROM information_schema.columns WHERE table_schema='warehouse'"),/\b747\b/);
+    assert.match(await sql("SELECT count(*) FROM information_schema.tables WHERE table_schema='warehouse'"),/\b53\b/);
+    assert.match(await sql("SELECT count(*) FROM information_schema.columns WHERE table_schema='warehouse'"),/\b810\b/);
     // Facility services and professional submissions answer different questions.
     assert.match(await sql("SELECT SUM(units) FROM warehouse.joint_activity WHERE year=2024 AND geo_level='National' AND setting='OP'"),/317419/);
     assert.match(await sql("SELECT SUM(submitted) FROM warehouse.claims_psps WHERE year=2024 AND setting='ASC'"),/70455/);
+    // Distinct national denominators and dates must survive in-browser queries.
+    assert.match(await sql("SELECT sum(original_a) FROM warehouse.medicare_enrollment WHERE year=2024 AND geo_level='National'"),/403262596/);
+    assert.match(await sql("SELECT beneficiaries FROM warehouse.medicare_geography WHERE year=2024 AND geo_level='National'"),/27732177/);
+    assert.match(await sql("SELECT count(score), count(low_estimate) FROM warehouse.quality_intervals WHERE revision='2026-09-30' AND measure='COMP_HIP_KNEE'"),/1706\s+0\b/);
+    assert.match(await sql("SELECT count(*) FROM warehouse.quality_national"),/\b10\b/);
     assert.match(await sql("SELECT 3; SELECT 4"),/one read-only/);
     assert.match(await sql("DELETE FROM warehouse.inpatient_service"),/read-only/);
     assert.match(await sql("SELECT * FROM read_csv('https://example.org/test')"),/disabled/);
@@ -183,8 +191,8 @@ const address = base+"site/catalog.html?mode=warehouse";
         const row = await sql("SELECT * FROM warehouse."+t.name+" LIMIT 1");
         assert.ok(row.includes(t.columns[0][0]),t.name+" "+row.slice(0,150));
       }
-      assert.equal(new Set(parts()).size,108);
-      console.log("All 49 tables read. Counts, partitions, joins, and NULL controls agree.");
+      assert.equal(new Set(parts()).size,112);
+      console.log("All 53 tables read. Counts, partitions, joins, and NULL controls agree.");
       damage=true;
       assert.match(await example("maine"),/verification failed/i);
       damage=false;
@@ -224,7 +232,7 @@ const address = base+"site/catalog.html?mode=warehouse";
     // A direct catalog visit still compares the two sources in state order.
     await page.goto(base+"site/catalog.html");
     assert.match(await ready(),/Maine Medical Center[\s\S]*179537098[\s\S]*1179340386/);
-    assert.equal(await page.locator("#tree [data-table]").count(),49);
+    assert.equal(await page.locator("#tree [data-table]").count(),53);
     assert.equal(requests.filter(u=>/catalog-data\.js|catalog-engine\.js|sql-wasm-inline|offline-metrics/.test(u)).length,0);
     if (live) console.log("Parquet requests · encoded bytes",(await Promise.all(sizes)).filter(([n])=>n.endsWith(".parquet")));
     assert.deepEqual(failures,[]);

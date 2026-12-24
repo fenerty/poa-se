@@ -49,8 +49,7 @@
     get("reading").hidden = visible==="sql";
     right.hidden = visible==="story";
     for (const tab of modes) tab.setAttribute("aria-pressed",String(tab.dataset.mode===mode));
-    get("bothLabel").textContent = narrow.matches ? "Both" : "Side by side";
-    const label = mode==="story" ? "Restore both views" : "Expand dashboard";
+    const label = mode==="story" ? "Restore both views" : "Expand analytics";
     get("expandStory").title = label;
     get("expandStory").setAttribute("aria-label",label);
     if (loaded) send(right,{type:"poa:expanded",expanded:mode==="sql"});
@@ -70,7 +69,7 @@
     // the Medicare replay. Use the chapter group, not the document name.
     const group = picker.selectedOptions[0].parentElement;
     const topic = group.firstElementChild.value;
-    studies.textContent = topic===studies.dataset.topic && slide.family==="financial" ? group.label : "Study replay";
+    studies.textContent = topic===studies.dataset.topic && picker.value!==topic ? group.label : "Study replay";
     for (const tab of topics) {
       if (tab.dataset.topic===topic) tab.setAttribute("aria-current","true");
       else tab.removeAttribute("aria-current");
@@ -85,7 +84,7 @@
     } else status.textContent=slide.number;
     get("next").textContent = (alternate() && phase==="story" ? (files ? "View source" : "View SQL") : slide.next)+" →";
     get("back").textContent = first() && !intro ? "← Intro" :
-      alternate() && phase==="sql" ? "← Dashboard" : "← Back";
+      alternate() && phase==="sql" ? "← Analytics" : "← Back";
     get("back").disabled = first() && intro;
     get("next").disabled = false;
   }
@@ -130,7 +129,7 @@
     const target=new URL(claims ? "claims.html" : "financial.html",document.baseURI);
     target.searchParams.set("paired","1");
     if (claims) target.searchParams.set("from","further");
-    if (studyResume && (step==="research" || step==="california")) {
+    if (studyResume && ["research","checks","california"].includes(step)) {
       target.searchParams.set(claims ? "resume" : "studyResume",studyResume);
     }
     target.hash=step;
@@ -205,7 +204,7 @@
       if (slide && changed && data.step!=="dashboard") showIntro(false);
       // Resetting the study can restore the same assumptions after the
       // visitor inspected a group mean. Follow the highlighted total again.
-      const replay = data.family==="claims" && data.step==="research";
+      const replay = data.family==="claims" && ["research","checks"].includes(data.step);
       if (replay) studyResume=new URLSearchParams(data.route).get("resume");
       if (changed || previousEvidence || slide.route!==data.route || (replay && route!==data.route)) {
         phase=previousEvidence ? "sql" : "story";
@@ -230,7 +229,8 @@
   refresh();
   // Install the listeners first, so cached pages cannot miss their handshake.
   const demo=new URLSearchParams(location.search).get("demo");
-  left.src=presentationURL(demo==="outpatient" ? "claims.html?paired=1&study=outpatient#research" :
+  left.src=presentationURL(["quality","enrollment","spending"].includes(demo) ? "claims.html?paired=1&study="+demo+"#checks" :
+    demo==="outpatient" ? "claims.html?paired=1&study=outpatient#research" :
     demo==="years" ? "claims.html?paired=1&study=years#research" :
     demo==="medicare" ? "claims.html?paired=1#research" :
     demo==="profit" ? "financial.html?paired=1#research" :

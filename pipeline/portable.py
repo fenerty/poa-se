@@ -7,9 +7,9 @@ import zipfile
 import re
 import posixpath
 if __package__:
-    from . import capture, catalog, claims_receipt, financial_receipt, inpatient_receipt, ledger_inputs, portfolio_inputs, study_replay, study_years, outpatient, workspace
+    from . import capture, catalog, claims_receipt, financial_receipt, inpatient_receipt, ledger_inputs, portfolio_inputs, study_replay, study_years, outpatient, benchmark, workspace
 else:
-    import capture, catalog, claims_receipt, financial_receipt, inpatient_receipt, ledger_inputs, portfolio_inputs, study_replay, study_years, outpatient, workspace
+    import capture, catalog, claims_receipt, financial_receipt, inpatient_receipt, ledger_inputs, portfolio_inputs, study_replay, study_years, outpatient, benchmark, workspace
 
 ROOT=Path(__file__).resolve().parents[1]
 PAGES="library dashboard reconciliation relationships observatory dempsey retirement connecticut federal wage payments ancillary retained arizona staffing labor holy-family profitability california origins trace campus editions news explore proof reversals national profile integrity signals community events index history mission study transitions guide tracker".split()
@@ -408,6 +408,10 @@ def collect():
             "dbt/README.md","dbt/models/maine_revenue.sql","dbt/tests/maine_worksheet.sql",*dbt_config]
     paths+=[path for path,_ in inpatient_receipt.shards(history["manifest"])]
     paths+=[study_replay.OUTPUT,"site/study-replay.js","site/state-mix.js","pipeline/study_replay.py","tests/test_study_replay.py"]
+    paths+=[benchmark.OUTPUT,"site/checks.js","pipeline/benchmark.py","pipeline/geography.py","pipeline/enrollment.py",
+            "warehouse/medicare_checks.sql","config/benchmark.lock.json","config/medicare-geography.lock.json",
+            "config/enrollment.lock.json","docs/benchmark.md","docs/geography.md","docs/enrollment.md",
+            "tests/test_benchmark.py","tests/test_geography.py","tests/test_enrollment.py"]
     paths+=[outpatient.OUTPUT,"site/outpatient.js","pipeline/outpatient.py","pipeline/psps.py",
             "warehouse/joint_activity.sql","config/outpatient.lock.json","config/psps.lock.json",
             "docs/outpatient-sources.md","docs/psps.md","tests/test_outpatient.py","tests/test_psps.py"]
@@ -452,6 +456,7 @@ def collect():
     study_replay.verify_public(assets)
     study_years.verify_public(assets)
     outpatient.verify_public(assets)
+    benchmark.verify_public(assets)
     catalog.verify_public(assets)
     workspace.verify_public(assets)
     for path, digest in {

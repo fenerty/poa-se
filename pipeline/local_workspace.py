@@ -37,6 +37,10 @@ MIME = {".html": "text/html", ".js": "text/javascript", ".css": "text/css",
 # by attach(), and never derive the set of published tables from SHOW TABLES.
 # Edges include matching and selection as well as arithmetic inputs.
 TABLES = {
+    "medicare_enrollment": ("One month per national or state area. Part A and Part B overlap", ""),
+    "medicare_geography": ("One year and residence area, all ages. Use state or national rows separately", ""),
+    "quality_intervals": ("One hospital measure per archive. Check interval_status before using a comparison", ""),
+    "quality_national": ("One national hip and knee complication summary per archive. August labels withdrawn", ""),
     "inpatient_geo": ("One national or state MS-DRG per calendar year", ""),
     "outpatient_geo": ("One national or state APC total or procedure within an APC per year. Choose one level", ""),
     "outpatient_provider": ("One hospital and comprehensive APC per year. No procedure breakdown", ""),
@@ -98,6 +102,15 @@ TABLES = {
     "inpatient_sensitivity": ("One weighting method per period, cutoff, and cohort", "inpatient_results"),
 }
 NOTES = {
+    "revision": "CMS archive date. The dates of care are period_start through period_end.",
+    "interval_status": "Historical comparisons marked withdrawn are unreliable. Do not rank hospitals.",
+    "august_row": "August CSV record matched to September by facility, measure, and reporting dates.",
+    "score": "Published rate in the measure’s original units. Never pool different measures.",
+    "original_a": "Original Medicare Part A enrollment this month. Average 12 months for annual exposure.",
+    "original_b": "Original Medicare Part B enrollment this month. Do not add it to Part A.",
+    "ma_other_a": "Medicare Advantage and other plans with Part A.",
+    "actual_pc": "Actual spending per eligible Original Medicare beneficiary, in dollars.",
+    "standardized_pc": "CMS payment-standardized spending per eligible beneficiary. No risk adjustment.",
     "geo_level": "Use National OR State rows. They cover overlapping populations.",
     "service_level": "APC is the total. APC-HCPCS is the procedure detail. Never add both.",
     "apc": "Comprehensive ambulatory payment classification, not an individual surgery.",
@@ -154,7 +167,7 @@ def _result(relation, limit):
 
 def materialize(path):
     """Freeze the selected releases and care setting inputs in a clean file."""
-    from pipeline import claims, financial, inpatient, outpatient
+    from pipeline import benchmark, claims, financial, inpatient, outpatient
 
     if path.exists():
         raise FileExistsError(path)
@@ -172,6 +185,10 @@ def materialize(path):
             if name in products:
                 raise ValueError("Duplicate setting table")
             products[name] = outpatient.edition(), {"rows": count}
+        for name, count in benchmark.attach(db).items():
+            if name in products:
+                raise ValueError("Duplicate Medicare evidence table")
+            products[name] = benchmark.edition(), {"rows": count}
         if set(products) != set(TABLES):
             raise ValueError("Review the changed set of warehouse tables before launching.")
 

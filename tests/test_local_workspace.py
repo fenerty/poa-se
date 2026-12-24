@@ -109,7 +109,8 @@ class SessionChecks(unittest.TestCase):
 
 
 @unittest.skipUnless(all((workspace.ROOT / path).is_dir() for path in (
-                     "data/inpatient/fe51b73094277b21", "data/outpatient/bronze", "data/psps")),
+                     "data/inpatient/fe51b73094277b21", "data/outpatient/bronze", "data/psps",
+                     "data/benchmark/bronze", "data/enrollment", "data/geography")),
                      "Requires the private warehouse and all its parents")
 class WarehouseChecks(unittest.TestCase):
     def test_only_reconciled_products_are_queryable(self):
@@ -117,10 +118,10 @@ class WarehouseChecks(unittest.TestCase):
             path = Path(folder) / "session.duckdb"
             data = workspace.materialize(path)
             self.assertEqual(data["release"], "fe51b73094277b21")
-            self.assertEqual(len(data["tables"]), 49)
-            self.assertEqual(sum(t["count"] for t in data["tables"]), 12_010_333)
+            self.assertEqual(len(data["tables"]), 53)
+            self.assertEqual(sum(t["count"] for t in data["tables"]), 12_327_138)
             # The local schema retains the five fields withheld from Pages.
-            self.assertEqual(sum(len(t["columns"]) for t in data["tables"]), 752)
+            self.assertEqual(sum(len(t["columns"]) for t in data["tables"]), 815)
             activity = next(t for t in data["tables"] if t["name"] == "joint_activity")
             self.assertEqual(set(activity["parents"]), {"warehouse.inpatient_geo", "warehouse.outpatient_geo"})
             names = {"warehouse." + t["name"] for t in data["tables"]}
@@ -145,4 +146,10 @@ class WarehouseChecks(unittest.TestCase):
                              [["27130", 112568], ["27447", 204851], ["470", 64419], ["522", 42552]])
             self.assertEqual(workspace.select(path, """SELECT sum(submitted), sum(suppressed)
                 FROM warehouse.claims_psps WHERE year=2024 AND setting='ASC'""")["rows"], [[70455, 945]])
+            self.assertEqual(workspace.select(path, """SELECT count(score), count(low_estimate)
+                FROM warehouse.quality_intervals
+                WHERE measure='COMP_HIP_KNEE' AND revision='2026-09-30'""")["rows"], [[1706, 0]])
+            self.assertEqual(workspace.select(path, """SELECT actual_pc, standardized_pc
+                FROM warehouse.medicare_geography
+                WHERE year=2024 AND geography='CA'""")["rows"], [[17054.45, 13253.86]])
         self.assertFalse(path.exists())

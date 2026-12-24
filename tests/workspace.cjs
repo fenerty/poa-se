@@ -144,7 +144,7 @@ const viewport = width => ({width, height:width === 320 ? 568 : 850});
       const result = await el("#results").innerText();
       if (hosted) {
         assert.match(await el("#connection").innerText(),/DuckDB/);
-        assert.equal(await el("#tree [data-table]").count(),49);
+        assert.equal(await el("#tree [data-table]").count(),53);
         assert.equal(await el("script[src*='offline-metrics'],script[src*='catalog-data']").count(),0);
         assert.doesNotMatch(await el("#sourceRoute").innerText(),/SQLite/);
       }
@@ -182,9 +182,12 @@ const viewport = width => ({width, height:width === 320 ? 568 : 850});
         const reviewed = readFileSync(resolve(site, "workspace-files.js"), "utf8");
         const expected = JSON.parse(reviewed.slice("window.POA_WORKSPACE = ".length, -2));
         const actual = await page.evaluate(() => window.POA_WORKSPACE);
+        assert.equal(actual.length, 34);
         assert.equal(actual.length, expected.length);
         for (const [i, file] of expected.entries()) assert.deepEqual(actual[i], file, file.path);
-        for (const file of ["dbt/models/maine_revenue.sql", "dbt/tests/maine_worksheet.sql", "pipeline/public_warehouse.py"]) {
+        for (const file of ["dbt/models/maine_revenue.sql", "dbt/tests/maine_worksheet.sql",
+          "pipeline/enrollment.py", "pipeline/geography.py", "pipeline/benchmark.py",
+          "warehouse/medicare_checks.sql", "pipeline/public_warehouse.py"]) {
           if (!await el("#ws-find").isVisible()) await page.click("#ws-browse");
           await page.fill("#ws-find", file);
           await page.click('#ws-tree button[data-file="' + file + '"]');
@@ -320,6 +323,26 @@ const viewport = width => ({width, height:width === 320 ? 568 : 850});
       await returned("research");
     } else assert.equal(await el(".major a").count(), 0, "A CY figure must not open a fiscal query");
 
+    // Cross-checks use their own calendar and assumptions. Returning from
+    // the SQL editor or offline source must preserve both investigation steps.
+    await page.click("#steps .next");
+    await page.click('[data-choice="checkMode"][value="1"]');
+    await page.selectOption("#checkYear","2023");
+    await page.click('[data-choice="rateBase"][value="2"]');
+    if (hosted) {
+      await metric('[data-metric="fewer"]',"fewer",33637);
+      await openSource("warehouse/medicare_checks.sql");
+    } else {
+      await page.click("#story.checks [data-catalog]");
+      await el('#workfiles[data-path="warehouse/medicare_checks.sql"]').waitFor();
+    }
+    await returned("checks");
+    assert.equal(await el("#checkYear").inputValue(),"2023");
+    await el('[data-choice="rateBase"][value="2"][aria-pressed=true]').waitFor();
+    await page.click("#steps a:first-child");
+    await el("#story.research #period").waitFor({state:"attached"});
+    assert.equal(await el("#period").inputValue(),"1");
+
     // Test the hit targets themselves at both ends of the scroll range.
     // Replacing a button in place (ranking and mix) must keep the next
     // click under the visitor's pointer, even after a long label change.
@@ -365,15 +388,17 @@ const viewport = width => ({width, height:width === 320 ? 568 : 850});
         }
       }
       for (const step of ["dashboard","ranking","filing","decision","lineage","further",
-                          "coverage","mix","hospital","payment","lineage","research"]) {
+                          "coverage","mix","hospital","payment","lineage","research","checks"]) {
         await check(step);
         if (step === "ranking" || step === "mix") {
           await page.click("#steps .next");
           await el("#steps a.next").waitFor();
           await check(step);
         }
-        if (step !== "research") await page.click("#steps .next");
+        if (step !== "checks") await page.click("#steps .next");
       }
+      await page.click("#steps a:first-child");
+      await check("research");
       await page.click("#steps a:first-child");
       await check("lineage");
     }

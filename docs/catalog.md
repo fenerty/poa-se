@@ -53,9 +53,9 @@ On the [national dashboard](../site/dashboard.html), the four headline figures u
 3. Choose **Which stays line up with cost reports?** Change 2024 to 2019. Only 1,193 of 3,198 providers match that year. The left join keeps the excluded providers visible. The all-payer margin uses only matched reports.
 4. Choose **What changes the $70.5M estimate?** Change the cutoff from 100 to 99. Eleven hospitals change groups. Select the estimate in the [research walkthrough](../site/claims.html#research) to run the underlying model for the chosen weighting and period. A hypothetical difference does not show what patients or Medicare would save.
 
-## Query all 49 tables online
+## Query all 53 tables online
 
-Open the [hosted warehouse](https://apf.fyi/poa-se/site/catalog.html?mode=warehouse). Select **What drives Medicare volume in Maine?** and change the state or year. Try **Can we link stays to the same fiscal year?** to join hospital payments and cost reports with the original provider and date restrictions. The [field review](public-fields.md) lists each exclusion, the four releases, and the coverage limits. The 49 tables represent 12,010,333 rows at different levels of aggregation. Never add those counts to estimate unique people or stays.
+Open the [hosted warehouse](https://apf.fyi/poa-se/site/catalog.html?mode=warehouse). Select **What drives Medicare volume in Maine?** and change the state or year. Try **Can we link stays to the same fiscal year?** to join hospital payments and cost reports with the original provider and date restrictions. The [field review](public-fields.md) lists each exclusion, the five releases, and the coverage limits. The 53 tables represent 12,327,138 rows at different levels of aggregation. Never add those counts to estimate unique people or stays.
 
 The catalog and five-row previews open from a 114 KB manifest. On Pages, the wide homepage starts DuckDB-Wasm in a dedicated browser worker and joins `warehouse.financial_reports` with `warehouse.financial_pairs` for the opening margin. These Parquet files total about 8.4 MB. The compressed engine, bindings, and two signed extensions add 12.9 MB before additional HTTP compression. The compact homepage defers those downloads. Its ranking query needs just 3,235 bytes of Parquet.
 
@@ -72,6 +72,19 @@ The [worker](../site/duckdb.js) parses one SELECT or WITH query and checks table
 DuckDB uses one thread and a 256 MB buffer budget. Total browser memory use can be higher. The editor stops a query after 60 seconds, including file transfers. It displays the first 200 rows across at most 150 columns. Sort explicitly for reproducible results. Narrow a large query on a phone.
 
 ### Did the inpatient cases move elsewhere?
+
+Open **Medicare evidence** for four Silver tables. The [Gold views](../warehouse/medicare_checks.sql) are evaluated when you run a comparison. Try [Quality](../site/paired.html?demo=quality), [Enrollment](../site/paired.html?demo=enrollment), or [Spending](../site/paired.html?demo=spending). For a check independent of the chart, change the measure in this query. Hip and knee readmission shows a similar break. The outpatient colonoscopy measure OP_32 still has published intervals in September.
+
+```sql
+SELECT revision, count(score) AS rates, count(low_estimate) AS intervals,
+       round(corr(ln(cases), ln(high_estimate / low_estimate)), 3) AS association
+FROM warehouse.quality_intervals
+WHERE measure = 'COMP_HIP_KNEE' AND score > 0 AND cases > 0
+  AND revision IN ('2026-05-13', '2026-08-13', '2026-09-30')
+GROUP BY revision ORDER BY revision;
+```
+
+The correlation compares log case count with the log ratio of endpoints. For hip and knee complications it changes from −0.898 to +0.042, then becomes unavailable. Neither the correlation nor an internally consistent label proves the intervals were calculated correctly. [Review the archive audit](benchmark.md).
 
 Open **Care settings** in the catalog and select `joint_activity`. Its [Gold SQL](../warehouse/joint_activity.sql) preserves the source row for each setting. Try this check for 2024, then change the year to 2017.
 
@@ -146,7 +159,8 @@ In [datavibes](../site/catalog.html?group=medallion&panel=lineage), select **Med
 | Medicare claims | 13 | 7 |
 | Inpatient history | 5 | 6 |
 | Care settings | 4 | 1 |
-| Total | 30 | 19 |
+| Medicare evidence | 4 | 0 |
+| Total | 34 | 19 |
 
 Bronze preserves original source files and capture receipts locally. The typed worksheet mirror `warehouse.financial_cells` belongs to Silver. Gold includes `warehouse.financial_ranking`. The offline ZIP separately labels 459 selected worksheet values `bronze.worksheet_cells`. Its three schema names describe that smaller projection.
 
@@ -171,7 +185,8 @@ The [local application](https://github.com/fenerty/poa-se/blob/main/pipeline/loc
 | Medicare · ea7a36c7fa228737 | 20 | 3,214,070 | 30,909,585 |
 | Inpatient history · fe51b73094277b21 | 11 | 3,492,446 | 84,389,315 |
 | Care settings · 1f78aa31cf99b6da | 5 | 2,100,567 | Built from CSV and JSON |
-| Total | 49 | 12,010,333 | 152,196,711 |
+| Medicare evidence · 4f6229c5d12a1713 | 4 | 316,805 | Built from CSV and ZIP |
+| Total | 53 | 12,327,138 | 152,196,711 |
 
 These are storage counts. The rows include overlapping claims summaries, source cells, lookup records, and analysis outputs. For example, this DuckDB query counts only disclosed provider and diagnosis rows in the calendar series.
 
@@ -182,7 +197,7 @@ GROUP BY year
 ORDER BY year
 ```
 
-The private session includes the five fields withheld from the public export. All 49 public tables can be queried online without starting the local server. The [public Parquet projection](public-fields.md) includes the care setting tables and totals 188,623,104 bytes. Anyone can download the static files, so access restrictions must be applied before export.
+The private session includes the five fields withheld from the public export. All 53 public tables can be queried online without starting the local server. The [public Parquet projection](public-fields.md) includes the care setting tables and totals 190,803,588 bytes. Anyone can download the static files, so access restrictions must be applied before export.
 
 ## Rebuild and verify
 

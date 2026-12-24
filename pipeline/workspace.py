@@ -64,6 +64,14 @@ FILES = {
         "Build Medicare claims summaries and payment models against a specific financial release.",
     "pipeline/inpatient.py":
         "Build the multi-year inpatient tables, reconcile annual totals, and prepare the study comparison.",
+    "warehouse/medicare_checks.sql":
+        "Audit the withdrawn intervals, change the enrollment baseline, and rank spending before and after standardization.",
+    "pipeline/benchmark.py":
+        "Match hospital reporting windows across CMS archives and retain each comparison’s publication status.",
+    "pipeline/enrollment.py":
+        "Reconcile monthly Original Medicare, Medicare Advantage, and other plan counts by benefit.",
+    "pipeline/geography.py":
+        "Validate residence-based Medicare spending and utilization for the all-age population.",
     "warehouse/joint_activity.sql":
         "Separate facility stays, fracture coding, and outpatient procedures. Keep overlapping geography levels apart.",
     "pipeline/outpatient.py":

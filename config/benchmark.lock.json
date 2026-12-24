@@ -1,0 +1,220 @@
+{
+  "archive": "https://data.cms.gov/provider-data/archived-data/hospitals",
+  "files": [
+    {
+      "index_bytes": 15297582,
+      "revision": "2025-02-19",
+      "url": "https://data.cms.gov/provider-data/sites/default/files/dataset-archives/theme/hospitals/hospitals_2025-02-19.zip",
+      "retrieved_utc": "2026-12-24T00:42:31Z",
+      "bytes": 15297582,
+      "sha256": "632d67c2a1c9a5840a8833e11f2961260c50b243f7bd0358f22f9ae5d58227f1",
+      "members": {
+        "hospital": {
+          "name": "Complications_and_Deaths-Hospital.csv",
+          "sha256": "0ba1b358e54e8812c9d1cf72c37f715b7bfeb3da12009bb6705158f0d15f91b5",
+          "encoding": "utf-8"
+        },
+        "national": {
+          "name": "Complications_and_Deaths-National.csv",
+          "sha256": "bc0bdff3f54b5a13430a4ada81ff3c23d7da007ddc4e2f4d25c3cbd0787c76f3",
+          "encoding": "utf-8"
+        }
+      }
+    },
+    {
+      "index_bytes": 15302069,
+      "revision": "2025-04-30",
+      "url": "https://data.cms.gov/provider-data/sites/default/files/dataset-archives/theme/hospitals/hospitals_2025-04-30.zip",
+      "retrieved_utc": "2026-12-24T00:42:31Z",
+      "bytes": 15302069,
+      "sha256": "515977986a28c7279579ed639d2792781992e2cb1edf7100795c497c03818618",
+      "members": {
+        "hospital": {
+          "name": "Complications_and_Deaths-Hospital.csv",
+          "sha256": "d5f7e4680563edf10f8bdb8e36b5fb7f02d5ae72dd5966ae97c8008bb7c3d74e",
+          "encoding": "utf-8"
+        },
+        "national": {
+          "name": "Complications_and_Deaths-National.csv",
+          "sha256": "bc0bdff3f54b5a13430a4ada81ff3c23d7da007ddc4e2f4d25c3cbd0787c76f3",
+          "encoding": "utf-8"
+        }
+      }
+    },
+    {
+      "index_bytes": 15564973,
+      "revision": "2025-08-14",
+      "url": "https://data.cms.gov/provider-data/sites/default/files/dataset-archives/theme/hospitals/hospitals_2025-08-14.zip",
+      "retrieved_utc": "2026-12-24T00:42:30Z",
+      "bytes": 15564973,
+      "sha256": "0e75bec0d6bc52b562114eb619e0b620f272d6883af01614f629503f010f83f3",
+      "members": {
+        "hospital": {
+          "name": "Complications_and_Deaths-Hospital.csv",
+          "sha256": "6526c9914e86daa0a2e362e2a442409d514a2f07f0cc4fcba39f76382d0c5b2a",
+          "encoding": "utf-8"
+        },
+        "national": {
+          "name": "Complications_and_Deaths-National.csv",
+          "sha256": "0dc9571a509bfc2fb9d8fcd310aea91bcad399afa75e2d569bb3fd7b3dee3061",
+          "encoding": "utf-8"
+        }
+      }
+    },
+    {
+      "index_bytes": 15810924,
+      "revision": "2025-11-26",
+      "url": "https://data.cms.gov/provider-data/sites/default/files/dataset-archives/theme/hospitals/hospitals_2025-11-26.zip",
+      "retrieved_utc": "2026-12-24T00:42:32Z",
+      "bytes": 15810924,
+      "sha256": "f3d447ccb50d2ba189c19bbb0d84f72031452bb36ca03b51df9e0d8924b52e72",
+      "members": {
+        "hospital": {
+          "name": "Complications_and_Deaths-Hospital.csv",
+          "sha256": "5f405b483d12ae14965361a28813a88882e981bd5a314c0a86902e76f23232bc",
+          "encoding": "utf-8"
+        },
+        "national": {
+          "name": "Complications_and_Deaths-National.csv",
+          "sha256": "9dd72b6aa0121f49c530ec12d4d744f8092f9dda78189fff49dbf23817225ddd",
+          "encoding": "utf-8"
+        }
+      }
+    },
+    {
+      "index_bytes": 13806586,
+      "revision": "2026-02-25",
+      "url": "https://data.cms.gov/provider-data/sites/default/files/dataset-archives/theme/hospitals/hospitals_2026-02-25.zip",
+      "retrieved_utc": "2026-12-24T00:42:31Z",
+      "bytes": 13806586,
+      "sha256": "0e8e9e1f64872d01102a9cb29223ab0c32eab87a42533b4486627e0ccb45c877",
+      "members": {
+        "hospital": {
+          "name": "Complications_and_Deaths-Hospital.csv",
+          "sha256": "b88cf9898cb1068f3edcb353b88fbee1cdad9db2d875d198232e7fa2285f0542",
+          "encoding": "utf-8"
+        },
+        "national": {
+          "name": "Complications_and_Deaths-National.csv",
+          "sha256": "9dd72b6aa0121f49c530ec12d4d744f8092f9dda78189fff49dbf23817225ddd",
+          "encoding": "utf-8"
+        }
+      }
+    },
+    {
+      "index_bytes": 13830630,
+      "revision": "2026-05-13",
+      "url": "https://data.cms.gov/provider-data/sites/default/files/dataset-archives/theme/hospitals/hospitals_2026-05-13.zip",
+      "retrieved_utc": "2026-12-24T00:42:29Z",
+      "bytes": 13830630,
+      "sha256": "a0816ffb0fdd9f1bd4fe1efe37928de71b604f2bd8b75c23925edaf6d9c9f7d0",
+      "members": {
+        "hospital": {
+          "name": "Complications_and_Deaths-Hospital.csv",
+          "sha256": "4edd2c4c9aa3596b97a374a91250f0bcc225c576a609907166cb2c64fc003720",
+          "encoding": "utf-8"
+        },
+        "national": {
+          "name": "Complications_and_Deaths-National.csv",
+          "sha256": "9dd72b6aa0121f49c530ec12d4d744f8092f9dda78189fff49dbf23817225ddd",
+          "encoding": "utf-8"
+        },
+        "visits": {
+          "name": "Unplanned_Hospital_Visits-Hospital.csv",
+          "sha256": "6f8f59fed5a56e78868d8a4d73f1a78341168cc07f3536b72be952f35c76751d",
+          "encoding": "utf-8"
+        }
+      }
+    },
+    {
+      "index_bytes": 13697132,
+      "revision": "2026-08-13",
+      "url": "https://data.cms.gov/provider-data/sites/default/files/dataset-archives/theme/hospitals/hospitals_2026-08-13.zip",
+      "retrieved_utc": "2026-12-24T00:42:29Z",
+      "bytes": 14114406,
+      "sha256": "0a4a8507cab940dbc49b248892f24391a822c7f0c4776cf4e37dddcc48862d77",
+      "members": {
+        "hospital": {
+          "name": "hospitals_2026-08-13/ynj2-r877_2026-07-22_Complications_and_Deaths-Hospital.csv",
+          "sha256": "26dc5ada150a735fa1807cebc3274619a14495b2286fd34e9083b4508cfa367d",
+          "encoding": "utf-8"
+        },
+        "national": {
+          "name": "hospitals_2026-08-13/qqw3-t4ie_2026-07-22_Complications_and_Deaths-National.csv",
+          "sha256": "45a152e23e7d155e90d9f6cde157aeaadae4541175c53e3fc4c9bf395c7aa00e",
+          "encoding": "utf-8"
+        },
+        "visits": {
+          "name": "hospitals_2026-08-13/632h-zaca_2026-07-22_Unplanned_Hospital_Visits-Hospital.csv",
+          "sha256": "a3e64029ea6daea1f7de163e5b5054b918d0c8be986fccfc47c7a8d5b29a6d1d",
+          "encoding": "utf-8"
+        }
+      }
+    },
+    {
+      "index_bytes": 3154675,
+      "revision": "2026-09-30",
+      "url": "https://data.cms.gov/provider-data/sites/default/files/dataset-archives/theme/hospitals/hospitals_2026-09-30.zip",
+      "retrieved_utc": "2026-12-24T00:42:28Z",
+      "bytes": 3154675,
+      "sha256": "991c40b1a271386187f8338ac6b7754e9f7fdd05b7e5d027022e67537176f659",
+      "members": {
+        "hospital": {
+          "name": "ynj2-r877_2026-09-10_Complications_and_Deaths-Hospital.csv",
+          "sha256": "2f7112969e2de2a015af8574848973dc48595ca6f2fe032e5f0932c515d5f59a",
+          "encoding": "utf-8"
+        },
+        "national": {
+          "name": "qqw3-t4ie_2026-09-10_Complications_and_Deaths-National.csv",
+          "sha256": "b5e488f242f3e577db0e5cc8223bf2964cf914b424464fba95976e2931d15dc6",
+          "encoding": "utf-8"
+        },
+        "visits": {
+          "name": "632h-zaca_2026-09-10_Unplanned_Hospital_Visits-Hospital.csv",
+          "sha256": "98cc64f5fc330ffa7e4bef97f8e86a772a1d3dfe2f7dd08976cb1ee43fad1b2d",
+          "encoding": "utf-8"
+        }
+      }
+    },
+    {
+      "index_bytes": 23509630,
+      "revision": "2026-11-12",
+      "url": "https://data.cms.gov/provider-data/sites/default/files/dataset-archives/theme/hospitals/hospitals_2026-11-12.zip",
+      "retrieved_utc": "2026-12-24T00:42:28Z",
+      "bytes": 23509630,
+      "sha256": "a98d4c92037b0924ecb916264c846e3ed69e81de26bea9f38953bfaf765a9c89",
+      "members": {
+        "hospital": {
+          "name": "hospitals_2026-11-12/ynj2-r877_2026-10-20_Complications_and_Deaths-Hospital.csv",
+          "sha256": "3cacd2a3b81226b70c72274259a907526588ba558eec5e14fb411553babc735a",
+          "encoding": "utf-8"
+        },
+        "national": {
+          "name": "hospitals_2026-11-12/qqw3-t4ie_2026-10-20_Complications_and_Deaths-National.csv",
+          "sha256": "f9529529ca139f58126cafa66e21550ae323d70ecbd3dc64b0f066a7c2450cc7",
+          "encoding": "utf-8"
+        }
+      }
+    },
+    {
+      "index_bytes": 2880160,
+      "revision": "2026-12-07",
+      "url": "https://data.cms.gov/provider-data/sites/default/files/dataset-archives/theme/hospitals/hospitals_2026-12-07.zip",
+      "retrieved_utc": "2026-12-24T00:42:29Z",
+      "bytes": 2880160,
+      "sha256": "9b2dfa3197bb9f56857b7e54cb30e0bbb04ca28ba55d81afbca662d8f7484a7d",
+      "members": {
+        "hospital": {
+          "name": "hospitals_2026-12-07/ynj2-r877_2026-11-20_Complications_and_Deaths-Hospital.csv",
+          "sha256": "bef8b0df0727a0760529fd3a0c4d5b32e6f1fe2b1e7953e36b322a33762f35e0",
+          "encoding": "utf-8"
+        },
+        "national": {
+          "name": "hospitals_2026-12-07/qqw3-t4ie_2026-11-20_Complications_and_Deaths-National.csv",
+          "sha256": "73bc30be87cedc5d2f0cad3ff9e0047e737d9ef1b12382aa21f70e54f322b7ce",
+          "encoding": "utf-8"
+        }
+      }
+    }
+  ]
+}

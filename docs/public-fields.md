@@ -17,7 +17,7 @@ Both records, 7,399,690 and 7,399,694, show $1,179,340,387. Adding a subtotal to
 
 ## What is public?
 
-Anyone can download these files. The [field list](https://github.com/fenerty/poa-se/blob/main/pipeline/public_warehouse.py) names 747 of 752 fields across all 49 physical tables in the four selected releases. The [manifest](https://apf.fyi/poa-se/site/warehouse/manifest.json) records each public table’s columns, types, sample rows, dependencies, source edition, and file hashes. Counts describe storage. A stay can contribute to a provider total, a diagnosis group, and a study result.
+Anyone can download these files. The [field list](https://github.com/fenerty/poa-se/blob/main/pipeline/public_warehouse.py) names 810 of 815 warehouse fields across all 53 physical tables in the five selected releases. The [manifest](https://apf.fyi/poa-se/site/warehouse/manifest.json) records each public table’s columns, types, sample rows, dependencies, source edition, and file hashes. Counts describe storage. A stay can contribute to a provider total, a diagnosis group, and a study result.
 
 | Source release | Tables | Fields | Rows | Parquet files | Parquet bytes |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -25,9 +25,18 @@ Anyone can download these files. The [field list](https://github.com/fenerty/poa
 | [Medicare](https://github.com/fenerty/poa-se/blob/main/docs/claims.md) · `ea7a36c7fa228737` | 20 | 327 | 3,214,070 | 20 | 31,711,182 |
 | [Inpatient history](https://github.com/fenerty/poa-se/blob/main/docs/inpatient-history.md) · `fe51b73094277b21` | 11 | 167 | 3,492,446 | 28 | 84,669,053 |
 | [Care settings](outpatient-sources.md) · `1f78aa31cf99b6da` | 5 | 52 | 2,100,567 | 34 | 37,574,875 |
-| **Total** | **49** | **747** | **12,010,333** | **108** | **188,623,104** |
+| [Medicare evidence](benchmark.md) · `4f6229c5d12a1713` | 4 | 63 | 316,805 | 4 | 2,180,484 |
+| **Total** | **53** | **810** | **12,327,138** | **112** | **190,803,588** |
 
 The largest file is 12,046,256 bytes. Six tables use one file per edition or year. Use `financial_cells.edition` for 2011–2024 worksheet editions and `claims_legacy_service.fiscal_year` for federal fiscal years 2011–2017. Filter on `year` for the inpatient service and geography tables (2013–2024) and the outpatient geography and provider tables (2015–2024). The fiscal and calendar inpatient series overlap. Federal FY2011–2013 include just the 100 most common groups. Compare reporting dates before combining sources.
+
+### Can I use the historical quality comparisons?
+
+Only to audit the withdrawal. `quality_intervals` retains archive date, reporting dates, measure, case count, rate, interval, comparison, footnote, and publication status. The four outpatient controls use their own units. Select one measure and one edition. `quality_national` holds separate CMS aggregate counts for hip and knee complications. The August 2026 labels were withdrawn. Keep them out of hospital comparisons and never substitute zeros for withheld values.
+
+The build pairs records locally on facility ID, measure, and dates. It discards facility details before creating Silver. A September record can point to its August CSV record through `source_file` and `august_row`. These locators support verification against the public archive. They do not guarantee anonymity. Patient-level files are outside this project.
+
+[Monthly enrollment](enrollment.md) includes national and state-level geographies, with no county detail. Keep overlapping benefits separate. [Geographic spending](geography.md) covers the all-age population by residence. Its eligibility rules differ from monthly enrollment. Neither file identifies changes in an individual’s insurance or site of care.
 
 ### Can I count joint replacements at a hospital?
 

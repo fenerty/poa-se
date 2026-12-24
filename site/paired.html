@@ -8,9 +8,9 @@
   <link rel="icon" href="favicon.svg">
   <script src="theme.js?v=vibes1"></script>
   <link rel="stylesheet" href="datavibes.css?v=study1">
-  <link rel="stylesheet" href="paired.css?v=setting1">
+  <link rel="stylesheet" href="paired.css?v=quality1">
   <link rel="stylesheet" href="theme.css?v=vibes1">
-  <script defer src="paired.js?v=setting1"></script>
+  <script defer src="paired.js?v=quality1"></script>
 </head>
 <body>
   <header>
@@ -19,12 +19,12 @@
       <span>Present on Admission: Standard Error</span>
     </a>
     <div class="modes" role="group" aria-label="Presentation view">
-      <button data-mode="story" aria-pressed="false">Dashboard</button>
-      <button data-mode="both" aria-pressed="true">
+      <button data-mode="story" aria-pressed="false">Analytics</button>
+      <button data-mode="both" aria-pressed="true" title="See both views together. On smaller screens, each analysis alternates with its SQL or source.">
         <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1.5" y="3" width="17" height="14" rx="2"/><path d="M10 3v14"/></svg>
-        <span id="bothLabel">Side by side</span>
+        Side by side
       </button>
-      <button data-mode="sql" aria-pressed="false">datavibes</button>
+      <button data-mode="sql" aria-pressed="false">Engineering</button>
     </div>
     <div class="utilities">
       <a href="financial.html?view=compact#start" target="_top">Exit</a>
@@ -39,21 +39,21 @@
           <button data-topic="claims.coverage">Medicare claims</button>
           <button data-topic="claims.research" title="Investigations, starting with the Medicare study replay">Study replay</button>
         </div>
-        <button id="expandStory" aria-label="Expand dashboard" title="Expand dashboard">
+        <button id="expandStory" aria-label="Expand analytics" title="Expand analytics">
           <svg viewBox="0 0 20 20" aria-hidden="true">
             <path class="expand" d="M12 3h5v5m0-5-5 5m-9 4v5h5m-5 0 5-5"/>
             <path class="restore" d="M17 8h-5V3m0 5 5-5m-9 14v-5H3m5 0-5 5"/>
           </svg>
         </button>
       </div>
-      <iframe id="storyFrame" title="Dashboard · Hospital analysis"></iframe>
+      <iframe id="storyFrame" title="Analytics · Hospital and Medicare investigations"></iframe>
     </section>
     <iframe id="catalogFrame" title="datavibes · SQL and project files"></iframe>
   </main>
   <nav aria-label="Paired presentation">
     <button id="back" disabled>← Back</button>
     <div class="location">
-      <span id="status" role="status">Opening the dashboard…</span>
+      <span id="status" role="status">Opening analytics…</span>
       <select id="chapters" aria-label="Jump to a chapter" disabled>
         <optgroup label="Hospital finance" data-section="Finance">
           <option value="financial.dashboard">Executive dashboard</option>
@@ -72,6 +72,7 @@
         </optgroup>
         <optgroup label="Investigations" data-section="Studies">
           <option value="claims.research">Medicare study replay</option>
+          <option value="claims.checks">Medicare cross-checks</option>
           <option value="financial.research">Replicate profit figures</option>
           <option value="financial.california">California surplus</option>
         </optgroup>

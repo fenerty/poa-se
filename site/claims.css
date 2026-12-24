@@ -244,3 +244,55 @@ main {align-content:start}
   .calculation {font-size:.83rem}
   .sensitivity > span {font-size:.7rem}
 }
+
+/* Medicare cross-checks. Keep all figures readable in the narrow pane.
+   The table labels and numbers carry the chart without relying on color. */
+.checks section {width:100%;max-width:830px;margin:auto}
+.checkTabs {margin-bottom:14px}
+.checkTabs .tabs,.checkChoices .tabs {display:flex;flex-wrap:nowrap;margin:0}
+.checks .tabs button {min-height:35px;padding:6px 9px;font-size:.87rem}
+.checkTabs .tabs {max-width:475px}
+.checkChoices .tabs {max-width:350px}
+.checks h1 {font-size:clamp(28px,3.4vw,44px);max-width:32ch}
+.checkText {line-height:1.45;margin:12px 0}
+.checkStats,.checkResult {
+  display:grid;gap:12px;align-items:center;margin:14px 0;
+  padding:15px 18px;background:var(--wash);border-radius:10px
+}
+.checkStats {grid-template-columns:repeat(3,1fr)}
+.checkStats strong,.checkResult strong {display:block;font-size:clamp(24px,3vw,32px);line-height:1.3}
+.checkStats small,.checkTable small,.checkChoices span {display:block;color:var(--quiet);font-size:.86rem}
+.checkStats div:last-child strong,.checkTable small {color:var(--teal)}
+.checks .checkStats .metric,.checks .checkTable small .metric {color:inherit}
+.checkResult {grid-template-columns:auto 1fr;gap:20px}
+.checkChoices {display:flex;gap:12px 20px;align-items:end;flex-wrap:wrap;margin:16px 0}
+.checkChoices label select,.checkChoices span {display:block;margin-top:4px}
+.checkChoices > div {flex:1 1 230px;align-self:center}
+.checkChoices span {margin:0 0 4px}
+.widthChart {margin:18px 0 0;max-width:none}
+.widthChart table,.checkTable {width:100%;margin:8px 0 16px;text-align:left}
+.widthChart th,.widthChart td {padding:6px 8px;line-height:1.35}
+.widthChart tr > :first-child,.checkTable tr > :first-child {padding-left:0;text-align:left}
+.widthChart th {text-align:left}
+.widthChart tbody th,.checkTable tbody th {font-weight:500}
+.widthChart td {width:41%}
+.widthChart tr > :last-child,.checkTable tr > :last-child {padding-right:0}
+.intervalBar {position:relative;isolation:isolate;text-align:left;padding:2px 7px;line-height:1.35}
+.intervalBar i {position:absolute;inset:0 auto 0 0;background:var(--blue);opacity:.16;border-radius:0 3px 3px 0;z-index:-1}
+.widthChart td:last-child i {background:var(--rust)}
+.widthChart td:last-child .metric {color:var(--rust)}
+.checkTable th,.checkTable td {padding:12px 8px;text-align:right}
+.checkTable small {margin-top:3px}
+.checks details p {margin-top:10px}
+@media(max-width:570px) {
+  .checks .tabs button {padding:7px 5px;font-size:.82rem}
+  .checkStats {padding:12px;gap:6px;align-items:end}
+  .checkStats small {font-size:.77rem}
+  .checkResult {padding:12px;gap:12px}
+  .checkChoices {gap:8px}
+  .checkChoices > div {flex-basis:170px}
+  .widthChart th,.widthChart td,.checkTable th,.checkTable td {padding:6px 3px;font-size:.84rem}
+  .checkTable tr>:first-child {max-width:27vw;overflow-wrap:anywhere}
+  .intervalBar {padding:3px}
+  .checkTable small {font-size:.76rem}
+}
