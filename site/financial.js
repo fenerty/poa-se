@@ -175,6 +175,7 @@
     frame.title = "datavibes and the dashboard";
     const local = location.protocol==="file:";
     const send = data=>frame.contentWindow?.postMessage(data,local ? "*" : location.origin);
+    const stack = createStackGuide(action=>send({type:"poa:stack-action",action}));
     const toggle = document.getElementById("toggleIntro");
     const brand = document.querySelector("header .brand");
     const overview = main.querySelector("#overview");
@@ -191,6 +192,8 @@
     function receive({source,origin,data}) {
       if (source!==frame.contentWindow || origin!==(local ? "null" : location.origin) || !data) return;
       if (data.type==="poa:player-ready") state();
+      if (data.type==="poa:stack-ready") stack.ready();
+      if (data.type==="poa:stack-open") stack.open();
 
       if (data.type==="poa:intro") introduce(data.visible===true);
       if (data.type==="poa:mode") {
@@ -204,9 +207,9 @@
     for (const b of buttons) b.onclick = ()=>send({type:"poa:layout",mode:b.dataset.layout});
     if (document.querySelector('meta[name="poa-warehouse"]')) {
       main.querySelector("#stackSummary span").textContent =
-        "Pick a figure. DuckDB runs its SQL on the warehouse’s Parquet files in your browser.";
+        "Pick a dashboard figure and edit its SQL. DuckDB queries Parquet files in your browser.";
     }
-    main.querySelector("#compareStack").onclick = ()=>send({type:"poa:stack"});
+    main.querySelector("#compareStack").onclick = stack.open;
     // Explain the opening cohort, even when the visitor has changed the
     // filters. Opening and closing this guide never navigates either pane.
     const guide=main.querySelector("#marginGuide");
@@ -229,6 +232,7 @@
     main.append(frame);
     return ()=>{
       theme.disconnect();
+      stack.remove();
       window.removeEventListener("message",receive);
       document.body.classList.remove("presenting");
       toggle.onclick = brand.onclick = null;

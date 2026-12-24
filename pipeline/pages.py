@@ -22,7 +22,7 @@ ENGINE = "site/duckdb/"
 META = b'<meta name="poa-warehouse" content="warehouse/manifest.json">'
 RUNTIME = frozenset(duckdb_wasm.PINS)
 SNAPSHOT = [b"catalog-data.js", b"vendor/sql-wasm-inline.js", b"catalog-engine.js", b"offline-metrics.js"]
-CLIENT = b'<script defer src="warehouse-client.js?v=width1"></script>'
+CLIENT = b'<script defer src="warehouse-client.js?v=guides1"></script>'
 
 
 def hosted_catalog(template):
@@ -39,7 +39,7 @@ def hosted_catalog(template):
         if match[1] == b"offline-metrics.js":
             # Bind filters to the same Gold release the dashboard just used.
             return (b'<script defer src="financial-release.js"></script>\n  '
-                    b'<script defer src="warehouse-metrics.js?v=width1"></script>\n  '
+                    b'<script defer src="warehouse-metrics.js?v=guides1"></script>\n  '
                     b'<script defer src="national-metrics.js?v=workspace3"></script>')
         return b"" if match[1] in SNAPSHOT else match[0]
 
@@ -87,7 +87,8 @@ def assemble(portable, warehouse, runtime):
     # warehouse dependency is the marker used for the hosted introduction.
     home = files["site/financial.html"]
     files["site/financial.html"] = home.replace(b"<head>", b"<head>\n  " + META, 1)
-    files["site/claims.html"] = files["site/claims.html"].replace(b"<head>", b"<head>\n  " + META, 1)
+    for page in ("site/claims.html", "site/paired.html"):
+        files[page] = files[page].replace(b"<head>", b"<head>\n  " + META, 1)
     for private in ('START.html','READ ME.txt'):
         files.pop(private)
     # Relative assets and interactive links keep working at the project URL.

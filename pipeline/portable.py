@@ -369,6 +369,7 @@ def collect():
     paths+=["site/data/"+atlas["id"]+"/"+x for x in ["manifest.json","release.js"]+[str(y)+".js" for y in atlas["years"]]]
     paths+=["site/panel/"+pid+"/"+name+".js" for name in ["issuers",*"0123456789abcdef"]]
     paths+=["docs/"+d+".md" for d in DOCS]+["PLAN.md","data/monitor/latest.json"]
+    paths+=["site/stack-guide.css","site/stack-guide.js"]
     paths+=["site/paired.html","site/paired.css","site/paired.js","site/paired-story.js","site/paired-evidence.js"]
     paths+=["site/filing-trace.js","site/filing-trace.css","site/query-plan.js","site/datavibes.css"]
     paths+=["site/financial.html","site/financial.js","site/financial.css","site/financial-release.js",

@@ -617,7 +617,7 @@
           route.set("weighting",state.weighting?"stay":"hospital");
         }
       }
-      if (example==="study" && window===parent) route.set("v","width1");
+      if (example==="study" && window===parent) route.set("v","guides1");
       link.href="catalog.html?"+route;
     }
   }

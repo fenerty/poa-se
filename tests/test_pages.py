@@ -26,6 +26,7 @@ class PagesEdition(unittest.TestCase):
             ),
             "site/financial.html": b"<head></head>",
             "site/claims.html": b"<head></head>",
+            "site/paired.html": b"<head></head>",
             **{"site/" + name.decode(): b"offline only" for name in pages.SNAPSHOT},
             "site/vendor/sql-js-license.md": b"license",
             "site/inpatient-release.js": selector,
@@ -58,7 +59,7 @@ class PagesEdition(unittest.TestCase):
         for name in pages.SNAPSHOT:
             self.assertNotIn("site/"+name.decode(), edition)
             self.assertNotIn(name, hosted)
-        for page in ("index.html", "site/financial.html","site/catalog.html"):
+        for page in ("index.html", "site/financial.html", "site/paired.html", "site/catalog.html"):
             self.assertEqual(pages.CLIENT in edition[page], page == "site/catalog.html")
             self.assertIn(pages.META, edition[page])
             self.assertNotIn(b"catalog-engine.js", edition[page])

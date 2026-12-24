@@ -278,13 +278,7 @@ body.presenting header {
 #readMargin:hover,#compareStack:hover {text-decoration:underline;text-underline-offset:4px}
 /* A reading key for the opening dashboard. This native dialog owns no
    navigation state. The seventeen marks give each hospital equal weight. */
-#marginGuide {
-  margin:auto;width:min(490px,94vw);max-height:92dvh;padding:clamp(16px,4vw,26px);
-  background:var(--paper);color:var(--ink);border:1px solid var(--rule);border-radius:14px;
-  box-shadow:0 20px 70px #07183838;text-align:left;font:400 15px/1.47 var(--ui);
-  overscroll-behavior:contain
-}
-#marginGuide::backdrop {background:#08183169}
+#marginGuide {width:min(490px,94vw);padding:clamp(16px,4vw,26px)}
 #marginGuide .eyebrow {margin:0}
 #marginGuide .dismiss {flex:none;min-height:34px;width:34px;padding:0;font-size:21px}
 #marginGuide h2 {font:400 clamp(24px,5vw,31px)/1.1 var(--display);letter-spacing:-.025em;margin:10px 0}
@@ -316,9 +310,9 @@ body.presenting header {
 /* Use the existing link row. Each end stops short of its link, and the
    center rises into the diagram in the space between the two paragraphs. */
 .introFlow {
-  grid-row:3;width:min(800px,calc(50% - 18rem));height:32px;bottom:16px;overflow:visible;
+  grid-row:3;width:min(800px,calc(50% - 19rem));height:32px;bottom:16px;overflow:visible;
   /* The engineering link has the longer label. Balance the end spaces. */
-  right:calc(var(--sketch-offset) + .8rem);stroke:var(--blue)
+  right:calc(var(--sketch-offset) + .5rem);stroke:var(--blue)
 }
 /* Leave the moving stroke in path units so its full trip lasts the same
    time at every width. Only the stationary pen strokes stay pixel-sized. */
