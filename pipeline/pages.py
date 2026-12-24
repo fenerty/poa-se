@@ -22,7 +22,7 @@ ENGINE = "site/duckdb/"
 META = b'<meta name="poa-warehouse" content="warehouse/manifest.json">'
 RUNTIME = frozenset(duckdb_wasm.PINS)
 SNAPSHOT = [b"catalog-data.js", b"vendor/sql-wasm-inline.js", b"catalog-engine.js", b"offline-metrics.js"]
-CLIENT = b'<script defer src="warehouse-client.js?v=stories1"></script>'
+CLIENT = b'<script defer src="warehouse-client.js?v=rosters2"></script>'
 
 
 def hosted_catalog(template):
@@ -39,7 +39,7 @@ def hosted_catalog(template):
         if match[1] == b"offline-metrics.js":
             # Bind filters to the same Gold release the dashboard just used.
             return (b'<script defer src="financial-release.js"></script>\n  '
-                    b'<script defer src="warehouse-metrics.js?v=stories1"></script>\n  '
+                    b'<script defer src="warehouse-metrics.js?v=rosters2"></script>\n  '
                     b'<script defer src="national-metrics.js?v=workspace3"></script>')
         return b"" if match[1] in SNAPSHOT else match[0]
 

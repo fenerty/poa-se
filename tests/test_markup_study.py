@@ -1,4 +1,4 @@
-"""Protect the independent Worksheet C screen and the claims comparison."""
+"""Protect the published crosswalk, independent screen, and claims comparison."""
 from io import BytesIO
 import json
 import unittest
@@ -31,8 +31,40 @@ class MarkupStudyTests(unittest.TestCase):
                        b"17,C000001,20200,00600,55\n17,C000001,20200,00800,82\n")
         self.assertEqual(list(study.numeric_rows(rows)), [("17", "00500", 31, 2), ("17", "00800", 82, 4)])
 
+    def test_published_crosswalk_and_claims_coverage(self):
+        crosswalk = json.loads(self.assets[study.CROSSWALK])
+        with self.assertRaisesRegex(ValueError, "Unexpected Appendix A"):
+            study.verify_appendix(b"unreviewed PDF", crosswalk)
+        published = self.data["published"]
+        roster = published["roster"]
+        self.assertEqual([r["rank"] for r in roster], list(range(1, 51)))
+        self.assertEqual(len({r["ccn"] for r in roster}), 50)
+        self.assertEqual((published["hospitals"], published["claims"], published["ratioMatches"]),
+                         (50, 49, 45))
+        for source, row in zip(crosswalk["roster"], roster):
+            self.assertRegex(source["ccn"], r"^[0-9]{6}$")
+            for key in ("rank", "name", "ccn", "state"):
+                self.assertEqual(row[key], source[key])
+            self.assertEqual(row["publishedRatio"], source["ratio"])
+        self.assertEqual([r["rank"] for r in crosswalk["roster"] if r["year"] == 2013],
+                         [2, 3, 23, 25, 45])
+        overlap = sum(1 for r in roster if r["independentRank"] and r["independentRank"] <= 50)
+        self.assertEqual((overlap, self.data["overlap"]), (48, 48))
+        self.assertEqual([(r["ccn"], r["independentRank"], r["stays"]) for r in published["extras"]],
+                         [("450795", 1, 88), ("310092", 19, 2042)])
+        texas, granbury = roster[10], roster[49]
+        self.assertEqual((texas["ccn"], texas["independentRank"], texas["independentRatio"], texas["stays"]),
+                         ("670083", None, 10.765, None))
+        self.assertEqual((granbury["ccn"], granbury["independentRank"], granbury["stays"]),
+                         ("450596", 51, 608))
+        self.assertEqual(sum(r["stays"] for r in roster if r["stays"] is not None), 125558)
+        # The ranking and the claim release are different sources. Keep both
+        # published values and our independently calculated ratios visible.
+        self.assertEqual((roster[1]["publishedRatio"], roster[1]["independentRatio"]), (12.6, 12.53))
+        self.assertEqual((roster[33]["publishedRatio"], roster[33]["independentRatio"]), (9.5, 10.281))
+
     def test_same_stays_two_comparators(self):
-        matched, pooled = self.data["rows"]
+        matched, pooled = self.data["rows"][:2]
         self.assertEqual((matched["mode"], pooled["mode"]), ("matched", "pooled"))
         self.assertEqual((matched["peers"], pooled["peers"]), (1395, 3064))
         for r in (matched, pooled):
@@ -48,6 +80,31 @@ class MarkupStudyTests(unittest.TestCase):
                          (91.87, -15.82, -14.75))
         self.assertEqual(self.data["exact"]["medicare"], 7112.37)
         self.assertEqual(self.data["exact"]["peer_medicare"], 7149.36)
+
+    def test_published_roster_recomputes_the_peer_mix(self):
+        matched, pooled = self.data["rows"][2:]
+        self.assertEqual((matched["mode"], pooled["mode"]), ("published_matched", "published_pooled"))
+        self.assertEqual((matched["peers"], pooled["peers"]), (1396, 3065))
+        for r in (matched, pooled):
+            self.assertEqual((r["leaders"], r["aligned"], r["stays"], r["cells"]), (49, 8, 125558, 961))
+            self.assertEqual((r["charge"], r["medicare"], r["total"]), (70212.97, 7221.27, 8427.64))
+        self.assertEqual((matched["charge_pct"], matched["medicare_pct"], matched["total_pct"]),
+                         (72.16, -3.03, -2.92))
+        self.assertEqual((pooled["charge_pct"], pooled["medicare_pct"], pooled["total_pct"]),
+                         (90.35, -16.05, -14.97))
+
+    def test_a_leader_in_one_roster_can_be_a_peer_in_the_other(self):
+        import duckdb
+        with duckdb.connect() as db:
+            db.execute("CREATE SCHEMA warehouse")
+            db.execute("""CREATE TABLE warehouse.claims_legacy_service AS
+                SELECT 2012 AS fiscal_year, 'TX' AS state, '001' AS drg, 35 AS discharges,
+                       ccn, avg_charge, avg_charge / 3 AS avg_medicare, avg_charge / 2 AS avg_total
+                FROM (VALUES ('450795', 100), ('450596', 700), ('999991', 300)) AS s(ccn, avg_charge)
+            """)
+            rows = db.sql(self.data["sql"] + " ORDER BY mode").fetchall()
+            self.assertEqual(rows[0][:8], ("matched", 1, 2, 35, 1, 0, 100, 500))
+            self.assertEqual(rows[2][:8], ("published_matched", 1, 2, 35, 1, 0, 700, 200))
 
     def test_weights_ignore_disclosed_rows_outside_target_mix(self):
         import duckdb
@@ -85,6 +142,15 @@ class MarkupStudyTests(unittest.TestCase):
             path = study.ROOT / "data/public-warehouse" / f"claims_legacy_service-2012-{slug}.parquet"
             db.read_parquet(str(path)).create_view("claims_input")
             db.execute("CREATE VIEW warehouse.claims_legacy_service AS SELECT * FROM main.claims_input")
+            sql = self.data["sql"]
+            counts = db.sql(sql[:sql.rindex("SELECT * FROM comparisons")] + """
+                SELECT roster, leader, count(*), sum(discharges) FROM panel
+                GROUP BY roster, leader ORDER BY roster, leader
+            """).fetchall()
+            self.assertEqual(counts, [("independent", False, 149086, 6311491),
+                                      ("independent", True, 3257, 127080),
+                                      ("published", False, 149124, 6313013),
+                                      ("published", True, 3219, 125558)])
             for expected in self.data["rows"]:
                 result = db.sql(self.data["sql"] + " WHERE mode = '" + expected["mode"] + "'")
                 self.assertEqual([dict(zip(result.columns, r)) for r in result.fetchall()], [expected])

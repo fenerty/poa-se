@@ -51,7 +51,20 @@
 .hsStatRow>div {display:flex;flex-direction:column;justify-content:space-between}
 .hsStatRow span {line-height:1.25}
 .hs .hsPair {grid-template-columns:1fr 1fr}
-.hsNational {margin:16px 0}
+.hsNational {margin:12px 0}
+.hs .hsCoverage {margin-top:6px}
+.hs .hsRoster {width:100%;table-layout:fixed;font-variant-numeric:tabular-nums}
+.hs .hsRoster :is(th,td) {text-align:right;padding:8px 4px;vertical-align:top}
+.hs .hsRoster th:first-child {width:51%;text-align:left;overflow-wrap:anywhere}
+.hs .hsRoster th:last-child {width:20%}
+.hs .hsRoster small {display:block;color:var(--quiet);font-size:.87em;font-weight:400}
+.hs .hsRoster tbody th {font-weight:500}
+@media(max-width:440px) {
+  .hs .hsRoster {font-size:clamp(.72rem,3.4vw,.82rem)}
+  .hs .hsRoster th:first-child {width:45%}
+  .hs .hsRoster th:last-child {width:23%}
+  .hs .hsRoster :is(th,td) {padding-inline:1px}
+}
 .hsCompare,.hsOutcomes button {display:grid;align-items:center;gap:12px;grid-template-columns:8em 1fr 5.3em;margin-top:9px}
 .hsBar {height:13px;display:block;border-radius:3px;background:var(--wash)}
 .hsBar i {height:100%;display:block;background:var(--blue);border-radius:inherit}

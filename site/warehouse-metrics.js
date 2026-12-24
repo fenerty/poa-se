@@ -552,7 +552,7 @@ ORDER BY CASE WHEN measure LIKE '%HIP_KNEE' THEN 0 ELSE 1 END, measure;`};
       case "groups":
         if (!/^[0-9]{3}$/.test(value)) return;
         table="claims_legacy_service";
-        fields="discharges reporting_providers charge_rank total_rank medicare_rank charge_usd total_usd medicare_usd times_total times_medicare disclosed_groups first_charges first_total first_medicare";
+        fields="discharges reporting_providers charge_rank total_rank medicare_rank charge_usd total_usd medicare_usd times_total times_medicare disclosed_groups first_charges first_total first_medicare high_total high_medicare";
         name="Bayonne · DRG "+value;
         note="FY2011 · Rank within each of the 100 national diagnosis groups, then select Bayonne. CMS reports groups with at least 11 stays.";
         where="drg = '"+value+"'";
@@ -583,12 +583,15 @@ ORDER BY CASE WHEN measure LIKE '%HIP_KNEE' THEN 0 ELSE 1 END, measure;`};
         display="mean_ratio, sd, low, high, below_one, below_one_medicare, hospitals, stays";
         break;
       case "markup":
-        if (!["matched","pooled"].includes(value)) return;
+        if (!["matched","pooled","published_matched","published_pooled"].includes(value)) return;
         file="warehouse/markup_study.sql";
         table="claims_legacy_service";
         fields="leaders peers stays cells aligned charge peer_charge charge_pct medicare peer_medicare medicare_pct total peer_total total_pct";
-        name="National markup · "+(value==="matched" ? "Same mix" : "Pooled");
-        note="Independent 50-hospital screen. The project’s markup_study.py checks the provider lists against local Worksheet C files. Only eight reporting periods align.";
+        name=(value.startsWith("published_") ? "Published 50" : "Our 50")+" · "+(value.endsWith("matched") ? "Same mix" : "Pooled");
+        note=(value.startsWith("published_") ?
+          "49 of 50 hospitals from Appendix A have disclosed FY2012 stays. Texas General is absent." :
+          "All 50 hospitals selected from Worksheet C have disclosed FY2012 stays.")+
+          " The source lists overlap at 48 hospitals. Only eight reporting periods align with claims.";
         where="mode = '"+value+"'";
         display="mode, charge_pct, medicare_pct, total_pct, leaders, peers, stays, cells, aligned";
         break;

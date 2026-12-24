@@ -2,7 +2,7 @@
 
 Austin P. Fenerty · Present on Admission: Standard Error
 
-The [homepage](../site/financial.html) opens the analysis on the left and a larger datavibes workspace on the right at 1,100 CSS pixels or wider. Select **Combined margin** to see the calculation for the current filters. [Open the provider-order test](../site/paired.html?demo=order&v=stories1) to see a Python simulation beside its results. The browser reads those results from a verified build. The [endpoint replay](../site/paired.html?demo=joins&v=stories1) opens the R source beside a separate set of verified results. Use **Jump to definition** to inspect the simulated assignments or the comparison with the published endpoints. Changing the order check leaves the SQL label estimates unchanged. Use **Hide intro** to give both panes more space. Expand either pane, then choose **Side by side** to restore both without reloading.
+The [homepage](../site/financial.html) opens the analysis on the left and a larger datavibes workspace on the right at 1,100 CSS pixels or wider. Select **Combined margin** to see the calculation for the current filters. [Open the provider-order test](../site/paired.html?demo=order&v=rosters2) to see a Python simulation beside its results. The browser reads those results from a verified build. The [endpoint replay](../site/paired.html?demo=joins&v=rosters2) opens the R source beside a separate set of verified results. Use **Jump to definition** to inspect the simulated assignments or the comparison with the published endpoints. Changing the order check leaves the SQL label estimates unchanged. Use **Hide intro** to give both panes more space. Expand either pane, then choose **Side by side** to restore both without reloading.
 
 Both introductory guides open over the whole window. **Compare the open-source stack** and the question mark in datavibes open the same comparison. Choose a cloud platform to change the proposed design. Close the guide to keep your place, or choose **Explore table lineage** or **View Maine’s dbt test** to inspect the existing workspace.
 
@@ -75,7 +75,7 @@ DuckDB uses one thread and a 256 MB buffer budget. Total browser memory use can 
 
 ### Did the inpatient cases move elsewhere?
 
-Open **Medicare evidence** for four Silver tables. The [Gold views](../warehouse/medicare_checks.sql) are evaluated when you run a comparison. Try the [18-measure withdrawal](../site/paired.html?demo=withdrawals&v=stories1), [Quality](../site/paired.html?demo=quality), [Enrollment](../site/paired.html?demo=enrollment), or [Spending](../site/paired.html?demo=spending). For a check independent of the chart, change the measure in this query. Hip and knee readmission shows a similar break. The outpatient colonoscopy measure OP_32 still has published intervals in September.
+Open **Medicare evidence** for four Silver tables. The [Gold views](../warehouse/medicare_checks.sql) are evaluated when you run a comparison. Try the [18-measure withdrawal](../site/paired.html?demo=withdrawals&v=rosters2), [Quality](../site/paired.html?demo=quality), [Enrollment](../site/paired.html?demo=enrollment), or [Spending](../site/paired.html?demo=spending). For a check independent of the chart, change the measure in this query. Hip and knee readmission shows a similar break. The outpatient colonoscopy measure OP_32 still has published intervals in September.
 
 ```sql
 SELECT revision, count(score) AS rates, count(low_estimate) AS intervals,

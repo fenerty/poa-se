@@ -25,6 +25,12 @@ WITH ranked AS (
            count_if(charge_rank = 1) OVER () AS first_charges,
            count_if(total_rank = 1) OVER () AS first_total,
            count_if(medicare_rank = 1) OVER () AS first_medicare,
+           -- Keep the same diagnoses where Bayonne billed the most. A lower
+           -- rank can still put a payment in the upper half of its own group.
+           count_if(charge_rank = 1 AND 2 * total_rank <= reporting_providers)
+               OVER () AS high_total,
+           count_if(charge_rank = 1 AND 2 * medicare_rank <= reporting_providers)
+               OVER () AS high_medicare,
            source_row
     FROM ranked
     WHERE ccn = '310025'

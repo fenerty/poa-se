@@ -8,13 +8,13 @@ const hospitalStories = (() => {
   const markup=window.POA_MARKUP;
   const defaults=()=>({
     bayView:0, bayDrg:192, bayMeasure:0, bayYear:2024, markupMode:0, markupMeasure:0,
-    incomeView:0, incomeYear:2020, incomeExact:0, incomeProvider:0
+    incomeView:0, incomeYear:2020, incomeExact:0, incomeProvider:0, markupRoster:0
   });
   function restore(state, saved) {
     // Resume tokens can come from earlier editions. A stale provider or
     // DRG must not select an unrelated row by position in an array.
     for (const [key,max] of Object.entries({bayView:2,bayMeasure:2,markupMode:1,markupMeasure:2,
-                                           incomeView:2,incomeExact:1})) {
+                                           incomeView:2,incomeExact:1,markupRoster:1})) {
       if (/^[0-2]$/.test(saved[key]) && +saved[key]<=max) state[key]=+saved[key];
     }
     if (data.groups.some(row=>+row.drg===+saved.bayDrg)) state.bayDrg=+saved.bayDrg;
@@ -23,8 +23,8 @@ const hospitalStories = (() => {
     if (data.funding.some(row=>+row.ccn===+saved.incomeProvider)) state.incomeProvider=+saved.incomeProvider;
   }
   const paths={
-    groups:["warehouse/bayonne.sql",1], timeline:["warehouse/bayonne.sql",34],
-    filings:["warehouse/bayonne.sql",60], forefront:["warehouse/bayonne.sql",90],
+    groups:["warehouse/bayonne.sql",1], timeline:["warehouse/bayonne.sql",40],
+    filings:["warehouse/bayonne.sql",66], forefront:["warehouse/bayonne.sql",96],
     markup:["warehouse/markup_study.sql",1], roster:["pipeline/markup_study.py",1],
     income:["warehouse/hospital_income.sql",1], funding:["warehouse/hospital_income.sql",61]
   };
@@ -100,7 +100,7 @@ const hospitalStories = (() => {
     const special={"192":"COPD without a qualifying complication or comorbidity","069":"Transient ischemia","292":"Heart failure and shock with complications"};
     const options=data.groups.map(g=>'<option value="'+Number(g.drg)+'" '+(g===selected?"selected":"")+'>'+
       g.drg+' · '+esc(special[g.drg]||g.drg_desc)+'</option>').join("");
-    return '<p class="hsLead">In 2011, Bayonne Medical Center topped the billing charts in 23 of Medicare’s 100 most common inpatient groups. The '+article+' asked why. Try switching from charges to payments for the same type of stay.</p>'+
+    return '<p class="hsLead">The '+article+' found that Bayonne Medical Center billed more than any other hospital for several types of care. Switch to payments to see what it actually received for the same type of stay.</p>'+
       '<label class="hsSelect">Type of stay · Federal FY2011<select id="bayDrg">'+options+'</select></label>'+
       '<div class="hsChoices" role="group" aria-label="Rank hospitals by">'+types.map(([label,key],i)=>
         control("bayMeasure",i,state.bayMeasure,'<span>'+label+'</span><b>'+money(selected[key])+'</b>')).join("")+'</div>'+
@@ -108,13 +108,16 @@ const hospitalStories = (() => {
         '</div><span>'+val(usd,money)+' per stay</span></div>'+
         '<div class="hsTrack" aria-hidden="true"><i style="--previous:'+previous+';left:'+fraction*100+'%"></i></div>'+
         '<div class="hsScale"><span>Highest</span><span>Lowest</span></div>'+
-        '<p>CMS published '+val("disclosed_groups")+' groups for Bayonne. Ranked by what '+meaning+', Bayonne came first in <b>'+val(first)+'</b> of them.</p></div>'+
+        '<p>'+(state.bayMeasure===0 ?
+          'Bayonne billed the most in <b>'+val(first)+' of '+val("disclosed_groups")+'</b> groups with published data. How often did it get paid the most?' :
+          'Bayonne led on charges in '+val("first_charges")+' groups. Ranked by what '+meaning+', it came first in <b>'+val(first)+'</b> but still placed in the top half in <b>all '+val(state.bayMeasure===1?"high_total":"high_medicare")+'</b>.')+'</p></div>'+
       '<div class="hsNext">'+next("bayView",1,"Did those charges translate into profit?")+'</div>'+
       hints(api,"groups")+
       notes(api,"groups","What’s included in each payment?",
         '<p>Total payments include Medicare’s share, patient responsibility, and any primary payer contribution. The Medicare share isolates the program’s payment. These are average amounts for '+val("discharges")+' stays at Bayonne, provider 310025, row '+num(selected.source_row)+'. CMS omits groups with fewer than 11 stays.</p>'+
         '<p>For transient ischemia (069), the article’s 24× figure works with total payments ('+tia("times_total")+'×). Using Medicare’s portion gives '+tia("times_medicare")+'×. '+
         link("https://www.hhs.gov/guidance/document/inpatient-charge-data-fy-2011","HHS added that field in 2014")+', after publication. The story also explored private contracts. Public Medicare records cannot tell us what those insurers paid.</p>'+
+        '<p>Private insurance can work differently. In 2015, '+link("https://www.beckershospitalreview.com/finance/bayonne-medical-center-charges-patient-17k-for-5-stitches/","Becker’s reported")+' that an insurer paid most of a $17,000 out-of-network bill at Bayonne for five stitches. One emergency visit can’t tell us what insurers typically paid.</p>'+
         '<p>The calendar 2011 filing reports '+filed("patient_service_income",money)+' of patient-service income, matching the article’s $9.3 million. Check that separately. The fiscal claims file and the financial report overlap for nine months.</p>'+
         '<p>Using the same claims, I reproduced the '+link("https://www.healthaffairs.org/content/forefront/types-hospitals-have-high-charge-to-reimbursement-ratios","Health Affairs Forefront")+
         ' mean of '+study("mean_ratio")+'× charges relative to reimbursement. Switching the denominator to Medicare’s share moves the count of hospitals below 1× from '+study("below_one")+' to '+study("below_one_medicare")+'. This is a partial check of the published summary.</p>');
@@ -137,7 +140,8 @@ const hospitalStories = (() => {
     }).join("");
     const last=data.filings.find(x=>x.file_year===2024);
     const end=numbers(api,"filings",last,"",2024);
-    return '<p class="hsLead">I followed Bayonne for '+data.timeline.length+' calendar years. It reported a loss on patient care in '+counts+' of them. Pick a year to compare its Medicare bills with its financial statement.</p>'+
+    const first=numbers(api,"filings",data.filings.find(x=>x.file_year===2011),"",2011);
+    return '<p class="hsLead">Bayonne earned '+first("patient_service_income",compact)+' on patient care in 2011. It lost money on care in '+counts+' of the '+data.timeline.length+' years shown below. Pick a year to compare the bills with the books.</p>'+
       '<div class="hsYearHead"><span>Patient-service income · All payers</span><b class="'+color(row.service_income)+'">'+row.year+' &nbsp; '+val("service_income",compact,true)+'</b></div>'+
       '<div class="hsYears" role="group" aria-label="Choose a calendar year, 2013 through 2024">'+years+'</div>'+
       '<div aria-live="polite"><div class="hsStatRow">'+fact("Medicare inpatient charges",val("charges",compact))+
@@ -145,6 +149,7 @@ const hospitalStories = (() => {
       '<p class="hsLead">That ratio ranked '+val("ratio_rank",ordinal)+' of '+val("peers_including_self")+
         ' providers. Across <strong>all payers and services</strong>, Bayonne reported '+val("net_patient_revenue",compact)+
         ' in net patient revenue against '+val("expense",compact)+' in operating expenses.</p></div>'+
+      (row.year===2024 ? '<p class="hsNote">Bayonne’s operator entered '+link("https://document.epiq11.com/document/getdocumentbycode?docId=4457528&amp;projectCode=CPX&amp;source=DM#page=3","Chapter 11")+' in November 2024. These accounts can’t establish what caused the bankruptcy.</p>' : "")+
       '<div class="hsNext">'+next("bayView",2,"Try the national comparison")+'</div>'+hints(api,"timeline")+
       notes(api,"timeline","Trace the dollars to the filing",
         '<p>The Medicare ratio uses complete annual inpatient totals for '+val("discharges")+' Original Medicare stays. It cannot explain an all-payer profit or loss. This follow-up uses a different ranking from the 2011 story.</p>'+
@@ -152,28 +157,54 @@ const hospitalStories = (() => {
         ' Net income including other activity was '+val("net_income",money)+'. A provider number may outlast a change in ownership or facilities.</p>'+
         '<p>For a direct check of the 2024 filing, subtract '+end("expense",money)+' in expenses from '+end("revenue",money)+' of net patient revenue. The difference is '+end("calculated_service_income",money)+', matching line 5 of Worksheet G-3, row '+num(last.source_row)+'.</p>');
   }
+  // The appendix gives ranks and names. CMS supplies the IDs and stays.
+  // Keep the paper's 50 visible even if a hospital has no disclosed rows.
+  function rosterTable(rows) {
+    const rank=n=>n==null ? "—" : num(n);
+    const body=rows.map(r=>'<tr><th scope="row">'+esc(r.name)+
+      '<small>'+esc(r.state)+' · '+esc(r.ccn)+'</small></th><td>'+rank(r.rank)+
+      '</td><td>'+rank(r.independentRank)+'</td><td>'+(r.stays==null?"Unknown":num(r.stays))+'</td></tr>').join("");
+    return '<table class="hsRoster"><thead><tr><th scope="col">Hospital</th><th scope="col">Paper</th>'+
+      '<th scope="col">Ours</th><th scope="col">Stays</th></tr></thead><tbody>'+body+'</tbody></table>';
+  }
+
   function national(state,api) {
+    const published=state.markupRoster===0;
     const matched=state.markupMode===0;
-    const row=markup.rows.find(r=>r.mode===(matched?"matched":"pooled"));
-    const val=numbers(api,"markup",row,row.mode);
-    const [key,title]=[["charge","Billed charges"],["medicare","Medicare share"],["total","Total payment"]][state.markupMeasure];
+    // Preserve the original two mode keys so saved independent comparisons
+    // keep their meaning. All four cells use the same FY2012 claims release.
+    const mode=(published?"published_":"")+(matched?"matched":"pooled");
+    const row=markup.rows.find(r=>r.mode===mode);
+    const val=numbers(api,"markup",row,mode);
+    const [key,title]=[["charge","Billed charges"],["medicare","Medicare payment"],["total","Total payment"]][state.markupMeasure];
     const peer="peer_"+key, diff=key+"_pct";
     const max=Math.max(row[key],row[peer]);
     const compare=(name,field)=>'<div class="hsCompare"><span>'+name+'</span>'+bar(row[field],max)+'<b>'+val(field,money)+'</b></div>';
-    return '<p class="hsLead">Bai and Anderson found 50 hospitals billing about ten times their allowable costs. I ranked hospitals using our 2012 filings. Bayonne came third at 12.53× cost. How did our top 50 compare with their peers?</p>'+
+    const {roster,extras}=markup.published;
+    const changes=roster.filter(r=>r.independentRank==null || r.independentRank>50).concat(extras);
+    const appendix=link("https://www.murphy.senate.gov/imo/media/doc/50%20Hospitals%20with%20Highest%20Markups.pdf#page=1","Appendix A");
+    return '<p class="hsLead">Bai and Anderson found 50 hospitals billing about ten times their costs. I rebuilt the list from CMS filings and matched <strong>'+markup.overlap+' of 50</strong>. Do the other two change the answer?</p>'+
+      '<div class="hsSwitch">'+api.choose("markupRoster",["Published 50","Our 50"],"Which high-markup hospitals to compare")+'</div>'+
+      '<p class="hsNote hsCoverage">'+val("leaders")+' hospitals · '+val("stays")+' stays. '+
+        (published?'CMS published no stays here for Texas General.':'All 50 appear in the claims file.')+'</p>'+
       '<div class="hsSwitch">'+api.choose("markupMeasure",["Charges","Medicare share","Total paid"],"Compare amounts per stay")+'</div>'+
-      '<div class="hsNational" aria-live="polite"><div class="hsYearHead"><span>'+title+' per stay</span><b>'+val(diff,n=>pct(n,1),true)+'</b></div>'+
-      compare("High markup",key)+compare("Other hospitals",peer)+'</div>'+
+      '<div class="hsNational" aria-live="polite"><div class="hsYearHead"><span>'+title+' per stay</span><b>'+val(diff,pct,true)+'</b></div>'+
+      compare(published?"Published list":"Our list",key)+compare("Other hospitals",peer)+'</div>'+
       '<div class="hsSwitch">'+api.choose("markupMode",["Same mix of stays","Each group’s mix"],"How to weight the comparison hospitals")+'</div>'+
-      '<p class="hsLead">'+(matched ? 'I gave '+val("peers")+' peers the same mix of states and diagnosis groups as the 50.':
-        'Each group keeps its own mix of stays. The comparison now includes '+val("peers")+' other hospitals.')+
-        ' Charges were '+val("charge_pct",n=>n.toFixed(1)+"%")+' higher. Medicare paid '+val("medicare_pct",n=>Math.abs(n).toFixed(1)+"%")+' less per stay.</p>'+
-      '<p class="hsNote">Independent sample · '+val("stays")+' disclosed stays at the 50. Only '+val("aligned")+' of their filings cover the exact claims period.</p>'+
+      '<p class="hsLead">'+(matched?'With the same mix of states and diagnoses, these hospitals':'With each group’s own mix of stays, these hospitals')+
+        ' billed '+val("charge_pct",n=>n.toFixed(2)+"%")+' more per stay. Medicare paid '+val("medicare_pct",n=>Math.abs(n).toFixed(2)+"%")+' less.</p>'+
       hints(api,"markup")+
-      notes(api,"markup","How did you choose these 50?",
+      api.detail("Which hospitals changed?",'<p>Bayonne ranked second in '+appendix+' and third in our filings. Four hospitals account for the difference in membership.</p>'+
+        rosterTable(changes)+
+        '<p>Texas General’s five-month filing fell outside our screen. Its missing claims stay unknown. Lake Granbury missed our cutoff by one place. A dash means no rank on that list.</p>'+
+        '<details><summary>See all 50 hospitals in publication order</summary>'+rosterTable(roster)+'</details>')+
+      notes(api,"markup","What do the numbers tell us?",
+        '<p>The choice of peers matters more than the two changes in membership. On the published list, the Medicare gap shrinks from 16.05% to 3.03% when we compare the same mix of states and diagnoses.</p>'+
         '<p>The '+link("https://www.healthaffairs.org/doi/abs/10.1377/hlthaff.2014.1414","Health Affairs study")+
-        ' ranked hospitals by charges divided by Medicare-allowable costs. Its authors distinguished charges from payment. I selected my own leaders from 3,538 eligible reports using columns 8 and 5 on Worksheet C, line 202. The original sample had 4,483 hospitals. The reporting dates and worksheet references deserve a separate check.</p>'+
-        '<p>I used the 100 most common groups in federal FY2012. CMS omits small groups. The weighted comparison covers '+val("cells")+' state and diagnosis pairs. Patients can still differ within a group, and Medicare adjusts payments for other reasons. This comparison cannot tell us why payments differed.</p>'+
+        ' compared hospital-wide charges with Medicare-allowable costs. This follow-up asks what Medicare paid for inpatient stays. The two questions use different data.</p>'+
+        '<p>I matched the appendix to CMS provider numbers. Our separate ranking used Worksheet C, line 202, columns 8 and 5 for 3,538 hospitals. The study included 4,483. Only '+val("aligned")+' of the selected filings cover the exact claims dates.</p>'+
+        '<p>In federal FY2012, CMS reported the 100 most common inpatient diagnosis groups and omitted small counts. This comparison uses '+val("peers")+' peers'+
+          (matched?' across '+val("cells")+' state and diagnosis pairs':' with their own mix of stays')+'. Wages, teaching payments, and patient needs can still differ. These figures cannot tell us what private insurers paid.</p>'+
         '<p>'+source("roster","Check the provider selection")+'</p>');
   }
 
@@ -258,10 +289,10 @@ const hospitalStories = (() => {
     const bay=step==="bayonne";
     const view=bay ? state.bayView : state.incomeView;
     const pages=bay?[billing,timeline,national]:[margins,outcomes,funding];
-    const titles=bay ? ["Was the priciest hospital paid the most?","Did high charges mean high profits?","Do high markups mean higher payments?"] :
+    const titles=bay ? ["Most expensive for whom?","Did high charges mean high profits?","Did Medicare pay more?"] :
       ["How did hospital profits hold up in 2020?","Who earned more as stays fell?","How much of the increase could funding cover?"];
     const labels=bay?["The ranking","The finances","National test"]:["The study","Net income","Funding"];
-    const eyebrow=bay ? (view===2?"National comparison / FY2012":"Bayonne, NJ / Hospital billing") : "Hospital income / JAMA Health Forum";
+    const eyebrow=bay ? (view===2?"Extreme markup / FY2012":"Bayonne, NJ / Hospital billing") : "Hospital income / JAMA Health Forum";
     return '<div class="hs">'+api.heading(eyebrow,titles[view])+
       '<div class="hsSections">'+api.choose(bay?"bayView":"incomeView",labels,"Investigation sections")+'</div>'+
       pages[view](state,api)+'</div>';
