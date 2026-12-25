@@ -24,7 +24,7 @@ TIMEOUT = 5
 LIMIT = 200
 ASSETS = frozenset("""
 site/stack-guide.css site/stack-guide.js
-site/catalog.html site/catalog.css site/catalog.js site/query-plan.js site/datavibes.css
+site/catalog.html site/catalog.css site/catalog.js site/vendor/datavibes-editor.js site/vendor/datavibes-editor.css site/datavibes.css
 site/theme.css site/theme.js site/launchpad.js site/medallion.js site/datavibes.svg
 site/vendor/dm-sans-latin.woff2 site/vendor/dm-sans-license.md
 site/vendor/dm-mono-latin.woff2 site/vendor/dm-mono-license.md

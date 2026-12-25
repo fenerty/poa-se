@@ -91,9 +91,11 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
     const checkRevision=href=>assert.equal(new URL(href).searchParams.get("v"),revision,href);
     checkRevision(await page.locator("#presentation").getAttribute("src"));
     assert.equal(await page.locator("header .byline").getAttribute("href"),"https://apf.fyi/");
-    assert.match(await page.locator("#overview").innerText(),/vibe coding/i);
-    assert.ok((await page.locator("#overview").textContent()).includes(
-      "A small standard error won’t catch a mistake that was present on admission."));
+    assert.equal(await page.locator("#overview h1").innerText(),"Can we trust the data?");
+    assert.equal(await page.locator(".analysisIntro .intro").innerText(),
+      "The math in the CMS file checks out.\nSo why do the records disagree?");
+    assert.match(await page.locator("#stackSummary").innerText(),/trace its lineage, and run the SQL/);
+    assert.equal(await page.locator("#overview a").count(),0);
     await chapter("dashboard");
     await shot("pair-initial");
     await result(/^1(?:\.0+)?$/);
@@ -102,7 +104,8 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
       links.length>0 && links.every(link=>link.target==="_blank" && link.relList.contains("noopener"))));
     await fits();
     await work('#metricCheck[data-state="match"]').filter({hasText:"+1.00%"}).waitFor();
-    for (const [width,height] of [[1100,675],[1280,720],[1920,1050],[1440,900]]) {
+    await page.evaluate(()=>document.fonts.ready.then(()=>true));
+    for (const [width,height] of [[1100,675],[1280,720],[1907,1000],[1920,1050],[2560,1440],[1440,900]]) {
       await page.setViewportSize({width,height});
       const catalog = await el("#catalogFrame").boundingBox(), analysis = await el("#reading").boundingBox();
       const question=await page.locator("#overview h1").boundingBox();
@@ -116,6 +119,10 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
       assert.ok(trace.x>=question.x+question.width && trace.x+trace.width<=logo.x);
       const leftCopy=await page.locator(".analysisIntro .intro").boundingBox();
       const rightCopy=await page.locator("#stackSummary").boundingBox();
+      const lines=await page.locator(".analysisIntro .intro,#stackSummary").evaluateAll(nodes=>
+        nodes.map(n=>Math.round(n.getBoundingClientRect().height/parseFloat(getComputedStyle(n).lineHeight))));
+      assert.deepEqual(lines,[2,2],"Both introductions should wrap to two lines at "+width+"px");
+      assert.ok(Math.abs(leftCopy.y-rightCopy.y)<1,"Align the first lines across both panes");
       assert.ok(trace.x>=leftCopy.x+leftCopy.width+10 && trace.x+trace.width+10<=rightCopy.x);
       assert.ok(trace.y<=leftCopy.y && trace.y+trace.height>=leftCopy.y+leftCopy.height);
       assert.equal(await page.locator(".introTrace .plate").count(),3);
@@ -741,6 +748,49 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
     assert.deepEqual(await page.locator(".introTrace .signal,.introTrace .scan,.introFlow .packet")
       .evaluateAll(nodes=>nodes.map(n=>getComputedStyle(n).animationName)),["none","none","none"]);
     assert.equal(requests.slice(mobileStart,afterPhone).filter(s=>/\.parquet|\.wasm\.gz/.test(s)).length,0);
+    player=page.frameLocator("#presentation");
+    await result(/^1(?:\.0+)?$/);
+    assert.equal(await work("#sql").evaluate(()=>window.datavibes.revision),require("../config/datavibes.lock.json").commit);
+    const startSQL=await work("#sql").inputValue();
+    await page.locator("#compareStack").click();
+    await page.locator("#stackDbt").click();
+    const file=path=>work('#workfiles[data-path="dbt/'+path+'.sql"]');
+    await file("tests/maine_worksheet").waitFor();
+    await work("#ws-related").click();
+    await file("models/maine_revenue").waitFor();
+    await work("#ws-related").click();
+    await file("tests/maine_worksheet").waitFor();
+    assert.equal(await work("#sql").inputValue(),startSQL);
+    await shot("dbt-source");
+    if (root || live) {
+      await work("#ws-replay").click();
+      const passed=work('#metricCheck[data-state="match"]').filter({hasText:"Passed · 0 failing rows"});
+      await passed.waitFor({timeout:60000});
+      const sql=await work("#sql").inputValue();
+      assert.match(sql,/warehouse\.financial_cells/);
+      assert.doesNotMatch(sql,/read_parquet|\{\{/);
+      await shot("dbt-passed");
+      await work("#sql").fill(sql.replace("6783996949","6783996950"));
+      await work("#run").click();
+      await result(/Population or revenue changed/);
+      assert.equal(await passed.count(),0);
+      await work("#sourceSQL").click();
+      await work("#ws-replay").click();
+      await passed.waitFor();
+      await work("#examples").selectOption("dbt-draft-1");
+      assert.match(await work("#sql").inputValue(),/6783996950/);
+      assert.equal(await work("#results tbody tr").count(),0);
+      await work("#examples").selectOption("maine-dbt");
+      await passed.waitFor();
+      await work("#reset").click();
+      await passed.waitFor();
+      await work("#sourceSQL").click();
+      await file("tests/maine_worksheet").waitFor();
+    } else {
+      assert.equal(await work("#ws-replay").isVisible(),false);
+      assert.match(await work("#ws-edition").innerText(),/Source only/);
+    }
+    await fits();
     // Include chapter links, picker jumps, and the two alternate phone routes.
     for (const href of requests) {
       const {pathname,searchParams}=new URL(href);

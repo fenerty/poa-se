@@ -7,18 +7,18 @@
   <meta name="description" content="Austin P. Fenerty uses public hospital records to test a revenue ranking, check Maine’s reported surplus, and reproduce a published study.">
   <link rel="icon" href="favicon.svg">
   <script src="theme.js?v=vibes1"></script>
-  <link rel="stylesheet" href="financial.css?v=rosters2">
+  <link rel="stylesheet" href="financial.css?v=dv3">
   <link rel="stylesheet" href="datavibes.css?v=study1">
   <link rel="stylesheet" href="filing-trace.css?v=lab1">
   <link rel="stylesheet" href="theme.css?v=vibes1">
-  <link rel="stylesheet" href="stack-guide.css?v=rosters2">
-  <script defer src="stack-guide.js?v=rosters2"></script>
+  <link rel="stylesheet" href="stack-guide.css?v=dv1">
+  <script defer src="stack-guide.js?v=dv1"></script>
   <!-- One verified projection serves all chapters, even when opened offline. -->
   <script defer src="financial-release.js"></script>
   <script defer src="filing-trace.js?v=lab1"></script>
-  <script defer src="financial.js?v=rosters2"></script>
-  <script defer src="paired-evidence.js?v=rosters2"></script>
-  <script defer src="paired-story.js?v=rosters2"></script>
+  <script defer src="financial.js?v=dv3"></script>
+  <script defer src="paired-evidence.js?v=dv3"></script>
+  <script defer src="paired-story.js?v=dv3"></script>
 </head>
 <body class="financial">
   <header>
@@ -53,9 +53,9 @@
   <template id="intro">
     <section id="overview" aria-label="Explore the healthcare data warehouse">
       <div class="analysisIntro">
-        <h1>Can we <em>trust</em> the numbers?</h1>
-        <p class="intro">A small <em>standard error</em> won’t catch a mistake that was <em>present on admission</em>. I built this healthcare data warehouse to trace each figure back to its source.</p>
-        <button id="readMargin" aria-haspopup="dialog" aria-controls="marginGuide">What’s behind Maine’s 1%? <span aria-hidden="true">→</span></button>
+        <h1>Can we <em>trust</em> the data?</h1>
+        <p class="intro">The math in the CMS file checks out.<br>So why do the records disagree?</p>
+        <button id="readMargin" aria-haspopup="dialog" aria-controls="marginGuide">See how Maine’s 1% adds up <span aria-hidden="true">→</span></button>
       </div>
       <!-- Each signal travels the same route, under the storage plate.
            Keep the path inline so the root page and offline ZIP agree. -->
@@ -108,7 +108,7 @@
       </svg>
       <aside class="stackIntro">
         <h2 class="vibeType"><img src="datavibes.svg?v=routes1" width="43" height="43" alt="">datavibes</h2>
-        <p id="stackSummary">Databricks inspired this SQL workspace. Vibe coding inspired the name. <span>Pick a dashboard figure and edit its SQL. This offline edition uses SQLite.</span></p>
+        <p id="stackSummary">Go behind the dashboard. Pick a number, trace its lineage, and run the SQL yourself.</p>
         <button id="compareStack" aria-haspopup="dialog" aria-controls="stackGuide">Compare the open-source stack <span aria-hidden="true">→</span></button>
       </aside>
     </section>

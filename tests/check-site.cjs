@@ -384,7 +384,8 @@ for(const f of ["site/library.html","site/dashboard.html","site/reconciliation.h
     for(const anchor of ['id="claims"','id="claimsSources"','href="claims.html','href="../docs/claims.md"','href="../docs/claims-methods.md"'])assert.ok(s.includes(anchor),f+" missing "+anchor);
     assert.ok(s.includes('src="ledger-inputs.js"'));
     assert.doesNotMatch(s,/src="(?:mission|study|panel)-data\.js"/);
-    for(const name of ["release","sources","opportunities","roadmap","evidence"])assert.ok(s.includes('src="'+name+'.js"'));
+    for(const name of ["release","sources","opportunities","roadmap","evidence"])
+      assert.match(s,new RegExp('src="'+name+'\\.js(?:\\?v=[a-z0-9]+)?"'),f+" missing "+name);
     for(const anchor of ['id="proof"','href="proof.html?report=811195"','href="reversals.html?case=PA-CAH-2024"'])assert.ok(s.includes(anchor),f+" missing "+anchor);
   }
   if(/^site\/(tracker|guide|proof|reversals|dashboard)\.html$/.test(f)){

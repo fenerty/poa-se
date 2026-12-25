@@ -49,7 +49,9 @@ const byline="Austin P. Fenerty";
   assert.equal(await p.evaluate(()=>document.baseURI),base+"site/financial.html");
   assert.match(await p.locator(".brand small").innerText(),/A second opinion on\s+U\.S\. healthcare data\./);
   assert.equal(await p.locator(".byline").innerText(),byline);
-  assert.match(await p.locator("#story").innerText(),/warehouse/i);
+  await p.getByRole("region",{name:"Explore the healthcare data warehouse"}).waitFor();
+  assert.equal(await p.locator("#overview h1").innerText(),"Can we trust the data?");
+  assert.match(await p.locator("#stackSummary").innerText(),/Go behind the dashboard/);
   await pairedHome();
   await p.goto(base+"site/financial.html?view=compact#start");
   // Bookmarks and the old Exit target must resolve to the modern home.

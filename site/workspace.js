@@ -110,6 +110,13 @@
     for (const part of ["poa-se", ...parts.slice(0, -1)]) name.append(node("span", part));
     name.append(node("strong", parts.at(-1)));
     byId("purpose").textContent = file.purpose;
+    const test = file.path === "dbt/tests/maine_worksheet.sql";
+    byId("dbt").hidden = !test && file.path !== "dbt/models/maine_revenue.sql";
+    byId("related").textContent = test ? "View model" : "View test";
+    byId("related").onclick = () => {
+      window.openProjectFiles(test ? "dbt/models/maine_revenue.sql" : "dbt/tests/maine_worksheet.sql",1);
+      byId("name").focus({preventScroll:true});
+    };
     byId("code").replaceChildren(sourceLines(file));
     const count = byId("code").childElementCount;
     byId("type").textContent = file.language + " · " + count + " lines · Read-only";
@@ -174,7 +181,7 @@
     list.scrollTop = !filter && active ? Math.max(active.offsetTop + active.offsetHeight - list.clientHeight, 0) : 0;
   }
 
-  function init() {
+  function init(replay) {
     // Only static application markup is parsed. Paths, search text, and all
     // source tokens enter the document as plain text or DOM properties.
     root.innerHTML = [
@@ -186,6 +193,8 @@
       '<div id="ws-tree"></div></div>',
       '<div id="ws-reader"><div class="ws-heading"><h2 id="ws-name" tabindex="-1"></h2><span id="ws-status" role="status"></span>',
       '<button id="ws-copy">Copy file</button></div><p id="ws-purpose"></p>',
+      '<div id="ws-dbt" hidden><button id="ws-related"></button>',
+      '<button id="ws-replay" hidden>Replay test SQL</button><span id="ws-edition"></span></div>',
       '<div class="ws-controls"><select id="ws-outline" aria-label="Jump to definition"></select>',
       '<form id="ws-jump"><label for="ws-line">Line</label>',
       '<input type="number" min="1" id="ws-line" required><button>Go</button></form>',
@@ -197,6 +206,14 @@
       '<a id="ws-download">Download original file</a></div></details></div></div>'
     ].join("");
     byId("find").oninput = tree;
+    if (replay) {
+      byId("replay").hidden = false;
+      byId("replay").disabled = document.getElementById("run").classList.contains("stop");
+      byId("replay").onclick = replay;
+      byId("edition").textContent = "dbt Core "+window.POA_DBT.dbt_version+" built the model locally. Replay runs the compiled SQL in DuckDB.";
+    } else {
+      byId("edition").textContent = "Source only in this edition. Run dbt build with the full financial release.";
+    }
     byId("browse").onclick = () => toggleTree(byId("browse").getAttribute("aria-expanded") !== "true");
     byId("outline").onchange = event => {
       selectLine(event.target.value);
@@ -231,12 +248,12 @@
     };
   }
 
-  window.openProjectFiles = (path, line) => {
+  window.openProjectFiles = (path, line, replay) => {
     if (!files.size) {
       root.textContent = "Project files are missing. Reload the site or open a complete offline edition.";
       return;
     }
-    if (!current) init();
+    if (!current) init(replay);
     // Keep the active file, search, and reading position when returning
     // from SQL. Close the mobile drawer so both panels open on the content.
     toggleTree(false);

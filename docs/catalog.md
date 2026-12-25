@@ -6,6 +6,12 @@ The [homepage](../site/financial.html) opens the analysis on the left and a larg
 
 Both introductory guides open over the whole window. **Compare the open-source stack** and the question mark in datavibes open the same comparison. Choose a cloud platform to change the proposed design. Close the guide to keep your place, or choose **Explore table lineage** or **View Maine’s dbt test** to inspect the existing workspace.
 
+## What does the Maine dbt test establish?
+
+Open **Compare the open-source stack**, select [View Maine’s dbt test](../site/catalog.html?panel=dbt), and choose **View model**. The model keeps 17 reports. Only 15 have matching identifiers for the worksheet checks. Two reports with different IDs retain their summary revenue and contribute no worksheet amounts. The [local dbt build](../dbt/README.md) checks the population, $6,783,996,949 in revenue, the matched worksheets, and the repeated subtotal. A passing test cannot settle whether the amount belongs on both lines.
+
+On Pages, **Replay test SQL** opens a separate editable query. DuckDB-Wasm runs the SQL compiled by dbt Core against the three public financial tables. The first replay after the dashboard reads about 21 MB of additional Parquet. Each returned row is a failure. Change the expected total to `6783996950` and choose **Run**. One check now fails. **Reset** restores the reviewed SQL. Replaying from the source again preserves edits as a separate draft. The ZIP and private viewer show the original model and test without offering a browser replay.
+
 ## Follow the dashboard and the code together
 
 Use the chapter picker to jump to the Maine ranking, a Medicare comparison, or a research replication. On smaller screens, **Side by side** alternates each chapter with its evidence. Choose **Engineering** or **Analytics** to stay on one side as you advance.
@@ -176,7 +182,7 @@ In [datavibes](../site/catalog.html?group=medallion&panel=lineage), select **Med
 
 Bronze preserves original source files and capture receipts locally. The typed worksheet mirror `warehouse.financial_cells` belongs to Silver. Gold includes `warehouse.financial_ranking`. The offline ZIP separately labels 459 selected worksheet values `bronze.worksheet_cells`. Its three schema names describe that smaller projection.
 
-I vibe coded datavibes so you could try a [Databricks SQL editor](https://docs.databricks.com/aws/en/sql/user/sql-editor/) workflow in a browser. The wave mark and layout belong to this independent project. The workspace follows the [Databricks typography guide](https://brand.databricks.com/) and uses the fonts, control sizes, and theme colors from [design system 2.0.21](https://www.npmjs.com/package/@databricks/design-system/v/2.0.21). We bundle [DM Sans](../site/vendor/dm-sans-license.md) and [DM Mono](../site/vendor/dm-mono-license.md) locally. The build verifies both font files and their licenses.
+I built [datavibes](https://github.com/fenerty/datavibes) to try a [Databricks SQL editor](https://docs.databricks.com/aws/en/sql/user/sql-editor/) workflow in a browser. The [embedded build](../config/datavibes.lock.json) uses its editor markup, syntax highlighting, results grid, charts, query plan, and base styles. POA:SE supplies the warehouse connection, evidence links, read-only controls, and dbt replay. Visitors load all editor assets from the publication. The workspace follows the [Databricks typography guide](https://brand.databricks.com/) and uses the fonts, control sizes, and theme colors from [design system 2.0.21](https://www.npmjs.com/package/@databricks/design-system/v/2.0.21). We bundle [DM Sans](../site/vendor/dm-sans-license.md) and [DM Mono](../site/vendor/dm-mono-license.md) locally. The build verifies both font files and their licenses.
 
 | Here | Enterprise counterpart |
 | --- | --- |

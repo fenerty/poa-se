@@ -1,35 +1,5 @@
-/* Databricks design system 2.0.21 system colors and base control sizes.
-   datavibes.css owns the local fonts. Syntax and medallion accents stay
-   legible on top of the selected row and highlighted calculation. */
-:root {
-  --ink:#161616; --quiet:#6f6f6f; --blue:#0e538b; --teal:#277c43; --rust:#c82d4c;
-  --rule:#ebebeb; --edge:#cbcbcb; --wash:rgb(82 82 82 / .08); --fog:#f7f7f7; --surface:#fff; --shell:var(--fog);
-  --action:#2272b4; --on-action:#fff; --action-hover:#0e538b; --pressed:#04355d; --focus:#2272b4;
-  --hover:rgb(82 82 82 / .04); --highlight:#fff3d8; --number:#a63d10; --comment:#5b6d80;
-  --bronze:#8e4516; --silver:#445870; --gold:#805500; --purple:#7446a2;
-  font:13px/20px var(--ui); color:var(--ink); background:var(--shell);
-}
-:root[data-theme="dark"] {
-  --ink:#e8ecf0; --quiet:#92a4b3; --blue:#8acaff; --teal:#3ba65e; --rust:#e65b77;
-  --rule:#1f272d; --edge:#37444f; --wash:rgb(189 205 219 / .08); --fog:#1f272d; --surface:#11171c; --shell:var(--fog);
-  --action:#4299e0; --on-action:#11171c; --action-hover:#8acaff; --pressed:#bae1fc; --focus:#8acaff;
-  --hover:rgb(189 205 219 / .04); --highlight:#48391e; --number:#ffac82; --comment:#9caebd;
-  --bronze:#f5b380; --silver:#c6d5e7; --gold:#ffcf65; --purple:#dcb5ff;
-}
-* {box-sizing:border-box; min-width:0}
-html {scrollbar-gutter:stable}
-body {margin:0; padding:0 12px; font-variant-numeric:tabular-nums}
-h1,h2,h3,p,pre {margin:0}
-button,select,input {font:inherit; color:inherit; background:var(--surface); border:1px solid var(--edge); border-radius:4px; padding:5px 11px}
-button,select {font-weight:600}
-button,select,summary {cursor:pointer}
-button:disabled {opacity:.6; cursor:wait}
-button:hover,select:hover {border-color:#889dbb; background:var(--fog)}
-button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,.grid:focus-visible {
-  outline:2px solid var(--focus); outline-offset:1px
-}
-a {color:var(--blue); text-underline-offset:3px}
-[hidden],.mobile {display:none!important}
+/* The pinned datavibes editor provides the base theme, controls, SQL
+   editor, tables, and charts. These rules adapt them to the publication. */
 header,footer,.brand,.tools,.bar,.buttons,.resultsbar,nav,aside h2,.hint,.source,.measure {
   display:flex; align-items:center; justify-content:space-between; gap:12px
 }
@@ -168,46 +138,9 @@ nav button:focus-visible {outline-offset:-3px}
 .primary.stop::before {content:"■"}
 p {color:var(--quiet)}
 #context {margin:9px 0 13px}
-.codebox {display:flex; height:clamp(192px,30vh,440px); border:1px solid var(--rule); border-radius:7px; overflow:hidden}
-.codebox:focus-within {border-color:#5183ca; box-shadow:0 0 0 2px var(--wash)}
-.code {flex:1; position:relative}
-.codebox pre,textarea {margin:0; white-space:pre; font:14px/21px var(--mono); tab-size:2; padding:11px 14px; letter-spacing:0; font-variant-ligatures:none}
-.codebox pre {overflow:hidden; pointer-events:none}
-#lines {text-align:right; color:var(--quiet); background:var(--fog); border-right:1px solid var(--rule); min-width:44px}
-#paint,textarea {width:100%; height:100%; position:absolute; inset:0; overflow:auto}
-#paint {scrollbar-color:transparent transparent}
 #paint.showCalculation {
   background:linear-gradient(var(--highlight),var(--highlight)) 0 var(--expression-top)/100% 21px no-repeat local;
 }
-textarea {background:transparent; resize:none; color:transparent; caret-color:var(--ink); border:none; outline:none}
-textarea::selection {background:#a5cafd80; color:transparent}
-.keyword {color:var(--blue)}
-.number {color:var(--number)}
-.literal {color:var(--teal)}
-.comment {color:var(--comment)}
-.hint {font-size:12px; margin-top:6px}
-.resultsbar {justify-content:flex-start; border-top:1px solid var(--rule); margin-top:15px; padding:11px 0; min-height:55px}
-#resultTools {margin-left:auto}
-#resultTools button {font-size:13px; padding:5px 10px; color:var(--blue)}
-.warning {color:var(--rust); white-space:pre-wrap; overflow-wrap:anywhere}
-.grid,.bars {overflow:auto; max-height:390px; border:1px solid var(--rule); border-radius:7px}
-table {width:100%; border-spacing:0; font-size:14px; text-align:left}
-th,td {padding:9px 12px; vertical-align:top; white-space:pre; border-left:1px solid var(--rule)}
-th {position:sticky; z-index:1; top:0; background:var(--fog); font:600 13px/1.55 var(--mono); color:var(--ink)}
-td {border-top:1px solid var(--rule)}
-td:first-child,th:first-child {border-left:0}
-tr:hover td {background:var(--wash)}
-.numeric {text-align:right}
-.null {font:italic 13px/1.55 var(--mono); color:var(--quiet)}
-#results > p {padding:10px 0}
-.measure {justify-content:start; font-weight:600; margin-bottom:10px; overflow-wrap:anywhere}
-.measure select {max-width:50%}
-.bar .loss {background:var(--rust)}
-.bars {padding:8px 15px}
-.bars .bar {display:grid; grid-template-columns:minmax(7em,24%) 1fr minmax(7em,18%); padding:7px 0; overflow-wrap:anywhere}
-.bars b {text-align:right}
-.bars span:nth-child(2) {height:15px; position:relative; background:var(--fog)}
-.bars i {position:absolute; height:100%; background:var(--blue); border-radius:2px}
 #inspect h2 {font:600 18px var(--mono); overflow-wrap:anywhere}
 #inspect p {margin:9px 0}
 #inspect h3 {margin-bottom:10px}
