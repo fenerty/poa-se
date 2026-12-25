@@ -178,6 +178,22 @@
     const brand = document.querySelector("header .brand");
     const overview = main.querySelector("#overview");
     const buttons = document.querySelectorAll("#homeModes [data-layout]");
+    // The masthead is interactive before the player has even downloaded.
+    // A tap belongs to this visit, even if the first frame is still blank.
+    let ready = false, pendingMode;
+    function markMode(mode) {
+      document.body.dataset.pane=mode;
+      for (const b of buttons) b.setAttribute("aria-pressed",String(b.dataset.layout===mode));
+    }
+    function selectMode(mode) {
+      markMode(mode);
+      if (!ready) {
+        pendingMode=mode;
+        return;
+      }
+      send({type:"poa:layout",mode});
+    }
+    markMode(matchMedia("(max-width:1099px)").matches ? "story" : "both");
     const state = ()=>send({type:"poa:home-state",intro:!overview.hidden,theme:document.documentElement.dataset.theme});
     const theme = new MutationObserver(state);
     theme.observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
@@ -189,20 +205,24 @@
     }
     function receive({source,origin,data}) {
       if (source!==frame.contentWindow || origin!==(local ? "null" : location.origin) || !data) return;
-      if (data.type==="poa:player-ready") state();
+      if (data.type==="poa:player-ready") {
+        ready=true;
+        if (pendingMode) {
+          selectMode(pendingMode);
+          pendingMode=undefined;
+        }
+        state();
+      }
       if (data.type==="poa:stack-ready") stack.ready();
       if (data.type==="poa:stack-open") stack.open();
 
       if (data.type==="poa:intro") introduce(data.visible===true);
-      if (data.type==="poa:mode") {
-        document.body.dataset.pane=data.pane;
-        for (const b of buttons) b.setAttribute("aria-pressed",String(b.dataset.layout===data.pane));
-      }
+      if (data.type==="poa:mode" && !pendingMode) markMode(data.pane);
     }
     window.addEventListener("message",receive);
     brand.onclick = e=>{ e.preventDefault(); introduce(true); };
     toggle.onclick = ()=>introduce(overview.hidden);
-    for (const b of buttons) b.onclick = ()=>send({type:"poa:layout",mode:b.dataset.layout});
+    for (const b of buttons) b.onclick = ()=>selectMode(b.dataset.layout);
     main.querySelector("#compareStack").onclick = stack.open;
     // Explain the opening cohort, even when the visitor has changed the
     // filters. Opening and closing this guide never navigates either pane.

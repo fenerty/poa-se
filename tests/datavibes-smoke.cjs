@@ -13,10 +13,15 @@ const lock = JSON.parse(readFileSync(resolve(root,"config/datavibes.lock.json"),
 assert.equal(lock.repository,"fenerty/datavibes");
 assert.match(lock.commit,/^[0-9a-f]{40}$/);
 
-async function check(browser, offlineSite) {
+async function check(browser, offlineSite, coldPhone=false) {
   const edition = offlineSite ? "ZIP" : "Pages";
   const url = offlineSite ? pathToFileURL(resolve(offlineSite,"financial.html")).href : base;
-  const context = await browser.newContext({viewport:{width:1440,height:900},serviceWorkers:"block"});
+  const device = coldPhone ? {viewport:{width:390,height:844},isMobile:true,hasTouch:true} :
+    {viewport:{width:1440,height:900}};
+  const context = await browser.newContext({...device,serviceWorkers:"block"});
+  const playerRequest = request=>new URL(request.url()).pathname==="/poa-se/site/paired.js";
+  let release;
+  const gate = coldPhone && new Promise(resolve=>{ release=resolve; });
   const errors = [];
   try {
     // Only the staged tree can satisfy web requests, including worker fetches.
@@ -28,6 +33,7 @@ async function check(browser, offlineSite) {
       const href = route.request().url();
       if (!offlineSite && href.startsWith(base)) {
         const file = resolve(root,new URL(href).pathname.slice("/poa-se/".length) || "index.html");
+        if (coldPhone && playerRequest(route.request())) await gate;
         if (file.startsWith(root+sep)) return route.fulfill({path:file});
       }
       errors.push("Blocked request "+href);
@@ -41,6 +47,32 @@ async function check(browser, offlineSite) {
     const work = player.frameLocator("#catalogFrame");
     const sql = work.locator("#sql");
     const margin = work.locator('#metricCheck[data-state="match"]').filter({hasText:"+1.00%"});
+    if (coldPhone) {
+      // Hold the player before it can listen to the masthead's first message.
+      // The initial touch must be acknowledged now and applied on readiness.
+      await Promise.all([page.waitForRequest(playerRequest),page.goto(url,{waitUntil:"domcontentloaded"})]);
+      const engineering = page.locator('#homeModes [data-layout="sql"]');
+      const analytics = page.locator('#homeModes [data-layout="story"]');
+      await engineering.tap();
+      assert.equal(await engineering.getAttribute("aria-pressed"),"true","First tap while paired.js is pending");
+      release();
+      await player.locator("#catalogFrame").waitFor();
+      await sql.waitFor();
+      await margin.waitFor({timeout:30000});
+      assert.equal(await player.locator("#reading").isVisible(),false);
+      assert.equal(await engineering.getAttribute("aria-pressed"),"true");
+      await analytics.tap();
+      await story.locator("#story.dashboard").waitFor();
+      assert.equal(await analytics.getAttribute("aria-pressed"),"true");
+      assert.equal(await player.locator("#catalogFrame").isVisible(),false);
+      await engineering.tap();
+      await margin.waitFor();
+      assert.equal(await engineering.getAttribute("aria-pressed"),"true");
+      assert.equal(await player.locator("#reading").isVisible(),false);
+      assert.deepEqual(errors,[]);
+      console.log("Pages cold phone touch and repeat tab changes passed");
+      return;
+    }
     await page.goto(url);
     await story.locator("#story.dashboard").waitFor();
     await sql.waitFor();
@@ -114,6 +146,7 @@ async function check(browser, offlineSite) {
     assert.deepEqual(errors,[]);
     console.log(edition+" datavibes smoke passed",lock.commit);
   } finally {
+    release?.();
     await context.close();
   }
 }
@@ -122,6 +155,7 @@ async function check(browser, offlineSite) {
   const browser = await chromium.launch({headless:true,executablePath:process.env.MOC_BROWSER || process.env.DV_BROWSER});
   try {
     await check(browser);
+    await check(browser,undefined,true);
     if (process.env.MOC_SITE) await check(browser,process.env.MOC_SITE);
   } finally {
     await browser.close();

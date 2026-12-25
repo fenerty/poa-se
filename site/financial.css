@@ -232,7 +232,8 @@ body.presenting header {
 .presenting header small {font-size:.8rem;margin-top:2px}
 .presenting .tools {justify-content:flex-end}
 .presenting #homeModes {
-  display:flex;padding:3px;gap:2px;border-radius:8px;background:var(--wash);border:1px solid var(--rule)
+  display:flex;padding:3px;gap:2px;border-radius:8px;background:var(--wash);border:1px solid var(--rule);
+  touch-action:manipulation
 }
 .presenting #homeModes button,.presenting #toggleIntro {
   display:flex;align-items:center;justify-content:center;gap:6px;min-height:34px;
