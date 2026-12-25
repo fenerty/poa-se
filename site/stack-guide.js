@@ -69,7 +69,7 @@ function createStackGuide(onAction, local) {
         <p>Open <b>Project files</b> to read the source. Return to <b>SQL editor</b> for your draft and results. Closing the workspace clears your edits.</p>
         <p>The Medicare tables count discharges. One patient can have several stays. Suppressed values remain missing.</p>
       </details>
-      <p class="credit">I wanted you to try the warehouse without setting up a cluster, so I vibe coded datavibes. An independent project by Austin P. Fenerty.</p>
+      <p class="credit">This workspace uses the editor from <a href="https://apf.fyi/datavibes/">datavibes</a>, an open-source project by Austin P. Fenerty. POA:SE connects it to the hospital records, project files, and dbt test.</p>
       <div id="stackNotes"><a href="../docs/catalog.md">Build and validation notes</a><a href="vendor/dm-sans-license.md">Font license</a></div>
     </div>
   </dialog>

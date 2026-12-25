@@ -7,9 +7,9 @@ import zipfile
 import re
 import posixpath
 if __package__:
-    from . import capture, catalog, claims_receipt, financial_receipt, inpatient_receipt, ledger_inputs, portfolio_inputs, study_replay, study_years, outpatient, benchmark, interval_replay, withdrawal, interval_join, roster, interval_width, hospital_studies, markup_study, workspace
+    from . import capture, catalog, datavibes, dbt_replay, claims_receipt, financial_receipt, inpatient_receipt, ledger_inputs, portfolio_inputs, study_replay, study_years, outpatient, benchmark, interval_replay, withdrawal, interval_join, roster, interval_width, hospital_studies, markup_study, workspace
 else:
-    import capture, catalog, claims_receipt, financial_receipt, inpatient_receipt, ledger_inputs, portfolio_inputs, study_replay, study_years, outpatient, benchmark, interval_replay, withdrawal, interval_join, roster, interval_width, hospital_studies, markup_study, workspace
+    import capture, catalog, datavibes, dbt_replay, claims_receipt, financial_receipt, inpatient_receipt, ledger_inputs, portfolio_inputs, study_replay, study_years, outpatient, benchmark, interval_replay, withdrawal, interval_join, roster, interval_width, hospital_studies, markup_study, workspace
 
 ROOT=Path(__file__).resolve().parents[1]
 PAGES="library dashboard reconciliation relationships observatory dempsey retirement connecticut federal wage payments ancillary retained arizona staffing labor holy-family profitability california origins trace campus editions news explore proof reversals national profile integrity signals community events index history mission study transitions guide tracker".split()
@@ -371,7 +371,7 @@ def collect():
     paths+=["docs/"+d+".md" for d in DOCS]+["PLAN.md","data/monitor/latest.json"]
     paths+=["site/stack-guide.css","site/stack-guide.js"]
     paths+=["site/paired.html","site/paired.css","site/paired.js","site/paired-story.js","site/paired-evidence.js"]
-    paths+=["site/filing-trace.js","site/filing-trace.css","site/query-plan.js","site/datavibes.css"]
+    paths+=["site/filing-trace.js","site/filing-trace.css",datavibes.JS,datavibes.CSS,datavibes.LOCK,"pipeline/datavibes.py","site/datavibes.css"]
     paths+=["site/financial.html","site/financial.js","site/financial.css","site/financial-release.js",
             "docs/financial.md","tests/test_warehouse_readiness.py"]
     # The landing page uses ten ranking records from the briefing. Only the
@@ -401,6 +401,9 @@ def collect():
     # files travel. Original CSVs, archives, and warehouse tables stay local.
     history=inpatient_receipt.decode((ROOT/"site/inpatient-release.js").read_bytes())
     dbt_config=("dbt/dbt_project.yml","dbt/profiles.yml")
+    # Include the reviewed statement as source. Only Pages loads it, since
+    # the ZIP has neither the warehouse projection nor the DuckDB engine.
+    paths += [dbt_replay.OUTPUT,"pipeline/dbt_replay.py","tests/test_dbt_replay.py","tests/test_datavibes.py"]
     paths+=["site/inpatient-release.js","config/inpatient-history.lock.json","config/claims-legacy.lock.json",
             "pipeline/inpatient.py","pipeline/inpatient_capture.py","pipeline/inpatient_receipt.py",
             "pipeline/claims_legacy.py","warehouse/inpatient_history.sql","warehouse/inpatient_research.sql",
@@ -487,6 +490,8 @@ def collect():
     markup_study.verify_public(assets)
     catalog.verify_public(assets)
     workspace.verify_public(assets)
+    datavibes.verify_public(assets)
+    dbt_replay.verify_public(assets)
     for path, digest in {
         # @databricks/design-system 2.0.21, dist/assets/fonts/dm-sans/
         # DMSans-variable.woff2. Its embedded copyright and OFL link match

@@ -16,6 +16,9 @@ class PagesEdition(unittest.TestCase):
         release = financial_receipt.fingerprint(manifest)
         selector = inpatient_receipt.script(inpatient_receipt.PREFIX, dict(id=release, manifest=manifest, view={}))
         self.portable = {
+            **{name: (pages.datavibes.ROOT / name).read_bytes()
+               for name in (pages.datavibes.JS, pages.datavibes.CSS, pages.datavibes.LOCK,
+                            pages.dbt_replay.OUTPUT, pages.dbt_replay.FINANCE, *pages.dbt_replay.SOURCES)},
             "START.html": b"offline", "READ ME.txt": b"offline",
             "site/catalog.html": (
                 b'<head><script defer src="catalog-data.js?v=b8ffc6c5"></script>'
@@ -64,6 +67,7 @@ class PagesEdition(unittest.TestCase):
             self.assertIn(pages.META, edition[page])
             self.assertNotIn(b"catalog-engine.js", edition[page])
         self.assertIn(b'warehouse-metrics.js',hosted)
+        self.assertIn(b'dbt-replay.js',hosted)
         self.assertIn(b'national-metrics.js',hosted)
         self.assertIn(b'<script defer src="duckdb.js?v=1"></script>', hosted)
         for change in (b"other.js", b"catalog-data.js"):

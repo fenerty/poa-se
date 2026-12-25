@@ -2,20 +2,9 @@
    identifiers and drafts local. Never accept executable SQL from a URL. */
 (async () => {
   "use strict";
-  const $ = id => document.getElementById(id);
+  const {$,node:make,button,paint,createQueryPlan} = window.datavibes;
   const params = new URLSearchParams(location.search);
-  const make = (tag, text, cls) => {
-    const el = document.createElement(tag);
-    if (cls) el.className = cls;
-    if (text != null) el.textContent = text;
-    return el;
-  };
   const fmt = n => n.toLocaleString("en-US");
-  const button = (text, click, cls) => {
-    const el = make("button", text, cls);
-    el.onclick = click;
-    return el;
-  };
   const full = t => t.schema + "." + t.name;
   const editor = $("sql");
   const back = $("return");
@@ -241,6 +230,34 @@ GROUP BY year;`});
     }
   }
   const starterKeys = new Set(examples.keys());
+  // Offer the compiled check only on the public warehouse it was built for.
+  // The source viewer works in every edition. Never run the displayed Jinja.
+  const dbt = warehouse && window.POA_DBT?.release===catalog.financial ? window.POA_DBT : null;
+  const testPath = "dbt/tests/maine_worksheet.sql";
+  let testDrafts = 0;
+  function replayTest() {
+    if (!dbt || busy) return;
+    const key = "maine-dbt";
+    if (!examples.has(key)) {
+      const name = "Maine · dbt worksheet test";
+      const lines = window.POA_WORKSPACE.find(f=>f.path===testPath).text.trimEnd().split("\n");
+      const amount = lines.findIndex(line=>line.includes("sum(revenue) <>")) + 1;
+      examples.set(key, {name,table:"warehouse.financial_reports",sql:dbt.sql,source:[testPath,amount,1,lines.length],
+        note:"Each row is a failed check. Change the expected revenue from 6783996949 to 6783996950 and select Run. Reset restores the compiled test."});
+      $("examples").add(new Option(name,key));
+    }
+    // Replay always means the verified statement. Keep a visitor's edited
+    // SQL as a separate draft, and never execute it on their behalf.
+    const draft = active===key ? editor.value : saved.get(key);
+    if (draft!=null && draft!==dbt.sql) {
+      const id = "dbt-draft-"+(++testDrafts), name = "Maine · Edited test "+testDrafts;
+      examples.set(id,{...examples.get(key),name});
+      saved.set(id,draft);
+      $("examples").add(new Option(name,id));
+    }
+    openQuery(key,true);
+    editor.focus({preventScroll:true});
+  }
   if (metric) examples.set("dashboard",metric);
   if (preview) examples.set("preview",{
     name:preview.state ? "Maine · State accounts" : "Maine · Published ranking",
@@ -365,7 +382,7 @@ GROUP BY year;`});
     if (name === "files") {
       if (!file && !$("workfiles").dataset.path && examples.get(active)?.source)
         [file,line] = examples.get(active).source;
-      window.openProjectFiles(file,line);
+      window.openProjectFiles(file,line,dbt ? replayTest : null);
       return;
     }
     if (name === "editor") return;
@@ -428,7 +445,7 @@ GROUP BY year;`});
       $("layerBadge").click();
       $("inspect").querySelector("h2").focus();
     } else if (action==="dbt") {
-      showPanel("files","dbt/tests/maine_worksheet.sql",1);
+      showPanel("files",testPath,1);
       document.querySelector('[data-panel="files"]').focus();
     }
   }
@@ -507,29 +524,6 @@ GROUP BY year;`});
     openQuery(key);
   };
 
-  // Overlay syntax color on a native text area. Always render input and
-  // result values as text nodes, including column aliases supplied by SQL.
-  function paint() {
-    const text = editor.value;
-    $("lines").textContent = text.split("\n").map((_, i) => i + 1).join("\n");
-    const code = $("paint");
-    code.replaceChildren();
-    const tokens = /--[^\n]*|\/\*[\s\S]*?\*\/|'(?:''|[^'])*'|"(?:""|[^"])*"|\b(?:select|where|from|like|group|order|by|join|left|inner|right|on|case|when|then|else|end|distinct|as|asc|desc|and|or|not|is|null|in|limit|offset|sum|avg|count|min|max|cast|round|nullif|coalesce|using|with|over|partition|between|having|union|all)\b|\b\d+\.?\d*\b/gi;
-    let index = 0;
-    for (const token of text.matchAll(tokens)) {
-      const s = token[0];
-      const cls = /^[-/]/.test(s) ? "comment" : /^['"]/.test(s) ? "literal" : /^\d/.test(s) ? "number" : "keyword";
-      code.append(text.slice(index,token.index), make("span",s,cls));
-      index = token.index + s.length;
-    }
-    code.append(text.slice(index) + "\n");
-    syncScroll();
-  }
-  function syncScroll() {
-    $("paint").scrollTop = $("lines").scrollTop = editor.scrollTop;
-    $("paint").scrollLeft = editor.scrollLeft;
-  }
-  editor.onscroll = syncScroll;
   editor.oninput = () => {
     paint();
     $("paint").classList.remove("showCalculation");
@@ -545,16 +539,6 @@ GROUP BY year;`});
     }
   };
   if (/Mac|iPhone|iPad/.test(navigator.platform)) $("shortcut").textContent = "⌘ + Enter to run";
-  $("copy").onclick = async () => {
-    try {
-      await navigator.clipboard.writeText(editor.value);
-      $("copy").textContent = "Copied";
-    } catch {
-      editor.select();
-      $("copy").textContent = "Use Ctrl/Cmd + C";
-    }
-    setTimeout(() => { $("copy").textContent = "Copy SQL"; },1800);
-  };
   $("examples").onchange = () => openQuery($("examples").value);
   $("reset").onclick = () => openQuery(active,true);
   function openQuery(key, reset = false, autorun = true) {
@@ -578,7 +562,7 @@ GROUP BY year;`});
         // Python aggregation beside its SQL translation for comparison.
         $("original").hidden = !python;
       }
-      $("sourceSQL").textContent = python ? "View original Python ↗" : "View original SQL ↗";
+      $("sourceSQL").textContent = file===testPath ? "View dbt test ↗" : python ? "View original Python ↗" : "View original SQL ↗";
       $("original").querySelector("h3").textContent = (python ? "Original Python" : "Original DuckDB SQL") + " · " + file + " · Lines " + first + "–" + last;
       $("original").querySelector("pre").textContent = original.text.split(/\r?\n/).slice(first-1,last).join("\n");
       $("sourceSQL").onclick = () => showPanel("files",file,line);
@@ -599,7 +583,7 @@ GROUP BY year;`});
         $("paint").style.setProperty("--expression-top",top+"px");
         $("paint").classList.add("showCalculation");
         editor.scrollTop = Math.max(0,top-editor.clientHeight/2);
-        syncScroll();
+        editor.onscroll();
       }
     }
     // Only reviewed examples auto-run. A draft might be incomplete or slow.
@@ -649,6 +633,17 @@ GROUP BY year;`});
     badge.hidden = true;
     badge.textContent = "";
     delete badge.dataset.state;
+    if (dbt && active==="maine-dbt") {
+      if (editor.value!==dbt.sql) badge.textContent = "Edited SQL · Original test paused";
+      else if (latest && submitted===dbt.sql) {
+        const failed = latest.rows.length;
+        badge.dataset.state = failed || latest.more ? "difference" : "match";
+        badge.textContent = failed ? "Failed · "+failed+(latest.more ? "+" : "")+" failing "+(failed===1 ? "row" : "rows") :
+          "Passed · 0 failing rows";
+      }
+      badge.hidden = !badge.textContent;
+      return;
+    }
     if (!comparison || comparison.id!==active) return;
     const {field,value,label} = comparison;
     if (editor.value!==examples.get(active).sql) {
@@ -682,6 +677,7 @@ GROUP BY year;`});
     $("run").textContent = value ? "Stop" : "Run";
     $("run").classList.toggle("stop", value);
     for (const id of ["reset","examples","queryTable","newQuery"]) $(id).disabled = value;
+    if ($("ws-replay")) $("ws-replay").disabled = value;
     // Coalesce clicks while the engine starts or a preset is running. Let
     // the existing worker finish once, then use its verified data buffers.
     if (!busy && waitingEvidence) {
@@ -743,6 +739,13 @@ GROUP BY year;`});
     $("queryGuide").showModal();
     $("queryGuide").scrollTop=0;
   };
+  // The warehouse's pinned DuckDB reports these measurements under the
+  // 1.x keys. The datavibes viewer expects DuckDB 2.x field names.
+  function planNode(node) {
+    return {name:node.operator_name,type:node.operator_type,extra_info:node.extra_info,
+      timing:node.operator_timing,intermediate_rows:node.operator_cardinality,
+      rows_scanned:node.operator_rows_scanned,children:node.children?.map(planNode)};
+  }
   function receive({data}) {
     if (this !== worker) return;
     if (analyzing) {
@@ -753,7 +756,7 @@ GROUP BY year;`});
       setBusy(false);
       if (submitted!==editor.value) return clearResult("Edited · Run to refresh");
       if (data.error) return planView.error(data.error);
-      return planView.render(data);
+      return planView.render({...data,plan:planNode(data.plan)});
     }
     if (data.progress) {
       $("metrics").textContent = data.progress;
@@ -774,7 +777,9 @@ GROUP BY year;`});
     if (warehouse) $("connection").textContent="DuckDB-Wasm · In browser";
     if (submitted !== editor.value) return clearResult("Edited · Run to refresh");
     if (data.error) return fail(data.error);
-    latest = data;
+    // The POA:SE workers return values rather than DuckDB type names.
+    // Never infer numeric data from text (including a CCN with leading zeros).
+    latest = {...data,types:columnTypes(data.fields,data.rows)};
     syncPlanButton();
     queryDetails(data);
     updateMetricCheck();
@@ -782,7 +787,7 @@ GROUP BY year;`});
     $("metrics").textContent = (data.more ? "First 200 rows" : n + (n === 1 ? " row" : " rows")) + " · " + data.ms + " ms"+
       (warehouse ? data.loaded ? " · "+size(data.loaded)+" loaded" : " · No new files" : "");
     $("resultTools").hidden = n === 0;
-    $("chart").hidden = !chartMeasures(data).length;
+    $("chart").hidden = !datavibes.measures(latest).length;
     showTable();
   }
   function send() {
@@ -839,81 +844,53 @@ GROUP BY year;`});
     if (typeof v !== "number" || /(^|_)year$/i.test(field)) return String(v);
     return v.toLocaleString("en-US",{maximumSignificantDigits:17});
   };
-  function grid(fields, rows, cls) {
-    const wrap = make("div", null, "grid");
-    // Short comparisons fit a phone better as label/value records. Keep
-    // column headers in the table for assistive technology at every width.
-    const stack = !cls && rows.length > 0 && rows.length <= 5 && fields.length <= 8;
-    if (stack) wrap.classList.add("short");
-    wrap.tabIndex = 0;
-    const table = make("table", null, cls);
-    const tr = table.createTHead().insertRow();
-    fields.forEach((field,i) => {
-      const th = make("th",field);
-      if (rows.some(r => typeof r[i] === "number")) th.className = "numeric";
-      th.scope = "col";
-      tr.append(th);
-    });
-    const body = table.createTBody();
-    for (const row of rows) {
-      const record = body.insertRow();
-      row.forEach((v,i) => {
-        const cell = record.insertCell();
-        if (stack) cell.dataset.field = fields[i];
-        if (v === null) cell.className = "null";
-        else if (typeof v === "number") cell.className = "numeric";
-        cell.textContent = display(v,fields[i]);
-      });
+  function columnTypes(fields,rows) {
+    return fields.map((_,i)=>rows.some(r=>Number.isFinite(r[i])) &&
+      rows.every(r=>r[i]==null || Number.isFinite(r[i])) ? "DOUBLE" : "VARCHAR");
+  }
+  function grid(fields,rows,cls) {
+    const values = rows.map(row=>row.map((v,i)=>v==null ? null : display(v,fields[i])));
+    const wrap = datavibes.grid(fields,values,columnTypes(fields,rows));
+    // Numeric alignment is a display hint. The catalog owns declared types.
+    for (const header of wrap.querySelectorAll("th")) header.removeAttribute("title");
+    if (cls) wrap.querySelector("table").classList.add(cls);
+    // On narrow screens, a short comparison becomes label/value records.
+    if (!cls && rows.length && rows.length<=5 && fields.length<=8) {
+      wrap.classList.add("short");
+      for (const cell of wrap.querySelectorAll("td")) cell.dataset.field = fields[cell.cellIndex];
     }
-    wrap.append(table);
     return wrap;
   }
   function showTable() {
     $("chart").setAttribute("aria-pressed","false");
     $("chart").textContent = "Chart";
     $("results").replaceChildren(grid(latest.fields,latest.rows));
-    if (!latest.rows.length) $("results").append(make("p","No rows matched. Check the filters and period."));
-  }
-  // Keep the chart an optional view of these exact rows. Pick a single
-  // numeric measure so that charges and volume never share a scale.
-  function chartMeasures(data) {
-    return data.fields.map((_,i)=>i).filter(i => i > 0 &&
-      data.rows.some(r => typeof r[i] === "number") &&
-      data.rows.every(r => r[i] === null || Number.isFinite(r[i])));
+    if (!latest.rows.length) $("results").append(make("p",active==="maine-dbt" && submitted===dbt.sql ?
+      "All 17 reports are accounted for. The 15 matching worksheets balance. Two report IDs differ, so their worksheet values stay out." :
+      "No rows matched. Check the filters and period."));
   }
   $("chart").onclick = () => {
-    if ($("chart").getAttribute("aria-pressed") === "true") return showTable();
+    if ($("chart").getAttribute("aria-pressed")==="true") return showTable();
     $("chart").setAttribute("aria-pressed","true");
     $("chart").textContent = "Table";
-    const controls = make("label", "Plot by " + latest.fields[0], "measure");
-    const metrics = make("select");
-    metrics.setAttribute("aria-label","Chart measure");
-    for (const i of chartMeasures(latest)) metrics.add(new Option(latest.fields[i],i));
+    const panel = datavibes.chart(latest);
+    const series = panel.querySelector("select");
+    series.setAttribute("aria-label","Chart measure");
     const preferred = {study:"hypothetical_usd", margin:"margin_pct", volume:"stays", provider:"stays", review:"excess_stays"};
     const index = latest.fields.indexOf(preferred[active]);
-    if (chartMeasures(latest).includes(index)) metrics.value = String(index);
-    controls.append(metrics);
-    const chart = make("div",null,"bars");
-    $("results").replaceChildren(controls,chart);
-    metrics.onchange = () => {
-      const i = Number(metrics.value);
-      const amounts = latest.rows.map(r => r[i] ?? 0);
-      const low = Math.min(0,...amounts);
-      const high = Math.max(0,...amounts);
-      const span = high - low || 1;
-      chart.replaceChildren();
-      for (const r of latest.rows) {
-        const row = make("div",null,"bar");
-        const track = make("span");
-        const bar = make("i",null,r[i] < 0 ? "loss" : "");
-        bar.style.left = (Math.min(0,r[i]) - low) / span * 100 + "%";
-        bar.style.width = Math.abs(r[i]) / span * 100 + "%";
-        track.append(bar);
-        row.append(make("span",display(r[0],latest.fields[0])),track,make("b",display(r[i],latest.fields[i])));
-        chart.append(row);
-      }
+    if (datavibes.measures(latest).includes(index)) series.value = String(index);
+    // Keep the original values for bar lengths and format only the labels.
+    const format = () => {
+      const i = Number(series.value);
+      panel.querySelectorAll(".bar").forEach((bar,j)=>{
+        bar.firstChild.textContent = display(latest.rows[j][0],latest.fields[0]);
+        bar.lastChild.textContent = display(latest.rows[j][i],latest.fields[i]);
+      });
     };
-    metrics.onchange();
+    series.addEventListener("change",format);
+    series.onchange();
+    format();
+    $("results").replaceChildren(panel);
   };
   $("download").onclick = () => {
     // Prefix formula-like text (also aliases) when opened in a spreadsheet.
@@ -964,7 +941,7 @@ GROUP BY year;`});
     $("context").textContent = "Choose a query above or return to your dashboard.";
     fail(routeError);
   }
-  if (panel === "dbt") showPanel("files","dbt/tests/maine_worksheet.sql",1);
+  if (panel === "dbt") showPanel("files",testPath,1);
   else if (hospitalSource) showPanel("files",hospitalFile.path,targetLine);
   else if (studySource) showPanel("files",params.get("file"),({"pipeline/study_years.py":55,"pipeline/psps.py":87,"warehouse/medicare_checks.sql":1,"warehouse/interval_replay.sql":1,"pipeline/interval_order.py":53,"warehouse/withdrawal_replay.sql":1,"pipeline/withdrawal.py":51,"pipeline/withdrawal_order.py":86,"warehouse/joint_activity.sql":1})[params.get("file")] || 39);
   else if (["columns","lineage","sample","files"].includes(panel)) showPanel(panel);
@@ -1096,7 +1073,7 @@ WHERE p.year = ${year} AND p.ccn = '${ccn}';`
       if (panel==="editor" && editor.value!==query.sql)
         $("context").textContent = "Draft restored. Run your edits or select Reset to run the original calculation.";
     }
-    if (panel==="dbt") showPanel("files","dbt/tests/maine_worksheet.sql",1);
+    if (panel==="dbt") showPanel("files",testPath,1);
     else if (panel!=="editor" || !query) showPanel(panel,file,line);
   }
   let sequence = 0;

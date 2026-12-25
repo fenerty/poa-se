@@ -65,6 +65,10 @@
 #ws-status {color:var(--teal)}
 #ws-reader button,#ws-reader select,#ws-line {font-size:13px; padding:5px 10px; min-height:33px}
 #ws-reader #ws-copy {color:var(--blue); padding:7px 11px}
+#ws-dbt {display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+#ws-edition {flex:1 1 220px;font-size:13px;color:var(--quiet)}
+#ws-replay {color:var(--on-action);background:var(--action);border-color:var(--action)}
+#ws-replay:hover {background:var(--action-hover)}
 .ws-controls {margin-bottom:10px; font-size:13px; color:var(--quiet)}
 #ws-outline {max-width:min(100%,260px); text-overflow:ellipsis}
 #ws-jump {gap:6px}

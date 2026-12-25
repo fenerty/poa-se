@@ -10,7 +10,7 @@ import json
 from pathlib import Path
 import re
 
-from pipeline import duckdb_wasm, inpatient_receipt, public_warehouse
+from pipeline import datavibes, dbt_replay, duckdb_wasm, inpatient_receipt, public_warehouse
 from pipeline.portable import collect
 
 # Treat GitHub's published site size in decimal bytes. Individual objects
@@ -23,6 +23,7 @@ META = b'<meta name="poa-warehouse" content="warehouse/manifest.json">'
 RUNTIME = frozenset(duckdb_wasm.PINS)
 SNAPSHOT = [b"catalog-data.js", b"vendor/sql-wasm-inline.js", b"catalog-engine.js", b"offline-metrics.js"]
 CLIENT = b'<script defer src="warehouse-client.js?v=rosters2"></script>'
+DBT_SCRIPT = f'<script defer src="dbt-replay.js?v={dbt_replay.REVIEWED_SHA256[:8]}"></script>'.encode()
 
 
 def hosted_catalog(template):
@@ -38,7 +39,7 @@ def hosted_catalog(template):
             return CLIENT
         if match[1] == b"offline-metrics.js":
             # Bind filters to the same Gold release the dashboard just used.
-            return (b'<script defer src="financial-release.js"></script>\n  '
+            return (b'<script defer src="financial-release.js"></script>\n  ' + DBT_SCRIPT + b'\n  '
                     b'<script defer src="warehouse-metrics.js?v=rosters2"></script>\n  '
                     b'<script defer src="national-metrics.js?v=workspace3"></script>')
         return b"" if match[1] in SNAPSHOT else match[0]
@@ -75,6 +76,7 @@ def assemble(portable, warehouse, runtime):
         if name.endswith((".wasm", ".wasm.gz")) and digest.encode() not in portable["site/duckdb.js"]:
             raise ValueError("Update the browser worker's digest for " + name)
 
+    dbt_replay.verify_public(portable)
     files = portable.copy()
     files.update({WAREHOUSE + name: data for name, data in warehouse.items()})
     files.update({ENGINE + name: data for name, data in runtime.items()})
@@ -115,6 +117,7 @@ def assemble(portable, warehouse, runtime):
 
 def build(output):
     _, portable = collect()
+    datavibes.check_local(json.loads(portable[datavibes.LOCK])["commit"])
     files = assemble(portable, public_warehouse.assets(), duckdb_wasm.assets())
     output.mkdir(parents=True, exist_ok=False)
     for path, data in files.items():
@@ -131,4 +134,9 @@ def build(output):
 if __name__ == '__main__':
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('destination', type=Path)
-    build(cli.parse_args().destination)
+    cli.add_argument("--update-datavibes", action="store_true",
+                     help="Refresh the editor from GitHub main before staging. Review and test before publishing.")
+    args = cli.parse_args()
+    if args.update_datavibes:
+        datavibes.refresh()
+    build(args.destination)

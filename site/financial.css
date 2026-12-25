@@ -252,8 +252,8 @@ body.presenting header {
 #overview {
   --title:clamp(28px,2.45vw,42px);
   display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.32fr);
-  grid-template-rows:auto auto auto;gap:clamp(6px,1vh,12px) 10px;
-  padding:clamp(17px,2.6vh,34px) 12px clamp(8px,1.45vh,22px);
+  grid-template-rows:auto auto auto;gap:clamp(5px,.8vh,9px) 10px;
+  padding:clamp(12px,1.8vh,22px) 12px clamp(6px,1vh,12px);
   max-height:41dvh;overflow:auto;text-align:center
 }
 .analysisIntro,.stackIntro {
@@ -269,7 +269,6 @@ body.presenting header {
   font:400 clamp(14px,1.05vw,17px)/1.46 var(--ui);color:var(--quiet);
   margin:0;max-width:62ch;text-wrap:balance
 }
-#overview .intro em {font-family:var(--display);font-size:1.08em;color:var(--ink);white-space:nowrap}
 #readMargin,#compareStack {
   display:inline-flex;align-items:center;justify-content:center;gap:7px;
   color:var(--blue);background:none;border:none;padding:0;min-height:32px;
@@ -300,7 +299,8 @@ body.presenting header {
 }
 @media(min-width:1100px) {
   body:not([data-pane="story"],[data-pane="sql"]) #overview :is(.intro,#stackSummary) {
-    max-width:min(62ch,calc(50vw - var(--drawing) - 50px))
+    /* Match the CMS copy's two lines even on wide monitors. */
+    max-width:min(40ch,calc(50vw - var(--drawing) - 50px))
   }
 }
 .introTrace,.introFlow {

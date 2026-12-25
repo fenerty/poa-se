@@ -205,10 +205,6 @@
     brand.onclick = e=>{ e.preventDefault(); introduce(true); };
     toggle.onclick = ()=>introduce(overview.hidden);
     for (const b of buttons) b.onclick = ()=>send({type:"poa:layout",mode:b.dataset.layout});
-    if (document.querySelector('meta[name="poa-warehouse"]')) {
-      main.querySelector("#stackSummary span").textContent =
-        "Pick a dashboard figure and edit its SQL. DuckDB queries Parquet files in your browser.";
-    }
     main.querySelector("#compareStack").onclick = stack.open;
     // Explain the opening cohort, even when the visitor has changed the
     // filters. Opening and closing this guide never navigates either pane.

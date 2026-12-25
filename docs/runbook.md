@@ -311,6 +311,14 @@ python -B -m unittest tests.test_psps tests.test_outpatient tests.test_public_wa
 
 On a new edition, audit the CMS methodology, file identifiers, hashes, CSV encodings, missingness, code definitions, and row counts. Reconcile the source keys and all 50 matched jurisdictions. Review the national payment sensitivity separately from the surgeon claims. Build a new reviewed chart with `python -B -m pipeline.outpatient` and update the project files with `python -B -m pipeline.workspace`. The public build validates the complete field list and every Parquet row before publishing the manifest. Keep the manifest digest in the browser client synchronized.
 
+## Refresh the embedded datavibes editor
+
+For a release, run `python -B -m pipeline.pages OUTPUT_DIR --update-datavibes` with a new output directory. The update reads the official GitHub main commit once and builds only the editor components from that revision. Review [the pin](../config/datavibes.lock.json), vendor files, and cache keys. The normal offline build uses the pin, checks both digests, and reports a different local datavibes origin/main if available. Neither repository needs the other’s data. No scheduled job runs.
+
+To refresh separately, use `python -B -m pipeline.datavibes --update`, or add `--repo ../datavibes` for an already fetched official clone. Omit `--update` to verify the selection. Check the component boundaries in [the builder](../pipeline/datavibes.py) if a release changes layout or exports. Check the plan adapter in site/catalog.js if DuckDB changes profiler fields. Run `python -B -m unittest tests.test_datavibes tests.test_dbt_replay tests.test_pages`. Follow the paired checks below, including both editions, before publishing.
+
+After a [local dbt build](../dbt/README.md), run `python -B -m pipeline.dbt_replay --target .work/dbt-target --verify`. The [replay builder](../pipeline/dbt_replay.py) matches compiled SQL, the model, the test, and the build results. It replaces three file paths with identical public relations and the view reference with a CTE. An intentional change requires reviewing the compiled SQL, its digest, and the browser cache key before regenerating without `--verify`. Run the passing query and the $1 negative control on staged Pages. Confirm the ZIP offers source review only. Keep local dbt targets and logs out of both editions.
+
 ## Tracker upkeep
 
 - Check [Outpatient](../site/paired.html?demo=outpatient&v=rosters2) in the three study tabs. For 2024, verify 70.5% with the national facility rows, 72.1% across the shared states, and 77.8% after adding fracture DRG 522 to the national inpatient definition. Check surgeon submissions separately at 88.6% and 107.5% with surgery centers. Clicking a figure on Pages must execute its actual query. The offline ZIP should offer the corresponding source instead.
