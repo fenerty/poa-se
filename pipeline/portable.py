@@ -279,6 +279,11 @@ def verify_additions(assets, national, proof, watch):
     for path,meta in lock["files"].items():check(path,meta["sha256"])
 
 
+def reject_local_paths(name, data):
+    if re.search(rb"(?:[A-Z]:[/\\]Users[/\\]|file:/{3})", data, re.IGNORECASE):
+        raise ValueError("Local-only path in "+name)
+
+
 def collect():
     national=json.loads((ROOT/"site/national-data.js").read_bytes().split(b"window.MOC_NATIONAL = ")[1][:-2])
     proof=assignment("proof-data.js")
@@ -299,7 +304,7 @@ def collect():
     pid=panel["id"]
     paths=["site/"+p+".html" for p in PAGES]+["site/"+p for p in ASSETS]
     companion={"README.md","docs/medicare-lineage.png","workflows/monitor.yml","requirements.txt","requirements-study.txt","requirements-audit.txt","tests/check-site.cjs",
-               "tests/warehouse-browser.cjs","tests/national-metrics.cjs","tests/medallion.cjs",
+               "tests/warehouse-browser.cjs","tests/national-metrics.cjs","tests/medallion.cjs","tests/datavibes-smoke.cjs",
                "site/vendor/dm-sans-latin.woff2","site/vendor/dm-mono-latin.woff2",
                "pipeline/pay.py","pipeline/provisional.py"}
     paths+=sorted(companion)
@@ -404,6 +409,8 @@ def collect():
     # Include the reviewed statement as source. Only Pages loads it, since
     # the ZIP has neither the warehouse projection nor the DuckDB engine.
     paths += [dbt_replay.OUTPUT,"pipeline/dbt_replay.py","tests/test_dbt_replay.py","tests/test_datavibes.py"]
+    paths += ["pipeline/datavibes_import.py","pipeline/datavibes_release.py",
+              "tests/test_datavibes_import.py","tests/test_datavibes_release.py"]
     paths+=["site/inpatient-release.js","config/inpatient-history.lock.json","config/claims-legacy.lock.json",
             "pipeline/inpatient.py","pipeline/inpatient_capture.py","pipeline/inpatient_receipt.py",
             "pipeline/claims_legacy.py","warehouse/inpatient_history.sql","warehouse/inpatient_research.sql",
@@ -463,8 +470,7 @@ def collect():
         if p.resolve()!=p.absolute() or p.is_symlink() or not allowed:
             raise ValueError("Unexpected review artifact "+name)
         b=p.read_bytes()
-        if re.search(rb"(?:[A-Z]:[/\\]Users[/\\]|file:/{3})", b, re.IGNORECASE):
-            raise ValueError("Local-only path in "+name)
+        reject_local_paths(name, b)
         if name.endswith(".md"):
             # Archive originals stay behind. Retain their relative locations in the research notes.
             b=re.sub(rb'\[([^\]\n]+)\]\((\.\./data/raw/[^)]+)\)',

@@ -1,8 +1,8 @@
 {
   "repository": "fenerty/datavibes",
-  "commit": "e50bd6a27b54e1362337d28e40f32e42c610c258",
+  "commit": "23ad78a6b9e297578077bac2574416ea9717a79c",
   "sha256": {
-    "site/vendor/datavibes-editor.js": "443d658f718c31a9f6da3463b138cf91777f7a96386680d6f7703a942906eba7",
-    "site/vendor/datavibes-editor.css": "0cb267acd440eb868052a6c80332c6788db1449bf3fc333df4f5a572e5a222b0"
+    "site/vendor/datavibes-editor.js": "c9590681bd76931a62084dd5dfe28fc31ff05e75ab78bc7009248ff727c14071",
+    "site/vendor/datavibes-editor.css": "a31663cbc2cccf584252c77f7d6898ca2f74bd30f238d1ec69fd2f19095b393e"
   }
 }

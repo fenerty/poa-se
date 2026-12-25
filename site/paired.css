@@ -83,8 +83,9 @@ nav button {min-height:42px}
   #status span::after {content:none}
 }
 @media(max-width:1099px) {
-  .home span,#expandStory {display:none}
-  .modes svg {transform:rotate(90deg)}
+  .home span,#expandStory,.modes [data-mode="both"] {display:none}
+  .modes button {min-height:38px}
+  .modes button[aria-pressed="false"]:hover {background:none;color:var(--quiet)}
   main {padding-inline:7px}
   .titlebar {justify-content:center;padding:0 4px}
 }
@@ -92,11 +93,10 @@ nav button {min-height:42px}
   header,nav {padding:7px 8px;gap:4px}
   header {display:flex}
   .home img {width:46px}
-  .utilities a,.modes svg {display:none}
-  .modes button {font-size:13px;padding:6px 9px;min-height:33px}
-  .modes {gap:0}
-  /* The labels can wrap to two lines. Fix the controls in place on both
-     dashboard and SQL steps while the middle column changes context. */
+  .utilities a {display:none}
+  .modes button {flex:1;padding:6px 5px}
+  .modes {flex:1;max-width:320px;margin-inline:6px}
+  /* Chapter controls stay in place when switching tabs. */
   nav {display:grid;grid-template-columns:clamp(78px,22vw,110px) minmax(0,1fr) min(43vw,188px)}
   #back {font-size:13px;padding:4px 0;justify-content:start}
   #next {width:100%;padding:4px 7px;font-size:13px;min-height:44px}
@@ -104,8 +104,7 @@ nav button {min-height:42px}
   nav {padding-bottom:calc(7px + env(safe-area-inset-bottom))}
 }
 @media(max-width:389px) {
-  /* Keep all three view names visible between the mark and the theme switch. */
-  .modes button {padding-inline:clamp(3px,calc(10vw - 29px),9px);font-size:12px}
+  .modes button {font-size:13px}
   .home img {width:39px}
 }
 @media(max-width:365px) {
