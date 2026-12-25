@@ -23,7 +23,7 @@ a:hover {text-decoration:underline}
 .home span {border-left:1px solid var(--rule);padding-left:14px}
 .utilities {justify-content:flex-end;gap:14px}
 .utilities a {color:var(--quiet);padding:5px 0}
-.modes {padding:3px;border:1px solid var(--rule);border-radius:8px;gap:2px;white-space:nowrap}
+.modes {padding:3px;border:1px solid var(--rule);border-radius:8px;gap:2px;white-space:nowrap;touch-action:manipulation}
 button {background:transparent;font:600 14px/1.2 var(--ui);color:var(--quiet);border:none;border-radius:6px;
   padding:8px 14px;min-height:34px;cursor:pointer;justify-content:center;gap:6px}
 button:disabled {opacity:.65;cursor:progress}
