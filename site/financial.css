@@ -386,8 +386,7 @@ body.presenting header {
   .presenting #homeModes button {padding-inline:11px}
 }
 
-/* In single-pane mode, re-center the introduction over the visible document.
-   Below the split breakpoint the player reports each alternating step. */
+/* In single-pane mode, center the introduction over the visible document. */
 body:is([data-pane="story"],[data-pane="sql"]) #overview {grid-template-columns:1fr}
 body[data-pane="story"] :is(.stackIntro,.introTrace,.introFlow),
 body[data-pane="sql"] :is(.analysisIntro,.introTrace,.introFlow) {display:none}
@@ -396,7 +395,9 @@ body[data-pane="sql"] .stackIntro {grid-column:1}
   #overview {grid-template-columns:1fr;--title:clamp(25px,5.9vw,32px);row-gap:6px;padding:14px 8px 6px}
   .analysisIntro,.stackIntro {grid-column:1;padding-inline:8px}
   .introTrace,.introFlow,body:not([data-pane="sql"]) .stackIntro {display:none}
-  #homeModes svg {transform:rotate(90deg)}
+  .presenting #homeModes button[data-layout="both"] {display:none}
+  .presenting #homeModes button {min-height:38px}
+  .presenting #homeModes button[aria-pressed="false"]:hover {background:none;color:var(--quiet);box-shadow:none}
   .presenting header .brand span {font-size:.8rem;max-width:23ch;text-wrap:balance}
   .presenting header .brand small {display:none}
   .presenting header .brand img {width:62px;padding-right:8px}
@@ -408,7 +409,8 @@ body[data-pane="sql"] .stackIntro {grid-column:1}
 @media(max-width:835px) {
   body.presenting header {padding:7px 12px;gap:8px;grid-template-columns:auto 1fr auto}
   .presenting #homeModes {justify-self:center}
-  .presenting #homeModes button,.presenting #toggleIntro {font-size:13px;padding-inline:9px}
+  .presenting #homeModes button {font-size:14px;padding-inline:12px}
+  .presenting #toggleIntro {font-size:13px;padding-inline:9px}
   .presenting header .brand span {display:none}
   .presenting header .brand img {width:54px;padding:0;border:0}
   .presenting .tools {gap:5px}
@@ -427,7 +429,7 @@ body[data-pane="sql"] .stackIntro {grid-column:1}
 @media(max-width:370px) {
   .presenting header .brand img {width:46px}
   .presenting header .brand span {font-size:.72rem}
-  .presenting #homeModes svg,#toggleIntro::after {display:none}
+  #toggleIntro::after {display:none}
 }
 /* Preserve some working space when a phone turns landscape. */
 @media(min-width:566px) and (max-height:500px) {

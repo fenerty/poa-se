@@ -87,14 +87,14 @@ class PagesEdition(unittest.TestCase):
         ):
             output = Path(folder) / "edition"
             with patch.dict(self.warehouse, {"unexpected": b"private"}), self.assertRaises(ValueError):
-                pages.build(output)
+                pages.build(output, reproduce=True)
             self.assertFalse(output.exists())
-            pages.build(output)
+            pages.build(output, reproduce=True)
             written = {path.relative_to(output).as_posix(): path.read_bytes()
                        for path in output.rglob("*") if path.is_file()}
             self.assertEqual(written, self.assemble())
             with self.assertRaises(FileExistsError):
-                pages.build(output)
+                pages.build(output, reproduce=True)
 
     def test_runtime_is_pinned_and_does_not_copy_siblings(self):
         runtime = pages.duckdb_wasm

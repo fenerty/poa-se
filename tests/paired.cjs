@@ -56,9 +56,9 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
       }
     };
     const checkSwitcher = async selector=>{
-      const buttons=page.locator(selector+" button");
+      const buttons=page.locator(selector+" button:visible");
       assert.deepEqual((await buttons.allTextContents()).map(text=>text.trim()),
-        ["Analytics","Side by side","Engineering"]);
+        page.viewportSize().width<1100 ? ["Analytics","Engineering"] : ["Analytics","Side by side","Engineering"]);
       // Page width alone misses truncated text and a center button that wraps.
       assert.ok(await buttons.evaluateAll(nodes=>nodes.every(button=>{
         const text=document.createRange();
@@ -66,6 +66,25 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
         const lines=new Set(Array.from(text.getClientRects(),r=>Math.round(r.top)));
         return lines.size===1 && button.scrollWidth<=button.clientWidth+1;
       })), "View names should fit in one row at "+page.viewportSize().width+"px");
+    };
+    // The homepage and standalone presentation expose the same controls
+    // in different documents. Check both the button state and the actual panes.
+    const viewButton = view=>player===page ? '.modes [data-mode="'+view+'"]' : '#homeModes [data-layout="'+view+'"]';
+    const checkPane = async view=>{
+      await page.locator(viewButton(view)+'[aria-pressed="true"]').waitFor();
+      const buttons=page.locator((player===page ? ".modes" : "#homeModes")+" button:visible");
+      assert.ok(await buttons.evaluateAll((nodes,selected)=>nodes.every(button=>
+        button.getAttribute("aria-pressed")===String((button.dataset.mode || button.dataset.layout)===selected)),view));
+      await el("#reading").waitFor({state:view==="sql" ? "hidden" : "visible"});
+      await el("#catalogFrame").waitFor({state:view==="story" ? "hidden" : "visible"});
+      if (page.viewportSize().width<1100) {
+        assert.doesNotMatch(await el("#next").innerText(),/View (SQL|source)/i);
+        assert.doesNotMatch(await el("#back").innerText(),/Analytics/i);
+      }
+    };
+    const selectPane = async view=>{
+      await page.locator(viewButton(view)).click();
+      await checkPane(view);
     };
     const yearLabelsFit = async()=>{
       const labels=await story(".yearPlot button span").evaluateAll(nodes=>nodes.map(node=>{
@@ -589,28 +608,68 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
     checkRevision(await page.locator("#presentation").getAttribute("src"));
     assert.equal(await el("header").isVisible(),false);
     assert.equal(await page.locator(".launchpad").count(),0);
-    await el("#next").filter({hasText:"View SQL"}).waitFor();
-    assert.equal(await el("#catalogFrame").isVisible(),false);
-    assert.equal(requests.slice(boundary).filter(s=>s.includes(".parquet")).length,0);
+    await checkSwitcher("#homeModes");
+    await el("#next").filter({hasText:"Check the ranking"}).waitFor();
+    await checkPane("story");
     await shot("pair-phone");
-    await next();
-    await result(/^1(?:\.0+)?$/);
-    assert.equal(await el("#back").innerText(),"← Analytics");
-    await shot("pair-phone-sql");
     await next("ranking");
-    await el("#back").click();
-    await el("#catalogFrame").waitFor();
+    await checkPane("story");
     await el("#back").click();
     await chapter("dashboard");
-    for (const width of [320,390,768,1099,1100,1280]) {
+    await checkPane("story");
+    assert.equal(requests.slice(boundary).filter(s=>/\.parquet|\.wasm\.gz/.test(s)).length,0);
+
+    // The same chapter controls work from Engineering. The hidden story
+    // drives the query, so wait for its result before checking the picker.
+    await selectPane("sql");
+    await result(/^1(?:\.0+)?$/);
+    await shot("pair-phone-sql");
+    await next();
+    await result(/Eastern Maine/);
+    await checkPane("sql");
+    assert.equal(await el("#chapters").inputValue(),"financial.ranking");
+    await el("#back").click();
+    await result(/^1(?:\.0+)?$/);
+    await checkPane("sql");
+    assert.equal(await el("#chapters").inputValue(),"financial.dashboard");
+
+    // A metric opens its own SQL. Returning via the tabs leaves both
+    // documents in place, including the filter, scroll positions, and draft.
+    await selectPane("story");
+    await chapter("dashboard");
+    await story("#report").selectOption("791705");
+    await story('.kpis [data-metric="revenue"]').click();
+    await checkPane("sql");
+    await result(/6,783,996,949/);
+    const phoneDraft="-- Keep this draft\n".repeat(30)+"SELECT 99 AS untouched";
+    await work("#sql").fill(phoneDraft);
+    const editorScroll=await work("#sql").evaluate(n=>{n.blur();n.scrollTop=120;return n.scrollTop;});
+    assert.ok(editorScroll>0);
+    await selectPane("story");
+    assert.equal(await story("#report").inputValue(),"791705");
+    const storyScroll=await story("html").evaluate(()=>{window.scrollTo(0,120);return window.scrollY;});
+    assert.ok(storyScroll>0);
+    await selectPane("sql");
+    assert.equal(await work("#sql").inputValue(),phoneDraft);
+    assert.equal(await work("#sql").evaluate(n=>n.scrollTop),editorScroll);
+    await selectPane("story");
+    assert.equal(await story("html").evaluate(()=>window.scrollY),storyScroll);
+    assert.equal(await el("#chapters").inputValue(),"financial.dashboard");
+
+    for (const width of [320,390,768,1099,1100,1280,1099]) {
       await page.setViewportSize({width,height:760});
       await checkSwitcher("#homeModes");
-      await page.click('[data-layout="story"]');
+      if (width===1100) await checkPane("both");
+      if (width===1099) await checkPane("sql");
+      await selectPane("story");
       await fits();
-      await page.click('[data-layout="sql"]');
+      await selectPane("sql");
+      assert.equal(await work("#sql").inputValue(),phoneDraft);
       await fits();
-      await page.click('[data-layout="both"]');
-      await fits();
+      if (width>=1100) {
+        await selectPane("both");
+        await fits();
+      }
     }
     // The reading key stays on slide one. The dashboard simulator and
     // the Maine bookmark still work without loading the query engine.
@@ -648,7 +707,7 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
     await fits();
     await story('.studyViews [value="1"]').click();
     await fits();
-    await page.click('[data-layout="story"]');
+    await checkPane("story");
     await investigation("claims.research",1,"Bayonne billing");
     const phoneNext = await el("#next").boundingBox();
     const phonePicker = await el("#chapters").boundingBox();
@@ -691,6 +750,8 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
     direct.searchParams.set("demo","maine");
     await page.goto(direct.href);
     await chapter("decision");
+    await checkSwitcher(".modes");
+    await checkPane("story");
     // Mobile deep links should reach an analysis before loading DuckDB.
     for (const [mode,demo] of ["quality","enrollment","spending"].entries()) {
       direct.searchParams.set("demo",demo);
@@ -699,7 +760,8 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
       await story('[data-choice="checkMode"][value="'+mode+'"][aria-pressed="true"]').waitFor();
       if (!mode) assert.ok(await story(".ciHeadline strong").evaluate(n=>
         n.offsetHeight < 1.5 * parseFloat(getComputedStyle(n).lineHeight)), "Keep both digits on one line");
-      await el("#next").filter({hasText:/View (SQL|source)/}).waitFor();
+      await el("#next").filter({hasText:"Replicate profit figures"}).waitFor();
+      await checkPane("story");
       await fits();
     }
     direct.searchParams.set("demo","withdrawals");
@@ -739,7 +801,18 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
     assert.equal(await story("#orderAdjustment").inputValue(),"2");
     await fits();
     const afterPhone=requests.length;
+    // An evidence-only chapter opens its source in the standalone player.
+    await checkSwitcher(".modes");
+    await checkPane("story");
+    await selectPane("sql");
+    await work('#workfiles[data-path="pipeline/withdrawal_order.py"]').waitFor();
+    await selectPane("story");
+    assert.equal(await story("#orderAdjustment").inputValue(),"2");
+    await selectPane("sql");
+    assert.equal(await el("#chapters").inputValue(),"claims.checks");
     await page.setViewportSize({width:1280,height:800});
+    await checkSwitcher(".modes");
+    await checkPane("both");
     await work('#workfiles[data-path="pipeline/withdrawal_order.py"]').waitFor();
     await page.getByRole("link",{name:"Home",exact:true}).click();
     await page.locator("#overview:visible").waitFor();
@@ -791,12 +864,12 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
       assert.match(await work("#ws-edition").innerText(),/Source only/);
     }
     await fits();
-    // Include chapter links, picker jumps, and the two alternate phone routes.
+    // Include chapter links, picker jumps, and both mobile tabs.
     for (const href of requests) {
       const {pathname,searchParams}=new URL(href);
       if (pathname.endsWith("/paired.html") || searchParams.get("paired")==="1") checkRevision(href);
     }
     assert.deepEqual(errors,[]);
-    console.log("Alternate order, backtracking, and layout controls passed on six widths.");
+    console.log("Mobile tabs, chapter navigation, draft retention, and desktop layouts passed on six widths.");
   } finally {await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

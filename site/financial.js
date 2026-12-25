@@ -157,9 +157,7 @@
   }
 
   // The paired player owns the two working documents, their scroll positions,
-  // and the query worker. Resizing or hiding this introduction must never
-  // replace the player. The same embedded player alternates on narrow
-  // screens, so changing width can never reopen the retired preview.
+  // and the query worker. Tabs, resizing, and the intro share one player.
   function mountHome() {
     // The paired story bridge delegates #start to the outer document.
     // Never mount a second player inside the story frame.
@@ -198,7 +196,7 @@
       if (data.type==="poa:intro") introduce(data.visible===true);
       if (data.type==="poa:mode") {
         document.body.dataset.pane=data.pane;
-        for (const b of buttons) b.setAttribute("aria-pressed",String(b.dataset.layout===data.mode));
+        for (const b of buttons) b.setAttribute("aria-pressed",String(b.dataset.layout===data.pane));
       }
     }
     window.addEventListener("message",receive);

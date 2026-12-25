@@ -28,7 +28,7 @@ const shots=process.env.MOC_SCREENSHOTS;
     await page.setViewportSize({width,height:960});
     await open("financial.html");
     // The same two working documents are available in every ZIP. On a
-    // phone the user requests the SQL step before the first query runs.
+    // phone choosing Engineering starts the first query.
     const pair=page.frameLocator("#story.start iframe#presentation");
     const story=pair.frameLocator("#storyFrame"),catalog=pair.frameLocator("#catalogFrame");
     await story.locator('#story.dashboard .kpis [data-metric="pooled_margin"]').filter({hasText:/\+1\.00%/}).waitFor({timeout:15000});

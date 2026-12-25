@@ -25,6 +25,7 @@
     for (const link of document.querySelectorAll(".brand,.destinations a")) link.target = "_top";
     const expand = button("",()=>parent.postMessage({type:"poa:expand"},parentOrigin));
     expand.id = "expandCatalog";
+    expand.hidden = true;
     expand.innerHTML = '<svg viewBox="0 0 20 20" aria-hidden="true"><path/></svg>';
     document.querySelector(".utilities").append(expand);
     showExpanded(false);
@@ -1082,7 +1083,10 @@ WHERE p.year = ${year} AND p.ccn = '${ccn}';`
     const data = event.data;
     if (data?.type==="poa:theme" && ["dark","light"].includes(data.theme))
       document.documentElement.dataset.theme = data.theme;
-    if (data?.type==="poa:expanded" && typeof data.expanded==="boolean") showExpanded(data.expanded);
+    if (paired && data?.type==="poa:expanded" && typeof data.expanded==="boolean") {
+      $("expandCatalog").hidden = data.canExpand===false;
+      showExpanded(data.expanded);
+    }
     if (data?.type==="poa:stack-action") return openStackPanel(data.action);
     if (data?.type!=="poa:evidence") return;
     // Close only a dialog that predates navigation. A delayed model fetch

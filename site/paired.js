@@ -23,14 +23,14 @@
   const send = (frame,message)=>frame.contentWindow.postMessage(message,offline ? "*" : location.origin);
   const notify = data=>{ if (embedded) parent.postMessage(data,offline ? "*" : location.origin); };
   let expected, studyResume, intro=true;
-  let mode = "both", phase = "story", slide, route, sent, loaded = false;
-  let previousEvidence = false;
+  // Keep the desktop layout and last mobile tab independent of chapter navigation.
+  let desktopMode = "both", mobileTab = "story", slide, route, sent, loaded = false;
   const modes = document.querySelectorAll("[data-mode]");
   const picker = get("chapters");
   const topics = document.querySelectorAll("[data-topic]");
   const studies = document.querySelector('[data-topic="claims.research"]');
   const claimsStudies = ["research","bayonne","income","checks"];
-  const first = ()=>embedded && !(alternate() && phase==="sql") && slide?.family==="financial" && slide.step==="dashboard";
+  const first = ()=>embedded && slide?.family==="financial" && slide.step==="dashboard";
   const showIntro = visible=>notify({type:"poa:intro",visible});
   if (embedded) {
     document.body.classList.add("embedded");
@@ -42,28 +42,25 @@
     if (loaded) send(right,message);
   }
   new MutationObserver(syncTheme).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
-  const alternate = () => mode==="both" && narrow.matches;
   function refresh() {
-    const visible = alternate() ? phase : mode;
+    const mode = narrow.matches ? mobileTab : desktopMode;
     document.body.dataset.mode = mode;
-    notify({type:"poa:mode",mode,pane:visible});
-    get("reading").hidden = visible==="sql";
-    right.hidden = visible==="story";
+    notify({type:"poa:mode",mode,pane:mode});
+    get("reading").hidden = mode==="sql";
+    right.hidden = mode==="story";
     for (const tab of modes) tab.setAttribute("aria-pressed",String(tab.dataset.mode===mode));
     const label = mode==="story" ? "Restore both views" : "Expand analytics";
     get("expandStory").title = label;
     get("expandStory").setAttribute("aria-label",label);
-    if (loaded) send(right,{type:"poa:expanded",expanded:mode==="sql"});
+    // The editor's iframe can be phone-sized even on a wide desktop.
+    if (loaded) send(right,{type:"poa:expanded",expanded:mode==="sql",canExpand:!narrow.matches});
     if (!slide) return;
-    // On small screens load the selected data only when the reader asks
-    // for the SQL step. A change to the presentation view alone is free.
+    // Defer the first query until Engineering is visible. Returning to an
+    // unchanged selection must not overwrite a draft or reset the editor.
     if (loaded && !right.hidden && route && route!==sent) {
       sent = route;
       send(right,{type:"poa:evidence",route,expected});
     }
-    const params = new URLSearchParams(route);
-    const files = ["files","dbt"].includes(params.get("panel"));
-    const evidence = files ? "Source" : "SQL";
     picker.value = slide.family+"."+slide.step;
     picker.disabled = false;
     // A financial source can belong to the same investigation sequence as
@@ -75,43 +72,38 @@
       if (tab.dataset.topic===topic) tab.setAttribute("aria-current","true");
       else tab.removeAttribute("aria-current");
     }
-    const prefix = alternate() ? (phase==="story" ? group.dataset.section : evidence) :
-      mode==="sql" ? group.dataset.section : "";
+    const prefix = narrow.matches || mode==="sql" ? group.dataset.section : "";
     const status = get("status");
     if (prefix) {
       const context=document.createElement("span");
       context.textContent=prefix;
       status.replaceChildren(context,slide.number);
     } else status.textContent=slide.number;
-    get("next").textContent = (alternate() && phase==="story" ? (files ? "View source" : "View SQL") : slide.next)+" →";
-    get("back").textContent = first() && !intro ? "← Intro" :
-      alternate() && phase==="sql" ? "← Analytics" : "← Back";
+    get("next").textContent = slide.next+" →";
+    get("back").textContent = first() && !intro ? "← Intro" : "← Back";
     get("back").disabled = first() && intro;
     get("next").disabled = false;
   }
   function choose(value) {
-    if (!narrow.matches && value!=="both") showIntro(false);
-    if (value==="both" && mode!=="both") phase=mode;
-    mode=value;
+    if (narrow.matches) {
+      if (value==="both" || value===mobileTab) return;
+      mobileTab=value;
+      if (value==="sql") showIntro(false);
+    } else {
+      desktopMode=value;
+      if (value!=="both") showIntro(false);
+    }
     refresh();
   }
   for (const tab of modes) tab.onclick = ()=>choose(tab.dataset.mode);
-  get("expandStory").onclick = ()=>choose(mode==="story" ? "both" : "story");
-  narrow.addEventListener("change",refresh);
+  get("expandStory").onclick = ()=>choose(desktopMode==="story" ? "both" : "story");
+  narrow.addEventListener("change",()=>{
+    if (narrow.matches && desktopMode!=="both") mobileTab=desktopMode;
+    refresh();
+  });
   function move(direction) {
     if (first() && direction==="back") return showIntro(true);
     showIntro(false);
-    if (alternate()) {
-      if (direction==="next" && phase==="story") {
-        // View SQL explicitly asks for this slide again. The reader may
-        // have browsed to a different query or file on the last visit.
-        sent=null;
-        phase="sql";
-        return refresh();
-      }
-      if (direction==="back" && phase==="sql") { phase="story"; return refresh(); }
-      previousEvidence = direction==="back";
-    }
     send(left,{type:"poa:navigate",direction});
   }
   get("next").onclick = ()=>move("next");
@@ -121,7 +113,6 @@
   function jump() {
     if (!slide || !picker.selectedOptions.length) return;
     const [family,step] = picker.value.split(".");
-    previousEvidence=false;
     showIntro(false);
     if (family===slide.family) return send(left,{type:"poa:chapter",step});
     // A jump from the picker bypasses the study's Next link. Supply the
@@ -145,10 +136,16 @@
   // Reading help preserves the layout. Only reveal the editor when the
   // visitor explicitly requests a table's lineage or the Maine test.
   const stack = embedded ? null : createStackGuide(openStackPanel);
+  function revealEvidence() {
+    if (narrow.matches) {
+      mobileTab="sql";
+      showIntro(false);
+    } else if (desktopMode==="story") desktopMode="both";
+    refresh();
+  }
   function openStackPanel(action) {
     if (!loaded || !["lineage","dbt"].includes(action)) return;
-    if (mode==="story") choose("both");
-    if (alternate()) { phase="sql"; showIntro(false); refresh(); }
+    revealEvidence();
     send(right,{type:"poa:stack-action",action});
   }
 
@@ -179,17 +176,16 @@
         if (embedded) notify({type:"poa:stack-ready"});
         else stack.ready();
       }
-      if (data.type==="poa:expand") choose(mode==="sql" ? "both" : "sql");
+      if (data.type==="poa:expand" && !narrow.matches) choose(desktopMode==="sql" ? "both" : "sql");
       return;
     }
     if (source!==left.contentWindow) return;
     if (data.type==="poa:home") {
       if (!embedded) return location.assign(presentationURL("financial.html#start"));
-      phase="story";
-      previousEvidence=false;
+      mobileTab="story";
       studyResume=null;
       showIntro(true);
-      mode="both";
+      desktopMode="both";
       refresh();
       left.src=presentationURL("financial.html?paired=1#dashboard");
       return;
@@ -202,9 +198,7 @@
       // visitor inspected a group mean. Follow the highlighted total again.
       const replay = data.family==="claims" && claimsStudies.includes(data.step);
       if (replay) studyResume=new URLSearchParams(data.route).get("resume");
-      if (changed || previousEvidence || slide.route!==data.route || (replay && route!==data.route)) {
-        phase=previousEvidence ? "sql" : "story";
-        previousEvidence=false;
+      if (changed || slide.route!==data.route || (replay && route!==data.route)) {
         route=data.route;
         expected=data.expected;
       }
@@ -216,8 +210,7 @@
       sent=null;
       route=data.route;
       expected=data.expected;
-      phase="sql";
-      if (mode==="story") mode="both";
+      return revealEvidence();
     } else return;
     refresh();
   });

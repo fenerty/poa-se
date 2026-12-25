@@ -92,10 +92,14 @@ const byline="Austin P. Fenerty";
    await p.goto(base+"site/financial.html?view=compact#start");
    const pair=p.frameLocator("#presentation"),story=pair.frameLocator("#storyFrame");
    await story.locator('#story.dashboard').waitFor();
+   const initial=width>=1100 ? "both" : "story";
+   await p.locator('#homeModes [data-layout="'+initial+'"][aria-pressed=true]').waitFor();
+   assert.equal(await p.locator('#homeModes [data-layout="both"]').isVisible(),width>=1100);
    assert.equal(await pair.locator("header").isVisible(),false);
    assert.equal(await pair.locator("#catalogFrame").isVisible(),width>=1100);
    await pair.locator('[data-topic="claims.coverage"]').click();
    await story.locator('#story.coverage').waitFor();
+   assert.equal(await p.locator("#homeModes [aria-pressed=true]").getAttribute("data-layout"),initial);
    await checkWidth();
    // A direct Medicare bookmark retains the same return destination.
    await p.goto(base+"site/claims.html?from=start");
@@ -625,6 +629,21 @@ const byline="Austin P. Fenerty";
    if(f==="paired.html"){
     // Both documents bring their own navigation and footer to this shell.
     for(const id of ["storyFrame","catalogFrame"])assert.equal(await p.locator("iframe#"+id).count(),1);
+    // A direct link has its own controls. Each desktop single-pane choice
+    // should become the corresponding tab when the window narrows.
+    await p.locator('#chapters:enabled').waitFor();
+    for(const mode of ["sql","story"]){
+     await p.locator('header [data-mode="'+mode+'"]').click();
+     await p.locator('header [data-mode="'+mode+'"][aria-pressed=true]').waitFor();
+     await p.setViewportSize({width:1099,height:850});
+     await p.locator('header [data-mode="both"]').waitFor({state:"hidden"});
+     assert.deepEqual(await p.locator('header [data-mode]:visible').allInnerTexts(),["Analytics","Engineering"]);
+     assert.equal(await p.locator("header [aria-pressed=true][data-mode]").getAttribute("data-mode"),mode);
+     assert.equal(await p.locator("#catalogFrame").isVisible(),mode==="sql");
+     assert.equal(await p.locator("#reading").isVisible(),mode==="story");
+     await p.setViewportSize({width:1366,height:850});
+     await p.locator('header [data-mode="both"]').waitFor();
+    }
     continue;
    }
    const guided=["financial.html","claims.html","catalog.html"].includes(f);

@@ -9,9 +9,10 @@ import hashlib
 import json
 from pathlib import Path
 import re
+from tempfile import TemporaryDirectory
 
-from pipeline import datavibes, dbt_replay, duckdb_wasm, inpatient_receipt, public_warehouse
-from pipeline.portable import collect
+from pipeline import datavibes, datavibes_release, dbt_replay, duckdb_wasm, inpatient_receipt, public_warehouse
+from pipeline.portable import collect, reject_local_paths
 
 # Treat GitHub's published site size in decimal bytes. Individual objects
 # also have to fit in the Pages branch as ordinary Git files.
@@ -84,7 +85,6 @@ def assemble(portable, warehouse, runtime):
     # Retire the duplicate catalog, engine, and SQL dictionary from Pages.
     for name in [*SNAPSHOT, b"vendor/sql-js-license.md"]:
         files.pop("site/" + name.decode())
-    home = files["site/financial.html"]
     # The homepage embeds the real editor at every width. Its only
     # warehouse dependency is the marker used for the hosted introduction.
     home = files["site/financial.html"]
@@ -115,10 +115,7 @@ def assemble(portable, warehouse, runtime):
     return files
 
 
-def build(output):
-    _, portable = collect()
-    datavibes.check_local(json.loads(portable[datavibes.LOCK])["commit"])
-    files = assemble(portable, public_warehouse.assets(), duckdb_wasm.assets())
+def _write(output, files):
     output.mkdir(parents=True, exist_ok=False)
     for path, data in files.items():
         target = output/path
@@ -126,6 +123,65 @@ def build(output):
         target.write_bytes(data)
         if target.read_bytes() != data:
             raise ValueError("Staged file did not round trip " + path)
+
+
+def _promote(changes, original, staged, output):
+    """Commit the verified sources and finished tree together, or restore prior bytes."""
+    # Each replacement is on the same volume as its destination. The lock goes last.
+    def replace(path, data):
+        with TemporaryDirectory(dir=path.parent) as folder:
+            new = Path(folder) / path.name
+            new.write_bytes(data)
+            new.replace(path)
+
+    saved = {}
+    try:
+        for name in sorted(changes, key=lambda key: key == datavibes.LOCK):
+            path = datavibes.ROOT / name
+            before = original[name]
+            if path.read_bytes() != before:
+                raise ValueError("Source changed during release checks: " + name)
+            if changes[name] != before:
+                saved[path] = before
+                replace(path, changes[name])
+        if output.exists():
+            raise FileExistsError(output)
+        staged.rename(output)
+    except BaseException:
+        for path, data in saved.items():
+            replace(path, data)
+        raise
+
+
+def build(output, *, reproduce=False, repo=None):
+    """Release by default. Offline reproduction never upgrades or selects a pin."""
+    output = output.absolute()
+    if output.exists():
+        raise FileExistsError(output)
+    _, portable = collect()
+    warehouse, runtime = public_warehouse.assets(), duckdb_wasm.assets()
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=output.parent, prefix=".stage-pages-") as folder:
+        def stage(candidate, scratch):
+            for name in (datavibes.JS, datavibes.CSS, datavibes.CATALOG, datavibes.LOCK):
+                reject_local_paths(name, candidate[name])
+            files = assemble(candidate, warehouse, runtime)
+            staged = Path(folder) / scratch.name
+            _write(staged, files)
+            offline = scratch / "offline"
+            _write(offline, candidate)
+            return staged, offline, files
+
+        if reproduce:
+            print("Offline reproduction only. No upstream update or importer checks.")
+            files = assemble(portable, warehouse, runtime)
+            staged = Path(folder) / "reproduced"
+            _write(staged, files)
+            changes = {}
+        else:
+            changes, staged, files = datavibes_release.select(portable, stage, repo)
+            print("Selected datavibes", datavibes.verify_public(changes))
+        _promote(changes, portable, staged, output)
     print(f"Wrote {len(files)} reviewed files ({sum(map(len, files.values())):,} bytes) to {output}")
     for folder in (WAREHOUSE, ENGINE):
         print(f"{folder} {sum(len(v) for k, v in files.items() if k.startswith(folder)):,} bytes")
@@ -134,9 +190,9 @@ def build(output):
 if __name__ == '__main__':
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('destination', type=Path)
-    cli.add_argument("--update-datavibes", action="store_true",
-                     help="Refresh the editor from GitHub main before staging. Review and test before publishing.")
+    mode = cli.add_mutually_exclusive_group()
+    mode.add_argument("--update-datavibes", action="store_true", help="Check official main (now the default).")
+    mode.add_argument("--reproduce", action="store_true",
+                      help="Reproduce the selected static files offline without running release checks.")
     args = cli.parse_args()
-    if args.update_datavibes:
-        datavibes.refresh()
-    build(args.destination)
+    build(args.destination, reproduce=args.reproduce)

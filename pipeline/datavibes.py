@@ -5,10 +5,10 @@ import json
 from pathlib import Path
 import re
 import subprocess
-from urllib.request import urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 LOCK = "config/datavibes.lock.json"
+CATALOG = "site/catalog.html"
 JS = "site/vendor/datavibes-editor.js"
 CSS = "site/vendor/datavibes-editor.css"
 FILES = ("LICENSE", "src/dom.js", "src/ui.js", "src/query-plan.js", "src/index.html",
@@ -93,63 +93,35 @@ def git(repo, *args):
     return subprocess.check_output(["git", "-C", str(repo), *args], stderr=subprocess.PIPE).decode()
 
 
-def download(url):
-    with urlopen(url, timeout=30) as response:
-        return response.read().decode("utf-8")
-
-
-def latest(repo=None):
-    # Read committed blobs, never a contributor's working files. Resolve main
-    # once to avoid mixing releases if it advances during a download.
-    if repo:
-        revision = git(repo, "rev-parse", "--verify", "refs/remotes/origin/main").strip()
-        files = {name: git(repo, "show", revision + ":" + name) for name in FILES}
-    else:
-        revision = json.loads(download("https://api.github.com/repos/" + ORIGIN + "/commits/main"))["sha"]
-        if not re.fullmatch("[0-9a-f]{40}", revision):
-            raise ValueError("Unexpected datavibes revision")
-        url = "https://raw.githubusercontent.com/" + ORIGIN + "/" + revision + "/"
-        files = {name: download(url + name) for name in FILES}
+def latest(repo):
+    """Compare against a fetched clone without using its working files."""
+    revision = git(repo, "rev-parse", "--verify", "refs/remotes/origin/main").strip()
+    files = {name: git(repo, "show", revision + ":" + name) for name in FILES}
     return bundle(revision, files)
 
 
-def refresh(repo=None):
-    outputs = latest(repo)
+def candidate(outputs, catalog):
+    """Prepare all four edits in memory. Only the release checks can promote them."""
     revision = verify_public(outputs)
-    # Bump both cache keys even if the surrounding POA:SE controller is unchanged.
-    page = ROOT / "site/catalog.html"
     markup, count = re.subn(rb"(vendor/datavibes-editor\.(?:js|css)\?v=)[0-9a-f]+",
-                            lambda m: m[1] + revision[:12].encode(), page.read_bytes())
+                            lambda m: m[1] + revision[:12].encode(), catalog)
     if count != 2:
         raise ValueError("Check the editor script and stylesheet links")
-    for name, data in outputs.items():
-        path = ROOT / name
-        if not path.exists() or path.read_bytes() != data:
-            path.write_bytes(data)
-    if markup != page.read_bytes():
-        page.write_bytes(markup)
-    print("Built datavibes editor from", revision)
-
-
-def check_local(revision):
-    """Flag an available update during local staging without requiring a clone."""
-    repo = ROOT.parent / "datavibes"
-    if (repo / ".git").exists():
-        try:
-            head = git(repo, "rev-parse", "--verify", "refs/remotes/origin/main").strip()
-        except (OSError, subprocess.CalledProcessError):
-            return
-        if head != revision:
-            print("Local datavibes origin/main differs from the pin. Check with python -B -m pipeline.datavibes --update")
+    result = {**outputs, CATALOG: markup}
+    verify_public(result)
+    return result
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--update", action="store_true", help="Refresh from official main, then review and test the diff.")
-    parser.add_argument("--repo", type=Path, help="Use the official clone's fetched origin/main instead of GitHub.")
+    parser.add_argument("--update", action="store_true", help="Run the Pages release checks before refreshing the pin.")
+    parser.add_argument("--repo", type=Path, help="Use a local clone for comparison or as a source of committed objects.")
     args = parser.parse_args()
     if args.update:
-        refresh(args.repo)
+        from tempfile import TemporaryDirectory
+        from pipeline import pages
+        with TemporaryDirectory() as scratch:
+            pages.build(Path(scratch) / "pages", repo=args.repo)
     else:
         assets = {name: (ROOT / name).read_bytes() for name in (LOCK, JS, CSS)}
         revision = verify_public(assets)
