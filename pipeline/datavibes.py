@@ -13,6 +13,7 @@ JS = "site/vendor/datavibes-editor.js"
 CSS = "site/vendor/datavibes-editor.css"
 FILES = ("LICENSE", "src/dom.js", "src/ui.js", "src/query-plan.js", "src/index.html",
          "src/base.css", "src/styles.css", "src/app.js")
+MARKERS = 'import {markers} from "./parameters.js";'
 ORIGIN = "fenerty/datavibes"
 
 
@@ -32,6 +33,15 @@ def section(text, start, stop=None):
     return part.rstrip() + "\n"
 
 
+def editor_sources(read):
+    """Use the same revision for every dependency, including legacy editors without markers."""
+    files = {name: read(name) for name in FILES}
+    if MARKERS in files["src/ui.js"]:
+        for name in ("src/parameters.js", "src/editor.css"):
+            files[name] = read(name)
+    return files
+
+
 def bundle(revision, files):
     # The app currently exports ES modules, but has no standalone embed
     # entry. Package its actual editor for both https: and file: documents.
@@ -47,12 +57,31 @@ def bundle(revision, files):
     for name in ("lines", "paint", "sql"):
         if markup.count(f'id="{name}"') != 1:
             raise ValueError("Missing datavibes editor control " + name)
-    ui = section(files["src/ui.js"], "const numeric = ")
+    module = files["src/ui.js"]
+    imports = [line for line in module.splitlines() if line.startswith("import ")]
+    has_markers = MARKERS in imports
+    expected = ['import { $, node, button, field, select } from "./dom.js";']
+    if has_markers:
+        expected.append(MARKERS)
+    if imports != expected or ("markers(" in module) != has_markers:
+        raise ValueError("Review datavibes UI dependencies")
+    ui = section(module, "const numeric = ", "// A disclosure keeps" if has_markers else None)
     for name in ("grid", "chart", "measures", "paint"):
         if "export function " + name + "(" not in ui:
             raise ValueError("Review datavibes UI export " + name)
-    code = "\n".join((files["src/dom.js"], ui, files["src/query-plan.js"]))
-    code = re.sub(r"^export (?=function |const )", "", code, flags=re.M)
+    parts = [files["src/dom.js"]]
+    marker_css = ""
+    if has_markers:
+        # paint() needs the official lexical scanner. Omit the parameter
+        # binder, worker, and project UI. Preserve the pre-marker pin byte for byte.
+        scanner = section(files.get("src/parameters.js", ""), "const word = ", "export function markerNames(")
+        styles = re.findall(r"^\.sql-marker \{[^{}\n]+\}$", files.get("src/editor.css", ""), re.M)
+        if scanner.count("export function markers(") != 1 or len(styles) != 1:
+            raise ValueError("Review datavibes marker dependencies")
+        parts.append(scanner)
+        marker_css = styles[0] + "\n"
+    code = "\n".join([*parts, ui, files["src/query-plan.js"]])
+    code = re.sub(r"^export (?=function\*? |const )", "", code, flags=re.M)
     copy = section(files["src/app.js"], '$("copy").onclick = ', '$("find").oninput = ')
     js = (banner + 'window.datavibes = (() => {\n"use strict";\n' +
           'const template = document.createElement("template");\n' +
@@ -64,7 +93,7 @@ def bundle(revision, files):
     # POA:SE loads the same two fonts separately and supplies the page shell.
     base = section(files["src/base.css"], ":root {\n  --ink:")
     rules = section(files["src/styles.css"], ".codebox {display:flex;", "#inspect h2 {")
-    css = banner + base + rules
+    css = banner + base + rules + marker_css
     if re.search(r"^(import|export) ", js, re.M) or "url(" in css or "@@" in css:
         raise ValueError("Review new datavibes dependencies")
     outputs = {JS: js.encode(), CSS: css.encode()}
@@ -96,7 +125,7 @@ def git(repo, *args):
 def latest(repo):
     """Compare against a fetched clone without using its working files."""
     revision = git(repo, "rev-parse", "--verify", "refs/remotes/origin/main").strip()
-    files = {name: git(repo, "show", revision + ":" + name) for name in FILES}
+    files = editor_sources(lambda name: git(repo, "show", revision + ":" + name))
     return bundle(revision, files)
 
 

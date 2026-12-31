@@ -177,6 +177,9 @@
     const toggle = document.getElementById("toggleIntro");
     const brand = document.querySelector("header .brand");
     const overview = main.querySelector("#overview");
+    if (document.querySelector('meta[name="poa-warehouse"]'))
+      overview.querySelector("#stackSummary").textContent =
+        "Run the Maine job. Introduce a duplicate, find the failed check, and verify the repair.";
     const buttons = document.querySelectorAll("#homeModes [data-layout]");
     // The masthead is interactive before the player has even downloaded.
     // A tap belongs to this visit, even if the first frame is still blank.
@@ -270,7 +273,9 @@
       picker("year","CMS file year",controls.year.map(y=>[y,y]))+picker("kind","Hospital type",Object.entries(kinds))+
       (local?'':'<button id="reset">Return to Maine</button>')+'</div>';
     if (!d) return html+'<p class="well block" role="status">No reports qualify for this selection. Try another year, region, or hospital type.</p>';
-    html += '<p class="metricHint">Select a figure to run the SQL behind it.</p>'+metrics(d);
+    html += '<p class="metricHint">'+(local ?
+      '<a data-catalog data-panel="job" href="catalog.html">Inspect the Maine job</a> or select a figure to run its SQL.' :
+      'Select a figure to run the SQL behind it.')+'</p>'+metrics(d);
     if (local) {
       const r = maine.find(row=>row.report_id===report);
       html += '<div class="split"><div><h2>Which hospital tips the balance?</h2><div class="space">'+

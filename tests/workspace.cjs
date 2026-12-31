@@ -71,6 +71,8 @@ const viewport = width => ({width, height:width === 320 ? 568 : 850});
     const work=selector=>pair.frameLocator("#catalogFrame").locator(selector);
     await pair.frameLocator("#storyFrame").locator("#story.dashboard").waitFor();
     await page.click('#homeModes [data-layout="sql"]');
+    await work('#maineJob[data-state="recorded"]').waitFor();
+    await work("#sqlTab").click();
     await work("#results tbody td").first().waitFor();
     const ranking=hosted ? "warehouse.financial_ranking" : "gold.financial_ranking";
     await work("#sql").fill("DELETE FROM "+ranking+";");

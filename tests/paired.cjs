@@ -49,6 +49,12 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
       await work("#results tbody tr").first().filter({hasText:text}).waitFor();
       await work("#run:not(.stop):enabled").waitFor();
     };
+    const openDashboardSQL = async snapshot=>{
+      await work('#maineJob[data-state="recorded"]').waitFor();
+      if (snapshot) await shot(snapshot);
+      await work("#sqlTab").click();
+      await result(/^1(?:\.0+)?$/);
+    };
     const fits = async()=>{
       for (const frame of page.frames()) {
         const delta = await frame.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
@@ -113,11 +119,10 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
     assert.equal(await page.locator("#overview h1").innerText(),"Can we trust the data?");
     assert.equal(await page.locator(".analysisIntro .intro").innerText(),
       "The math in the CMS file checks out.\nSo why do the records disagree?");
-    assert.match(await page.locator("#stackSummary").innerText(),/trace its lineage, and run the SQL/);
+    assert.match(await page.locator("#stackSummary").innerText(),root || live ? /Run the Maine job/ : /Inspect the Maine job/);
     assert.equal(await page.locator("#overview a").count(),0);
     await chapter("dashboard");
-    await shot("pair-initial");
-    await result(/^1(?:\.0+)?$/);
+    await openDashboardSQL("pair-initial");
     await story('.metric[aria-current][data-metric="pooled_margin"]').waitFor();
     assert.ok(await page.locator("#stackGuide a[href]").evaluateAll(links=>
       links.length>0 && links.every(link=>link.target==="_blank" && link.relList.contains("noopener"))));
@@ -622,7 +627,7 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
     // The same chapter controls work from Engineering. The hidden story
     // drives the query, so wait for its result before checking the picker.
     await selectPane("sql");
-    await result(/^1(?:\.0+)?$/);
+    await openDashboardSQL("pair-phone-job");
     await shot("pair-phone-sql");
     await next();
     await result(/Eastern Maine/);
@@ -822,7 +827,7 @@ const url = root || live ? "https://apf.fyi/poa-se/" :
       .evaluateAll(nodes=>nodes.map(n=>getComputedStyle(n).animationName)),["none","none","none"]);
     assert.equal(requests.slice(mobileStart,afterPhone).filter(s=>/\.parquet|\.wasm\.gz/.test(s)).length,0);
     player=page.frameLocator("#presentation");
-    await result(/^1(?:\.0+)?$/);
+    await openDashboardSQL();
     assert.equal(await work("#sql").evaluate(()=>window.datavibes.revision),require("../config/datavibes.lock.json").commit);
     const startSQL=await work("#sql").inputValue();
     await page.locator("#compareStack").click();

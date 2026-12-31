@@ -98,6 +98,36 @@ def build_dbt(target, portable):
         raise ValueError("Fresh dbt build differs from the reviewed browser replay")
 
 
+def preflight(script):
+    """Exercise the generated highlighter before installing or running the CLI."""
+    check = r"""
+const assert = require("node:assert/strict");
+const source = require("node:fs").readFileSync(0, "utf8");
+const tokens = [];
+const controls = {
+  datavibesEditor:{replaceWith(){}}, copy:{}, sql:{scrollLeft:7, scrollTop:21}, lines:{},
+  paint:{replaceChildren(){tokens.length=0}, append(...parts){tokens.push(...parts)}}
+};
+const sandbox = {window:{}, document:{createElement:()=>({}), getElementById:id=>controls[id]}};
+require("node:vm").runInNewContext(source, sandbox, {timeout:1000});
+const {sql, lines, paint} = controls;
+for (const text of ["SELECT 1", "SELECT :revenue::INT, ':quoted', \":identifier\" -- :ignored\n/* :skip */ :period.min, :period.max"]) {
+  sql.value = text;
+  sandbox.window.datavibes.paint();
+  assert.equal(tokens.map(item=>item.textContent ?? item).join(""), text+"\n");
+  assert.equal(lines.textContent, text.includes("\n") ? "1\n2" : "1");
+  assert.deepEqual([lines.scrollTop, paint.scrollTop, paint.scrollLeft], [21,21,7]);
+  const markers = tokens.filter(t=>t.className==="sql-marker").map(t=>t.textContent);
+  const expected = source.includes("marker.endpoint") ? [":period.min",":period.max"] : [":period",":period"];
+  assert.deepEqual(markers, text.includes("\n") && source.includes("markers(") ? [":revenue",...expected] : []);
+}
+"""
+    try:
+        subprocess.run(["node", "-e", check], input=script, check=True, timeout=10)
+    except subprocess.CalledProcessError as exc:
+        raise ValueError("datavibes SQL highlighting failed the editor preflight") from exc
+
+
 def smoke(source, pages, offline):
     env = {**os.environ, "NODE_PATH": str(source / "node_modules"),
            "POA_RELEASE": str(pages), "MOC_SITE": str(offline / "site")}
@@ -129,10 +159,11 @@ def select(portable, stage, repo=None):
             work.mkdir()
             source = work / "source"
             checkout(revision, source, repo)
-            inputs = {name: (source / name).read_bytes().decode("utf-8") for name in dv.FILES}
+            inputs = dv.editor_sources(lambda name: (source / name).read_bytes().decode("utf-8"))
             changes = dv.candidate(dv.bundle(revision, inputs), portable[dv.CATALOG])
             if revision == pin and any(portable[k] != v for k, v in changes.items()):
                 raise ValueError("The checked-in editor differs from its pinned upstream build")
+            preflight(changes[dv.JS])
             cli = runner(source, repo)
             scratch = work / "import"
             scratch.mkdir()

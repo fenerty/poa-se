@@ -29,6 +29,7 @@ site/theme.css site/theme.js site/launchpad.js site/medallion.js site/datavibes.
 site/vendor/dm-sans-latin.woff2 site/vendor/dm-sans-license.md
 site/vendor/dm-mono-latin.woff2 site/vendor/dm-mono-license.md
 site/workspace.js site/workspace.css
+site/maine-job.css site/maine-job.js site/maine-job-sql.js site/maine-job-record.js
 site/favicon.svg site/mark.svg docs/catalog.md
 """.split())
 MIME = {".html": "text/html", ".js": "text/javascript", ".css": "text/css",

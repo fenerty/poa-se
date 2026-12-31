@@ -1,9 +1,10 @@
 """Exercise the embedded editor pins without fetching upstream sources."""
 import json
+import shutil
 import unittest
 from unittest.mock import patch
 
-from pipeline import datavibes as dv
+from pipeline import datavibes as dv, datavibes_release as release
 
 
 class DatavibesEditor(unittest.TestCase):
@@ -18,8 +19,35 @@ class DatavibesEditor(unittest.TestCase):
         for fragment in (b"MIT License", b"function grid(", b"function paint(",
                          b"function createQueryPlan(", b"function chart("):
             self.assertIn(fragment, script)
-        for fragment in (b"fetch(", b"install(examples()", b"localStorage", b"importFiles"):
+        for fragment in (b"fetch(", b"install(examples()", b"localStorage", b"importFiles",
+                         b"prepareParameters(", b"validateValue(", b"dialogSignal"):
             self.assertNotIn(fragment, script)
+
+    @unittest.skipUnless(shutil.which("node"), "Rendering the bundled editor needs Node")
+    def test_highlight_sql_in_checked_in_bundle(self):
+        release.preflight(self.assets[dv.JS])
+
+    def test_marker_dependencies_follow_the_exact_ui_revision(self):
+        sources = {name: "" for name in dv.FILES}
+        self.assertEqual(dv.editor_sources(sources.__getitem__), sources)
+        sources.update({"src/ui.js": dv.MARKERS, "src/parameters.js": "scanner", "src/editor.css": "styles"})
+        with patch.object(dv, "git", side_effect=[self.commit, *sources.values()]) as read, \
+                patch.object(dv, "bundle") as compile_editor:
+            dv.latest("clone")
+        self.assertEqual([call.args[2] for call in read.call_args_list[1:]],
+                         [self.commit + ":" + name for name in sources])
+        compile_editor.assert_called_once_with(self.commit, sources)
+
+    def test_unreviewed_editor_import_cannot_be_dropped(self):
+        sources = {
+            "LICENSE": "MIT License",
+            "src/index.html": '<div class="codebox"><b id="lines"><b id="paint"><b id="sql"><div class="hint">',
+            "src/ui.js": 'import { $, node, button, field, select } from "./dom.js";\n',
+        }
+        with self.assertRaisesRegex(ValueError, "UI dependencies"):
+            dv.bundle(self.commit, {**sources, "src/ui.js": sources["src/ui.js"] + "markers(text)"})
+        with self.assertRaisesRegex(ValueError, "UI dependencies"):
+            dv.bundle(self.commit, {**sources, "src/ui.js": sources["src/ui.js"] + 'import {foo} from "./foo.js";'})
 
     def test_mixed_version_is_rejected(self):
         for path in (dv.JS, dv.CSS, "site/catalog.html"):

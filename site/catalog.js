@@ -377,9 +377,12 @@ GROUP BY year;`});
     if (nav.getBoundingClientRect().top < 0) nav.scrollIntoView({block:"start"});
     for (const tab of tabs) tab.setAttribute("aria-pressed", String(tab.dataset.panel === name));
     $("editor").hidden = name !== "editor";
-    $("inspect").hidden = name === "editor" || name === "files";
+    $("inspect").hidden = name === "editor" || name === "files" || name === "job";
     $("workfiles").hidden = name !== "files";
-    document.querySelector(".workbench").classList.toggle("filesOpen",name === "files");
+    $("maineJob").hidden = name !== "job";
+    nav.classList.toggle("filesOpen",name === "files");
+    nav.classList.toggle("jobOpen",name === "job");
+    if (name === "job") return;
     if (name === "files") {
       if (!file && !$("workfiles").dataset.path && examples.get(active)?.source)
         [file,line] = examples.get(active).source;
@@ -439,7 +442,12 @@ GROUP BY year;`});
     note.append(source);
     section.append(note);
   }
-  for (const tab of tabs) tab.onclick = () => showPanel(tab.dataset.panel);
+  let deferredMetric;
+  for (const tab of tabs) tab.onclick = () => {
+    showPanel(tab.dataset.panel);
+    if (tab.id==="sqlTab" && deferredMetric===active && !busy &&
+        editor.value===examples.get(active)?.sql) execute();
+  };
   // Both shortcuts inspect the current workbench without running a query.
   function openStackPanel(action) {
     if (action==="lineage") {
@@ -528,7 +536,7 @@ GROUP BY year;`});
   editor.oninput = () => {
     paint();
     $("paint").classList.remove("showCalculation");
-    if (busy) updateMetricCheck();
+    if (busy && !jobActive) updateMetricCheck();
     else clearResult("Edited · Run to refresh");
     $("context").textContent = editor.value === examples.get(active).sql ? examples.get(active).note :
       "Custom query · Check the dates, units, and scope of each table before combining rows.";
@@ -543,6 +551,7 @@ GROUP BY year;`});
   $("examples").onchange = () => openQuery($("examples").value);
   $("reset").onclick = () => openQuery(active,true);
   function openQuery(key, reset = false, autorun = true) {
+    deferredMetric = null;
     if (active) saved.set(active,editor.value);
     if (reset) saved.delete(key);
     const ex = examples.get(key);
@@ -601,6 +610,7 @@ GROUP BY year;`});
   // The console never needs a server. Stop cancels even a recursive CTE by
   // discarding this worker. A subsequent Run rebuilds the clean snapshot.
   let worker, busy = false, timer, submitted, waitingEvidence;
+  let jobRequest, jobActive = false, jobView, jobEngine, stalePlan = false;
   // A profile is a second, explicit execution. Keep its completion path
   // separate so it can never overwrite the result, chart, or input receipt.
   const planButton = $("queryPlan");
@@ -609,12 +619,12 @@ GROUP BY year;`});
   function syncPlanButton() {
     if (!warehouse) return;
     planButton.hidden = false;
-    planButton.disabled = busy || !worker || !latest || submitted!==editor.value;
+    planButton.disabled = busy || !worker || !latest || stalePlan || submitted!==editor.value;
     planButton.title = planButton.disabled ? "Run the query first to enable profiling" :
       "Rerun this query in DuckDB to measure each step";
   }
   planButton.onclick = () => {
-    if (!planView || busy || !worker || !latest || submitted!==editor.value) return;
+    if (!planView || busy || !worker || !latest || stalePlan || submitted!==editor.value) return;
     planView.open();
     analyzing = true;
     setBusy(true);
@@ -673,6 +683,7 @@ GROUP BY year;`});
   }
   function setBusy(value) {
     busy = value;
+    jobView?.busy(value);
     syncPlanButton();
     $("run").disabled = false;
     $("run").textContent = value ? "Stop" : "Run";
@@ -690,6 +701,13 @@ GROUP BY year;`});
     clearTimeout(timer);
     worker?.terminate();
     worker = null;
+    jobEngine = null;
+    if (jobRequest) {
+      const pending = jobRequest;
+      jobRequest = null;
+      pending.reject(Error(message));
+      return;
+    }
     setBusy(false);
     $("connection").textContent = "Reconnect on Run";
     $("connection").className = "";
@@ -749,6 +767,17 @@ GROUP BY year;`});
   }
   function receive({data}) {
     if (this !== worker) return;
+    if (jobRequest) {
+      if (data.progress) return;
+      if (data.startup) return stop(data.error);
+      if (data.ready) return worker.postMessage(jobRequest.message);
+      clearTimeout(timer);
+      const pending = jobRequest;
+      jobRequest = null;
+      if (data.error) pending.reject(Error(data.error));
+      else pending.resolve(data);
+      return;
+    }
     if (analyzing) {
       if (data.progress) return planView.progress(data.progress);
       if (data.startup) return stop(data.error);
@@ -780,6 +809,7 @@ GROUP BY year;`});
     if (data.error) return fail(data.error);
     // The POA:SE workers return values rather than DuckDB type names.
     // Never infer numeric data from text (including a CCN with leading zeros).
+    stalePlan = false;
     latest = {...data,types:columnTypes(data.fields,data.rows)};
     syncPlanButton();
     queryDetails(data);
@@ -804,6 +834,7 @@ GROUP BY year;`});
   }
   function execute() {
     if (busy) return;
+    deferredMetric = null;
     submitted = editor.value;
     setBusy(true);
     clearResult("Opening snapshot…");
@@ -826,17 +857,74 @@ GROUP BY year;`});
     }
     if (worker) return send();
     try {
-      worker = warehouse ? warehouseClient.worker() : catalogWorker();
-      worker.onmessage = receive;
-      worker.onerror = () => stop("Couldn’t open "+(warehouse ? "DuckDB" : "SQLite")+" · Reload or retry Run");
       timer = setTimeout(() => stop("Load timed out · Retry Run"),warehouse ? 60000 : 20000);
-      worker.postMessage({tables:catalog.tables,
-        marginMacro:warehouse ? warehouseMetric.marginMacro() : undefined});
+      startWorker();
     } catch {
       stop("This editor needs WebAssembly, workers, and the full review package.");
     }
   }
   $("run").onclick = () => busy ? stop("Stopped · Run to reconnect") : execute();
+
+  function startWorker() {
+    worker = warehouse ? warehouseClient.worker() : catalogWorker();
+    worker.onmessage = receive;
+    worker.onerror = () => stop("Couldn’t open "+(warehouse ? "DuckDB" : "SQLite")+" · Reload or retry Run");
+    worker.postMessage({tables:catalog.tables,
+      marginMacro:warehouse ? warehouseMetric.marginMacro() : undefined});
+  }
+  // Only reviewed job statements may request the single-edition shortcut.
+  // A job takes the same exclusive turn as an editor query. Keep its result
+  // separate from the draft, the result grid, and the previous query plan.
+  function jobQuery(sql,maineEdition) {
+    return new Promise((resolve,reject)=>{
+      const message = {sql,maineEdition};
+      jobRequest = {resolve,reject,message};
+      timer = setTimeout(()=>stop("Timed out while checking Maine. Try a full run."),60000);
+      try {
+        if (worker) worker.postMessage(message);
+        else startWorker();
+      } catch { stop("Could not open the browser warehouse."); }
+    });
+  }
+  const engine = ()=> jobEngine ||= createMaineJob(catalog,dbt,jobQuery);
+  async function validateMaine(mode, progress) {
+    if (busy || !dbt) throw Error("The warehouse is unavailable.");
+    stalePlan = jobActive = true;
+    setBusy(true);
+    try {
+      return await engine().run(mode,progress);
+    } finally {
+      jobActive = false;
+      const queued = !!waitingEvidence;
+      setBusy(false);
+      $("connection").textContent = worker ? "DuckDB-Wasm · In browser" : "Reconnect on Run";
+      $("connection").className = worker ? "ready" : "";
+      if (!queued && deferredMetric===active && !$("editor").hidden && editor.value===examples.get(active).sql) execute();
+    }
+  }
+  function taskSQL(mode,index,title) {
+    if (busy || !dbt) return;
+    const key = "job-"+mode+"-"+index;
+    if (!examples.has(key)) {
+      const table = ["financial_reports","financial_pairs","financial_cells"][index] || "financial_reports";
+      const name = "Maine · "+title+(mode==="duplicate" ? " · Duplicate" : "");
+      examples.set(key,{name,table:"warehouse."+table,sql:engine().sql(mode)[index],
+        note:"Task SQL from the Maine exercise. Edits here leave the job unchanged."});
+      $("examples").add(new Option(name,key));
+    }
+    openQuery(key,false,false);
+    editor.focus({preventScroll:true});
+  }
+  jobView = createMaineView({
+    live:!!dbt,run:validateMaine,canRepair:()=>!!jobEngine?.canRepair(),taskSQL,
+    stop:()=>{ if (jobActive) stop("Stopped. Run again to check all six tasks."); },
+    source:path=>showPanel("files",path,1),
+    lineage:()=>{
+      const input = tables.get(warehouse || local ? "warehouse.financial_cells" : "bronze.worksheet_cells");
+      if (input) choose(input);
+      showPanel("lineage");
+    }
+  });
 
   // Identifiers (including leading zeros) remain text. Use grouping only
   // for numeric values, preserve full precision in the CSV, and mark NULLs.
@@ -929,7 +1017,7 @@ GROUP BY year;`});
   const studySource = !warehouse && panel==="files" && params.get("from")==="claims" &&
     (params.get("step")==="checks" && ["warehouse/medicare_checks.sql","warehouse/interval_replay.sql","pipeline/interval_order.py","warehouse/withdrawal_replay.sql","pipeline/withdrawal.py","pipeline/withdrawal_order.py"].includes(params.get("file")) ||
     params.get("step")==="research" && ["warehouse/inpatient_research.sql","pipeline/study_years.py","warehouse/joint_activity.sql","pipeline/psps.py"].includes(params.get("file")));
-  const inspectOnly = hospitalSource || studySource || (warehouse || paired) && ["columns","lineage","sample","files","dbt"].includes(panel);
+  const inspectOnly = panel==="job" || hospitalSource || studySource || (warehouse || paired) && ["columns","lineage","sample","files","dbt"].includes(panel);
   const firstQuery = preview ? "preview" : metric ? "dashboard" : examples.has(initial) ? initial : examples.keys().next().value;
   openQuery(firstQuery,false,!inspectOnly && !routeError && !preview?.draft);
   stackGuide?.ready();
@@ -945,14 +1033,14 @@ GROUP BY year;`});
   if (panel === "dbt") showPanel("files",testPath,1);
   else if (hospitalSource) showPanel("files",hospitalFile.path,targetLine);
   else if (studySource) showPanel("files",params.get("file"),({"pipeline/study_years.py":55,"pipeline/psps.py":87,"warehouse/medicare_checks.sql":1,"warehouse/interval_replay.sql":1,"pipeline/interval_order.py":53,"warehouse/withdrawal_replay.sql":1,"pipeline/withdrawal.py":51,"pipeline/withdrawal_order.py":86,"warehouse/joint_activity.sql":1})[params.get("file")] || 39);
-  else if (["columns","lineage","sample","files"].includes(panel)) showPanel(panel);
+  else if (["columns","lineage","sample","files","job"].includes(panel)) showPanel(panel);
 
   if (!paired) return;
   // The parent sends ordinary briefing selection keys, never SQL. A file
   // target must also belong to this release's verified source bundle.
   const fields = new Set(("from step example panel group mode year kind region report scenario scope metric "+
     "period cutoff cohort weighting origin resume screen file line source ccn trial rounded").split(" "));
-  const panels = new Set(["editor","columns","lineage","sample","files","dbt"]);
+  const panels = new Set(["editor","columns","lineage","sample","files","dbt","job"]);
   // The live Gold row retains offset reports with their actual dates.
   // The ZIP carries only aligned financials, so keep all provider rows
   // with a LEFT JOIN. Do not compare periods or infer missing counts.
@@ -980,6 +1068,7 @@ WHERE p.year = ${year} AND p.ccn = '${ccn}';`
       if (!fields.has(key) || route.getAll(key).length!==1 || !/^[a-zA-Z0-9._/-]+$/.test(value)) return;
     }
     const panel = route.get("panel") || "editor";
+    if (panel==="job" && !route.has("metric")) return {panel};
     const file = route.get("file");
     const line = Number(route.get("line"));
     const group = route.get("group");
@@ -1011,7 +1100,7 @@ WHERE p.year = ${year} AND p.ccn = '${ccn}';`
         ["income","bayonne"].includes(route.get("step")) ||
         route.get("step")==="checks" && ["quality","enrollment","spending"].includes(route.get("scope")));
       if ((financeCheck || studyCheck) &&
-          panel==="editor" && Number.isFinite(expected?.value) &&
+          (panel==="editor" || panel==="job") && Number.isFinite(expected?.value) &&
           typeof expected.label==="string" && expected.label.trim() && expected.label.length<=40) {
         const key = route.get("metric");
         // SQL returns margins in percentage points. The loss query returns
@@ -1041,6 +1130,10 @@ WHERE p.year = ${year} AND p.ccn = '${ccn}';`
   let nextEvidence = 0, previousReplay;
   function showEvidence(selection) {
     window.scrollTo(0,0);
+    if (selection?.panel!=="job" || selection.query) {
+      comparison = null;
+      updateMetricCheck();
+    }
     if (!selection) {
       showPanel("editor");
       fail("This selection is unavailable in this release. The editor retains your previous query.");
@@ -1058,6 +1151,7 @@ WHERE p.year = ${year} AND p.ccn = '${ccn}';`
       }
       if (selection.check) comparison = {...selection.check,id};
       openQuery(id,false,panel==="editor");
+      if (panel==="job") deferredMetric=id;
       // A slider can generate hundreds of comparisons. Keep the latest
       // one and any edited drafts. openQuery has just saved the prior text.
       if (selection.replay) {
@@ -1092,8 +1186,6 @@ WHERE p.year = ${year} AND p.ccn = '${ccn}';`
     // Close only a dialog that predates navigation. A delayed model fetch
     // must leave a guide opened while that query was loading on screen.
     document.querySelector("dialog[open]")?.close();
-    comparison = null;
-    updateMetricCheck();
     const current = ++sequence;
     let selection;
     try { selection = await evidence(data.route,data.expected); } catch { selection = null; }

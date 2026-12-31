@@ -28,7 +28,7 @@ const shots=process.env.MOC_SCREENSHOTS;
     await page.setViewportSize({width,height:960});
     await open("financial.html");
     // The same two working documents are available in every ZIP. On a
-    // phone choosing Engineering starts the first query.
+    // phone choosing Engineering opens the job before starting a query.
     const pair=page.frameLocator("#story.start iframe#presentation");
     const story=pair.frameLocator("#storyFrame"),catalog=pair.frameLocator("#catalogFrame");
     await story.locator('#story.dashboard .kpis [data-metric="pooled_margin"]').filter({hasText:/\+1\.00%/}).waitFor({timeout:15000});
@@ -40,6 +40,8 @@ const shots=process.env.MOC_SCREENSHOTS;
       await page.click('#homeModes [data-layout="sql"]');
       await page.locator('body[data-pane="sql"]').waitFor();
     }
+    await catalog.locator('#maineJob[data-state="recorded"]').waitFor();
+    await catalog.locator("#sqlTab").click();
     await catalog.locator("#results tbody tr").first().filter({hasText:/^1(?:\.0+)?$/}).waitFor({timeout:15000});
     assert.match(await catalog.locator("#sql").inputValue(),/pooled_margin|margin_pct/);
     assert.equal(await page.locator(".launchpad").count(),0);

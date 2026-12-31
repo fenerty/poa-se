@@ -37,6 +37,8 @@ const byline="Austin P. Fenerty";
    const pair=p.frameLocator("#story.start iframe#presentation");
    const story=pair.frameLocator("#storyFrame"),catalog=pair.frameLocator("#catalogFrame");
    await story.locator('#story.dashboard .kpis [data-metric="pooled_margin"]').filter({hasText:/\+1\.00%/}).waitFor();
+   await catalog.locator('#maineJob[data-state="recorded"]').waitFor();
+   await catalog.locator("#sqlTab").click();
    await catalog.locator("#results tbody tr").first().filter({hasText:/^1(?:\.0+)?$/}).waitFor();
    assert.match(await catalog.locator("#sql").inputValue(),/pooled_margin|margin_pct/);
    assert.equal(await p.locator("#steps").isVisible(),false);
@@ -51,7 +53,7 @@ const byline="Austin P. Fenerty";
   assert.equal(await p.locator(".byline").innerText(),byline);
   await p.getByRole("region",{name:"Explore the healthcare data warehouse"}).waitFor();
   assert.equal(await p.locator("#overview h1").innerText(),"Can we trust the data?");
-  assert.match(await p.locator("#stackSummary").innerText(),/Go behind the dashboard/);
+  assert.match(await p.locator("#stackSummary").innerText(),/(Run|Inspect) the Maine job/);
   await pairedHome();
   await p.goto(base+"site/financial.html?view=compact#start");
   // Bookmarks and the old Exit target must resolve to the modern home.
