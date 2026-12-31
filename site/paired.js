@@ -31,6 +31,9 @@
   const studies = document.querySelector('[data-topic="claims.research"]');
   const claimsStudies = ["research","bayonne","income","checks"];
   const first = ()=>embedded && slide?.family==="financial" && slide.step==="dashboard";
+  // Only the first automatic dashboard selection opens Jobs. Explicit
+  // metric clicks always go straight to their own SQL, even on a cold phone.
+  let firstEvidence = true, explicit = false;
   const showIntro = visible=>notify({type:"poa:intro",visible});
   if (embedded) {
     document.body.classList.add("embedded");
@@ -59,7 +62,12 @@
     // unchanged selection must not overwrite a draft or reset the editor.
     if (loaded && !right.hidden && route && route!==sent) {
       sent = route;
-      send(right,{type:"poa:evidence",route,expected});
+      const pick = new URLSearchParams(route);
+      if (firstEvidence && !explicit && first() && pick.get("metric")==="pooled_margin" &&
+          pick.get("region")==="ME" && pick.get("year")==="2022" && pick.get("kind")==="STH")
+        pick.set("panel","job");
+      firstEvidence = false;
+      send(right,{type:"poa:evidence",route:pick.toString(),expected});
     }
     picker.value = slide.family+"."+slide.step;
     picker.disabled = false;
@@ -199,6 +207,7 @@
       const replay = data.family==="claims" && claimsStudies.includes(data.step);
       if (replay) studyResume=new URLSearchParams(data.route).get("resume");
       if (changed || slide.route!==data.route || (replay && route!==data.route)) {
+        explicit=false;
         route=data.route;
         expected=data.expected;
       }
@@ -208,6 +217,7 @@
       // Selecting a metric explicitly requests its editor, even if the
       // same SQL was previously selected and the file browser is open.
       sent=null;
+      explicit=true;
       route=data.route;
       expected=data.expected;
       return revealEvidence();

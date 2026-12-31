@@ -9,11 +9,12 @@
   <script src="theme.js?v=vibes1"></script>
   <link rel="icon" href="datavibes.svg?v=routes1">
   <link rel="stylesheet" href="datavibes.css?v=study1">
-  <link rel="stylesheet" href="vendor/datavibes-editor.css?v=23ad78a6b9e2">
+  <link rel="stylesheet" href="vendor/datavibes-editor.css?v=41f685f8ecaf">
   <link rel="stylesheet" href="catalog.css?v=dv1">
   <link rel="stylesheet" href="workspace.css?v=dv1">
   <link rel="stylesheet" href="theme.css?v=vibes1">
   <link rel="stylesheet" href="stack-guide.css?v=dv1">
+  <link rel="stylesheet" href="maine-job.css?v=jobs1">
   <script defer src="stack-guide.js?v=dv1"></script>
   <!-- The optional loopback server substitutes its own metadata for the
        large browser projection. No SQL endpoint is deployed to Pages. -->
@@ -29,8 +30,11 @@
   <script defer src="national-metrics.js?v=workspace3"></script>
   <script defer src="medallion.js?v=rosters2"></script>
   <script defer src="launchpad.js?v=rosters2"></script>
-  <script defer src="vendor/datavibes-editor.js?v=23ad78a6b9e2"></script>
-  <script defer src="catalog.js?v=tabs2"></script>
+  <script defer src="vendor/datavibes-editor.js?v=41f685f8ecaf"></script>
+  <script defer src="maine-job-record.js?v=jobs1"></script>
+  <script defer src="maine-job-sql.js?v=jobs1"></script>
+  <script defer src="maine-job.js?v=jobs1"></script>
+  <script defer src="catalog.js?v=jobs1"></script>
 </head>
 <body>
   <header>
@@ -58,7 +62,10 @@
           <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14"/></svg>New query
         </button>
         <div class="workspaceViews">
-          <button data-panel="editor" aria-pressed="true" aria-controls="editor">
+          <button id="jobTab" data-panel="job" aria-pressed="false" aria-controls="maineJob">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="2" width="6" height="5" rx="1"/><rect x="12" y="13" width="6" height="5" rx="1"/><path d="M5 7v8h7m-3-3 3 3-3 3"/></svg>Jobs
+          </button>
+          <button id="sqlTab" data-panel="editor" aria-pressed="true" aria-controls="editor">
             <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1.5" y="2.5" width="17" height="15" rx="2"/><path d="m5 7 3 3-3 3m5 0h5"/></svg>
             SQL editor
           </button>
@@ -106,6 +113,49 @@
           <button id="layerBadge" title="Explore the medallion architecture" hidden></button>
           <button id="queryTable" title="Start an editable SELECT on this table">Query table</button>
         </div>
+        <section id="maineJob" hidden aria-labelledby="jobTitle">
+          <div class="jobHead">
+            <div><h2 id="jobTitle">Maine revenue check</h2>
+              <p>CMS 2022 · 17 short-term hospital reports</p>
+            </div>
+            <div id="jobActions" hidden>
+              <button id="jobRun" class="primary"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13L14 8Z"/></svg>Run now</button>
+              <button id="jobDuplicate">Repeat one cell</button>
+              <button id="jobRepair" hidden>Repair run</button>
+              <button id="jobStop" hidden>Stop</button>
+            </div>
+          </div>
+          <div class="jobStats">
+            <div>Net patient revenue<strong id="jobRevenue"></strong></div>
+            <div>Exact links<strong id="jobLinks"></strong></div>
+            <div>Exceptions<strong id="jobCount"></strong></div>
+          </div>
+          <div class="jobStatus" role="status">
+            <strong id="jobOutcome"></strong><span id="jobOrigin"></span>
+          </div>
+          <div class="jobGraph" role="group" aria-label="Validation tasks">
+            <div class="jobWires" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 16.667 H20 Q50 16.667 50 23 V77 Q50 83.333 20 83.333 H0 M0 50 H100"/></svg></div>
+          </div>
+          <div class="jobInfo">
+            <div class="jobLine"><h3 id="jobDetail"></h3><button id="jobViewSQL" hidden>View replay SQL ↗</button></div>
+            <p id="jobExplanation"></p>
+          </div>
+          <div id="jobArchive">
+            <span>Recorded runs</span>
+            <div role="group" aria-label="Recorded datavibes runs">
+              <button data-record="failed">Failed</button>
+              <button data-record="partial">Repair</button>
+              <button data-record="passed">Full rerun</button>
+            </div>
+            <button id="jobLatest" hidden>Current run</button>
+          </div>
+          <div class="jobLinks">
+            <button id="jobTest">dbt test</button>
+            <button id="jobModel">Model source</button>
+            <button id="jobLineage">Table lineage</button>
+            <details><summary>Run details</summary><div id="jobReceipt"></div></details>
+          </div>
+        </section>
         <section id="editor">
           <div class="tools">
             <select id="examples" aria-label="Choose a query"></select>

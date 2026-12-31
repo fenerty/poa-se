@@ -7,8 +7,10 @@ import zipfile
 import re
 import posixpath
 if __package__:
+    from . import maine_job_record
     from . import capture, catalog, datavibes, dbt_replay, claims_receipt, financial_receipt, inpatient_receipt, ledger_inputs, portfolio_inputs, study_replay, study_years, outpatient, benchmark, interval_replay, withdrawal, interval_join, roster, interval_width, hospital_studies, markup_study, workspace
 else:
+    import maine_job_record
     import capture, catalog, datavibes, dbt_replay, claims_receipt, financial_receipt, inpatient_receipt, ledger_inputs, portfolio_inputs, study_replay, study_years, outpatient, benchmark, interval_replay, withdrawal, interval_join, roster, interval_width, hospital_studies, markup_study, workspace
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -304,7 +306,7 @@ def collect():
     pid=panel["id"]
     paths=["site/"+p+".html" for p in PAGES]+["site/"+p for p in ASSETS]
     companion={"README.md","docs/medicare-lineage.png","workflows/monitor.yml","requirements.txt","requirements-study.txt","requirements-audit.txt","tests/check-site.cjs",
-               "tests/warehouse-browser.cjs","tests/national-metrics.cjs","tests/medallion.cjs","tests/datavibes-smoke.cjs",
+               "tests/warehouse-browser.cjs","tests/national-metrics.cjs","tests/medallion.cjs","tests/datavibes-smoke.cjs","tests/maine-job.cjs",
                "site/vendor/dm-sans-latin.woff2","site/vendor/dm-mono-latin.woff2",
                "pipeline/pay.py","pipeline/provisional.py"}
     paths+=sorted(companion)
@@ -375,6 +377,8 @@ def collect():
     paths+=["site/panel/"+pid+"/"+name+".js" for name in ["issuers",*"0123456789abcdef"]]
     paths+=["docs/"+d+".md" for d in DOCS]+["PLAN.md","data/monitor/latest.json"]
     paths+=["site/stack-guide.css","site/stack-guide.js"]
+    paths+=[maine_job_record.OUTPUT,"site/maine-job.js","site/maine-job.css","site/maine-job-sql.js",
+            "pipeline/maine_job_record.py","tests/test_maine_job_record.py","tests/test_maine_job.py"]
     paths+=["site/paired.html","site/paired.css","site/paired.js","site/paired-story.js","site/paired-evidence.js"]
     paths+=["site/filing-trace.js","site/filing-trace.css",datavibes.JS,datavibes.CSS,datavibes.LOCK,"pipeline/datavibes.py","site/datavibes.css"]
     paths+=["site/financial.html","site/financial.js","site/financial.css","site/financial-release.js",
@@ -498,6 +502,7 @@ def collect():
     workspace.verify_public(assets)
     datavibes.verify_public(assets)
     dbt_replay.verify_public(assets)
+    maine_job_record.verify_public(assets)
     for path, digest in {
         # @databricks/design-system 2.0.21, dist/assets/fonts/dm-sans/
         # DMSans-variable.woff2. Its embedded copyright and OFL link match

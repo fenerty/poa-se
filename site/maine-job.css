@@ -1,0 +1,128 @@
+/* Keep the graph readable in both the split iframe and a full workspace. */
+.jobOpen #sidebar,.jobOpen #browse,.jobOpen .workspace > .bar {display:none!important}
+.jobOpen .workspace {grid-column:2/-1;border-radius:9px}
+#maineJob {container-type:inline-size;max-width:1200px;margin:auto;padding:16px var(--gutter-x);line-height:1.4}
+.jobHead,.jobStatus,.jobLine,#jobActions,#jobArchive,#jobArchive>div,.jobLinks {
+  display:flex;align-items:center;justify-content:space-between;gap:6px 10px;flex-wrap:wrap
+}
+.jobHead h2 {font-size:19px;letter-spacing:-.035em;line-height:1.3}
+.jobHead p,.jobStats,.jobStatus,#jobArchive,#jobReceipt {color:var(--quiet);font-size:12px}
+.jobHead p {margin-top:3px}
+#jobActions {justify-content:start;gap:6px}
+#jobActions button {min-height:34px;display:inline-flex;align-items:center;gap:6px}
+#jobRun::before {content:none}
+#jobRun svg {height:13px;width:13px;fill:currentColor}
+#jobRepair {background:var(--action);color:var(--on-action);border-color:transparent}
+#jobStop {color:var(--rust)}
+.jobStats {display:grid;grid-template-columns:1.45fr 1fr .8fr;gap:8px;margin:14px 0 12px;
+  padding:10px 0;border-block:1px solid var(--rule)}
+.jobStats strong {display:block;color:var(--ink);font-size:clamp(16px,3.1cqi,21px);letter-spacing:-.03em}
+.jobStats div+div {border-left:1px solid var(--rule);padding-left:clamp(8px,3cqi,22px)}
+.jobStatus {margin-bottom:7px}
+#jobOutcome {color:var(--teal);font-size:13px}
+#maineJob[data-outcome=failed] :is(#jobOutcome,#jobCount),
+#maineJob[data-state=error] #jobOutcome {color:var(--rust)}
+#maineJob:is([data-state=running],[data-outcome=partial]) #jobOutcome {color:var(--blue)}
+.jobGraph {
+  --gap:clamp(14px,3.6cqi,44px);
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,1fr);
+  align-items:center;gap:0 var(--gap);padding:7px clamp(6px,2cqi,20px);
+  border-radius:6px;border:1px solid var(--rule);
+  background:radial-gradient(circle,var(--edge) .65px,transparent .8px) 0 0 / 12px 12px var(--fog)
+}
+.jobGraph button {
+  display:flex;flex-direction:column;justify-content:center;align-items:start;
+  position:relative;padding:5px 8px;border-top:3px solid var(--state);border-radius:5px;
+  text-align:left;line-height:1.25;background:var(--surface);margin:4px 0;width:100%;height:calc(100% - 8px);
+  font-size:clamp(12px,2.04cqi,14px);box-shadow:0 1px 3px #00000008
+}
+.jobGraph [data-status=passed] {--state:var(--teal)}
+.jobGraph [data-status=failed] {--state:var(--rust)}
+.jobGraph [data-status=running] {--state:var(--blue)}
+.jobGraph :is([data-status=waiting],[data-status=reused]) {--state:var(--quiet)}
+.jobGraph button[aria-pressed=true],.jobGraph button:hover {background:color-mix(in srgb,var(--action) 7%,var(--surface));box-shadow:0 0 0 1px var(--action)}
+.jobGraph button span {margin-top:2px;font-weight:500;color:var(--state);font-size:12px}
+.jobGraph button span::before {content:"";display:inline-block;vertical-align:2px;width:6px;height:6px;background:currentColor;border-radius:50%;margin-right:5px}
+#jobTask0 {grid-area:1/1}
+#jobTask1 {grid-area:2/1}
+#jobTask2 {grid-area:3/1}
+#jobTask3 {grid-area:2/2}
+#jobTask4 {grid-area:2/3}
+#jobTask5 {grid-area:2/4}
+.jobWires {grid-area:1/1/4/2;align-self:stretch;position:relative;pointer-events:none}
+.jobWires svg {height:100%;width:var(--gap);position:absolute;left:100%;fill:none;stroke:var(--quiet)}
+.jobWires path {vector-effect:non-scaling-stroke}
+#jobTask4::before,#jobTask5::before {content:"";position:absolute;top:50%;right:100%;width:var(--gap);border-top:1px solid var(--quiet)}
+.jobGraph :is(#jobTask3,#jobTask4,#jobTask5)::after {content:"";position:absolute;top:calc(50% - 3px);right:calc(100% + 2px);
+  border-left:5px solid var(--quiet);border-block:3px solid transparent}
+.jobInfo {padding:9px 0 12px;border-bottom:1px solid var(--rule);overflow-wrap:anywhere}
+.jobLine {margin-bottom:2px}
+#jobExplanation {max-width:90ch}
+#jobViewSQL,.jobLinks button,#jobLatest {border:none;background:none;color:var(--blue);padding:3px 0}
+.jobLinks button:hover,#jobViewSQL:hover,#jobLatest:hover {text-decoration:underline}
+#jobArchive,.jobLinks {justify-content:start;gap:6px 14px}
+#jobArchive {padding:10px 0 6px}
+#jobArchive>div {gap:0}
+#jobArchive [data-record] {padding:5px 10px;border-radius:0}
+#jobArchive [data-record]:first-child {border-radius:5px 0 0 5px}
+#jobArchive [data-record]:last-child {border-radius:0 5px 5px 0}
+#jobArchive [data-record]+button {margin-left:-1px}
+#jobArchive [aria-pressed=true] {color:var(--blue);background:var(--wash)}
+.jobLinks details[open] {width:100%}
+.jobLinks summary {color:var(--blue);font-weight:600}
+#jobReceipt p {margin-top:5px;overflow-wrap:anywhere}
+@media(max-width:1020px) {
+  .jobOpen .workspace {grid-column:1/-1}
+  .workbench nav button {padding-inline:8px}
+}
+@media(max-width:850px) {
+  .workbench nav button {padding-inline:6px;gap:5px}
+  .workbench nav .tableViews svg {display:none}
+}
+@media(max-width:705px) {
+  .workbench nav button {font-size:12px}
+  .workbench nav .workspaceViews svg {display:none}
+}
+@media(max-width:590px) {
+  .pairedCatalog .workbench nav {display:block}
+}
+@media(max-width:410px) {
+  .workbench nav button {padding-inline:3px}
+}
+@media(max-height:620px) {
+  #maineJob {padding-block:10px}
+  .jobStats {margin:9px 0;padding-block:6px}
+  .jobGraph {padding-block:4px}
+  .jobGraph button {padding-block:4px;margin-block:3px;height:calc(100% - 6px)}
+}
+@container (max-width:510px) {
+  .jobHead {gap:10px}
+  .jobHead p {margin-top:2px}
+  .jobStats {grid-template-columns:1.6fr 1fr .9fr;font-size:11px}
+  .jobStats strong {font-size:15px}
+  .jobGraph {grid-template-columns:repeat(3,1fr);grid-template-rows:auto auto;gap:18px 6px;padding:9px 6px}
+  .jobGraph button {margin:0;height:100%;padding:6px;font-size:12px;overflow-wrap:anywhere}
+  #jobTask0 {grid-area:1/1}
+  #jobTask1 {grid-area:1/2}
+  #jobTask2 {grid-area:1/3}
+  #jobTask3 {grid-area:2/1}
+  #jobTask4 {grid-area:2/2}
+  #jobTask5 {grid-area:2/3}
+  .jobGraph {--gap:7px}
+  .jobWires {grid-area:1/1/2/4}
+  .jobWires svg {display:none}
+  .jobWires::before {content:"";position:absolute;inset:100% 16% -10px 16%;border:1px solid var(--quiet);border-top:0}
+  .jobWires::after {content:"";position:absolute;top:100%;left:50%;height:10px;border-left:1px solid var(--quiet)}
+  #jobTask3::before {content:"";position:absolute;left:calc(50% - 2px);bottom:100%;height:12px;border-left:1px solid var(--quiet)}
+  .jobGraph #jobTask3::after {left:calc(50% - 4px);top:-8px;right:auto;transform:rotate(90deg);width:0}
+  .jobLinks {gap:7px 12px}
+  #jobArchive {gap:5px 9px}
+  #jobViewSQL,.jobLinks button,.jobLinks summary {padding-block:8px}
+}
+@container(max-width:335px) {
+  .jobStats {grid-template-columns:1fr 1fr}
+  .jobStats div:first-child {grid-column:1/-1}
+  .jobStats div:nth-child(2) {border:0;padding:0}
+  .jobGraph button {padding-inline:4px}
+  #jobOrigin {font-size:11px}
+}

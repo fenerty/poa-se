@@ -57,6 +57,8 @@ async function check(browser, offlineSite, coldPhone=false) {
       assert.equal(await engineering.getAttribute("aria-pressed"),"true","First tap while paired.js is pending");
       release();
       await player.locator("#catalogFrame").waitFor();
+      await work.locator('#maineJob[data-state="recorded"]').waitFor();
+      await work.locator("#sqlTab").tap();
       await sql.waitFor();
       await margin.waitFor({timeout:30000});
       assert.equal(await player.locator("#reading").isVisible(),false);
@@ -75,6 +77,8 @@ async function check(browser, offlineSite, coldPhone=false) {
     }
     await page.goto(url);
     await story.locator("#story.dashboard").waitFor();
+    await work.locator('#maineJob[data-state="recorded"]').waitFor();
+    await work.locator("#sqlTab").click();
     await sql.waitFor();
     assert.equal(await sql.evaluate(()=>window.datavibes.revision),lock.commit,edition+" editor pin");
     assert.ok(await sql.isEditable());

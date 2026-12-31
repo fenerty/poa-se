@@ -36,6 +36,7 @@ class Release(unittest.TestCase):
         self.enterContext(patch.object(release, "checkout", side_effect=self.checkout))
         self.enterContext(patch.object(release, "runner", side_effect=lambda source, _: source / "cli"))
         self.dbt = self.enterContext(patch.object(release, "build_dbt"))
+        self.preflight = self.enterContext(patch.object(release, "preflight"))
         self.head = self.enterContext(patch.object(release, "head", return_value=NEW))
         self.validate = self.enterContext(patch.object(release.datavibes_import, "validate"))
         self.smoke = self.enterContext(patch.object(release, "smoke", side_effect=self.inspect))
@@ -59,10 +60,21 @@ class Release(unittest.TestCase):
         pages.build(self.output)
         self.assertEqual(self.attempts, [NEW])
         self.dbt.assert_called_once()
+        self.preflight.assert_called_once_with(bundle(NEW)[dv.JS])
         self.validate.assert_called_once()
         self.smoke.assert_called_once()
         self.assertEqual(dv.verify_public(self.read(self.output)), NEW)
         self.assertEqual(self.read(dv.ROOT), self.read(self.output))
+
+    def test_broken_highlighter_revalidates_pin_before_import(self):
+        self.preflight.side_effect = [ValueError("missing marker scanner"), None]
+        pages.build(self.output)
+        self.assertEqual(self.attempts, [NEW, OLD])
+        self.assertEqual(self.preflight.call_count, 2)
+        self.validate.assert_called_once()
+        self.smoke.assert_called_once()
+        self.assertIn("missing marker scanner", str(self.log.call_args_list))
+        self.assertEqual(self.read(self.output), self.before)
 
     def test_broken_importer_revalidates_pin(self):
         self.validate.side_effect = [ValueError("incompatible importer"), None]

@@ -64,7 +64,7 @@ The portfolio includes [Holy Family](../site/holy-family.html), the [profitabili
 
 ## Delivery model
 
-On Pages, the desktop homepage automatically starts DuckDB-Wasm and joins `financial_reports` with `financial_pairs`. Budget about 8.4 MB for those Parquet files in addition to the engine. The narrow layout defers the engine and warehouse downloads until a reader requests a query. **Query details** reports the worker’s mounted files, including cached inputs. The metadata counts all rows in those files. The engine can scan fewer.
+On Pages, the [Maine job](catalog.md) opens with a recorded datavibes run. Both layouts defer DuckDB-Wasm and Parquet until a visitor requests a calculation. The margin query uses about 8.4 MB of Parquet for `financial_reports` and `financial_pairs`. The job adds one 2022 worksheet partition for about 9.9 MB total plus the engine. **Query details** reports the worker’s mounted files, including cached inputs. The metadata counts all rows in those files. The engine can scan fewer.
 
 Select **Combined margin** beside datavibes and verify **Matches** against the released percentage. Compare the expression under **Project files**, then return to **SQL editor** and confirm the draft and result remain. Confirm that **Home** from a standalone investigation and a legacy compact bookmark both restore the embedded presentation. Exercise both layouts in both delivery formats. Version changed styles, scripts, and data to avoid mixed releases.
 
